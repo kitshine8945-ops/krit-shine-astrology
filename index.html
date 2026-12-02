@@ -4866,12 +4866,15 @@ function calcNum7Base() {
         let v4 = v1 + v2 + v3;
         row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
 
-        if (isVip) {
-          let v5 = v1 + v4; // อินทภาส = ฐาน 1 + ฐาน 4
-          let v6 = v2 + v4; // บาทจันทร์ = ฐาน 2 + ฐาน 4
-          let v7 = v3 + v4; // จักขุญาณ = ฐาน 3 + ฐาน 4
-          let v8 = v5 + v6 + v7; // กำลังเทวดา = ฐาน 5 + ฐาน 6 + ฐาน 7
-          let v9 = v4 + v8; // มหาโชค = ฐาน 4 + ฐาน 8
+       if (isVip) {
+          const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
+
+          let v5 = mod27(v1 + v4);        // อินทภาส
+          let v6 = mod27(v2 + v4);        // บาทจันทร์
+          let v7 = mod27(v3 + v4);        // จักขุญาณ
+          let v8 = mod27(v5 + v6 + v7);   // กำลังเทวดา
+          let v9 = mod27(v4 + v8);        // มหาโชค
+
           row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
         }
       }
