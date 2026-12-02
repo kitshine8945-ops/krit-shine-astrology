@@ -986,14 +986,14 @@ header.navbar {
         <span>ดูดวง • เสริมดวง • สร้างพลังชีวิตที่ดีขึ้น</span>
       </div>
     </div>
-   <ul class="nav-links">
+  <ul class="nav-links">
   <li><a href="#" class="active">หน้าแรก</a></li>
   <li><a onclick="scrollToSection('category-bar')">รวมศาสตร์</a></li>
   <li><a onclick="scrollToForm()">ผูกดวงลัคนา</a></li>
-  <li><a onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();} else{openFeatureModal('daily');}">ดวงรายวัน</a></li>
-  <li><a onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();} else{openFeatureModal('num7base');}">เลข 7 ตัว</a></li>
-  <li><a onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();} else{openFeatureModal('compatibility');}">สมพงษ์คู่</a></li>
-  <li><a onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();} else{openFeatureModal('auspicious');}">ฤกษ์มงคล</a></li>
+  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('daily');}">ดวงรายวัน</a></li>
+  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('num7base');}">เลข 7 ตัว</a></li>
+  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('compatibility');}">สมพงษ์คู่</a></li>
+  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('auspicious');}">ฤกษ์มงคล</a></li>
   <li><a onclick="openFeatureModal('dream')">ทำนายฝัน</a></li>
   <li><a href="wallpaper.html" style="color: #ffd700; font-weight: 600;"><i class="fa-solid fa-mobile-screen"></i> วอลเปเปอร์มงคล</a></li>
 </ul>
