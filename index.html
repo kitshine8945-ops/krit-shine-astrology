@@ -13571,7 +13571,7 @@ function calculateAllTransitPlanets(targetDate) {
         <!-- 🟢 แยกไฟล์แชท AI ออกมาไว้นอกสคริปต์เดิมอย่างถูกต้อง -->
         <script src="ai-chat.js"></script>
 <!-- ปุ่มลอยมุมซ้ายบน กดแล้วเลื่อนไปหาหมอดู AI อันเดิม -->
-<div id="ks-ai-top-left-badge" style="position: fixed; top: 118px; left: 16px; z-index: 99999; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(255, 215, 0, 0.3); transition: transform 0.2s ease;">
+<div id="ks-ai-top-left-badge" style="position: fixed; top: 118px; left: 16px; z-index: 999999; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(255, 215, 0, 0.3); transition: transform 0.2s ease;">
   <div onclick="jumpToAiAstrologer()" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
     <span style="width: 9px; height: 9px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; flex-shrink: 0;"></span>
     <div style="text-align: left; line-height: 1.2;">
@@ -13581,10 +13581,27 @@ function calculateAllTransitPlanets(targetDate) {
       <div style="font-size: 0.65rem; color: #cbd5e1; white-space: nowrap;">คลิกเพื่อถามดวง (VIP)</div>
     </div>
   </div>
-  <button type="button" onclick="document.getElementById('ks-ai-top-left-badge').style.display='none'" style="background: transparent; border: none; color: #94a3b8; font-size: 0.85rem; cursor: pointer; padding: 2px 4px; line-height: 1;" title="ซ่อนปุ่มนี้">✕</button>
+  <button type="button" onclick="var b=document.getElementById('ks-ai-top-left-badge'); if(b){b.dataset.closedByUser='true'; b.style.display='none';}" style="background: transparent; border: none; color: #94a3b8; font-size: 0.85rem; cursor: pointer; padding: 2px 4px; line-height: 1;" title="ซ่อนปุ่มนี้">✕</button>
 </div>
 
 <script>
+  function syncAiTopLeftBadgePos() {
+    var badge = document.getElementById('ks-ai-top-left-badge');
+    var header = document.querySelector('header.navbar');
+    if (!badge) return;
+
+    if (badge.dataset.closedByUser !== 'true') {
+      badge.style.display = 'flex';
+      badge.style.visibility = 'visible';
+      badge.style.opacity = '1';
+      badge.style.zIndex = '999999';
+    }
+
+    if (header) {
+      badge.style.top = (header.offsetHeight + 12) + 'px';
+    }
+  }
+
   function jumpToAiAstrologer() {
     var target = document.getElementById('vip-consult-panel');
     if (!target) return;
@@ -13606,14 +13623,14 @@ function calculateAllTransitPlanets(targetDate) {
     }, 1800);
   }
 
-  // ปรับระยะห่างจากด้านบนอัตโนมัติตามความสูง Navbar ทั้งบนคอมและมือถือ/จอพับ
+  // ปรับระยะห่างจากด้านบนและยืนยันการแสดงผลทั้งบนคอมและมือถือ/จอพับ
   window.addEventListener('DOMContentLoaded', function() {
-    var badge = document.getElementById('ks-ai-top-left-badge');
-    var header = document.querySelector('header.navbar');
-    if (badge && header) {
-      badge.style.top = (header.offsetHeight + 12) + 'px';
-    }
+    syncAiTopLeftBadgePos();
+    setTimeout(syncAiTopLeftBadgePos, 400);
+    setTimeout(syncAiTopLeftBadgePos, 1200);
   });
+
+  window.addEventListener('resize', syncAiTopLeftBadgePos);
 </script>
 </body>
 </html>
