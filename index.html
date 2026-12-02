@@ -4872,7 +4872,7 @@ function calcNum7Base() {
         }
       ];
 
-      // --- คลังคำทำนายโหมด VIP (แยกข้อความหลากหลาย) ---
+     // --- คลังคำทำนายโหมด VIP (แยกข้อความหลากหลาย) ---
       const VIP_POOLS = [
         {
           transit: `อิงวันจร ${tD}/${tM}/${tY} (อายุย่าง ${ageYang} ปี): ดวงชะตาขับเคลื่อนเข้าสู่เรือนฐานที่ ${transitHouseIndex + 1} อิทธิพลพลังงานดาวจรและฐาน ๙ (มหาโชค ได้เลข ${activeVipNum}) ส่งผลให้รอบปี พ.ศ. ${tY} นี้ มีความโดดเด่นอย่างมากในการเจรจา การขยายธุรกิจ และโอกาสรับทรัพย์ก้อนโตจากการลงทุน`,
@@ -4906,6 +4906,10 @@ function calcNum7Base() {
       // สูตรคำนวณดัชนีคำทำนาย VIP ที่ดึงค่าวันจร (tD, tM, tY) มาผสมโดยตรงเพื่อให้ข้อความเปลี่ยนตามวันจร
       let vipPoolIdx = (tD * 7 + tM * 13 + tY + ageYang + activeVipNum) % VIP_POOLS.length;
       let selectedVip = VIP_POOLS[vipPoolIdx];
+
+      // ดึงข้อความ ปิตา แยกตามคู่กำลังฐาน ๙ (row9[3], row9[4]) + วันเดือนเกิด เพื่อให้คำทำนายไม่ซ้ำกันตามกำลัง
+      let pitaPoolIdx = ((Number(row9[3]) || 0) * 3 + (Number(row9[4]) || 0) * 5 + bD + bM) % VIP_POOLS.length;
+      let pitaVipText = VIP_POOLS[pitaPoolIdx].pita;
 
       if (!isVip) {
         if (analysisTitle) analysisTitle.textContent = "บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)";
@@ -4943,7 +4947,7 @@ function calcNum7Base() {
             </div>
             <div class="desc-block">
               <strong style="color:#64b5f6;"><i class="fa-solid fa-people-roof"></i> ปิตา - มาตา ตกกำลัง ${row9[3]} และ ${row9[4]}:</strong>
-              <p style="margin-top:4px;">${selectedVip.pita}</p>
+              <p style="margin-top:4px;">${pitaVipText}</p>
             </div>
             <div class="desc-block">
               <strong style="color:#ffb74d;"><i class="fa-solid fa-building-columns"></i> โภคา & มัชฌิมา (ทรัพย์สิน & บั้นปลาย):</strong>
