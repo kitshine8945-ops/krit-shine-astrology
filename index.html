@@ -4872,7 +4872,7 @@ function calcNum7Base() {
         }
       ];
 
-     // --- คลังคำทำนายโหมด VIP (แยกข้อความหลากหลาย) ---
+    // --- คลังคำทำนายโหมด VIP (อิงตามกำลังเลขและฐานจริง) ---
       const VIP_POOLS = [
         {
           transit: `อิงวันจร ${tD}/${tM}/${tY} (อายุย่าง ${ageYang} ปี): ดวงชะตาขับเคลื่อนเข้าสู่เรือนฐานที่ ${transitHouseIndex + 1} อิทธิพลพลังงานดาวจรและฐาน ๙ (มหาโชค ได้เลข ${activeVipNum}) ส่งผลให้รอบปี พ.ศ. ${tY} นี้ มีความโดดเด่นอย่างมากในการเจรจา การขยายธุรกิจ และโอกาสรับทรัพย์ก้อนโตจากการลงทุน`,
@@ -4903,13 +4903,37 @@ function calcNum7Base() {
       let freePoolIdx = (bD * 3 + bM * 7 + bY) % FREE_POOLS.length;
       let selectedFree = FREE_POOLS[freePoolIdx];
 
-      // สูตรคำนวณดัชนีคำทำนาย VIP ที่ดึงค่าวันจร (tD, tM, tY) มาผสมโดยตรงเพื่อให้ข้อความเปลี่ยนตามวันจร
-      let vipPoolIdx = (tD * 7 + tM * 13 + tY + ageYang + activeVipNum) % VIP_POOLS.length;
-      let selectedVip = VIP_POOLS[vipPoolIdx];
+      const vAtta4 = Number(row4[0]) || 0;
+      const vAtta9 = Number(row9[0]) || 0;
+      const vDhana4 = Number(row4[2]) || 0;
+      const vDhana9 = Number(row9[2]) || 0;
+      const vPita9 = Number(row9[3]) || 0;
+      const vMata9 = Number(row9[4]) || 0;
+      const vPitaMataSum9 = vPita9 + vMata9;
 
-      // ดึงข้อความ ปิตา แยกตามคู่กำลังฐาน ๙ (row9[3], row9[4]) + วันเดือนเกิด เพื่อให้คำทำนายไม่ซ้ำกันตามกำลัง
-      let pitaPoolIdx = ((Number(row9[3]) || 0) * 3 + (Number(row9[4]) || 0) * 5 + bD + bM) % VIP_POOLS.length;
-      let pitaVipText = VIP_POOLS[pitaPoolIdx].pita;
+      const vipTransitText = `อิงวันจร ${tD}/${tM}/${tY} (อายุย่าง ${ageYang} ปี): ดวงชะตาขับเคลื่อนเข้าสู่เรือนฐานที่ ${transitHouseIndex + 1} อิทธิพลพลังงานดาวจรและฐาน ๙ (มหาโชค ได้เลข ${activeVipNum}) ส่งผลให้รอบปี พ.ศ. ${tY} นี้ มีความโดดเด่นตามจังหวะกำลังเลข ${activeVipNum} ทั้งการวางแผน การเจรจา และจังหวะผลตอบแทนในรอบปี`;
+
+      const vipAttaText = (vAtta4 + vAtta9) >= 24
+        ? `กำลังรวมอัตตะ (${vAtta4}) และฐาน ๙ (${vAtta9}) อยู่ในเกณฑ์สูงเด่นในปี พ.ศ. ${tY} (อิงวันจร ${tD}/${tM}/${tY}) มีบารมีและอำนาจตัดสินใจชัด นำพาความก้าวหน้าและยืนหยัดด้วยตนเองได้อย่างมั่นคง`
+        : (vAtta4 + vAtta9) >= 15
+        ? `กำลังรวมอัตตะ (${vAtta4}) และฐาน ๙ (${vAtta9}) อยู่ในเกณฑ์สมดุลในปี พ.ศ. ${tY} (อิงวันจร ${tD}/${tM}/${tY}) ค่อยๆ สร้างผลงานและจังหวะก้าวหน้าอย่างเป็นขั้นเป็นตอน ไม่เร่งรีบเกินไปจะได้ผลยั่งยืน`
+        : `กำลังรวมอัตตะ (${vAtta4}) และฐาน ๙ (${vAtta9}) อยู่ในเกณฑ์กำลังเบาในปี พ.ศ. ${tY} (อิงวันจร ${tD}/${tM}/${tY}) เน้นรักษาสมดุลพลังใจ วางแผนรอบคอบ และเลือกจังหวะลงมือทำเฉพาะเรื่องที่ถนัด`;
+
+      const vipDhanaText = (vDhana4 + vDhana9) >= 24
+        ? `กำลังรวมธนัง (${vDhana4}) และฐาน ๙ (${vDhana9}) หนุนด้านการเงินชัดเจนในปี พ.ศ. ${tY} มีโอกาสรับผลตอบแทนและต่อยอดรายได้จากความสามารถและการเจรจา`
+        : (vDhana4 + vDhana9) >= 15
+        ? `กำลังรวมธนัง (${vDhana4}) และฐาน ๙ (${vDhana9}) อยู่ในเกณฑ์หมุนเวียนต่อเนื่องในปี พ.ศ. ${tY} รายรับและรายจ่ายบาลานซ์กันได้ หากวางแผนงบประมาณและสำรองเงินไว้จะคล่องตัวขึ้น`
+        : `กำลังรวมธนัง (${vDhana4}) และฐาน ๙ (${vDhana9}) เตือนให้ระวังเรื่องเงินตึงหรือรายจ่ายแฝงในปี พ.ศ. ${tY} ควรเน้นเก็บออมและหลีกเลี่ยงการใช้จ่ายเกินตัว`;
+
+      const vipPitaText = vPitaMataSum9 >= 22
+        ? `ฐาน ๙ ปิตา-มาตา ได้กำลัง ${vPita9} และ ${vMata9} (รวม ${vPitaMataSum9}) อยู่ในเกณฑ์เกื้อหนุนสูงในปี พ.ศ. ${tY} ผู้ใหญ่ ครอบครัว หรือผู้มีบารมีคอยให้การสนับสนุนและช่วยคลี่คลายปัญหา`
+        : vPitaMataSum9 >= 13
+        ? `ฐาน ๙ ปิตา-มาตา ได้กำลัง ${vPita9} และ ${vMata9} (รวม ${vPitaMataSum9}) อยู่ในเกณฑ์ปานกลางในปี พ.ศ. ${tY} พึ่งพาคำแนะนำจากผู้ใหญ่ได้ตามจังหวะ แต่หลายเรื่องยังต้องอาศัยความรับผิดชอบของตนเองเป็นหลัก`
+        : `ฐาน ๙ ปิตา-มาตา ได้กำลัง ${vPita9} และ ${vMata9} (รวม ${vPitaMataSum9}) อยู่ในเกณฑ์กำลังน้อยในปี พ.ศ. ${tY} พึ่งพากำลังผู้ใหญ่ได้จำกัด ควรยืนด้วยลำแข้งตนเองและหมั่นใส่ใจดูแลผู้ใหญ่ในบ้าน`;
+
+      const vipBhogaText = `อิงพลังฐานชะตาปี พ.ศ. ${tY} (เลขฐาน ๙ เด่น ${activeVipNum}): เรื่องที่ดิน ที่อยู่อาศัย และทรัพย์สินถาวรให้เน้นความมั่นคงระยะยาว ตรวจสอบรายละเอียดสัญญาและภาระผูกพันให้รอบคอบก่อนตัดสินใจ`;
+
+      const vipSecretText = `ในรอบปีอายุย่าง ${ageYang} (พ.ศ. ${tY}) อิงกำลังฐาน ๙ (${activeVipNum}) แนะนำให้ตั้งสติ รักษาความซื่อสัตย์ และทำบุญเสริมสิริมงคลตามกำลังศรัทธา เพื่อให้ดวงชะตาเดินหน้าได้อย่างราบรื่น`;
 
       if (!isVip) {
         if (analysisTitle) analysisTitle.textContent = "บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)";
@@ -4934,29 +4958,29 @@ function calcNum7Base() {
         if (analysisBody) analysisBody.innerHTML = `
         <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:14px; margin-bottom:12px;">
             <strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร (Dynamic Transit Active):</strong>
-            <p style="margin-top:6px; font-size:0.88rem; color:#fff; line-height:1.7;">${selectedVip.transit}</p>
+            <p style="margin-top:6px; font-size:0.88rem; color:#fff; line-height:1.7;">${vipTransitText}</p>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
             <div class="desc-block">
               <strong style="color:#ffd700;"><i class="fa-solid fa-crown"></i> อัตตะ ตกกำลังรวม ${row4[0]} (ฐาน ๙ ได้ ${row9[0]}):</strong>
-              <p style="margin-top:4px;">${selectedVip.atta}</p>
+              <p style="margin-top:4px;">${vipAttaText}</p>
             </div>
             <div class="desc-block">
               <strong style="color:#81c784;"><i class="fa-solid fa-coins"></i> ธนัง ตกกำลังรวม ${row4[2]} (ฐาน ๙ ได้ ${row9[2]}):</strong>
-              <p style="margin-top:4px;">${selectedVip.dhana}</p>
+              <p style="margin-top:4px;">${vipDhanaText}</p>
             </div>
             <div class="desc-block">
               <strong style="color:#64b5f6;"><i class="fa-solid fa-people-roof"></i> ปิตา - มาตา ตกกำลัง ${row9[3]} และ ${row9[4]}:</strong>
-              <p style="margin-top:4px;">${pitaVipText}</p>
+              <p style="margin-top:4px;">${vipPitaText}</p>
             </div>
             <div class="desc-block">
               <strong style="color:#ffb74d;"><i class="fa-solid fa-building-columns"></i> โภคา & มัชฌิมา (ทรัพย์สิน & บั้นปลาย):</strong>
-              <p style="margin-top:4px;">${selectedVip.bhoga}</p>
+              <p style="margin-top:4px;">${vipBhogaText}</p>
             </div>
           </div>
           <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:12px; margin-top:12px;">
             <strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret - ปี พ.ศ. ${tY}):</strong>
-            <p style="margin-top:4px; font-size:0.84rem; color:#fff;">${selectedVip.secret}</p>
+            <p style="margin-top:4px; font-size:0.84rem; color:#fff;">${vipSecretText}</p>
           </div>
         `;
       }
