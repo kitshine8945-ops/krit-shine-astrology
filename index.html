@@ -5064,23 +5064,35 @@ function buildNum7DetailedAnalysis(ctx) {
   const nPhokha = basePrimary[5];
   const nMajjhima = basePrimary[6];
 
-  const monthNames = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-  const shiftMonth = (baseM, offset) => (((Number(baseM) - 1 + offset) % 12) + 12) % 12 + 1;
+ const monthNames = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  const toMonthIdx = (n) => (((Number(n) - 1) % 12) + 12) % 12 + 1;
 
-  const peakOffsetA = ((safeD + safeAgeYang) % 3) + 1;
-  const peakOffsetB = ((safeD * 2 + safeAgeYang) % 3) + 6;
-  const watchOffsetA = ((safeD + safeAgeYang + 1) % 2) + 4;
-  const watchOffsetB = ((safeD + safeAgeYang * 2) % 3) + 9;
+  // ผูกเดือนเด่นและเดือนระวังกับเลขทักษาจรและเลขฐานจรของดวงนั้นโดยตรง
+  const sriNumVal = Number(sriNums[0]) || 1;
+  const kalaNumVal = Number(kalakiniNums[0]) || 1;
+  const transitNumVal = Number(tBase9) || Number(tBase4) || 1;
 
-  const peakMonth1 = monthNames[shiftMonth(safeTM, peakOffsetA)];
-  const peakMonth2 = monthNames[shiftMonth(safeTM, peakOffsetB)];
-  const watchMonth1 = monthNames[shiftMonth(safeTM, watchOffsetA)];
-  const watchMonth2 = monthNames[shiftMonth(safeTM, watchOffsetB)];
+  const usedMonths = new Set();
+  const pickMonthByNum = (seedNum, step) => {
+    for (let k = 0; k < 12; k++) {
+      const mIdx = toMonthIdx(seedNum + step + k);
+      if (!usedMonths.has(mIdx)) {
+        usedMonths.add(mIdx);
+        return monthNames[mIdx];
+      }
+    }
+    return monthNames[toMonthIdx(seedNum)];
+  };
+
+  const peakMonth1 = pickMonthByNum(sriNumVal, 0);
+  const peakMonth2 = pickMonthByNum(transitNumVal, 2);
+  const watchMonth1 = pickMonthByNum(kalaNumVal, 0);
+  const watchMonth2 = pickMonthByNum(nHina, 3);
 
   const sriReading = buildSriReading();
   const kalaReading = buildKalaReading();
   const primaryKalakini = kalakiniNums[0];
-
+    
   const actionPlanHtml = `
     <div style="margin-top:4px; padding:12px; border-radius:10px; border:1px solid rgba(255,215,0,0.45); background:rgba(255,215,0,0.06);">
       <div style="font-weight:700; color:#ffd700; margin-bottom:8px;">
