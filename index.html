@@ -2494,7 +2494,7 @@ header.navbar {
           <p id="tarot-summary-text" style="font-size: 0.88rem; color: #d0d7e6; line-height: 1.6;"></p>
         </div>
       </div>
-      <button class="btn-calc-submit" style="margin-top: 16px;" onclick="renderTarotDeck()"><i class="fa-solid fa-arrows-rotate"></i> ล้างไพ่ / สับไพ่ใหม่</button>
+      <button type="button" class="btn-tarot-shuffle" style="margin-top: 16px;" onclick="event.stopPropagation(); renderTarotDeck()"><i class="fa-solid fa-arrows-rotate"></i> ล้างไพ่ / สับไพ่ใหม่</button>
     </div>
   </div>
 
