@@ -4813,7 +4813,6 @@ function buildNum7DetailedAnalysis(ctx) {
   const transitHouseName = houseNames[transitHouseIndex] || 'อัตตะ';
 
   // ตารางทักษา 7 ตัว (ดัชนี 0 = อาทิตย์ ... 6 = เสาร์)
-  // ลำดับทักษา: บริวาร(0), อายุ(1), เดช(2), ศรี(3), มูละ(4), อุตสาหะ(5), มนตรี(6), กาลกิณี(7 -> วนกลับมาที่ 0)
   const taksaOrder = ['บริวาร', 'อายุ', 'เดช', 'ศรี', 'มูละ', 'อุตสาหะ', 'มนตรี', 'กาลกิณี'];
   const dayIndex0 = ((d - 1) % 7 + 7) % 7;
   const yearShift = ((ageYang - 1) % 7 + 7) % 7;
@@ -4825,19 +4824,18 @@ function buildNum7DetailedAnalysis(ctx) {
     taksaByPlanet[planetIdx + 1] = taksaOrder[taksaIdx];
   }
 
-  const sriPlanets = Object.entries(taksaByPlanet)
+  const sriList = Object.entries(taksaByPlanet)
     .filter(([, role]) => role === 'ศรี')
     .map(([num]) => `เลข ${num} (${dayNames[Number(num)]})`);
 
-  const kalakiniPlanets = Object.entries(taksaByPlanet)
+  const kalakiniList = Object.entries(taksaByPlanet)
     .filter(([, role]) => role === 'กาลกิณี')
     .map(([num]) => `เลข ${num} (${dayNames[Number(num)]})`);
 
-  const detPlanets = Object.entries(taksaByPlanet)
+  const detList = Object.entries(taksaByPlanet)
     .filter(([, role]) => role === 'เดช')
     .map(([num]) => `เลข ${num}`);
 
-  // แปลความหมายเลขช่วง 1-27 แบบกระชับแต่ตรงเรือน
   const describeNum = (num) => {
     const n = Number(num);
     if (n === 1) return 'พลังความเป็นผู้นำ ไฟแรง ลงมือทำเอง ตรงไปตรงมา แต่ระวังใจร้อนและดึงดัน';
@@ -4854,7 +4852,14 @@ function buildNum7DetailedAnalysis(ctx) {
     return `กำลังสูงมาก (${n}) พลังงานเข้มข้นส่งผลแรงทั้งบวกและลบ ควรใช้สติไตร่ตรองก่อนตัดสินใจเรื่องใหญ่`;
   };
 
-  // สแกนหาเลขที่ซ้ำกันในตาราง (นับเฉพาะเลขที่ปรากฏตั้งแต่ 2 จุดขึ้นไป)
+  const getFortuneTipByNum = (num) => {
+    const n = Number(num);
+    if (n % 3 === 1) return 'เน้นทำบุญเกี่ยวกับแสงสว่าง การให้ทาน หรือบริจาคอุปกรณ์การศึกษา/สาธารณประโยชน์ และคุมอารมณ์ก่อนรับปากเรื่องสำคัญ';
+    if (n % 3 === 2) return 'เน้นความเมตตา การพูดจาให้เกิดมิตร และสวดมนต์ตั้งสติก่อนตัดสินใจเรื่องเงินหรือความสัมพันธ์';
+    return 'เน้นการถือศีล ทำทานตามกำลัง และแบ่งเวลาพักผ่อนไม่ให้ร่างกายล้าจนเสียจังหวะงาน';
+  };
+
+  // สแกนหาเลขที่ซ้ำกันในตาราง
   const occurrences = new Map();
   const pushOcc = (val, label) => {
     if (typeof val !== 'number') return;
@@ -4894,57 +4899,46 @@ function buildNum7DetailedAnalysis(ctx) {
       }</ul>`
     : `<p style="margin:6px 0 0 0;">ไม่พบเลขซ้ำหลายจุดโดดเด่นในรอบนี้ พลังงานกระจายตัวตามแต่ละเรือน</p>`;
 
-  // ดึงเลขประจำเรือนหลัก (ใช้ฐาน 9 ถ้าเป็น VIP หรือฐาน 4 ถ้าเป็นโหมดทั่วไป)
   const basePrimary = isVip ? row9 : row4;
-  const nAtta = basePrimary[0];
   const nHina = basePrimary[1];
-  const nThanang = basePrimary[2];
-  const nPita = basePrimary[3];
-  const nMata = basePrimary[4];
-  const nPhokha = basePrimary[5];
-  const nMatchima = basePrimary[6];
 
-  const titleText = `คำทำนายเจาะลึกเลข 7 ตัว ${isVip ? '9 ฐาน (VIP)' : '4 ฐาน'} — อายุย่าง ${ageYang} ปี (จร ${tD}/${tM}/${tY})`;
+  const titleText = `เจาะลึกเพิ่มเติมเลข 7 ตัว ${isVip ? '9 ฐาน (VIP)' : '4 ฐาน'} — อายุย่าง ${ageYang} ปี (จร ${tD}/${tM}/${tY})`;
 
   const bodyHtml = `
     <div style="display:grid; gap:12px; line-height:1.65;">
       <div>
-        <strong style="color:#ffd700;">1. ภาพรวมดวงจรรายปี (อายุย่าง ${ageYang} ปี)</strong>
+        <strong style="color:#ffd700;">1. เรือนหินะ — จุดรั่วไหล อุปสรรค และอารมณ์ที่ต้องคุม (เลข ${nHina})</strong>
         <p style="margin:4px 0 0 0;">
-          คำนวณตามหลักไทยโบราณ (ตัดเปลี่ยนวัน 06:00 น. ได้วันกำเนิดทางโหร: <strong>${thDayName}</strong>) ในรอบอายุย่าง ${ageYang} ปี จุดจรตกที่เรือน <strong>${transitHouseName}</strong> ได้เลขเด่น <strong>${activeVipNum}</strong> — ${describeNum(activeVipNum)}
+          ${describeNum(nHina)} ในรอบปีนี้ควรระวังเรื่องจุกจิก การเสียของหรือเสียเงินแบบไม่ทันตั้งตัว ความเครียดสะสม และการดึงดันเอาชนะในเรื่องไม่เป็นเรื่อง
         </p>
       </div>
 
       <div>
-        <strong style="color:#ffd700;">2. เจาะลึกเรือนสำคัญและจุดต้องระวัง (รวมเรือนหินะ)</strong>
-        <ul style="margin:6px 0 0 18px; padding:0;">
-          <li><strong>อัตตะ (ตัวตน — เลข ${nAtta}):</strong> ${describeNum(nAtta)}</li>
-          <li><strong>หินะ (อุปสรรค / จุดรั่วไหล / อารมณ์ — เลข ${nHina}):</strong> จุดนี้ห้ามข้าม — ${describeNum(nHina)} ควรระวังเรื่องจุกจิก การเสียของโดยไม่ตั้งใจ หรือความเครียดสะสม</li>
-          <li><strong>ธนัง (การเงิน / รายได้ — เลข ${nThanang}):</strong> ${describeNum(nThanang)}</li>
-          <li><strong>ปิตา - มาตา (ผู้ใหญ่ / การงาน / รากฐาน — เลข ${nPita} และ ${nMata}):</strong> แรงหนุนและการวางรากฐานอยู่ที่เลข ${nPita} ส่วนการดูแลประคับประคองและงานประจำอยู่ที่เลข ${nMata}</li>
-          <li><strong>โภคา - มัชฌิมา (ทรัพย์สิน / ความมั่นคงระยะยาว — เลข ${nPhokha} และ ${nMatchima}):</strong> การสร้างผลผลิตและทรัพย์สินเด่นที่เลข ${nPhokha} ส่วนภาพรวมระยะยาวและจุดสมดุลอยู่ที่เลข ${nMatchima}</li>
-        </ul>
-      </div>
-
-      <div>
-        <strong style="color:#ffd700;">3. ความสัมพันธ์ คู่ครอง และหุ้นส่วน</strong>
+        <strong style="color:#ffd700;">2. ความสัมพันธ์ คู่ครอง หุ้นส่วน และจังหวะคนรอบข้าง</strong>
         <p style="margin:4px 0 0 0;">
-          ในรอบปีนี้การประสานงานกับคนรอบข้าง คู่ครอง หรือหุ้นส่วน ควรเน้นความชัดเจนและไม่คาดหวังให้อีกฝ่ายอ่านใจเราได้เอง หากต้องร่วมทุนหรือรับปากเรื่องสำคัญ ควรตกลงเงื่อนไขให้ชัดตั้งแต่ต้นและเผื่อใจรับความเห็นต่าง
+          การคบหา คู่ครอง หรือการจับมือทำธุรกิจ/หุ้นส่วนในรอบนี้ ควรคุยกันให้ชัดตั้งแต่ต้น อย่าคาดเดาความรู้สึกแทนกัน และระวังการรับภาระแทนคนอื่นจนตัวเองแบกเกินกำลัง
         </p>
       </div>
 
       <div>
-        <strong style="color:#ffd700;">4. ความสัมพันธ์แบบเลขชนกันในตาราง</strong>
+        <strong style="color:#ffd700;">3. เลขชนกันในตาราง (พลังที่ส่งผลซ้ำซ้อน)</strong>
         ${clashHtml}
       </div>
 
       <div>
-        <strong style="color:#ffd700;">5. ทักษาจรประจำปี (อิง${thDayName} อายุย่าง ${ageYang} ปี)</strong>
+        <strong style="color:#ffd700;">4. ทักษาจรประจำปี (อิง${thDayName} อายุย่าง ${ageYang} ปี)</strong>
         <ul style="margin:6px 0 0 18px; padding:0;">
-          <li><strong>เดชจร:</strong> ${detPlanets.length ? detPlanets.join(', ') : '—'} (ใช้เป็นพลังขับเคลื่อนและสร้างอำนาจต่อรองในงาน)</li>
-          <li><strong>ศรีจร (โชคลาภ / สิ่งเกื้อหนุน):</strong> ${sriPlanets.length ? sriPlanets.join(', ') : '—'} (เหมาะแก่การเปิดเรื่องใหม่ ขอความช่วยเหลือ หรือรับโชคตามจังหวะ)</li>
-          <li><strong>กาลกิณีจร (จุดต้องห้าม / เรื่องระวัง):</strong> ${kalakiniPlanets.length ? kalakiniPlanets.join(', ') : '—'} (เลี่ยงการปะทะ การเซ็นสัญญาแบบรีบร้อน หรือการพึ่งพาดวง/อารมณ์ในเรื่องที่เกี่ยวข้องกับเลขนี้)</li>
+          <li><strong>เดชจร:</strong> ${detList.length ? detList.join(', ') : '—'} (พลังขับเคลื่อนและแรงกดดันในการสร้างผลงาน)</li>
+          <li><strong>ศรีจร (โชคลาภ / สิ่งเกื้อหนุน):</strong> ${sriList.length ? sriList.join(', ') : '—'} (จุดเด่นที่ช่วยเปิดทางหรือลดแรงปะทะในรอบปี)</li>
+          <li><strong>กาลกิณีจร (เรื่องต้องห้าม / จุดระวัง):</strong> ${kalakiniList.length ? kalakiniList.join(', ') : '—'} (เลี่ยงการฝืนหรือตัดสินใจผลีผลามในเรื่องที่ตรงกับเลขนี้)</li>
         </ul>
+      </div>
+
+      <div>
+        <strong style="color:#ffd700;">5. เคล็ดเสริมดวง & จังหวะขยับตัว (เรือนจร ${transitHouseName} ได้เลข ${activeVipNum})</strong>
+        <p style="margin:4px 0 0 0;">
+          ${getFortuneTipByNum(activeVipNum)}
+        </p>
       </div>
     </div>
   `;
