@@ -4866,7 +4866,7 @@ function calcNum7Base() {
         let v4 = v1 + v2 + v3;
         row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
 
-       if (isVip) {
+        if (isVip) {
           const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
 
           let v5 = mod27(v1 + v4);        // อินทภาส
@@ -4902,6 +4902,7 @@ function calcNum7Base() {
 
       const analysisTitle = document.getElementById('num7AnalysisTitle');
       const analysisBody = document.getElementById('num7AnalysisBody');
+}
 
     // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
       const FREE_BASE1_MEANING = {
