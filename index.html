@@ -3280,9 +3280,9 @@ function getSwissPlanets(yearBE, month, day, hour, minute) {
       // ตรวจสอบว่าผู้ใช้เลือก วัน / เดือน / ปีเกิด ครบถ้วนหรือยัง
       if (!bDayVal || !bMonthVal || !bYearVal) {
         document.querySelectorAll('.dynamic-user-badge').forEach(badge => {
-        badge.innerHTML = `<div style="text-align: center; width: 100%; line-height: 1.5;">
+       badge.innerHTML = `<div style="text-align: center; width: 100%; line-height: 1.5;">
           <div style="color: var(--gold-bright); font-size: 0.85rem; font-weight: 600;"><i class="fa-solid fa-sparkles"></i> ตั้งจิตอธิฐาน นึกถึงเรื่องที่อยากรู้ แล้วกดเลือกไพ่ที่ดึงดูดใจคุณ</div>
-          <div style="color: #cfd8dc; font-size: 0.76rem; margin-top: 2px;"><i class="fa-solid fa-mobile-screen-button"></i> แนะนำสำหรับมือถือ : กรุณาหมุนหน้าจอเป็นแนวนอน เพื่อรับชมหน้าไพ่และคำทำนายได้เต็มตาชัดเจนที่สุด</div>
+          <div class="mobile-rotate-tip" style="color: #cfd8dc; font-size: 0.76rem; margin-top: 2px;"><i class="fa-solid fa-mobile-screen-button"></i> แนะนำสำหรับมือถือ : กรุณาหมุนหน้าจอเป็นแนวนอน เพื่อรับชมหน้าไพ่และคำทำนายได้เต็มตาชัดเจนที่สุด</div>
         </div>`;
         });
         // 2. เคลียร์กราฟชีวิตและบทกลอนให้ว่าง
@@ -13403,7 +13403,16 @@ function renderTransitAspectHtml(aspectList) {
   box-shadow: none !important;
   box-sizing: border-box !important;
 }
+/* ซ่อนคำแนะนำหมุนจอมือถือบนหน้าจอคอมพิวเตอร์ และแสดงเฉพาะบนมือถือ */
+.mobile-rotate-tip {
+  display: none !important;
+}
 
+@media (max-width: 768px) {
+  .mobile-rotate-tip {
+    display: block !important;
+  }
+}
 /* 3. ลบเส้นขอบทองซ้อนด้านใน และ padding ที่ดันเข้ามา */
 #result-view-box div {
   box-sizing: border-box !important;
