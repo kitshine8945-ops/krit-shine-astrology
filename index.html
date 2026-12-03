@@ -14277,6 +14277,43 @@ function calculateAllTransitPlanets(targetDate) {
 
   window.addEventListener('DOMContentLoaded', positionLeftFloatingWidgets);
   window.addEventListener('resize', positionLeftFloatingWidgets);
-</script>
+</script
+<script>
+(function () {
+  function findBirthField() {
+    return (
+      document.querySelector('input[type="date"]') ||
+      document.querySelector('input[id*="birth" i], input[name*="birth" i], select[id*="birth" i], select[name*="birth" i]') ||
+      document.querySelector('[class*="birth-date"], [id*="birth-date"]')
+    );
+  }
+
+  function hasBirthValue(el) {
+    if (!el) return false;
+    var val = (el.value || '').trim();
+    return val !== '' && val !== '0' && !val.includes('เลือก');
+  }
+
+  // ดักคลิกบนกล่องรวมฟีเจอร์ทั้งหมดในจุดเดียว
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('.feature-card, [class*="feature-item"], [data-feature], [onclick*="selectFeature"], [onclick*="openFeature"]');
+    if (!card) return;
+
+    var birthEl = findBirthField();
+    if (birthEl && !hasBirthValue(birthEl)) {
+      var header = document.querySelector('header.navbar');
+      var offset = header ? header.offsetHeight + 24 : 120;
+      var targetY = Math.max(0, birthEl.getBoundingClientRect().top + window.pageYOffset - offset);
+
+      setTimeout(function () {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        if (typeof birthEl.focus === 'function') {
+          birthEl.focus({ preventScroll: true });
+        }
+      }, 60);
+    }
+  }, true);
+})();
+</script>    
 </body>
 </html>
