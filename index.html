@@ -4786,7 +4786,171 @@ function switchNum7Mode(mode) {
       if (btnVip) btnVip.classList.toggle('active', mode === 'vip');
       calcNum7Base();
     }
+function buildNum7DetailedAnalysis(ctx) {
+  const {
+    d,
+    ageYang,
+    tD,
+    tM,
+    tY,
+    isVip,
+    transitHouseIndex,
+    activeVipNum,
+    row1,
+    row2,
+    row3,
+    row4,
+    row5,
+    row6,
+    row7,
+    row8,
+    row9
+  } = ctx;
 
+  const houseNames = ['อัตตะ', 'หินะ', 'ธนัง', 'ปิตา', 'มาตา', 'โภคา', 'มัชฌิมา'];
+  const dayNames = ['', 'วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+  const thDayName = dayNames[d] || 'วันเกิด';
+  const transitHouseName = houseNames[transitHouseIndex] || 'อัตตะ';
+
+  // ตารางทักษา 7 ตัว (ดัชนี 0 = อาทิตย์ ... 6 = เสาร์)
+  // ลำดับทักษา: บริวาร(0), อายุ(1), เดช(2), ศรี(3), มูละ(4), อุตสาหะ(5), มนตรี(6), กาลกิณี(7 -> วนกลับมาที่ 0)
+  const taksaOrder = ['บริวาร', 'อายุ', 'เดช', 'ศรี', 'มูละ', 'อุตสาหะ', 'มนตรี', 'กาลกิณี'];
+  const dayIndex0 = ((d - 1) % 7 + 7) % 7;
+  const yearShift = ((ageYang - 1) % 7 + 7) % 7;
+
+  const taksaByPlanet = {};
+  for (let p = 0; p < 7; p++) {
+    const planetIdx = (dayIndex0 + p) % 7;
+    const taksaIdx = (p + yearShift) % 8;
+    taksaByPlanet[planetIdx + 1] = taksaOrder[taksaIdx];
+  }
+
+  const sriPlanets = Object.entries(taksaByPlanet)
+    .filter(([, role]) => role === 'ศรี')
+    .map(([num]) => `เลข ${num} (${dayNames[Number(num)]})`);
+
+  const kalakiniPlanets = Object.entries(taksaByPlanet)
+    .filter(([, role]) => role === 'กาลกิณี')
+    .map(([num]) => `เลข ${num} (${dayNames[Number(num)]})`);
+
+  const detPlanets = Object.entries(taksaByPlanet)
+    .filter(([, role]) => role === 'เดช')
+    .map(([num]) => `เลข ${num}`);
+
+  // แปลความหมายเลขช่วง 1-27 แบบกระชับแต่ตรงเรือน
+  const describeNum = (num) => {
+    const n = Number(num);
+    if (n === 1) return 'พลังความเป็นผู้นำ ไฟแรง ลงมือทำเอง ตรงไปตรงมา แต่ระวังใจร้อนและดึงดัน';
+    if (n === 2) return 'การเจรจา ความอ่อนโยน การปรับตัว และแรงหนุนจากผู้คน/บริวาร แต่ระวังลังเลง่าย';
+    if (n === 3) return 'ความกล้าได้กล้าเสีย การลุยงานหนัก ความขยันขันแข็ง แต่ระวังปะทะหรือหักโหมเกินไป';
+    if (n === 4) return 'สติปัญญา การสื่อสาร การวางแผน และเอกสารสัญญา แต่ระวังคิดมากหรือพูดตรงเกิน';
+    if (n === 5) return 'คุณธรรม สติ ความรู้ ผู้ใหญ่ช่วยเหลือ และความมั่นคง แต่ระวังยึดหลักการมากเกินเหตุ';
+    if (n === 6) return 'เสน่ห์ การเงิน ความสุข ศิลปะ และความร่วมมือ แต่ระวังใช้จ่ายตามอารมณ์หรือติดสบาย';
+    if (n === 7) return 'ความอดทนสูง ความรับผิดชอบหนัก และบทเรียนระยะยาว แต่ระวังความเครียดสะสมหรือภาระซ้อน';
+    if (n === 8) return 'การหมุนเงิน ความกล้าเสี่ยง การพลิกเกม และเครือข่ายใหญ่ แต่ระวังความใจร้อนหรือเรื่องลับๆ';
+    if (n === 9) return 'ลางสังหรณ์ สิ่งศักดิ์สิทธิ์ การเดินทาง และความเปลี่ยนแปลงฉับพลัน แต่ระวังฟุ้งซ่านหรือคาดเดาเกินจริง';
+    if (n <= 14) return `กำลังระดับกลาง-สูง (${n}) เด่นเรื่องการขยับขยายและสร้างผลงาน แต่ต้องจัดลำดับความสำคัญไม่ให้กระจายเกินไป`;
+    if (n <= 20) return `กำลังค่อนข้างสูง (${n}) มีแรงขับเคลื่อนและโอกาสใหญ่เข้ามา แต่ต้องคุมจังหวะอารมณ์และงบประมาณให้รัดกุม`;
+    return `กำลังสูงมาก (${n}) พลังงานเข้มข้นส่งผลแรงทั้งบวกและลบ ควรใช้สติไตร่ตรองก่อนตัดสินใจเรื่องใหญ่`;
+  };
+
+  // สแกนหาเลขที่ซ้ำกันในตาราง (นับเฉพาะเลขที่ปรากฏตั้งแต่ 2 จุดขึ้นไป)
+  const occurrences = new Map();
+  const pushOcc = (val, label) => {
+    if (typeof val !== 'number') return;
+    if (!occurrences.has(val)) occurrences.set(val, []);
+    occurrences.get(val).push(label);
+  };
+
+  houseNames.forEach((hName, idx) => {
+    pushOcc(row1[idx], `${hName} ฐาน 1`);
+    pushOcc(row2[idx], `${hName} ฐาน 2`);
+    pushOcc(row3[idx], `${hName} ฐาน 3`);
+    pushOcc(row4[idx], `${hName} ฐาน 4`);
+    if (isVip) {
+      pushOcc(row5[idx], `${hName} ฐาน 5`);
+      pushOcc(row6[idx], `${hName} ฐาน 6`);
+      pushOcc(row7[idx], `${hName} ฐาน 7`);
+      pushOcc(row8[idx], `${hName} ฐาน 8`);
+      pushOcc(row9[idx], `${hName} ฐาน 9`);
+    }
+  });
+
+  const clashList = Array.from(occurrences.entries())
+    .filter(([, places]) => places.length >= 2)
+    .sort((a, b) => b[1].length - a[1].length || a[0] - b[0])
+    .slice(0, 5);
+
+  const clashHtml = clashList.length
+    ? `<ul style="margin:6px 0 0 18px; padding:0; line-height:1.65;">${
+        clashList.map(([num, places]) => {
+          const specialNote =
+            num === 1 ? ' — พลังลงมือทำด้วยตัวเองสูง มักเหนื่อยก่อนแล้วค่อยสำเร็จ ระวังความใจร้อน'
+            : num === 8 ? ' — ตัวตนผูกกับการหาเงินและการหมุนเงินเก่ง แต่ต้องระวังอารมณ์ร้อนเรื่องเงินและผลประโยชน์'
+            : num === 13 ? ' — ความก้าวหน้าและแรงหนุนจากผู้ใหญ่/ฐานเดิมมีน้ำหนัก ควรใช้จังหวะนี้ต่อยอดงานหลัก'
+            : ` — ${describeNum(num)}`;
+          return `<li><strong>เลข ${num}</strong> ชนกัน ${places.length} จุด (${places.join(', ')})${specialNote}</li>`;
+        }).join('')
+      }</ul>`
+    : `<p style="margin:6px 0 0 0;">ไม่พบเลขซ้ำหลายจุดโดดเด่นในรอบนี้ พลังงานกระจายตัวตามแต่ละเรือน</p>`;
+
+  // ดึงเลขประจำเรือนหลัก (ใช้ฐาน 9 ถ้าเป็น VIP หรือฐาน 4 ถ้าเป็นโหมดทั่วไป)
+  const basePrimary = isVip ? row9 : row4;
+  const nAtta = basePrimary[0];
+  const nHina = basePrimary[1];
+  const nThanang = basePrimary[2];
+  const nPita = basePrimary[3];
+  const nMata = basePrimary[4];
+  const nPhokha = basePrimary[5];
+  const nMatchima = basePrimary[6];
+
+  const titleText = `คำทำนายเจาะลึกเลข 7 ตัว ${isVip ? '9 ฐาน (VIP)' : '4 ฐาน'} — อายุย่าง ${ageYang} ปี (จร ${tD}/${tM}/${tY})`;
+
+  const bodyHtml = `
+    <div style="display:grid; gap:12px; line-height:1.65;">
+      <div>
+        <strong style="color:#ffd700;">1. ภาพรวมดวงจรรายปี (อายุย่าง ${ageYang} ปี)</strong>
+        <p style="margin:4px 0 0 0;">
+          คำนวณตามหลักไทยโบราณ (ตัดเปลี่ยนวัน 06:00 น. ได้วันกำเนิดทางโหร: <strong>${thDayName}</strong>) ในรอบอายุย่าง ${ageYang} ปี จุดจรตกที่เรือน <strong>${transitHouseName}</strong> ได้เลขเด่น <strong>${activeVipNum}</strong> — ${describeNum(activeVipNum)}
+        </p>
+      </div>
+
+      <div>
+        <strong style="color:#ffd700;">2. เจาะลึกเรือนสำคัญและจุดต้องระวัง (รวมเรือนหินะ)</strong>
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          <li><strong>อัตตะ (ตัวตน — เลข ${nAtta}):</strong> ${describeNum(nAtta)}</li>
+          <li><strong>หินะ (อุปสรรค / จุดรั่วไหล / อารมณ์ — เลข ${nHina}):</strong> จุดนี้ห้ามข้าม — ${describeNum(nHina)} ควรระวังเรื่องจุกจิก การเสียของโดยไม่ตั้งใจ หรือความเครียดสะสม</li>
+          <li><strong>ธนัง (การเงิน / รายได้ — เลข ${nThanang}):</strong> ${describeNum(nThanang)}</li>
+          <li><strong>ปิตา - มาตา (ผู้ใหญ่ / การงาน / รากฐาน — เลข ${nPita} และ ${nMata}):</strong> แรงหนุนและการวางรากฐานอยู่ที่เลข ${nPita} ส่วนการดูแลประคับประคองและงานประจำอยู่ที่เลข ${nMata}</li>
+          <li><strong>โภคา - มัชฌิมา (ทรัพย์สิน / ความมั่นคงระยะยาว — เลข ${nPhokha} และ ${nMatchima}):</strong> การสร้างผลผลิตและทรัพย์สินเด่นที่เลข ${nPhokha} ส่วนภาพรวมระยะยาวและจุดสมดุลอยู่ที่เลข ${nMatchima}</li>
+        </ul>
+      </div>
+
+      <div>
+        <strong style="color:#ffd700;">3. ความสัมพันธ์ คู่ครอง และหุ้นส่วน</strong>
+        <p style="margin:4px 0 0 0;">
+          ในรอบปีนี้การประสานงานกับคนรอบข้าง คู่ครอง หรือหุ้นส่วน ควรเน้นความชัดเจนและไม่คาดหวังให้อีกฝ่ายอ่านใจเราได้เอง หากต้องร่วมทุนหรือรับปากเรื่องสำคัญ ควรตกลงเงื่อนไขให้ชัดตั้งแต่ต้นและเผื่อใจรับความเห็นต่าง
+        </p>
+      </div>
+
+      <div>
+        <strong style="color:#ffd700;">4. ความสัมพันธ์แบบเลขชนกันในตาราง</strong>
+        ${clashHtml}
+      </div>
+
+      <div>
+        <strong style="color:#ffd700;">5. ทักษาจรประจำปี (อิง${thDayName} อายุย่าง ${ageYang} ปี)</strong>
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          <li><strong>เดชจร:</strong> ${detPlanets.length ? detPlanets.join(', ') : '—'} (ใช้เป็นพลังขับเคลื่อนและสร้างอำนาจต่อรองในงาน)</li>
+          <li><strong>ศรีจร (โชคลาภ / สิ่งเกื้อหนุน):</strong> ${sriPlanets.length ? sriPlanets.join(', ') : '—'} (เหมาะแก่การเปิดเรื่องใหม่ ขอความช่วยเหลือ หรือรับโชคตามจังหวะ)</li>
+          <li><strong>กาลกิณีจร (จุดต้องห้าม / เรื่องระวัง):</strong> ${kalakiniPlanets.length ? kalakiniPlanets.join(', ') : '—'} (เลี่ยงการปะทะ การเซ็นสัญญาแบบรีบร้อน หรือการพึ่งพาดวง/อารมณ์ในเรื่องที่เกี่ยวข้องกับเลขนี้)</li>
+        </ul>
+      </div>
+    </div>
+  `;
+
+  return { titleText, bodyHtml };
+}
 function calcNum7Base() {
   const safeAppState = (typeof AppState !== 'undefined' && AppState) ? AppState : {};
 
@@ -4899,7 +5063,30 @@ function calcNum7Base() {
 
   const analysisTitle = document.getElementById('num7AnalysisTitle');
   const analysisBody = document.getElementById('num7AnalysisBody');
-
+  if (analysisTitle || analysisBody) {
+    const detailed = buildNum7DetailedAnalysis({
+      d,
+      ageYang,
+      tD,
+      tM,
+      tY,
+      isVip,
+      transitHouseIndex,
+      activeVipNum,
+      row1,
+      row2,
+      row3,
+      row4,
+      row5,
+      row6,
+      row7,
+      row8,
+      row9
+    });
+    if (analysisTitle) analysisTitle.textContent = detailed.titleText;
+    if (analysisBody) analysisBody.innerHTML = detailed.bodyHtml;
+  }
+    
     // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
       const FREE_BASE1_MEANING = {
         1: "เด่นเรื่องความเป็นผู้นำ ความกล้าเริ่มต้น และตัวตนที่ชัดเจน",
