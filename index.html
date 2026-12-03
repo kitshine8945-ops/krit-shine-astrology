@@ -5213,7 +5213,14 @@ function calcNum7Base() {
 
 const analysisTitle = document.getElementById('num7AnalysisTitle');
   const analysisBody = document.getElementById('num7AnalysisBody');
-  if ((analysisTitle || analysisBody) && typeof buildNum7DetailedAnalysis === 'function') {
+
+  if (!isVip) {
+    const existingExt = analysisBody ? analysisBody.querySelector('#num7DetailedExtension') : null;
+    if (existingExt) existingExt.remove();
+    if (analysisTitle && analysisTitle.textContent.includes(' — เจาะลึก')) {
+      analysisTitle.textContent = analysisTitle.textContent.split(' — เจาะลึก')[0];
+    }
+  } else if ((analysisTitle || analysisBody) && typeof buildNum7DetailedAnalysis === 'function') {
     const detailed = buildNum7DetailedAnalysis({
       d,
       ageYang,
@@ -5235,7 +5242,7 @@ const analysisTitle = document.getElementById('num7AnalysisTitle');
     });
 
     const appendDetailedSection = () => {
-      if (!analysisBody) return;
+      if (!isVip || !analysisBody) return;
       if (analysisBody.querySelector('#num7DetailedExtension')) return;
 
       const extBox = document.createElement('div');
@@ -5251,7 +5258,7 @@ const analysisTitle = document.getElementById('num7AnalysisTitle');
       analysisBody.appendChild(extBox);
     };
 
-    if (analysisTitle && detailed.titleText && !analysisTitle.textContent.includes('เจาะลึกเลข 7 ตัว')) {
+    if (analysisTitle && detailed.titleText && !analysisTitle.textContent.includes('เจาะลึกเพิ่มเติมเลข 7 ตัว')) {
       analysisTitle.textContent = `${analysisTitle.textContent.trim()} — ${detailed.titleText}`;
     }
 
