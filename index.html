@@ -9953,8 +9953,8 @@ window.tossSoloBwaBwei = function() {
         <p style="font-size: 13px; color: #b0bec5; margin-bottom: 18px;">สูดลมหายใจลึก ๆ แตะไพ่เพื่อรับสารจากจักรวาล</p>
         
         <!-- ตัวแสดงการ์ดไพ่ -->
-        <div id="tarotCard" onclick="drawTarotCard()" style="width: 140px; height: 230px; margin: 0 auto 12px; background: linear-gradient(135deg, #1f2333, #2b1b3d); border: 2px solid #d4af37; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.6); transition: transform 0.5s ease; overflow: hidden; position: relative;">
-            <div id="tarotBackPattern" style="font-size: 45px; color: #f1c40f;">✨</div>
+        <div id="tarotCard" onclick="drawTarotCard()" style="width: 148px; height: 236px; margin: 0 auto 12px; background: linear-gradient(135deg, #1f2333, #2b1b3d); border: 2px solid #d4af37; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.65); transition: transform 0.35s ease; overflow: hidden; position: relative;">
+            <img id="tarotBackPattern" src="tarot-3card-2-present.png" alt="หลังไพ่ทาโรต์นำทาง" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none'">
             <img id="tarotFrontImg" src="" alt="Tarot" style="display: none; width: 100%; height: 100%; object-fit: cover;">
         </div>
         <div id="tarotHint" style="font-size: 12px; color: #aaa; margin-bottom: 15px;">(แตะที่การ์ดเพื่อเปิดคำทำนาย)</div>
@@ -9965,6 +9965,39 @@ window.tossSoloBwaBwei = function() {
         </div>
     </div>
 </div>
+
+<script>
+function drawTarotCard() {
+    if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
+
+    const cardBox = document.getElementById('tarotCard');
+    const backImg = document.getElementById('tarotBackPattern');
+    const frontImg = document.getElementById('tarotFrontImg');
+    const hintEl = document.getElementById('tarotHint');
+    const resultEl = document.getElementById('tarotResult');
+    const nameEl = document.getElementById('tarotName');
+    const meaningEl = document.getElementById('tarotMeaning');
+
+    const picked = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
+
+    if (cardBox) {
+        cardBox.style.transform = 'scale(1.03)';
+        setTimeout(() => { cardBox.style.transform = 'scale(1)'; }, 220);
+    }
+
+    if (backImg) backImg.style.display = 'none';
+    if (frontImg) {
+        frontImg.src = picked.img;
+        frontImg.alt = picked.name;
+        frontImg.style.display = 'block';
+    }
+
+    if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
+    if (nameEl) nameEl.textContent = `${picked.name} (${picked.th})`;
+    if (meaningEl) meaningEl.textContent = picked.desc;
+    if (resultEl) resultEl.style.display = 'block';
+}
+</script>
 
 
 <!-- 5. ป๊อปอัป วงล้อดาวนำโชค (ปรับองศาตรงเข็มชี้ 100%) -->
