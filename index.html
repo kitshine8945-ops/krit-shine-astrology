@@ -14227,25 +14227,10 @@ function calculateAllTransitPlanets(targetDate) {
   </div>
 </div>
 
-<!-- ปุ่มกราฟชีวิต ขนาดเล็กเท่ากัน กดแล้วเข้าฟีเจอร์กราฟชีวิตทันที -->
-<div id="ks-life-graph-badge" onclick="openLifeGraphFeature(event)" style="position: fixed; top: 214px; left: 16px; z-index: 2147483638; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(255, 215, 0, 0.25);">
-  <span style="width: 9px; height: 9px; background: #38bdf8; border-radius: 50%; box-shadow: 0 0 8px #38bdf8; flex-shrink: 0;"></span>
-  <div style="text-align: left; line-height: 1.2;">
-    <div style="font-size: 0.8rem; font-weight: 700; color: #ffd700; white-space: nowrap;">
-      <i class="fa-solid fa-chart-line"></i> กราฟชีวิต
-    </div>
-  </div>
-</div>
-
 <script>
   function openPlanetTransitFeature(ev) {
     if (ev) ev.preventDefault();
     window.location.href = 'transit-planets.html';
-  }
-
-  function openLifeGraphFeature(ev) {
-    if (ev) ev.preventDefault();
-    window.location.href = 'life-graph.html';
   }
 
   function jumpToAiAstrologer() {
@@ -14270,29 +14255,23 @@ function calculateAllTransitPlanets(targetDate) {
   function positionLeftFloatingWidgets() {
     var badge = document.getElementById('ks-ai-top-left-badge');
     var popup = document.getElementById('planetTransitPopup');
-    var graphBtn = document.getElementById('ks-life-graph-badge');
     var header = document.querySelector('header.navbar');
 
-    [badge, popup, graphBtn].forEach(function(el) {
-      if (el && document.body && el.parentElement !== document.body) {
-        document.body.appendChild(el);
-      }
-    });
+    if (badge && document.body && badge.parentElement !== document.body) {
+      document.body.appendChild(badge);
+    }
+    if (popup && document.body && popup.parentElement !== document.body) {
+      document.body.appendChild(popup);
+    }
 
-    var currentTop = header ? (header.offsetHeight + 12) : 118;
+    var badgeTop = header ? (header.offsetHeight + 12) : 118;
     if (badge) {
-      badge.style.top = currentTop + 'px';
+      badge.style.top = badgeTop + 'px';
       badge.style.left = '16px';
-      currentTop += badge.offsetHeight + 8;
     }
-    if (popup) {
-      popup.style.top = currentTop + 'px';
+    if (popup && badge) {
+      popup.style.top = (badgeTop + badge.offsetHeight + 8) + 'px';
       popup.style.left = '16px';
-      currentTop += popup.offsetHeight + 8;
-    }
-    if (graphBtn) {
-      graphBtn.style.top = currentTop + 'px';
-      graphBtn.style.left = '16px';
     }
   }
 
