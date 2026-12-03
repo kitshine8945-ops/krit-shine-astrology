@@ -5061,9 +5061,9 @@ function calcNum7Base() {
   const tableWrapper = document.getElementById('num7TableWrapper');
   if (tableWrapper) tableWrapper.innerHTML = html;
 
-  const analysisTitle = document.getElementById('num7AnalysisTitle');
+const analysisTitle = document.getElementById('num7AnalysisTitle');
   const analysisBody = document.getElementById('num7AnalysisBody');
-  if (analysisTitle || analysisBody) {
+  if ((analysisTitle || analysisBody) && typeof buildNum7DetailedAnalysis === 'function') {
     const detailed = buildNum7DetailedAnalysis({
       d,
       ageYang,
@@ -5083,8 +5083,30 @@ function calcNum7Base() {
       row8,
       row9
     });
-    if (analysisTitle) analysisTitle.textContent = detailed.titleText;
-    if (analysisBody) analysisBody.innerHTML = detailed.bodyHtml;
+
+    const appendDetailedSection = () => {
+      if (!analysisBody) return;
+      if (analysisBody.querySelector('#num7DetailedExtension')) return;
+
+      const extBox = document.createElement('div');
+      extBox.id = 'num7DetailedExtension';
+      extBox.style.cssText = [
+        'margin-top:14px',
+        'padding:14px',
+        'border-radius:10px',
+        'border:1px solid rgba(255,215,0,0.35)',
+        'background:rgba(255,255,255,0.03)'
+      ].join(';');
+      extBox.innerHTML = detailed.bodyHtml;
+      analysisBody.appendChild(extBox);
+    };
+
+    if (analysisTitle && detailed.titleText && !analysisTitle.textContent.includes('เจาะลึกเลข 7 ตัว')) {
+      analysisTitle.textContent = `${analysisTitle.textContent.trim()} — ${detailed.titleText}`;
+    }
+
+    appendDetailedSection();
+    setTimeout(appendDetailedSection, 0);
   }
     
     // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
