@@ -4790,15 +4790,15 @@ function switchNum7Mode(mode) {
 function calcNum7Base() {
   const safeAppState = (typeof AppState !== 'undefined' && AppState) ? AppState : {};
 
-  // 1. ดึงวันเดือนปีเกิด และเวลาเกิดจริงจากฟอร์ม
+  // 1. ดึงวันเดือนปีเกิด และเวลาเกิดจริงจากฟอร์ม (ตรงกับ id ในหน้าเว็บ: birthHour24 / birthMinute24)
   const bD = parseInt(document.getElementById('birthDay')?.value, 10) || safeAppState.birthDay;
   const bM = parseInt(document.getElementById('birthMonth')?.value, 10) || safeAppState.birthMonth;
   const bY = parseInt(document.getElementById('birthYearBE')?.value, 10) || safeAppState.birthBE;
 
   if (!bD || !bM || !bY) return;
 
-  const hourEl = document.getElementById('birthHour') || document.getElementById('hourSelect');
-  const minuteEl = document.getElementById('birthMinute') || document.getElementById('minuteSelect');
+  const hourEl = document.getElementById('birthHour24') || document.getElementById('birthHour') || document.getElementById('hourSelect');
+  const minuteEl = document.getElementById('birthMinute24') || document.getElementById('birthMinute') || document.getElementById('minuteSelect');
   const bHour = parseInt(hourEl?.value, 10);
   const bMin = parseInt(minuteEl?.value, 10);
   const safeHour = Number.isNaN(bHour) ? 6 : bHour;
