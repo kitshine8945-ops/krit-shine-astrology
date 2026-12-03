@@ -3280,9 +3280,8 @@ function getSwissPlanets(yearBE, month, day, hour, minute) {
       // ตรวจสอบว่าผู้ใช้เลือก วัน / เดือน / ปีเกิด ครบถ้วนหรือยัง
       if (!bDayVal || !bMonthVal || !bYearVal) {
         document.querySelectorAll('.dynamic-user-badge').forEach(badge => {
-          badge.innerHTML = `<div style="color: var(--text-muted); text-align: center; width: 100%;"><i class="fa-solid fa-circle-info"></i> กรุณากรอก วัน/เดือน/ปีเกิด ในหน้าแรกเพื่อเปิดการทำนายเฉพาะบุคคล</div>`;
-        });
-
+         badge.innerHTML = `<div style="color: var(--gold-bright); text-align: center; width: 100%; font-size: 0.85rem;"><i class="fa-solid fa-wand-sparkles"></i> ตั้งจิตอธิฐานด้วยความศรัทธา แล้วเปิดไพ่เพื่ออ่านจังหวะชีวิตของคุณ</div>`;
+});
         // 2. เคลียร์กราฟชีวิตและบทกลอนให้ว่าง
        if (typeof lifeChartInstance !== 'undefined' && lifeChartInstance !== null) { 
   lifeChartInstance.destroy(); 
