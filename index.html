@@ -4788,120 +4788,117 @@ function switchNum7Mode(mode) {
     }
 
 function calcNum7Base() {
-      // 1. ดึงวันเดือนปีเกิด และเวลาเกิดจริงจากฟอร์ม
-      const bD = parseInt(document.getElementById('birthDay')?.value, 10) || AppState.birthDay;
-      const bM = parseInt(document.getElementById('birthMonth')?.value, 10) || AppState.birthMonth;
-      const bY = parseInt(document.getElementById('birthYearBE')?.value, 10) || AppState.birthBE;
+  const safeAppState = (typeof AppState !== 'undefined' && AppState) ? AppState : {};
 
-      if (!bD || !bM || !bY) return;
+  // 1. ดึงวันเดือนปีเกิด และเวลาเกิดจริงจากฟอร์ม
+  const bD = parseInt(document.getElementById('birthDay')?.value, 10) || safeAppState.birthDay;
+  const bM = parseInt(document.getElementById('birthMonth')?.value, 10) || safeAppState.birthMonth;
+  const bY = parseInt(document.getElementById('birthYearBE')?.value, 10) || safeAppState.birthBE;
 
-      const hourEl = document.getElementById('birthHour') || document.getElementById('hourSelect');
-      const minuteEl = document.getElementById('birthMinute') || document.getElementById('minuteSelect');
-      const bHour = parseInt(hourEl?.value, 10);
-      const bMin = parseInt(minuteEl?.value, 10);
-      const safeHour = Number.isNaN(bHour) ? 6 : bHour;
-      const safeMin = Number.isNaN(bMin) ? 0 : bMin;
+  if (!bD || !bM || !bY) return;
 
-      // 2. ดึงวันเดือนปี "จร" จากฟอร์มวันจร
-      const tD = parseInt(document.getElementById('transitDay')?.value, 10) || 1;
-      const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || 1;
-      const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (new Date().getFullYear() + 543);
+  const hourEl = document.getElementById('birthHour') || document.getElementById('hourSelect');
+  const minuteEl = document.getElementById('birthMinute') || document.getElementById('minuteSelect');
+  const bHour = parseInt(hourEl?.value, 10);
+  const bMin = parseInt(minuteEl?.value, 10);
+  const safeHour = Number.isNaN(bHour) ? 6 : bHour;
+  const safeMin = Number.isNaN(bMin) ? 0 : bMin;
 
-      const isVip = (AppState.currentNum7Mode === 'vip');
+  // 2. ดึงวันเดือนปี "จร" จากฟอร์มวันจร
+  const tD = parseInt(document.getElementById('transitDay')?.value, 10) || 1;
+  const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || 1;
+  const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (new Date().getFullYear() + 543);
 
-      // คำนวณอายุย่างตามปี พ.ศ. จรจริง
-      let ageYang = (tY - bY) + 1;
-      if (ageYang < 1) ageYang = 1;
+  const isVip = (safeAppState.currentNum7Mode === 'vip');
 
-      const gregYear = bY - 543;
-      const birthDateObj = new Date(gregYear, bM - 1, bD, safeHour, safeMin, 0);
+  // คำนวณอายุย่างตามปี พ.ศ. จรจริง
+  let ageYang = (tY - bY) + 1;
+  if (ageYang < 1) ageYang = 1;
 
-      // --- ฐานที่ 1: วันเกิดในสัปดาห์ (ตัดเปลี่ยนวันเวลา 06:00 น.: อาทิตย์=1 ... เสาร์=7) ---
-      const effectiveDayObj = new Date(birthDateObj.getTime());
-      if (safeHour < 6) {
-        effectiveDayObj.setDate(effectiveDayObj.getDate() - 1);
-      }
-      // JS getDay(): 0=อาทิตย์, 1=จันทร์ ... 6=เสาร์ -> แปลงเป็น 1..7
-      let d = effectiveDayObj.getDay() + 1;
+  const gregYear = bY - 543;
+  const birthDateObj = new Date(gregYear, bM - 1, bD, safeHour, safeMin, 0);
 
-      // --- ฐานที่ 2: เดือนจันทรคติไทย (แปลงเป็นรหัส 1-7; เดือน 8 ใช้ 1) ---
-      // คำนวณจากจำนวนวัน Julian Day แบบล้วนๆ ไม่ฟิกวันเกิดใคร
-      const toJulianDay = (y, m, day) => {
-        const a = Math.floor((14 - m) / 12);
-        const yAdj = y + 4800 - a;
-        const mAdj = m + 12 * a - 3;
-        return day + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
-      };
-      const jd = toJulianDay(effectiveDayObj.getFullYear(), effectiveDayObj.getMonth() + 1, effectiveDayObj.getDate());
-      const synodicMonth = 29.53058867;
-      // ใช้วันขึ้น 1 ค่ำ เดือนอ้ายตามรอบจันทรคติ (JD 2443841) เป็นฐานนับรอบเดือน
-      const lunarCycleIndex = Math.floor((jd - 2443841) / synodicMonth);
-      let thaiLunarMonth = ((lunarCycleIndex % 12) + 12) % 12 + 1;
+  // --- ฐานที่ 1: วันเกิดในสัปดาห์ (ตัดเปลี่ยนวันเวลา 06:00 น.: อาทิตย์=1 ... เสาร์=7) ---
+  const effectiveDayObj = new Date(birthDateObj.getTime());
+  if (safeHour < 6) {
+    effectiveDayObj.setDate(effectiveDayObj.getDate() - 1);
+  }
+  let d = effectiveDayObj.getDay() + 1;
 
-      const lunarMonthToCode = {
-        1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7,
-        8: 1, 9: 2, 10: 3, 11: 4, 12: 5
-      };
-      let m = lunarMonthToCode[thaiLunarMonth] || 1;
+  // --- ฐานที่ 2: เดือนจันทรคติไทย (แปลงเป็นรหัส 1-7; เดือน 8 ใช้ 1) ---
+  const toJulianDay = (y, m, day) => {
+    const a = Math.floor((14 - m) / 12);
+    const yAdj = y + 4800 - a;
+    const mAdj = m + 12 * a - 3;
+    return day + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
+  };
+  const jd = toJulianDay(effectiveDayObj.getFullYear(), effectiveDayObj.getMonth() + 1, effectiveDayObj.getDate());
+  const synodicMonth = 29.53058867;
+  const lunarCycleIndex = Math.floor((jd - 2443841) / synodicMonth);
+  let thaiLunarMonth = ((lunarCycleIndex % 12) + 12) % 12 + 1;
 
-      // --- ฐานที่ 3: ปีนักษัตร (ตัดเปลี่ยนปีใหม่ไทยช่วงสงกรานต์ 13-16 เม.ย.) ---
-      let thaiZodiacYearBE = bY;
-      const isBeforeSongkran = (bM < 4) || (bM === 4 && bD <= 13);
-      if (isBeforeSongkran) {
-        thaiZodiacYearBE = bY - 1;
-      }
-      // ชวด=1, ฉลู=2, ขาล=3, เถาะ=4, มะโรง=5, มะเส็ง=6, มะเมีย=7, มะแม=1, วอก=2, ระกา=3, จอ=4, กุน=5
-      // 0=ชวด ... 7=มะแม
-      const zodiacIndex = ((thaiZodiacYearBE - 2515) % 12 + 12) % 12;
-      const zodiacToCode = [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5];
-      let y = zodiacToCode[zodiacIndex];
+  const lunarMonthToCode = {
+    1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7,
+    8: 1, 9: 2, 10: 3, 11: 4, 12: 5
+  };
+  let m = lunarMonthToCode[thaiLunarMonth] || 1;
 
-      let row1 = [], row2 = [], row3 = [], row4 = [];
-      let row5 = [], row6 = [], row7 = [], row8 = [], row9 = [];
+  // --- ฐานที่ 3: ปีนักษัตร (ตัดเปลี่ยนปีใหม่ไทยช่วงสงกรานต์ 13-16 เม.ย.) ---
+  let thaiZodiacYearBE = bY;
+  const isBeforeSongkran = (bM < 4) || (bM === 4 && bD <= 13);
+  if (isBeforeSongkran) {
+    thaiZodiacYearBE = bY - 1;
+  }
+  const zodiacIndex = ((thaiZodiacYearBE - 2515) % 12 + 12) % 12;
+  const zodiacToCode = [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5];
+  let y = zodiacToCode[zodiacIndex];
 
-      for (let i = 0; i < 7; i++) {
-        let v1 = ((d + i - 1) % 7) + 1;
-        let v2 = ((m + i - 1) % 7) + 1;
-        let v3 = ((y + i - 1) % 7) + 1;
-        let v4 = v1 + v2 + v3;
-        row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
+  let row1 = [], row2 = [], row3 = [], row4 = [];
+  let row5 = [], row6 = [], row7 = [], row8 = [], row9 = [];
 
-        if (isVip) {
-          const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
+  for (let i = 0; i < 7; i++) {
+    let v1 = ((d + i - 1) % 7) + 1;
+    let v2 = ((m + i - 1) % 7) + 1;
+    let v3 = ((y + i - 1) % 7) + 1;
+    let v4 = v1 + v2 + v3;
+    row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
 
-          let v5 = mod27(v1 + v4);        // อินทภาส
-          let v6 = mod27(v2 + v4);        // บาทจันทร์
-          let v7 = mod27(v3 + v4);        // จักขุญาณ
-          let v8 = mod27(v5 + v6 + v7);   // กำลังเทวดา
-          let v9 = mod27(v4 + v8);        // มหาโชค
+    if (isVip) {
+      const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
 
-          row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
-        }
-      }
+      let v5 = mod27(v1 + v4);
+      let v6 = mod27(v2 + v4);
+      let v7 = mod27(v3 + v4);
+      let v8 = mod27(v5 + v6 + v7);
+      let v9 = mod27(v4 + v8);
 
-      let transitHouseIndex = ((ageYang - 1) % 7);
-      let activeVipNum = isVip ? (row9[transitHouseIndex] || row9[0]) : row4[0];
+      row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
+    }
+  }
 
-      let html = `<table class="fortune-table"><thead><tr><th>เรือน/ฐาน</th><th>อัตตะ</th><th>หินะ</th><th>ธนัง</th><th>ปิตา</th><th>มาตา</th><th>โภคา</th><th>มัชฌิมา</th></tr></thead><tbody>`;
-      html += `<tr><td>ฐาน ๑ (วันเกิด)</td>${row1.map(v => `<td>${v}</td>`).join('')}</tr>`;
-      html += `<tr><td>ฐาน ๒ (เดือนเกิด)</td>${row2.map(v => `<td>${v}</td>`).join('')}</tr>`;
-      html += `<tr><td>ฐาน ๓ (ปีเกิด)</td>${row3.map(v => `<td>${v}</td>`).join('')}</tr>`;
-      html += `<tr style="font-weight:700; color:#ffd700;"><td>ฐาน ๔ (กำลังรวม)</td>${row4.map(v => `<td>${v}</td>`).join('')}</tr>`;
-      
-      if (isVip) {
-        html += `<tr style="color:#64b5f6;"><td>ฐาน ๕ (อินทภาส)</td>${row5.map(v => `<td>${v}</td>`).join('')}</tr>`;
-        html += `<tr style="color:#81c784;"><td>ฐาน ๖ (บาทจันทร์)</td>${row6.map(v => `<td>${v}</td>`).join('')}</tr>`;
-        html += `<tr style="color:#f48fb1;"><td>ฐาน ๗ (จักขุญาณ)</td>${row7.map(v => `<td>${v}</td>`).join('')}</tr>`;
-        html += `<tr style="color:#ffb74d;"><td>ฐาน ๘ (กำลังเทวา)</td>${row8.map(v => `<td>${v}</td>`).join('')}</tr>`;
-        html += `<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>${row9.map(v => `<td>${v}</td>`).join('')}</tr>`;
-      }
-      html += `</tbody></table>`;
-      
-      const tableWrapper = document.getElementById('num7TableWrapper');
-      if (tableWrapper) tableWrapper.innerHTML = html;
+  let transitHouseIndex = ((ageYang - 1) % 7);
+  let activeVipNum = isVip ? (row9[transitHouseIndex] || row9[0]) : row4[0];
 
-      const analysisTitle = document.getElementById('num7AnalysisTitle');
-      const analysisBody = document.getElementById('num7AnalysisBody');
+  let html = `<table class="fortune-table"><thead><tr><th>เรือน/ฐาน</th><th>อัตตะ</th><th>หินะ</th><th>ธนัง</th><th>ปิตา</th><th>มาตา</th><th>โภคา</th><th>มัชฌิมา</th></tr></thead><tbody>`;
+  html += `<tr><td>ฐาน ๑ (วันเกิด)</td>${row1.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  html += `<tr><td>ฐาน ๒ (เดือนเกิด)</td>${row2.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  html += `<tr><td>ฐาน ๓ (ปีเกิด)</td>${row3.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  html += `<tr style="font-weight:700; color:#ffd700;"><td>ฐาน ๔ (กำลังรวม)</td>${row4.map(v => `<td>${v}</td>`).join('')}</tr>`;
+
+  if (isVip) {
+    html += `<tr style="color:#64b5f6;"><td>ฐาน ๕ (อินทภาส)</td>${row5.map(v => `<td>${v}</td>`).join('')}</tr>`;
+    html += `<tr style="color:#81c784;"><td>ฐาน ๖ (บาทจันทร์)</td>${row6.map(v => `<td>${v}</td>`).join('')}</tr>`;
+    html += `<tr style="color:#f48fb1;"><td>ฐาน ๗ (จักขุญาณ)</td>${row7.map(v => `<td>${v}</td>`).join('')}</tr>`;
+    html += `<tr style="color:#ffb74d;"><td>ฐาน ๘ (กำลังเทวา)</td>${row8.map(v => `<td>${v}</td>`).join('')}</tr>`;
+    html += `<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>${row9.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  }
+  html += `</tbody></table>`;
+
+  const tableWrapper = document.getElementById('num7TableWrapper');
+  if (tableWrapper) tableWrapper.innerHTML = html;
+
+  const analysisTitle = document.getElementById('num7AnalysisTitle');
+  const analysisBody = document.getElementById('num7AnalysisBody');
 }
 
     // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
