@@ -9967,38 +9967,31 @@ window.tossSoloBwaBwei = function() {
 </div>
 
 <script>
-function drawTarotCard() {
-    if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
+window.drawTarotCard = function() {
+  if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
 
-    const cardBox = document.getElementById('tarotCard');
-    const backImg = document.getElementById('tarotBackPattern');
-    const frontImg = document.getElementById('tarotFrontImg');
-    const hintEl = document.getElementById('tarotHint');
-    const resultEl = document.getElementById('tarotResult');
-    const nameEl = document.getElementById('tarotName');
-    const meaningEl = document.getElementById('tarotMeaning');
+  const backImg = document.getElementById('tarotBackPattern');
+  const frontImg = document.getElementById('tarotFrontImg');
+  const hintEl = document.getElementById('tarotHint');
+  const resultEl = document.getElementById('tarotResult');
+  const nameEl = document.getElementById('tarotName');
+  const meaningEl = document.getElementById('tarotMeaning');
 
-    const picked = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
+  const picked = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
 
-    if (cardBox) {
-        cardBox.style.transform = 'scale(1.03)';
-        setTimeout(() => { cardBox.style.transform = 'scale(1)'; }, 220);
-    }
+  if (backImg) backImg.style.display = 'none';
+  if (frontImg) {
+    frontImg.src = picked.img;
+    frontImg.alt = `${picked.name} (${picked.th})`;
+    frontImg.style.display = 'block';
+  }
 
-    if (backImg) backImg.style.display = 'none';
-    if (frontImg) {
-        frontImg.src = picked.img;
-        frontImg.alt = picked.name;
-        frontImg.style.display = 'block';
-    }
-
-    if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
-    if (nameEl) nameEl.textContent = `${picked.name} (${picked.th})`;
-    if (meaningEl) meaningEl.textContent = picked.desc;
-    if (resultEl) resultEl.style.display = 'block';
-}
+  if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
+  if (nameEl) nameEl.innerHTML = `✨ ${picked.name} (${picked.th})`;
+  if (meaningEl) meaningEl.textContent = picked.desc;
+  if (resultEl) resultEl.style.display = 'block';
+};
 </script>
-
 
 <!-- 5. ป๊อปอัป วงล้อดาวนำโชค (ปรับองศาตรงเข็มชี้ 100%) -->
 <style>
