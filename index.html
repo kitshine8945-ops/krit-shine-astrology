@@ -3280,8 +3280,11 @@ function getSwissPlanets(yearBE, month, day, hour, minute) {
       // ตรวจสอบว่าผู้ใช้เลือก วัน / เดือน / ปีเกิด ครบถ้วนหรือยัง
       if (!bDayVal || !bMonthVal || !bYearVal) {
         document.querySelectorAll('.dynamic-user-badge').forEach(badge => {
-         badge.innerHTML = `<div style="color: var(--gold-bright); text-align: center; width: 100%; font-size: 0.85rem;"><i class="fa-solid fa-wand-sparkles"></i> ตั้งจิตอธิฐานด้วยความศรัทธา แล้วเปิดไพ่เพื่ออ่านจังหวะชีวิตของคุณ</div>`;
-});
+        badge.innerHTML = `<div style="text-align: center; width: 100%; line-height: 1.5;">
+          <div style="color: var(--gold-bright); font-size: 0.85rem; font-weight: 600;"><i class="fa-solid fa-sparkles"></i> ตั้งจิตอธิฐาน นึกถึงเรื่องที่อยากรู้ แล้วกดเลือกไพ่ที่ดึงดูดใจคุณ</div>
+          <div style="color: #cfd8dc; font-size: 0.76rem; margin-top: 2px;"><i class="fa-solid fa-mobile-screen-button"></i> แนะนำสำหรับมือถือ : กรุณาหมุนหน้าจอเป็นแนวนอน เพื่อรับชมหน้าไพ่และคำทำนายได้เต็มตาชัดเจนที่สุด</div>
+        </div>`;
+        });
         // 2. เคลียร์กราฟชีวิตและบทกลอนให้ว่าง
        if (typeof lifeChartInstance !== 'undefined' && lifeChartInstance !== null) { 
   lifeChartInstance.destroy(); 
