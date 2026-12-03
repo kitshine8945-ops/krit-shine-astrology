@@ -9966,33 +9966,6 @@ window.tossSoloBwaBwei = function() {
     </div>
 </div>
 
-<script>
-window.drawTarotCard = function() {
-  if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
-
-  const backImg = document.getElementById('tarotBackPattern');
-  const frontImg = document.getElementById('tarotFrontImg');
-  const hintEl = document.getElementById('tarotHint');
-  const resultEl = document.getElementById('tarotResult');
-  const nameEl = document.getElementById('tarotName');
-  const meaningEl = document.getElementById('tarotMeaning');
-
-  const picked = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
-
-  if (backImg) backImg.style.display = 'none';
-  if (frontImg) {
-    frontImg.src = picked.img;
-    frontImg.alt = `${picked.name} (${picked.th})`;
-    frontImg.style.display = 'block';
-  }
-
-  if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
-  if (nameEl) nameEl.innerHTML = `✨ ${picked.name} (${picked.th})`;
-  if (meaningEl) meaningEl.textContent = picked.desc;
-  if (resultEl) resultEl.style.display = 'block';
-};
-</script>
-
 <!-- 5. ป๊อปอัป วงล้อดาวนำโชค (ปรับองศาตรงเข็มชี้ 100%) -->
 <style>
 .astro-wheel-box {
@@ -14368,6 +14341,49 @@ function calculateAllTransitPlanets(targetDate) {
 
   window.addEventListener('DOMContentLoaded', positionLeftFloatingWidgets);
   window.addEventListener('resize', positionLeftFloatingWidgets);
-</script
+</script>   
+ <script>
+document.addEventListener('DOMContentLoaded', function() {
+  const backImg = document.getElementById('tarotBackPattern');
+  if (backImg && backImg.tagName !== 'IMG') {
+    const imgEl = document.createElement('img');
+    imgEl.id = 'tarotBackPattern';
+    imgEl.src = 'tarot-3card-2-present.png';
+    imgEl.alt = 'หลังไพ่ทาโรต์นำทาง';
+    imgEl.style.cssText = 'width: 100%; height: 100%; object-fit: cover; display: block;';
+    imgEl.onerror = function() { this.style.display = 'none'; };
+    backImg.replaceWith(imgEl);
+  }
+});
+
+window.drawTarotCard = function() {
+  if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
+
+  const backEl = document.getElementById('tarotBackPattern');
+  const frontImg = document.getElementById('tarotFrontImg');
+  const hintEl = document.getElementById('tarotHint');
+  const resultEl = document.getElementById('tarotResult');
+  const nameEl = document.getElementById('tarotName');
+  const meaningEl = document.getElementById('tarotMeaning');
+
+  const picked = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
+
+  if (backEl) backEl.style.display = 'none';
+  if (frontImg) {
+    frontImg.src = picked.img;
+    frontImg.alt = `${picked.name} (${picked.th})`;
+    frontImg.style.display = 'block';
+  }
+
+  if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
+  if (nameEl) nameEl.innerHTML = `✨ ${picked.name} (${picked.th})`;
+  if (meaningEl) meaningEl.textContent = picked.desc;
+  if (resultEl) resultEl.style.display = 'block';
+};
+
+function drawTarotCard() {
+  window.drawTarotCard();
+}
+</script>   
 </body>
 </html>
