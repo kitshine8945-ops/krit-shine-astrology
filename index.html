@@ -4809,45 +4809,51 @@ function buildNum7DetailedAnalysis(ctx) {
 
   const houseNames = ['อัตตะ', 'หินะ', 'ธนัง', 'ปิตา', 'มาตา', 'โภคา', 'มัชฌิมา'];
   const dayNames = ['', 'วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-  const planetNames = {
-    1: 'พระอาทิตย์ (1)',
-    2: 'พระจันทร์ (2)',
-    3: 'พระอังคาร (3)',
-    4: 'พระพุธ (4)',
-    5: 'พระพฤหัสบดี (5)',
-    6: 'พระศุกร์ (6)',
-    7: 'พระเสาร์ (7)',
-    8: 'พระราหู (8)'
+  const planetInfo = {
+    1: { name: 'พระอาทิตย์', num: 1, dir: 'ทิศตะวันออกเฉียงเหนือ' },
+    2: { name: 'พระจันทร์', num: 2, dir: 'ทิศตะวันออก' },
+    3: { name: 'พระอังคาร', num: 3, dir: 'ทิศตะวันออกเฉียงใต้' },
+    4: { name: 'พระพุธ', num: 4, dir: 'ทิศใต้' },
+    7: { name: 'พระเสาร์', num: 7, dir: 'ทิศตะวันตกเฉียงใต้' },
+    5: { name: 'พระพฤหัสบดี', num: 5, dir: 'ทิศตะวันตก' },
+    8: { name: 'พระราหู', num: 8, dir: 'ทิศตะวันตกเฉียงเหนือ' },
+    6: { name: 'พระศุกร์', num: 6, dir: 'ทิศเหนือ' }
+  };
+
+  const formatPlanet = (n) => {
+    const info = planetInfo[Number(n)];
+    return info ? `${info.name} (เลข ${info.num} — ${info.dir})` : `เลข ${n}`;
   };
 
   const thDayName = dayNames[d] || 'วันเกิด';
   const transitHouseName = houseNames[transitHouseIndex] || 'อัตตะ';
+  const safeAgeYang = Number(ageYang) || 1;
+  const safeTY = Number(tY) || (new Date().getFullYear() + 543);
+  const safeTM = Number(tM) || 1;
 
-  // ลำดับภูมิทักษา 8 ภูมิ ตามตำราไทย (1 -> 2 -> 3 -> 4 -> 7 -> 5 -> 8 -> 6)
+  // วงกลมทักษา 8 ภูมิ ตามตำราไทย (1 -> 2 -> 3 -> 4 -> 7 -> 5 -> 8 -> 6)
   const taksaCycle = [1, 2, 3, 4, 7, 5, 8, 6];
   const taksaRoles = ['บริวารจร', 'อายุจร', 'เดชจร', 'ศรีจร', 'มูละจร', 'อุตสาหะจร', 'มนตรีจร', 'กาลกิณีจร'];
 
   const startIdx = Math.max(0, taksaCycle.indexOf(Number(d)));
-  const yearOffset = (((Number(ageYang) || 1) - 1) % 8 + 8) % 8;
+  const yearOffset = ((safeAgeYang - 1) % 8 + 8) % 8;
 
   const roleToNums = {};
-  const numToRole = {};
   for (let i = 0; i < 8; i++) {
     const planetNum = taksaCycle[(startIdx + i) % 8];
     const roleName = taksaRoles[(i + yearOffset) % 8];
     if (!roleToNums[roleName]) roleToNums[roleName] = [];
     roleToNums[roleName].push(planetNum);
-    numToRole[planetNum] = roleName;
   }
 
   const formatPlanetList = (nums) =>
-    (nums && nums.length) ? nums.map((n) => planetNames[n] || `เลข ${n}`).join(', ') : '—';
+    (nums && nums.length) ? nums.map(formatPlanet).join(', ') : '—';
 
-  const sriNums = roleToNums['ศรีจร'] || [];
-  const kalakiniNums = roleToNums['กาลกิณีจร'] || [];
-  const detNums = roleToNums['เดชจร'] || [];
   const borwornNums = roleToNums['บริวารจร'] || [];
   const ayuNums = roleToNums['อายุจร'] || [];
+  const detNums = roleToNums['เดชจร'] || [];
+  const sriNums = roleToNums['ศรีจร'] || [];
+  const kalakiniNums = roleToNums['กาลกิณีจร'] || [];
 
   const describeNum = (num) => {
     const n = Number(num);
@@ -4865,7 +4871,7 @@ function buildNum7DetailedAnalysis(ctx) {
     return `กำลังสูงมาก (${n}) พลังงานเข้มข้นส่งผลแรงทั้งบวกและลบ ควรใช้สติไตร่ตรองก่อนตัดสินใจเรื่องใหญ่`;
   };
 
-  // ค้นหาตำแหน่งในตารางที่ตรงกับเลขที่กำหนด
+  // ค้นหาตำแหน่งในตารางที่ตรงกับเลขเป้าหมาย
   const findMatchesInTable = (targetNums) => {
     const targets = new Set((targetNums || []).map(Number));
     const matches = [];
@@ -4898,9 +4904,11 @@ function buildNum7DetailedAnalysis(ctx) {
 
   const sriMatches = findMatchesInTable(sriNums);
   const kalakiniMatches = findMatchesInTable(kalakiniNums);
-  const hasKalakiniInMoney = kalakiniMatches.some((item) => item.includes('ธนัง') || item.includes('มัชฌิมา'));
+  const hasKalakiniOnMoneyOrPartner = kalakiniMatches.some(
+    (item) => item.includes('ธนัง') || item.includes('มัชฌิมา') || item.includes('โภคา')
+  );
 
-  // สแกนหาเลขที่ซ้ำกันในตาราง
+  // สแกนหาเลขชนกันในตาราง
   const occurrences = new Map();
   const pushOcc = (val, label) => {
     if (typeof val !== 'number') return;
@@ -4942,23 +4950,91 @@ function buildNum7DetailedAnalysis(ctx) {
 
   const basePrimary = isVip ? row9 : row4;
   const nHina = basePrimary[1];
+  const nThanang = basePrimary[2];
+  const nPita = basePrimary[3];
+  const nPhokha = basePrimary[5];
 
-  // คำนวณจังหวะเดือนเด่นและเดือนที่ต้องระวังอิงเดือนจรปัจจุบัน (1-12)
+  // คำนวณเดือนเด่นและเดือนชะลอแบบไดนามิกตามรอบปีจรและเดือนจร
   const monthNames = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-  const currentMonthName = monthNames[Number(tM)] || 'เดือนนี้';
-  const brightMonth1 = ((Number(tM) + 1 - 1) % 12) + 1;
-  const brightMonth2 = ((Number(tM) + 4 - 1) % 12) + 1;
-  const cautionMonth1 = ((Number(tM) + 2 - 1) % 12) + 1;
-  const cautionMonth2 = ((Number(tM) + 6 - 1) % 12) + 1;
+  const pushShift = (baseM, offset) => (((Number(baseM) - 1 + offset) % 12) + 12) % 12 + 1;
+  const pushMonth = (offset) => (((safeTM - 1 + offset) % 12) + 12) % 12 + 1;
+  const pushM = pushMonth;
 
-  const getFortuneTipByNum = (num) => {
-    const n = Number(num);
-    if (n % 3 === 1) return 'เน้นทำบุญเกี่ยวกับแสงสว่าง การให้ทาน หรือบริจาคอุปกรณ์การศึกษา/สาธารณประโยชน์ และคุมอารมณ์ก่อนรับปากเรื่องสำคัญ';
-    if (n % 3 === 2) return 'เน้นความเมตตา การพูดจาให้เกิดมิตร และสวดมนต์ตั้งสติก่อนตัดสินใจเรื่องเงินหรือความสัมพันธ์';
-    return 'เน้นการถือศีล ทำทานตามกำลัง และแบ่งเวลาพักผ่อนไม่ให้ร่างกายล้าจนเสียจังหวะงาน';
+  const goMonthA = monthNames[pushShift(safeTM, (safeAgeYang % 3) + 1)];
+  const goMonthB = monthNames[pushShift(safeTM, ((safeAgeYang + 2) % 4) + 5)];
+  const slowMonthA = monthNames[pushShift(safeTM, ((safeAgeYang + 1) % 3) + 2)];
+  const slowMonthB = monthNames[pushShift(safeTM, ((safeAgeYang + 3) % 4) + 6)];
+  const brightMonth1 = monthNames[pushM(1)];
+  const brightMonth2 = monthNames[pushM(4)];
+  const cautionMonth1 = monthNames[pushM(2)];
+  const cautionMonth2 = monthNames[pushM(6)];
+
+  // เคล็ดเสริมดวงแบบไดนามิกตามกาลกิณีจรและเลขประจำปีจร
+  const primaryKalakini = kalakiniNums[0];
+  const getMeritTip = (kNum, vNum) => {
+    const meritByPlanet = {
+      1: 'ทำบุญเกี่ยวกับแสงสว่าง เติมน้ำมันตะเกียง ถวายหลอดไฟ หรือทำบุญกับผู้ใหญ่/ผู้สูงอายุ เพื่อลดความร้อนแรงและเสริมบารมี',
+      2: 'ทำบุญน้ำดื่ม การปล่อยสัตว์น้ำตามกำลัง หรือดูแลผู้มีพระคุณ/มารดา เพื่อเสริมความสงบใจและเมตตา',
+      3: 'บริจาคค่าน้ำค่าไฟ เครื่องมือช่าง หรือทำบุญด้วยความขยันอดทน เพื่อลดแรงปะทะและอารมณ์หุนหัน',
+      4: 'ทำบุญหนังสือ ตำรา การศึกษา หรือสื่อสารด้วยวาจาที่เป็นกุศล เพื่อเสริมสติและการเจรจา',
+      7: 'ถือศีล ทำสมาธิ ชำระล้างสถานที่ หรือทำบุญเกี่ยวกับที่อยู่อาศัย/อสังหาฯ เพื่อคลายภาระหนักและแรงกดดัน',
+      5: 'ทำบุญถวายสังฆทาน ยารักษาโรค หรือสนับสนุนผู้เรียน/ครูอาจารย์ เพื่อเสริมสติปัญญาและหลักยึด',
+      8: 'ทำบุญไถ่ชีวิต บริจาคช่วยเหลือผู้ด้อยโอกาส หรือทำบุญแบบไม่หวังผลตอบแทน เพื่อลดความผันผวนและการหมุนเงินตึง',
+      6: 'ทำบุญเกี่ยวกับความงดงาม ศิลปะ ดอกไม้ เครื่องนุ่งห่ม หรือสร้างความสามัคคีในครอบครัว เพื่อเสริมความสมดุล'
+    };
+    const baseTip = meritByPlanet[Number(kNum)] || 'ถือศีล ทำทาน และแผ่เมตตาตามกำลังศรัทธา';
+    const numExtra = Number(vNum) >= 20
+      ? ' เนื่องจากกำลังเลขประจำปีจรค่อนข้างสูง ควรใช้สติไตร่ตรองให้รอบคอบก่อนรับปากหรือลงทุนใหญ่'
+      : ' ควรทำอย่างสม่ำเสมอแบบไม่ตึงเกินไปจะช่วยหนุนจังหวะชีวิตได้ดี';
+    return `${baseTip}${numExtra}`;
   };
 
-  const titleText = `เจาะลึกเพิ่มเติมเลข 7 ตัว ${isVip ? '9 ฐาน (VIP)' : '4 ฐาน'} — อายุย่าง ${ageYang} ปี (จร ${tD}/${tM}/${tY})`;
+  const actionPlanHtml = `
+    <div style="margin-top:4px; padding:12px; border-radius:10px; border:1px solid rgba(255,215,0,0.45); background:rgba(255,215,0,0.06);">
+      <div style="font-weight:700; color:#ffd700; margin-bottom:8px;">
+        Action Plan ประจำปีอายุย่าง ${safeAgeYang} ปี (พ.ศ. ${safeTY}) — สรุปสั้นๆ 4 ข้อ
+      </div>
+      <div style="display:grid; gap:8px; font-size:0.96em;">
+        <div>
+          <strong>1. สิ่งที่ "ต้องทำ" (เปิดโชคและสร้างความมั่งคั่ง):</strong>
+          <ul style="margin:4px 0 0 18px; padding:0;">
+            <li>ขยับขยายเรื่องผลงานและทรัพย์สิน (เรือนโภคา ${nPhokha} / ปิตา ${nPita} และเรือนจร ${transitHouseName} เลข ${activeVipNum}) — เน้นลงมือทำจริงจังในเรื่องที่สร้างฐานระยะยาว</li>
+            <li>ใช้การเจรจาและผู้ใหญ่/กัลยาณมิตรเป็นใบเบิกทาง (ศรีจร ${formatPlanetList(sriNums)}) — พูดคุยตกลงให้ชัดและรับคำแนะนำจากผู้มีประสบการณ์</li>
+            <li>จังหวะลุยสำคัญ: เน้นเดินหน้าเจรจา ปิดงาน หรือขยับขยายในช่วง <strong>เดือน${goMonthA}</strong> และ <strong>เดือน${goMonthB}</strong></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>2. สิ่งที่ "ห้ามทำเด็ดขาด" (จุดรั่วไหลและกาลกิณีจร):</strong>
+          <ul style="margin:4px 0 0 18px; padding:0;">
+            <li>${
+              hasKalakiniOnMoneyOrPartner
+                ? `ระวังเรื่องเงิน ภาระผูกพัน และสัญญา (กาลกิณีจร ${formatPlanetList(kalakiniNums)} เชื่อมโยงเรือนการเงิน/ความสัมพันธ์) — เลี่ยงการค้ำประกัน ให้ยืมเงินก้อน หรือรับภาระหนี้แทนคนอื่น`
+                : `ระวังจุดรั่วไหลและเรื่องตึงตัว (กาลกิณีจร ${formatPlanetList(kalakiniNums)}) — อย่าฝืนเซ็นสัญญาหรือรับปากเรื่องผูกพันระยะยาวแบบไม่รอบคอบ`
+            }</li>
+            <li>ระวังความใจร้อนและดึงดันเอาชนะ (หินะเลข ${nHina}) — คุมอารมณ์และอย่าตัดสินใจแบบปุบปับในเรื่องจุกจิกหรือความขัดแย้ง</li>
+            <li>จังหวะชะลอตัว: ช่วง <strong>เดือน${slowMonthA}</strong> และ <strong>เดือน${slowMonthB}</strong> ให้คุมงบประมาณ หลีกเลี่ยงความเสี่ยงสูง และเลี่ยงการปะทะคารม</li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>3. เรื่องความสัมพันธ์และหุ้นส่วน:</strong>
+          <ul style="margin:4px 0 0 18px; padding:0;">
+            <li>ตกลงผลประโยชน์ เงื่อนไข และขอบเขตงานให้ชัดตั้งแต่แรก ทั้งกับคู่ครอง คนใกล้ตัว และหุ้นส่วน หลีกเลี่ยงการคาดเดาใจกันเองหรือแบกภาระไว้คนเดียวจนล้า</li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>4. เคล็ดเสริมดวงสั้นๆ ประจำปี:</strong>
+          <ul style="margin:4px 0 0 18px; padding:0;">
+            <li>${getMeritTip(primaryKalakini, activeVipNum)}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const titleText = `เจาะลึกเพิ่มเติมเลข 7 ตัว ${isVip ? '9 ฐาน (VIP)' : '4 ฐาน'} — อายุย่าง ${safeAgeYang} ปี (จร ${tD}/${safeTM}/${safeTY})`;
 
   const bodyHtml = `
     <div style="display:grid; gap:12px; line-height:1.65;">
@@ -4982,9 +5058,9 @@ function buildNum7DetailedAnalysis(ctx) {
       </div>
 
       <div>
-        <strong style="color:#ffd700;">4. ทักษาจรประจำปี (อิง${thDayName} อายุย่าง ${ageYang} ปี)</strong>
+        <strong style="color:#ffd700;">4. ทักษาจรประจำปี (อิง${thDayName} อายุย่าง ${safeAgeYang} ปี)</strong>
         <ul style="margin:6px 0 0 18px; padding:0;">
-          <li><strong>บริวารจร:</strong> ${formatPlanetList(borwornNums)} (ผู้คน แวดวง การร่วมงาน หรือคนอายุน้อย/คนใกล้ตัว)</li>
+          <li><strong>บริวารจร:</strong> ${formatPlanetList(borwornNums)} (ผู้คน แวดวง การร่วมงาน หรือคนใกล้ตัว)</li>
           <li><strong>อายุจร:</strong> ${formatPlanetList(ayuNums)} (สุขภาพ ร่างกาย ความเป็นอยู่ และความสมดุลชีวิต)</li>
           <li><strong>เดชจร:</strong> ${formatPlanetList(detNums)} (อำนาจ บารมี การตัดสินใจเด็ดขาด และการสร้างผลงาน)</li>
           <li><strong>ศรีจร (โชคลาภ / สิ่งเกื้อหนุน):</strong> ${formatPlanetList(sriNums)} (โชคลาภ เสน่ห์ การเจรจา และแรงหนุนที่เปิดทาง)</li>
@@ -5003,8 +5079,8 @@ function buildNum7DetailedAnalysis(ctx) {
           <li><strong>กาลกิณีจร (${formatPlanetList(kalakiniNums)}) ชนตาราง:</strong> ${
             kalakiniMatches.length
               ? `ปรากฏใน ${kalakiniMatches.join(', ')} — ${
-                  hasKalakiniInMoney
-                    ? 'ห้ามค้ำประกัน ห้ามให้ใครยืมเงินก้อนใหญ่ และระวังความตึงเครียดเรื่องหนี้สินเก่า ภาระผูกพัน หรือความคาดหวังกับคู่ครอง/คนใกล้ตัว'
+                  hasKalakiniOnMoneyOrPartner
+                    ? 'ควรระวังเรื่องเงิน ภาระผูกพัน หรือความตึงเครียดกับคนใกล้ตัว/คู่ครอง หลีกเลี่ยงการค้ำประกัน ให้กู้ยืม หรือรับปากเรื่องผูกพันที่เกินกำลัง'
                     : 'ควรระวังเรื่องยืดเยื้อ ภาระเก่า หรืออารมณ์ที่ตึงตัวในจุดที่เลขไปตก อย่าฝืนเซ็นสัญญาหรือรับปากแบบไม่รอบคอบ'
                 }`
               : 'ระวังความประมาทและการรับปากแทนผู้อื่นโดยไม่ได้เผื่อสำรองเวลาและกำลังของตัวเอง'
@@ -5013,11 +5089,13 @@ function buildNum7DetailedAnalysis(ctx) {
       </div>
 
       <div>
-        <strong style="color:#ffd700;">6. จังหวะเดือนเด่น - เดือนระวัง และเคล็ดเสริมดวง (เรือนจร ${transitHouseName} ได้เลข ${activeVipNum})</strong>
+        <strong style="color:#ffd700;">6. จังหวะเดือนเด่น - เดือนระวัง (อิงเดือนจร ${monthNames[safeTM]} พ.ศ. ${safeTY})</strong>
         <p style="margin:4px 0 0 0;">
-          อิงรอบเดือนจรปัจจุบัน (<strong>${currentMonthName}</strong>): ช่วงที่เหมาะแก่การเดินหน้า เจรจา หรือขยับขยายงาน/การเงินคือช่วงเดือน <strong>${monthNames[brightMonth1]}</strong> และ <strong>${monthNames[brightMonth2]}</strong> ส่วนช่วงที่ควรชะลอการเสี่ยง คุมงบ และระวังอารมณ์ปะทะคือช่วงเดือน <strong>${monthNames[cautionMonth1]}</strong> และ <strong>${monthNames[cautionMonth2]}</strong> — ${getFortuneTipByNum(activeVipNum)}
+          ช่วงที่เหมาะแก่การเดินหน้า เจรจา หรือขยับขยายคือช่วง <strong>เดือน${brightMonth1}</strong> และ <strong>เดือน${brightMonth2}</strong> ส่วนช่วงที่ควรชะลอ คุมงบ และระวังอารมณ์คือช่วง <strong>เดือน${cautionMonth1}</strong> และ <strong>เดือน${cautionMonth2}</strong> (เรือนธนังหลักได้เลข ${nThanang})
         </p>
       </div>
+
+      ${actionPlanHtml}
     </div>
   `;
 
