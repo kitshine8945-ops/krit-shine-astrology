@@ -6572,32 +6572,69 @@ const STEMS = [
    }
 
   window.switchBaziMode = switchBaziMode;
-    const FULL_TAROT_DECK = [
-      { name: "0. The Fool", th: "ผู้ไร้เดียงสา", desc: "การเริ่มต้นใหม่ การเดินทางด้วยความหวัง อิสรภาพ ความกล้าที่จะเสี่ยง" },
-      { name: "I. The Magician", th: "ผู้วิเศษ", desc: "สติปัญญา พรสวรรค์ เครื่องมือและโอกาสพร้อมสรรพ การเนรมิตเป้าหมายให้สำเร็จ" },
-      { name: "II. The High Priestess", th: "นักบวชหญิง", desc: "ปรีชาญาณ ลางสังหรณ์แม่นยำ ความลับ ความเงียบสงบ และความลึกซึ้งทางจิตวิญญาณ" },
-      { name: "III. The Empress", th: "จักรพรรดินี", desc: "ความอุดมสมบูรณ์ โชคลาภ ความรัก ความเจริญงอกงาม และความสุขในครอบครัว" },
-      { name: "IV. The Emperor", th: "จักรพรรดิ", desc: "อำนาจบารมี ความมั่นคง โครงสร้าง วินัย และความเป็นผู้นำองค์กร" },
-      { name: "V. The Hierophant", th: "พระสังฆราช", desc: "คุณธรรม จารีตประเพณี การเรียนรู้ ผู้ใหญ่ให้ความเมตตาชี้แนะทางออก" },
-      { name: "VI. The Lovers", th: "คู่รัก", desc: "ความรัก เสน่หา การตัดสินใจเลือกครั้งสำคัญ และความผูกพันทางใจ" },
-      { name: "VII. The Chariot", th: "อัศวินรถศึก", desc: "ชัยชนะ การควบคุมอารมณ์ การฝ่าฟันอุปสรรค และการมุ่งไปข้างหน้าไม่ยอมแพ้" },
-      { name: "VIII. Strength", th: "พลังความเข้มแข็ง", desc: "ความอดทน สติระงับอารมณ์ ชนะปัญหาด้วยความนุ่มนวลและปัญญา" },
-      { name: "IX. The Hermit", th: "ฤาษี", desc: "การค้นหาความจริง การปลีกวิเวก สมาธิ ปัญญาญาณ และการทบทวนตนเอง" },
-      { name: "X. Wheel of Fortune", th: "กงล้อแห่งโชคชะตา", desc: "จังหวะชีวิตพลิกผัน โชคลาภกะทันหัน วงล้อแห่งความสำเร็จหมุนมาถึง" },
-      { name: "XI. Justice", th: "ความยุติธรรม", desc: "ความเที่ยงตรง เอกสารสัญญา การตัดสินใจบนพื้นฐานของเหตุผลและความจริง" },
-      { name: "XII. The Hanged Man", th: "คนถูกแขวน", desc: "การมองต่างมุม การยอมเสียสละเพื่อสิ่งที่ดีกว่า การรอคอยจังหวะที่เหมาะสม" },
-      { name: "XIII. Death", th: "การสิ้นสุดเพื่อเกิดใหม่", desc: "การจบสิ้นของวงจรเดิม การสลัดทิ้งสิ่งเก่าเพื่อต้อนรับการเปลี่ยนแปลงที่ดีกว่า" },
-      { name: "XIV. Temperance", th: "การปรับสมดุล", desc: "การประนีประนอม การรักษาความพอดี การปรับตัวเข้ากับสถานการณ์ใหม่" },
-      { name: "XV. The Devil", th: "ซาตาน", desc: "กิเลส ความหลงใหล พันธนาการทางวัตถุ ระวังสิ่งเย้ายวนใจ" },
-      { name: "XVI. The Tower", th: "หอคอยถล่ม", desc: "เหตุการณ์ไม่คาดคิด การตื่นรู้ การพังทลายของสิ่งลวงตาเพื่อสร้างใหม่" },
-      { name: "XVII. The Star", th: "ดวงดาวแห่งความหวัง", desc: "แรงบันดาลใจ ความหวังใหม่ ความเยียวยา สันติสุขในใจ" },
-      { name: "XVIII. The Moon", th: "ดวงจันทร์ลึกลับ", desc: "ความกังวล จินตนาการ ลางสังหรณ์ สิ่งที่ยังไม่เปิดเผยชัดเจน" },
-      { name: "XIX. The Sun", th: "พระอาทิตย์", desc: "ความสำเร็จอันเจิดจ้า ความมีชีวิตชีวา ความสุข ความโปร่งใส และโชคลาภใหญ่" },
-      { name: "XX. Judgement", th: "การพิพากษา", desc: "การฟื้นคืนชีพ การได้รับรางวัลจากผลกรรมดี การตัดสินใจครั้งสำคัญเพื่อชีวิตใหม่" },
-      { name: "XXI. The World", th: "จักรวาลสัมฤทธิ์ผล", desc: "ความสำเร็จสมบูรณ์แบบ วงจรชีวิตก้าวสู่ระดับสูงสุด การบรรลุเป้าหมาย" }
+const FULL_TAROT_DECK = [
+      { name: "0. The Fool", th: "ผู้ไร้เดียงสา", img: "tarot-00-fool.png", desc: "การเริ่มต้นใหม่ การเดินทางด้วยความหวัง อิสรภาพ ความกล้าที่จะเสี่ยง" },
+      { name: "I. The Magician", th: "ผู้วิเศษ", img: "tarot-01-magician.png", desc: "สติปัญญา พรสวรรค์ เครื่องมือและโอกาสพร้อมสรรพ การเนรมิตเป้าหมายให้สำเร็จ" },
+      { name: "II. The High Priestess", th: "นักบวชหญิง", img: "tarot-02-high-priestess.png", desc: "ปรีชาญาณ ลางสังหรณ์แม่นยำ ความลับ ความเงียบสงบ และความลึกซึ้งทางจิตวิญญาณ" },
+      { name: "III. The Empress", th: "จักรพรรดินี", img: "tarot-03-empress.png", desc: "ความอุดมสมบูรณ์ โชคลาภ ความรัก ความเจริญงอกงาม และความสุขในครอบครัว" },
+      { name: "IV. The Emperor", th: "จักรพรรดิ", img: "tarot-04-emperor.png", desc: "อำนาจบารมี ความมั่นคง โครงสร้าง วินัย และความเป็นผู้นำองค์กร" },
+      { name: "V. The Hierophant", th: "พระสังฆราช", img: "tarot-05-hierophant.png", desc: "คุณธรรม จารีตประเพณี การเรียนรู้ ผู้ใหญ่ให้ความเมตตาชี้แนะทางออก" },
+      { name: "VI. The Lovers", th: "คู่รัก", img: "tarot-06-lovers.png", desc: "ความรัก เสน่หา การตัดสินใจเลือกครั้งสำคัญ และความผูกพันทางใจ" },
+      { name: "VII. The Chariot", th: "อัศวินรถศึก", img: "tarot-07-chariot.png", desc: "ชัยชนะ การควบคุมอารมณ์ การฝ่าฟันอุปสรรค และการมุ่งไปข้างหน้าไม่ยอมแพ้" },
+      { name: "VIII. Strength", th: "พลังความเข้มแข็ง", img: "tarot-08-strength.png", desc: "ความอดทน สติระงับอารมณ์ ชนะปัญหาด้วยความนุ่มนวลและปัญญา" },
+      { name: "IX. The Hermit", th: "ฤาษี", img: "tarot-09-hermit.png", desc: "การค้นหาความจริง การปลีกวิเวก สมาธิ ปัญญาญาณ และการทบทวนตนเอง" },
+      { name: "X. Wheel of Fortune", th: "กงล้อแห่งโชคชะตา", img: "tarot-10-wheel-of-fortune.png", desc: "จังหวะชีวิตพลิกผัน โชคลาภกะทันหัน วงล้อแห่งความสำเร็จหมุนมาถึง" },
+      { name: "XI. Justice", th: "ความยุติธรรม", img: "tarot-11-justice.png", desc: "ความเที่ยงตรง เอกสารสัญญา การตัดสินใจบนพื้นฐานของเหตุผลและความจริง" },
+      { name: "XII. The Hanged Man", th: "คนถูกแขวน", img: "tarot-12-hanged-man.png", desc: "การมองต่างมุม การยอมเสียสละเพื่อสิ่งที่ดีกว่า การรอคอยจังหวะที่เหมาะสม" },
+      { name: "XIII. Death", th: "การสิ้นสุดเพื่อเกิดใหม่", img: "tarot-13-death.png", desc: "การจบสิ้นของวงจรเดิม การสลัดทิ้งสิ่งเก่าเพื่อต้อนรับการเปลี่ยนแปลงที่ดีกว่า" },
+      { name: "XIV. Temperance", th: "การปรับสมดุล", img: "tarot-14-temperance.png", desc: "การประนีประนอม การรักษาความพอดี การปรับตัวเข้ากับสถานการณ์ใหม่" },
+      { name: "XV. The Devil", th: "ซาตาน", img: "tarot-15-devil.png", desc: "กิเลส ความหลงใหล พันธนาการทางวัตถุ ระวังสิ่งเย้ายวนใจ" },
+      { name: "XVI. The Tower", th: "หอคอยถล่ม", img: "tarot-16-tower.png", desc: "เหตุการณ์ไม่คาดคิด การตื่นรู้ การพังทลายของสิ่งลวงตาเพื่อสร้างใหม่" },
+      { name: "XVII. The Star", th: "ดวงดาวแห่งความหวัง", img: "tarot-17-star.png", desc: "แรงบันดาลใจ ความหวังใหม่ ความเยียวยา สันติสุขในใจ" },
+      { name: "XVIII. The Moon", th: "ดวงจันทร์ลึกลับ", img: "tarot-18-moon.png", desc: "ความกังวล จินตนาการ ลางสังหรณ์ สิ่งที่ยังไม่เปิดเผยชัดเจน" },
+      { name: "XIX. The Sun", th: "พระอาทิตย์", img: "tarot-19-sun.png", desc: "ความสำเร็จอันเจิดจ้า ความมีชีวิตชีวา ความสุข ความโปร่งใส และโชคลาภใหญ่" },
+      { name: "XX. Judgement", th: "การพิพากษา", img: "tarot-20-judgement.png", desc: "การฟื้นคืนชีพ การได้รับรางวัลจากผลกรรมดี การตัดสินใจครั้งสำคัญเพื่อชีวิตใหม่" },
+      { name: "XXI. The World", th: "จักรวาลสัมฤทธิ์ผล", img: "tarot-21-world.png", desc: "ความสำเร็จสมบูรณ์แบบ วงจรชีวิตก้าวสู่ระดับสูงสุด การบรรลุเป้าหมาย" }
     ];
-    const CELTIC_POSITIONS = ["๑. สถานการณ์ปัจจุบัน", "๒. อุปสรรคขวางหน้า", "๓. รากเหง้าจิตใต้สำนึก", "๔. อดีตที่เพิ่งผ่านพ้น", "๕. สิ่งที่คาดหวัง", "๖. อนาคตอันใกล้ (3 เดือน)", "๗. ทัศนคติของตนเอง", "๘. สิ่งแวดล้อมรอบข้าง", "๙. ความหวังและความกลัว", "๑๐. บทสรุปผลลัพธ์สุดท้าย"];
-    const THREE_POSITIONS = ["๑. อดีต / ปูมหลัง", "๒. ปัจจุบัน / สถานการณ์จริง", "๓. อนาคต / แนวโน้มผลลัพธ์"];
+
+    const THREE_CARD_BACKS = [
+      "tarot-3card-1-past.png",
+      "tarot-3card-2-present.png",
+      "tarot-3card-3-future.png"
+    ];
+
+    const CELTIC_CARD_BACKS = [
+      "tarot-celtic-01-present.png",
+      "tarot-celtic-02-obstacle.png",
+      "tarot-celtic-03-subconscious.png",
+      "tarot-celtic-04-past.png",
+      "tarot-celtic-05-hopes.png",
+      "tarot-celtic-06-near-future.png",
+      "tarot-celtic-07-attitude.png",
+      "tarot-celtic-08-environment.png",
+      "tarot-celtic-09-fears.png",
+      "tarot-celtic-10-outcome.png"
+    ];
+
+    const CELTIC_POSITIONS = [
+      "๑. สถานการณ์ปัจจุบัน",
+      "๒. อุปสรรคขวางหน้า",
+      "๓. รากเหง้าจิตใต้สำนึก",
+      "๔. อดีตที่เพิ่งผ่านพ้น",
+      "๕. สิ่งที่คาดหวัง",
+      "๖. อนาคตอันใกล้ (3 เดือน)",
+      "๗. ทัศนคติของตนเอง",
+      "๘. สิ่งแวดล้อมรอบข้าง",
+      "๙. ความหวังและความกลัว",
+      "๑๐. บทสรุปผลลัพธ์สุดท้าย"
+    ];
+
+    const THREE_POSITIONS = [
+      "๑. อดีต / ปูมหลัง",
+      "๒. ปัจจุบัน / สถานการณ์จริง",
+      "๓. อนาคต / แนวโน้มผลลัพธ์"
+    ];
+
     let tarotFlippedCount = 0;
     let currentTarotDeck = [];
 
@@ -6605,26 +6642,37 @@ const STEMS = [
       const wrapper = document.getElementById('tarot-slots-wrapper');
       if (!wrapper) return;
       wrapper.innerHTML = '';
+      wrapper.style.background = `linear-gradient(rgba(10, 12, 28, 0.35), rgba(10, 12, 28, 0.45)), url('tarot-stage-cosmos.png') center/cover no-repeat`;
+      wrapper.style.borderRadius = '14px';
+      wrapper.style.padding = '16px 10px';
+      wrapper.style.border = '1.5px solid var(--gold-main)';
+
       document.getElementById('tarot-result-area').style.display = 'none';
       tarotFlippedCount = 0;
+
       const isFree = (AppState.currentTarotMode === 'free');
       const count = isFree ? 3 : 10;
+      const backImages = isFree ? THREE_CARD_BACKS : CELTIC_CARD_BACKS;
+      const posLabels = isFree ? THREE_POSITIONS : CELTIC_POSITIONS;
+
       let shuffled = [...FULL_TAROT_DECK];
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
       currentTarotDeck = shuffled.slice(0, count);
+
       wrapper.innerHTML = currentTarotDeck.map((card, idx) => `
-        <div style="height:150px; width:100px; perspective:1000px; cursor:pointer;" onclick="flipTarotCardItem(${idx})">
-          <div id="tarot-card-item-${idx}" style="position:relative; width:100%; height:100%; transition:transform 0.6s; transform-style:preserve-3d; border-radius:8px;">
-            <div style="position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px; text-align:center; background:radial-gradient(circle, #251644 0%, #0d0e1e 100%); border:1.5px dashed var(--gold-main); color:var(--gold-bright);">
-              <i class="fa-solid fa-star-of-david" style="font-size:1.2rem; margin-bottom:4px;"></i>
-              <div style="font-size:0.7rem; font-weight:700;">ใบที่ ${idx+1}</div>
-              <div style="font-size:0.6rem; color:var(--gold-main);">${isFree ? THREE_POSITIONS[idx] : CELTIC_POSITIONS[idx]}</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; width:112px;">
+          <div style="height:168px; width:110px; perspective:1000px; cursor:pointer;" onclick="flipTarotCardItem(${idx})">
+            <div id="tarot-card-item-${idx}" style="position:relative; width:100%; height:100%; transition:transform 0.6s; transform-style:preserve-3d; border-radius:10px;">
+              <div style="position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:10px; overflow:hidden; border:1.5px solid var(--gold-main); box-shadow:0 6px 18px rgba(0,0,0,0.6); background:#0d0e1e;">
+                <img src="${backImages[idx]}" alt="${posLabels[idx]}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'">
+              </div>
+              <div id="tarot-back-item-${idx}" style="position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:10px; overflow:hidden; background:linear-gradient(145deg, #182440, #0c1220); border:1.5px solid var(--gold-main); transform:rotateY(180deg); box-shadow:0 6px 18px rgba(0,0,0,0.6);"></div>
             </div>
-            <div id="tarot-back-item-${idx}" style="position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px; text-align:center; background:linear-gradient(145deg, #182440, #0c1220); border:1.5px solid var(--gold-main); transform:rotateY(180deg); color:#fff;"></div>
           </div>
+          <div style="font-size:0.65rem; font-weight:700; color:var(--gold-bright); text-align:center; line-height:1.25;">${posLabels[idx]}</div>
         </div>
       `).join('');
     }
@@ -6632,17 +6680,23 @@ const STEMS = [
     function flipTarotCardItem(idx) {
       const cardInner = document.getElementById(`tarot-card-item-${idx}`);
       if (!cardInner || cardInner.style.transform === 'rotateY(180deg)') return;
+
       const card = currentTarotDeck[idx];
       const back = document.getElementById(`tarot-back-item-${idx}`);
-      back.innerHTML = `<div style="font-size:0.72rem; font-weight:700; color:#fff;">${card.name}</div><div style="font-size:0.65rem; color:var(--gold-bright);">(${card.th})</div>`;
+      back.innerHTML = `
+        <img src="${card.img}" alt="${card.name}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'">
+      `;
       cardInner.style.transform = 'rotateY(180deg)';
       tarotFlippedCount++;
+
       const isFree = (AppState.currentTarotMode === 'free');
+      const posLabels = isFree ? THREE_POSITIONS : CELTIC_POSITIONS;
       const maxCount = isFree ? 3 : 10;
+
       if (tarotFlippedCount === maxCount) {
         document.getElementById('tarot-detailed-list').innerHTML = currentTarotDeck.map((c, i) => `
           <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border-soft); border-radius:8px; padding:10px;">
-            <div style="font-size:0.75rem; color:var(--gold-main); font-weight:700;">ตำแหน่งที่ ${i+1} : ${isFree ? THREE_POSITIONS[i] : CELTIC_POSITIONS[i]}</div>
+            <div style="font-size:0.75rem; color:var(--gold-main); font-weight:700;">ตำแหน่งที่ ${i+1} : ${posLabels[i]}</div>
             <div style="font-size:0.88rem; color:#fff; font-weight:600; margin:2px 0;">${c.name} (${c.th})</div>
             <div style="font-size:0.78rem; color:#cfd8dc;">${c.desc}</div>
           </div>
