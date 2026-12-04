@@ -1235,10 +1235,10 @@ function extractPalmFeatureRatio(imgElem) {
         const b3 = Math.floor((qBotLeft / baseEdge) / 8);
         const b4 = Math.floor((qBotRight / baseEdge) / 8);
 
-        const rawHash = Math.abs(
-            (strongerCount * 37) +
-            (weakerCount * 19) +
-            (flatCount * 7) +
+       const rawHash = Math.abs(
+            (strongerCount * 17) + // ลดจาก 37 เหลือ 17 เพื่อให้เปลี่ยน 1 ช่องแล้วไม่กระโดดข้ามช่วง 29
+            (weakerCount * 11) +   // ลดจาก 19 เหลือ 11
+            (flatCount * 5) +      // ลดจาก 7 เหลือ 5
             (b1 * 5) +
             (b2 * 3) +
             (b3 * 11) +
