@@ -538,6 +538,9 @@
             border: 2px solid #facc15;
             box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
         }
+       strong.warn { color: #ff6b81; }
+       strong.fix { color: #43e97b; }
+       strong.alert-text { color: #ffd700; } 
     </style>
 </head>
 <body>
@@ -1121,75 +1124,104 @@
         // ระบบวิเคราะห์สัณฐาน 4-Quadrant Brightness Ratio (จำแนกคนจริง ไม่สุ่ม)
         // =========================================================================
 function extractPalmFeatureRatio(imgElem) {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 32;
-                canvas.height = 32;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(imgElem, 0, 0, 32, 32);
-                const pix = ctx.getImageData(0, 0, 32, 32).data;
+    try {
+        const canvas = document.createElement('canvas');
+        // ใช้ขนาด 64x64 เพื่อให้เห็นรายละเอียดร่องเส้นลายมือชัดเจนขึ้น
+        const size = 64;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
 
-                let upperLum = 0;
-                let lowerLum = 0;
-                let leftLum = 0;
-                let rightLum = 0;
-                let totalLum = 0;
+        // 1. ตัดขอบภาพทิ้ง (Crop Center) เอาเฉพาะใจกลางฝ่ามือ 50%
+        // เพื่อตัดปัญหาเรื่องพื้นหลัง รูปทรงนิ้วมือ และเงาขอบภาพ
+        const natW = imgElem.naturalWidth || imgElem.width;
+        const natH = imgElem.naturalHeight || imgElem.height;
+        const cropW = natW * 0.5;
+        const cropH = natH * 0.5;
+        const startX = (natW - cropW) / 2;
+        const startY = (natH - cropH) / 2;
 
-                for (let y = 0; y < 32; y++) {
-                    for (let x = 0; x < 32; x++) {
-                        const idx = (y * 32 + x) * 4;
-                        const lum = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
+        ctx.drawImage(imgElem, startX, startY, cropW, cropH, 0, 0, size, size);
+        const pix = ctx.getImageData(0, 0, size, size).data;
 
-                        totalLum += lum;
-                        if (y < 16) upperLum += lum;
-                        else lowerLum += lum;
+        // 2. แปลงเป็นภาพขาวดำ (Grayscale)
+        const gray = new Float32Array(size * size);
+        for (let i = 0; i < gray.length; i++) {
+            const idx = i * 4;
+            gray[i] = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
+        }
 
-                        if (x < 16) leftLum += lum;
-                        else rightLum += lum;
-                    }
-                }
-
-                // ปรับสัดส่วนเทียบกับความสว่างรวมของภาพ เพื่อลดผลจากแสงห้องที่เปลี่ยนไปมา
-                const vNorm = Math.round(((lowerLum - upperLum) / (totalLum + 1)) * 6);
-                const hNorm = Math.round(((rightLum - leftLum) / (totalLum + 1)) * 6);
-
-                // ปัดเป็นช่วงกว้างขึ้น (ขั้นละ 2) เพื่อให้ถ่ายมือเดิมซ้ำแล้วตกช่วงเดิมได้ง่ายขึ้น
-                const vBand = Math.floor((vNorm + 6) / 2);
-                const hBand = Math.floor((hNorm + 6) / 2);
-
-                return Math.abs(vBand * 4 + hBand);
-            } catch (e) {
-                return 12;
+        // 3. สกัดเฉพาะ "ร่องเส้นลายมือ" (Edge Detection) ลดผลกระทบจากแสงและสีผิว
+        const edges = new Float32Array(size * size);
+        for (let y = 1; y < size - 1; y++) {
+            for (let x = 1; x < size - 1; x++) {
+                const idx = y * size + x;
+                // คำนวณความต่างของสีระหว่างพิกเซลซ้าย-ขวา และ บน-ล่าง (Sobel-like)
+                const gx = Math.abs(gray[idx + 1] - gray[idx - 1]);
+                const gy = Math.abs(gray[idx + size] - gray[idx - size]);
+                edges[idx] = gx + gy;
             }
         }
 
-        // =========================================================================
-        // ระบบรับภาพ Native Android & iOS (ไม่จอดำแน่นอน 100%)
-        // =========================================================================
-        function onHandFileChosen(input) {
-            if (!input.files || !input.files[0]) return;
-            const file = input.files[0];
-
-            const imgElement = document.getElementById('palmImage');
-            const guide = document.getElementById('guideOverlay');
-            if (guide) guide.style.display = 'none';
-
-            // ไม่จำผลจากรอบก่อนหน้า แต่คำนวณใหม่จากภาพที่ถ่ายเข้ามาทุกครั้ง
-            currentImageHash = 0;
-
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                imgElement.onload = function() {
-                    currentImageHash = extractPalmFeatureRatio(imgElement);
-                    runScanProcess();
-                };
-                imgElement.src = evt.target.result;
-                imgElement.style.display = 'block';
-            };
-
-            reader.readAsDataURL(file);
-            input.value = '';
+        // 4. ย่อร่องเส้นลงในตาราง 8x8 ช่อง (Grid) เพื่อลดความคลาดเคลื่อนเวลาขยับมือนิดหน่อย
+        const grid = new Float32Array(64);
+        const cellSize = size / 8; // 8x8 พิกเซลต่อ 1 ช่อง
+        for (let gy = 0; gy < 8; gy++) {
+            for (let gx = 0; gx < 8; gx++) {
+                let sum = 0;
+                for (let y = 0; y < cellSize; y++) {
+                    for (let x = 0; x < cellSize; x++) {
+                        const px = gx * cellSize + x;
+                        const py = gy * cellSize + y;
+                        sum += edges[py * size + px];
+                    }
+                }
+                grid[gy * 8 + gx] = sum;
+            }
         }
+
+        // 5. สร้าง Hash จากความเข้มของเส้นเปรียบเทียบกันทีละคู่ (dHash)
+        let hash = 0;
+        for (let i = 0; i < 63; i++) {
+            // ใช้ Bitwise Shift ผสมตัวเลขเฉพาะ (Prime) เพื่อกระจายค่าคำทำนายไม่ให้ซ้ำกัน
+            hash = ((hash << 5) - hash) + (grid[i] > grid[i + 1] ? 1 : 0);
+            hash |= 0; // แปลงให้เป็นเลขจำนวนเต็ม 32-bit เสมอ
+        }
+
+        return Math.abs(hash);
+    } catch (e) {
+        return 15;
+    }
+}
+
+// =========================================================================
+// ระบบรับภาพ Native Android & iOS (ไม่จอดำแน่นอน 100%)
+// =========================================================================
+function onHandFileChosen(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+
+    const imgElement = document.getElementById('palmImage');
+    const guide = document.getElementById('guideOverlay');
+    if (guide) guide.style.display = 'none';
+
+    // ไม่จำผลจากรอบก่อนหน้า คำนวณใหม่จากภาพที่เลือกทุกครั้ง
+    currentImageHash = 0;
+
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+        imgElement.onload = function() {
+            currentImageHash = extractPalmFeatureRatio(imgElement);
+            runScanProcess();
+        };
+        imgElement.src = evt.target.result;
+        imgElement.style.display = 'block';
+    };
+
+    reader.readAsDataURL(file);
+    input.value = '';
+}
+
 
         function runScanProcess() {
             const viewport = document.getElementById('scannerViewport');
