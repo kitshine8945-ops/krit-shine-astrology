@@ -1217,7 +1217,7 @@ function extractPalmFeatureRatio(imgElem) {
             else if (diff < -dynamicTolerance) weakerCount++;
             else flatCount++;
         }
-// แยกสัดส่วนร่องเส้นตามโซนกลาง 8x8 แบบแบ่งช่วงกว้าง เพื่อให้นิ่งกับมือเดิมแต่ยังแยกคนละมือได้
+// แยกสัดส่วนร่องเส้นตามโซนกลาง 8x8 แบบนุ่มๆ ไม่ให้กระโดดแรงจนดูมั่ว
         let qTopLeft = 0, qTopRight = 0, qBotLeft = 0, qBotRight = 0;
         for (let y = 0; y < 8; y++) {
             for (let x = 0; x < 8; x++) {
@@ -1239,13 +1239,12 @@ function extractPalmFeatureRatio(imgElem) {
             (strongerCount * 37) +
             (weakerCount * 19) +
             (flatCount * 7) +
-            (b1 * 102) +
-            (b2 * 131) +
-            (b3 * 152) +
-            (b4 * 173)
+            (b1 * 5) +
+            (b2 * 3) +
+            (b3 * 11) +
+            (b4 * 13)
         );
 
-     // ใช้ 29 (จำนวนเฉพาะ) ปัดช่วงให้มือเดิมนิ่งขึ้น โดยไม่ทำให้เศษ % 4 และ % 2 ล็อกอยู่กับที่
         return Math.floor(rawHash / 29) * 29;
     } catch (e) {
         return 15;
