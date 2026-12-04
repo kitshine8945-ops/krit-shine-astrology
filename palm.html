@@ -1235,7 +1235,7 @@ function extractPalmFeatureRatio(imgElem) {
         const b3 = Math.floor((qBotLeft / baseEdge) / 8);
         const b4 = Math.floor((qBotRight / baseEdge) / 8);
 
-        return Math.abs(
+        const rawHash = Math.abs(
             (strongerCount * 37) +
             (weakerCount * 19) +
             (flatCount * 7) +
@@ -1244,9 +1244,9 @@ function extractPalmFeatureRatio(imgElem) {
             (b3 * 152) +
             (b4 * 173)
         );
-        
-        // สร้างรหัสลายมือจากโครงสร้างความหนาแน่นของเส้น
-        return Math.abs((strongerCount * 37) + (weakerCount * 19) + (flatCount * 7));
+
+        // จัดให้อยู่ในบล็อกช่วงกว้างขึ้น เพื่อลดการแกว่งของบางเส้นเวลาถ่ายมือเดิมซ้ำ
+        return Math.floor(rawHash / 50) * 50;
     } catch (e) {
         return 15;
     }
