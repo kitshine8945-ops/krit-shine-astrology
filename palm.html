@@ -1120,35 +1120,35 @@
         // =========================================================================
         // ระบบวิเคราะห์สัณฐาน 4-Quadrant Brightness Ratio (จำแนกคนจริง ไม่สุ่ม)
         // =========================================================================
-        function extractPalmFeatureRatio(imgElem) {
+function extractPalmFeatureRatio(imgElem) {
             try {
                 const canvas = document.createElement('canvas');
-                canvas.width = 16;
-                canvas.height = 16;
+                canvas.width = 64;
+                canvas.height = 64;
                 const ctx = canvas.getContext('2d');
-                ctx.drawImage(imgElem, 0, 0, 16, 16);
-                const pix = ctx.getImageData(0, 0, 16, 16).data;
+                ctx.drawImage(imgElem, 0, 0, 64, 64);
+                const pix = ctx.getImageData(0, 0, 64, 64).data;
 
-                let q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+                let topLum = 0, bottomLum = 0, leftLum = 0, rightLum = 0;
 
-                for (let y = 0; y < 16; y++) {
-                    for (let x = 0; x < 16; x++) {
-                        const idx = (y * 16 + x) * 4;
-                        const lum = (0.299 * pix[idx] + 0.587 * pix[idx+1] + 0.114 * pix[idx+2]);
+                for (let y = 0; y < 64; y++) {
+                    for (let x = 0; x < 64; x++) {
+                        const idx = (y * 64 + x) * 4;
+                        const lum = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
 
-                        if (x < 8 && y < 8) q1 += lum;
-                        else if (x >= 8 && y < 8) q2 += lum;
-                        else if (x < 8 && y >= 8) q3 += lum;
-                        else q4 += lum;
+                        if (y < 32) topLum += lum;
+                        else bottomLum += lum;
+
+                        if (x < 32) leftLum += lum;
+                        else rightLum += lum;
                     }
                 }
 
-                // สัดส่วนเปรียบเทียบระหว่างโซนล่าง (เนินศุกร์/อุ้งมือ) กับโซนบน (เนินนิ้วมือ)
-                const ratioVertical = Math.round((q3 + q4) / (q1 + q2 + 1) * 10);
-                const ratioHorizontal = Math.round((q1 + q3) / (q2 + q4 + 1) * 10);
+                // ใช้สัดส่วนเปรียบเทียบแบบแบ่งช่วง (bucket) เพื่อลดผลกระทบจากแสงและมุมกล้องที่ต่างกันเล็กน้อย
+                const vBucket = Math.floor(((bottomLum + 1) / (topLum + 1)) * 4);
+                const hBucket = Math.floor(((leftLum + 1) / (rightLum + 1)) * 4);
 
-                const handSignature = Math.abs((ratioVertical * 3) + (ratioHorizontal * 7));
-                return handSignature;
+                return Math.abs(vBucket * 7 + hBucket * 13);
             } catch (e) {
                 return 15;
             }
