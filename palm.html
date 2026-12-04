@@ -1123,34 +1123,43 @@
 function extractPalmFeatureRatio(imgElem) {
             try {
                 const canvas = document.createElement('canvas');
-                canvas.width = 64;
-                canvas.height = 64;
+                canvas.width = 32;
+                canvas.height = 32;
                 const ctx = canvas.getContext('2d');
-                ctx.drawImage(imgElem, 0, 0, 64, 64);
-                const pix = ctx.getImageData(0, 0, 64, 64).data;
+                ctx.drawImage(imgElem, 0, 0, 32, 32);
+                const pix = ctx.getImageData(0, 0, 32, 32).data;
 
-                let topLum = 0, bottomLum = 0, leftLum = 0, rightLum = 0;
+                let upperLum = 0;
+                let lowerLum = 0;
+                let leftLum = 0;
+                let rightLum = 0;
+                let totalLum = 0;
 
-                for (let y = 0; y < 64; y++) {
-                    for (let x = 0; x < 64; x++) {
-                        const idx = (y * 64 + x) * 4;
+                for (let y = 0; y < 32; y++) {
+                    for (let x = 0; x < 32; x++) {
+                        const idx = (y * 32 + x) * 4;
                         const lum = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
 
-                        if (y < 32) topLum += lum;
-                        else bottomLum += lum;
+                        totalLum += lum;
+                        if (y < 16) upperLum += lum;
+                        else lowerLum += lum;
 
-                        if (x < 32) leftLum += lum;
+                        if (x < 16) leftLum += lum;
                         else rightLum += lum;
                     }
                 }
 
-                // ใช้สัดส่วนเปรียบเทียบแบบแบ่งช่วง (bucket) เพื่อลดผลกระทบจากแสงและมุมกล้องที่ต่างกันเล็กน้อย
-                const vBucket = Math.floor(((bottomLum + 1) / (topLum + 1)) * 4);
-                const hBucket = Math.floor(((leftLum + 1) / (rightLum + 1)) * 4);
+                // ปรับสัดส่วนเทียบกับความสว่างรวมของภาพ เพื่อลดผลจากแสงห้องที่เปลี่ยนไปมา
+                const vNorm = Math.round(((lowerLum - upperLum) / (totalLum + 1)) * 6);
+                const hNorm = Math.round(((rightLum - leftLum) / (totalLum + 1)) * 6);
 
-                return Math.abs(vBucket * 7 + hBucket * 13);
+                // ปัดเป็นช่วงกว้างขึ้น (ขั้นละ 2) เพื่อให้ถ่ายมือเดิมซ้ำแล้วตกช่วงเดิมได้ง่ายขึ้น
+                const vBand = Math.floor((vNorm + 6) / 2);
+                const hBand = Math.floor((hNorm + 6) / 2);
+
+                return Math.abs(vBand * 4 + hBand);
             } catch (e) {
-                return 15;
+                return 12;
             }
         }
 
@@ -1165,19 +1174,21 @@ function extractPalmFeatureRatio(imgElem) {
             const guide = document.getElementById('guideOverlay');
             if (guide) guide.style.display = 'none';
 
-            // ใช้ FileReader ตรงเข้า tag img
+            // ไม่จำผลจากรอบก่อนหน้า แต่คำนวณใหม่จากภาพที่ถ่ายเข้ามาทุกครั้ง
+            currentImageHash = 0;
+
             const reader = new FileReader();
             reader.onload = function(evt) {
-                imgElement.src = evt.target.result;
-                imgElement.style.display = 'block';
-
-                setTimeout(() => {
+                imgElement.onload = function() {
                     currentImageHash = extractPalmFeatureRatio(imgElement);
                     runScanProcess();
-                }, 150);
+                };
+                imgElement.src = evt.target.result;
+                imgElement.style.display = 'block';
             };
 
             reader.readAsDataURL(file);
+            input.value = '';
         }
 
         function runScanProcess() {
