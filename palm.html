@@ -638,6 +638,11 @@
                 </div>
             </div>
 
+            <div style="margin-top: 8px; font-size: 0.75rem; color: #cbd5e1; line-height: 1.5; padding: 0 4px;">
+                <i class="fa-solid fa-sun" style="color: var(--gold-primary);"></i>
+                <strong>คำแนะนำเรื่องแสงและมุมกล้อง:</strong> ควรถ่ายในที่มีแสงสว่างสม่ำเสมอ ไม่ย้อนแสงหรือมีเงาพาดกลางฝ่ามือ และวางมือในระยะใกล้เคียงเดิม เพื่อให้การประมวลผลร่องเส้นในแต่ละรอบเสถียรที่สุดครับ
+            </div>
+
             <div class="camera-actions-single">
                 <button type="button" class="btn-scan-main" onclick="triggerCameraScan()">
                     <i class="fa-solid fa-camera"></i> สแกนฝ่ามือทันที
@@ -750,6 +755,11 @@
             <div class="blessing-card">
                 <h4><i class="fa-solid fa-hands-praying"></i> เคล็ดเสริมดวงมงคลเฉพาะบุคคล</h4>
                 <p id="blessingText"></p>
+            </div>
+
+            <div style="text-align: center; font-size: 0.75rem; color: #94a3b8; line-height: 1.55; padding: 6px 8px;">
+                <i class="fa-solid fa-circle-info" style="color: var(--gold-primary);"></i>
+                <strong>หมายเหตุ:</strong> ผลการวิเคราะห์อาจเปลี่ยนไปในแต่ละรอบตามแสง เงา ระยะห่าง และมุมการวางมือต่อกล้อง ระบบไม่รับรองผลความแม่นยำหรือเหตุการณ์ในอนาคต ใช้เพื่อเป็นแนวทางพยากรณ์และเสริมสิริมงคลส่วนบุคคลเท่านั้นครับ
             </div>
         </div>
     </div>
@@ -1146,7 +1156,7 @@
 - <strong>ฮวงจุ้ยโต๊ะทำงาน:</strong> จัดโต๊ะทำงานให้โล่งสะอาด วางแก้วน้ำสะอาด ๑ ใบไว้ทาง 'มุมซ้ายบนของโต๊ะ' เพื่อกระตุ้นกระแสพลังงานเงินทองให้ไหลเวียนตลอดเวลา<br>
 - <strong>พิธีกรรมเสริมดวง VIP:</strong> ทำบุญเกี่ยวกับแสงสว่าง เติมน้ำมันตะเกียง บริจาคหลอดไฟ และร่วมสร้างโรงเรียนหรือโรงพยาบาล จะเปิดทางให้เส้นวาสนากล้าแข็ง มีเกณฑ์รับทรัพย์ใหญ่ตลอดปี`,
 
-                    `• <strong>อัญมณีและสีเสริมมงคล:</strong> หินมงคลรูไทล์ (Rutilated Quartz) หรือมรกต ช่วยส่งเสริมสติปัญญา วาทศิลป์ และป้องกันพลังงานด้านลบ<br>
+                    `• <strong>อัญมณีเสริมดวง:</strong> หินมงคลรูไทล์ (Rutilated Quartz) หรือมรกต ช่วยส่งเสริมสติปัญญา วาทศิลป์ และป้องกันพลังงานด้านลบ<br>
 - <strong>ฮวงจุ้ยโต๊ะทำงาน:</strong> หันหน้าไปทางทิศตะวันออกหรือทิศใต้ หลีกเลี่ยงการนั่งใต้คานหรือตรงกับประตูทางเข้า เพื่อลดแรงกดดันในหน้าที่การงาน<br>
 - <strong>พิธีกรรมเสริมดวง VIP:</strong> สวดบทมหาจักรพรรดิและชินบัญชรเป็นประจำ พร้อมทั้งทำบุญปล่อยปลาหรือไถ่ชีวิตสัตว์ใหญ่ จะช่วยผ่อนหนักให้เป็นเบาและเปิดรับโชคลาภแบบฉับพลัน`
                 ]
@@ -1170,76 +1180,76 @@
         // =========================================================================
         // ระบบวิเคราะห์สัณฐาน 4-Quadrant Brightness Ratio (จำแนกคนจริง ไม่สุ่ม)
         // =========================================================================
-function extractPalmFeatureRatio(imgElem) {
-    try {
-        const canvas = document.createElement('canvas');
-        const size = 64;
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
+        function extractPalmFeatureRatio(imgElem) {
+            try {
+                const canvas = document.createElement('canvas');
+                const size = 64;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
 
-        const natW = imgElem.naturalWidth || imgElem.width;
-        const natH = imgElem.naturalHeight || imgElem.height;
-        const minSide = Math.min(natW, natH);
-        const cropSize = minSide * 0.55;
-        const startX = (natW - cropSize) / 2;
-        const startY = (natH - cropSize) / 2;
+                const natW = imgElem.naturalWidth || imgElem.width;
+                const natH = imgElem.naturalHeight || imgElem.height;
+                const minSide = Math.min(natW, natH);
+                const cropSize = minSide * 0.55;
+                const startX = (natW - cropSize) / 2;
+                const startY = (natH - cropSize) / 2;
 
-        ctx.drawImage(imgElem, startX, startY, cropSize, cropSize, 0, 0, size, size);
-        const pix = ctx.getImageData(0, 0, size, size).data;
+                ctx.drawImage(imgElem, startX, startY, cropSize, cropSize, 0, 0, size, size);
+                const pix = ctx.getImageData(0, 0, size, size).data;
 
-        const rawGray = new Float32Array(size * size);
-        let sumGray = 0;
-        for (let i = 0; i < rawGray.length; i++) {
-            const idx = i * 4;
-            const g = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
-            rawGray[i] = g;
-            sumGray += g;
-        }
-        const normScale = 128 / (sumGray / rawGray.length || 1);
-        for (let i = 0; i < rawGray.length; i++) {
-            rawGray[i] = Math.min(255, rawGray[i] * normScale);
-        }
+                const rawGray = new Float32Array(size * size);
+                let sumGray = 0;
+                for (let i = 0; i < rawGray.length; i++) {
+                    const idx = i * 4;
+                    const g = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
+                    rawGray[i] = g;
+                    sumGray += g;
+                }
+                const normScale = 128 / (sumGray / rawGray.length || 1);
+                for (let i = 0; i < rawGray.length; i++) {
+                    rawGray[i] = Math.min(255, rawGray[i] * normScale);
+                }
 
-        const gray = new Float32Array(size * size);
-        for (let y = 1; y < size - 1; y++) {
-            for (let x = 1; x < size - 1; x++) {
-                const idx = y * size + x;
-                gray[idx] = (
-                    rawGray[idx - size - 1] + rawGray[idx - size] + rawGray[idx - size + 1] +
-                    rawGray[idx - 1]        + rawGray[idx]        + rawGray[idx + 1] +
-                    rawGray[idx + size - 1] + rawGray[idx + size] + rawGray[idx + size + 1]
-                ) / 9;
+                const gray = new Float32Array(size * size);
+                for (let y = 1; y < size - 1; y++) {
+                    for (let x = 1; x < size - 1; x++) {
+                        const idx = y * size + x;
+                        gray[idx] = (
+                            rawGray[idx - size - 1] + rawGray[idx - size] + rawGray[idx - size + 1] +
+                            rawGray[idx - 1]        + rawGray[idx]        + rawGray[idx + 1] +
+                            rawGray[idx + size - 1] + rawGray[idx + size] + rawGray[idx + size + 1]
+                        ) / 9;
+                    }
+                }
+
+                let q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+                for (let y = 2; y < size - 2; y++) {
+                    for (let x = 2; x < size - 2; x++) {
+                        const idx = y * size + x;
+                        const edge = Math.abs(gray[idx + 1] - gray[idx - 1]) + Math.abs(gray[idx + size] - gray[idx - size]);
+
+                        if (y < size / 2 && x < size / 2) q1 += edge;
+                        else if (y < size / 2 && x >= size / 2) q2 += edge;
+                        else if (y >= size / 2 && x < size / 2) q3 += edge;
+                        else q4 += edge;
+                    }
+                }
+
+                const totalEdge = (q1 + q2 + q3 + q4) || 1;
+
+                const p1 = Math.floor((q1 / totalEdge) * 15);
+                const p2 = Math.floor((q2 / totalEdge) * 15);
+                const p3 = Math.floor((q3 / totalEdge) * 15);
+                const p4 = Math.floor((q4 / totalEdge) * 15);
+
+                const rawHash = Math.abs((p1 * 17) + (p2 * 13) + (p3 * 11) + (p4 * 7));
+                return Math.floor(rawHash / 19) * 19;
+            } catch (e) {
+                return 15;
             }
         }
 
-        let q1 = 0, q2 = 0, q3 = 0, q4 = 0;
-        for (let y = 2; y < size - 2; y++) {
-            for (let x = 2; x < size - 2; x++) {
-                const idx = y * size + x;
-                const edge = Math.abs(gray[idx + 1] - gray[idx - 1]) + Math.abs(gray[idx + size] - gray[idx - size]);
-
-                if (y < size / 2 && x < size / 2) q1 += edge;
-                else if (y < size / 2 && x >= size / 2) q2 += edge;
-                else if (y >= size / 2 && x < size / 2) q3 += edge;
-                else q4 += edge;
-            }
-        }
-
-        const totalEdge = (q1 + q2 + q3 + q4) || 1;
-
-        // แบ่งสัดส่วน 4 โซนด้วยตัวคูณ 15 เพื่อเพิ่มความต่างเวลาเปลี่ยนมือ โดยยังมีบล็อกปัดช่วง 19 พยุงความนิ่ง
-        const p1 = Math.floor((q1 / totalEdge) * 15);
-        const p2 = Math.floor((q2 / totalEdge) * 15);
-        const p3 = Math.floor((q3 / totalEdge) * 15);
-        const p4 = Math.floor((q4 / totalEdge) * 15);
-
-        const rawHash = Math.abs((p1 * 17) + (p2 * 13) + (p3 * 11) + (p4 * 7));
-        return Math.floor(rawHash / 19) * 19;
-    } catch (e) {
-        return 15;
-    }
-}
         // =========================================================================
         // ระบบรับภาพ Native Android & iOS (ไม่จอดำแน่นอน 100%)
         // =========================================================================
