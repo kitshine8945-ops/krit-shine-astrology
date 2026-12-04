@@ -1217,7 +1217,7 @@ function extractPalmFeatureRatio(imgElem) {
             else if (diff < -dynamicTolerance) weakerCount++;
             else flatCount++;
         }
-        // แยกสัดส่วนร่องเส้นตามโซนกลาง 8x8 เพื่อช่วยจำแนกคนละมือ/คนละคนให้ชัดขึ้น
+// แยกสัดส่วนร่องเส้นตามโซนกลาง 8x8 แบบแบ่งช่วงกว้าง เพื่อให้นิ่งกับมือเดิมแต่ยังแยกคนละมือได้
         let qTopLeft = 0, qTopRight = 0, qBotLeft = 0, qBotRight = 0;
         for (let y = 0; y < 8; y++) {
             for (let x = 0; x < 8; x++) {
@@ -1230,13 +1230,11 @@ function extractPalmFeatureRatio(imgElem) {
         }
 
         const baseEdge = avgEdge || 1;
-        // ปรับตัวหารเป็น / 1.5 เพื่อให้ค่า b1-b4 กระจายตัวตามความเข้มเส้นของแต่ละมุมจริงๆ
-        const b1 = Math.floor((qTopLeft / baseEdge) / 1.5);
-        const b2 = Math.floor((qTopRight / baseEdge) / 1.5);
-        const b3 = Math.floor((qBotLeft / baseEdge) / 1.5);
-        const b4 = Math.floor((qBotRight / baseEdge) / 1.5);
+        const b1 = Math.floor((qTopLeft / baseEdge) / 8);
+        const b2 = Math.floor((qTopRight / baseEdge) / 8);
+        const b3 = Math.floor((qBotLeft / baseEdge) / 8);
+        const b4 = Math.floor((qBotRight / baseEdge) / 8);
 
-        // ผสมตัวคูณเลขคู่ (102, 152) และเลขคี่ (131, 173) เพื่อให้ผลลัพธ์ออกได้ทั้งเลขคู่และเลขคี่
         return Math.abs(
             (strongerCount * 37) +
             (weakerCount * 19) +
