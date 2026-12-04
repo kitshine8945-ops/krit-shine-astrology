@@ -1180,17 +1180,26 @@ function extractPalmFeatureRatio(imgElem) {
             }
         }
 
-        // 5. สร้าง Hash แบบมีค่าเผื่อ (Tolerance) เพื่อลดการแกว่งเมื่อถ่ายมือเดิมซ้ำ
-        let hash = 0;
-        const tolerance = 180; // ปรับเพิ่ม/ลดได้ตามขนาดภาพและแสงของกล้อง
+// 5. คำนวณค่าเฉลี่ยความเข้มเส้นของมือนั้นๆ เพื่อตั้งค่า Tolerance อัตโนมัติ (ทนแสงเปลี่ยน)
+        let totalSum = 0;
+        for (let i = 0; i < 64; i++) totalSum += grid[i];
+        const avgEdge = totalSum / 64;
+        const dynamicTolerance = avgEdge * 0.15; // ยืดหยุ่นตามแสง 15%
+
+        // นับสัดส่วนลักษณะร่องเส้น (แทน Bitwise Shift เพื่อไม่ให้เลขเปลี่ยนเวลาขยับมือนิดหน่อย)
+        let strongerCount = 0; // จุดที่เส้นเข้มขึ้น
+        let weakerCount = 0;   // จุดที่เส้นจางลง
+        let flatCount = 0;     // จุดที่พื้นผิวเรียบสม่ำเสมอ
+
         for (let i = 0; i < 63; i++) {
             const diff = grid[i] - grid[i + 1];
-            const state = diff > tolerance ? 1 : (diff < -tolerance ? 2 : 0);
-            hash = ((hash << 5) - hash) + state;
-            hash |= 0;
+            if (diff > dynamicTolerance) strongerCount++;
+            else if (diff < -dynamicTolerance) weakerCount++;
+            else flatCount++;
         }
 
-        return Math.abs(hash);
+        // สร้างรหัสลายมือจากโครงสร้างความหนาแน่นของเส้น
+        return Math.abs((strongerCount * 37) + (weakerCount * 19) + (flatCount * 7));
     } catch (e) {
         return 15;
     }
