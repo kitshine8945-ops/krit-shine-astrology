@@ -1180,109 +1180,62 @@ function extractPalmFeatureRatio(imgElem) {
 
         const natW = imgElem.naturalWidth || imgElem.width;
         const natH = imgElem.naturalHeight || imgElem.height;
-        const cropW = natW * 0.5;
-        const cropH = natH * 0.5;
-        const startX = (natW - cropW) / 2;
-        const startY = (natH - cropH) / 2;
+        const minSide = Math.min(natW, natH);
+        const cropSize = minSide * 0.55;
+        const startX = (natW - cropSize) / 2;
+        const startY = (natH - cropSize) / 2;
 
-        ctx.drawImage(imgElem, startX, startY, cropW, cropH, 0, 0, size, size);
+        ctx.drawImage(imgElem, startX, startY, cropSize, cropSize, 0, 0, size, size);
         const pix = ctx.getImageData(0, 0, size, size).data;
 
-        const gray = new Float32Array(size * size);
+        const rawGray = new Float32Array(size * size);
         let sumGray = 0;
-        for (let i = 0; i < gray.length; i++) {
+        for (let i = 0; i < rawGray.length; i++) {
             const idx = i * 4;
             const g = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
-            gray[i] = g;
+            rawGray[i] = g;
             sumGray += g;
         }
-
-        // ปรับระดับความสว่างเฉลี่ยให้ใกล้เคียงกันก่อนลดผลกระทบจากแสงสว่าง/มืดทั้งภาพ
-        const meanGray = sumGray / gray.length || 1;
-        const normScale = 128 / meanGray;
-        for (let i = 0; i < gray.length; i++) {
-            gray[i] = Math.min(255, gray[i] * normScale);
+        const normScale = 128 / (sumGray / rawGray.length || 1);
+        for (let i = 0; i < rawGray.length; i++) {
+            rawGray[i] = Math.min(255, rawGray[i] * normScale);
         }
 
-        const edges = new Float32Array(size * size);
-        let sumEdge = 0;
+        const gray = new Float32Array(size * size);
         for (let y = 1; y < size - 1; y++) {
             for (let x = 1; x < size - 1; x++) {
                 const idx = y * size + x;
-                const gx = Math.abs(gray[idx + 1] - gray[idx - 1]);
-                const gy = Math.abs(gray[idx + size] - gray[idx - size]);
-                const e = gx + gy;
-                edges[idx] = e;
-                sumEdge += e;
+                gray[idx] = (
+                    rawGray[idx - size - 1] + rawGray[idx - size] + rawGray[idx - size + 1] +
+                    rawGray[idx - 1]        + rawGray[idx]        + rawGray[idx + 1] +
+                    rawGray[idx + size - 1] + rawGray[idx + size] + rawGray[idx + size + 1]
+                ) / 9;
             }
         }
 
-        // กรองเฉพาะจุดที่ความต่างเส้นเด่นกว่าค่าเฉลี่ย (ลดสัญญาณรบกวนจากผิว/แสงอ่อนๆ)
-        const edgeThreshold = (sumEdge / ((size - 2) * (size - 2))) * 1.15;
+        let q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+        for (let y = 2; y < size - 2; y++) {
+            for (let x = 2; x < size - 2; x++) {
+                const idx = y * size + x;
+                const edge = Math.abs(gray[idx + 1] - gray[idx - 1]) + Math.abs(gray[idx + size] - gray[idx - size]);
 
-        const grid = new Float32Array(64);
-        const cellSize = size / 8;
-        for (let gy = 0; gy < 8; gy++) {
-            for (let gx = 0; gx < 8; gx++) {
-                let strongLineSum = 0;
-                for (let y = 0; y < cellSize; y++) {
-                    for (let x = 0; x < cellSize; x++) {
-                        const px = gx * cellSize + x;
-                        const py = gy * cellSize + y;
-                        const val = edges[py * size + px];
-                        if (val > edgeThreshold) {
-                            strongLineSum += val - edgeThreshold;
-                        }
-                    }
-                }
-                grid[gy * 8 + gx] = strongLineSum;
+                if (y < size / 2 && x < size / 2) q1 += edge;
+                else if (y < size / 2 && x >= size / 2) q2 += edge;
+                else if (y >= size / 2 && x < size / 2) q3 += edge;
+                else q4 += edge;
             }
         }
 
-        let totalSum = 0;
-        for (let i = 0; i < 64; i++) totalSum += grid[i];
-        const avgEdge = totalSum / 64;
-        const dynamicTolerance = avgEdge * 0.2;
+        const totalEdge = (q1 + q2 + q3 + q4) || 1;
 
-        let strongerCount = 0;
-        let weakerCount = 0;
-        let flatCount = 0;
+        // แบ่งสัดส่วน 4 โซนด้วยตัวคูณ 15 เพื่อเพิ่มความต่างเวลาเปลี่ยนมือ โดยยังมีบล็อกปัดช่วง 19 พยุงความนิ่ง
+        const p1 = Math.floor((q1 / totalEdge) * 15);
+        const p2 = Math.floor((q2 / totalEdge) * 15);
+        const p3 = Math.floor((q3 / totalEdge) * 15);
+        const p4 = Math.floor((q4 / totalEdge) * 15);
 
-        for (let i = 0; i < 63; i++) {
-            const diff = grid[i] - grid[i + 1];
-            if (diff > dynamicTolerance) strongerCount++;
-            else if (diff < -dynamicTolerance) weakerCount++;
-            else flatCount++;
-        }
-
-        let qTopLeft = 0, qTopRight = 0, qBotLeft = 0, qBotRight = 0;
-        for (let y = 0; y < 8; y++) {
-            for (let x = 0; x < 8; x++) {
-                const v = grid[y * 8 + x];
-                if (y < 4 && x < 4) qTopLeft += v;
-                else if (y < 4 && x >= 4) qTopRight += v;
-                else if (y >= 4 && x < 4) qBotLeft += v;
-                else qBotRight += v;
-            }
-        }
-
-        const baseEdge = avgEdge || 1;
-        const b1 = Math.floor((qTopLeft / baseEdge) / 16);
-        const b2 = Math.floor((qTopRight / baseEdge) / 16);
-        const b3 = Math.floor((qBotLeft / baseEdge) / 16);
-        const b4 = Math.floor((qBotRight / baseEdge) / 16);
-
-        const rawHash = Math.abs(
-            (strongerCount * 17) +
-            (weakerCount * 11) +
-            (flatCount * 5) +
-            (b1 * 3) +
-            (b2 * 3) +
-            (b3 * 7) +
-            (b4 * 7)
-        );
-
-        return Math.floor(rawHash / 29) * 29;
+        const rawHash = Math.abs((p1 * 17) + (p2 * 13) + (p3 * 11) + (p4 * 7));
+        return Math.floor(rawHash / 19) * 19;
     } catch (e) {
         return 15;
     }
