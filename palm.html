@@ -1217,7 +1217,36 @@ function extractPalmFeatureRatio(imgElem) {
             else if (diff < -dynamicTolerance) weakerCount++;
             else flatCount++;
         }
+        // แยกสัดส่วนร่องเส้นตามโซนกลาง 8x8 เพื่อช่วยจำแนกคนละมือ/คนละคนให้ชัดขึ้น
+        let qTopLeft = 0, qTopRight = 0, qBotLeft = 0, qBotRight = 0;
+        for (let y = 0; y < 8; y++) {
+            for (let x = 0; x < 8; x++) {
+                const v = grid[y * 8 + x];
+                if (y < 4 && x < 4) qTopLeft += v;
+                else if (y < 4 && x >= 4) qTopRight += v;
+                else if (y >= 4 && x < 4) qBotLeft += v;
+                else qBotRight += v;
+            }
+        }
 
+        const baseEdge = avgEdge || 1;
+        // ปรับตัวหารเป็น / 1.5 เพื่อให้ค่า b1-b4 กระจายตัวตามความเข้มเส้นของแต่ละมุมจริงๆ
+        const b1 = Math.floor((qTopLeft / baseEdge) / 1.5);
+        const b2 = Math.floor((qTopRight / baseEdge) / 1.5);
+        const b3 = Math.floor((qBotLeft / baseEdge) / 1.5);
+        const b4 = Math.floor((qBotRight / baseEdge) / 1.5);
+
+        // ผสมตัวคูณเลขคู่ (102, 152) และเลขคี่ (131, 173) เพื่อให้ผลลัพธ์ออกได้ทั้งเลขคู่และเลขคี่
+        return Math.abs(
+            (strongerCount * 37) +
+            (weakerCount * 19) +
+            (flatCount * 7) +
+            (b1 * 102) +
+            (b2 * 131) +
+            (b3 * 152) +
+            (b4 * 173)
+        );
+        
         // สร้างรหัสลายมือจากโครงสร้างความหนาแน่นของเส้น
         return Math.abs((strongerCount * 37) + (weakerCount * 19) + (flatCount * 7));
     } catch (e) {
