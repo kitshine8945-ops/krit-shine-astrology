@@ -1180,12 +1180,14 @@ function extractPalmFeatureRatio(imgElem) {
             }
         }
 
-        // 5. สร้าง Hash จากความเข้มของเส้นเปรียบเทียบกันทีละคู่ (dHash)
+        // 5. สร้าง Hash แบบมีค่าเผื่อ (Tolerance) เพื่อลดการแกว่งเมื่อถ่ายมือเดิมซ้ำ
         let hash = 0;
+        const tolerance = 180; // ปรับเพิ่ม/ลดได้ตามขนาดภาพและแสงของกล้อง
         for (let i = 0; i < 63; i++) {
-            // ใช้ Bitwise Shift ผสมตัวเลขเฉพาะ (Prime) เพื่อกระจายค่าคำทำนายไม่ให้ซ้ำกัน
-            hash = ((hash << 5) - hash) + (grid[i] > grid[i + 1] ? 1 : 0);
-            hash |= 0; // แปลงให้เป็นเลขจำนวนเต็ม 32-bit เสมอ
+            const diff = grid[i] - grid[i + 1];
+            const state = diff > tolerance ? 1 : (diff < -tolerance ? 2 : 0);
+            hash = ((hash << 5) - hash) + state;
+            hash |= 0;
         }
 
         return Math.abs(hash);
