@@ -1230,22 +1230,22 @@ function extractPalmFeatureRatio(imgElem) {
         }
 
         const baseEdge = avgEdge || 1;
-        const b1 = Math.floor((qTopLeft / baseEdge) / 8);
-        const b2 = Math.floor((qTopRight / baseEdge) / 8);
-        const b3 = Math.floor((qBotLeft / baseEdge) / 8);
-        const b4 = Math.floor((qBotRight / baseEdge) / 8);
+        const b1 = Math.floor((qTopLeft / baseEdge) / 16);
+        const b2 = Math.floor((qTopRight / baseEdge) / 16);
+        const b3 = Math.floor((qBotLeft / baseEdge) / 16);
+        const b4 = Math.floor((qBotRight / baseEdge) / 16);
 
-       const rawHash = Math.abs(
-            (strongerCount * 17) + // ลดจาก 37 เหลือ 17 เพื่อให้เปลี่ยน 1 ช่องแล้วไม่กระโดดข้ามช่วง 29
-            (weakerCount * 11) +   // ลดจาก 19 เหลือ 11
-            (flatCount * 5) +      // ลดจาก 7 เหลือ 5
-            (b1 * 5) +
+        const rawHash = Math.abs(
+            (strongerCount * 17) +
+            (weakerCount * 11) +
+            (flatCount * 5) +
+            (b1 * 3) +
             (b2 * 3) +
-            (b3 * 11) +
-            (b4 * 13)
+            (b3 * 7) +
+            (b4 * 7)
         );
 
-        return Math.floor(rawHash / 29) * 29;
+        return Math.floor(rawHash / 43) * 43;
     } catch (e) {
         return 15;
     }
