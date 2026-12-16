@@ -216,10 +216,10 @@
   padding: 95px 6% 75px;
   text-align: center;
   background-color: #060d1d;
-  background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.55) 0%, rgba(4, 8, 22, 0.78) 85%),
-                    url('hero-bg.png');
+  background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.65) 0%, rgba(4, 8, 22, 0.88) 85%),
+                    url('hero-bg_3.png');
   background-position: center center;
-  background-size: contain;
+  background-size: cover;
   background-repeat: no-repeat;
   overflow: hidden;
   border-bottom: 2px solid rgba(245, 196, 105, 0.35);
@@ -327,15 +327,16 @@
   letter-spacing: 0.5px;
 }
 
+/* มือถือทั่วไป: ใช้รูปแนวตั้ง */
 @media (max-width: 768px) {
   .hero {
-    min-height: 280px;
-    padding: 56px 5% 44px;
+    min-height: 540px;
+    padding: 64px 5% 48px;
     background-color: #060d1d;
-    background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.65) 0%, rgba(4, 8, 22, 0.88) 90%),
-                      url('hero-bg.png');
+    background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.72) 0%, rgba(4, 8, 22, 0.90) 90%),
+                      url('hero-bg-mobile.png');
     background-position: center center;
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
   }
 
