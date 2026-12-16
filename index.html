@@ -1893,87 +1893,93 @@ header.navbar {
      </main>
 
 <!-- 4. เซกชันดูดวงตามศาสตร์ยอดนิยม -->
-  <section class="popular-astro-section">
-    <div class="popular-header">
-      <h3 style="color:var(--gold-bright); font-size:1.25rem;"><i class="fa-solid fa-fire"></i> ดูดวงตามศาสตร์ยอดนิยม</h3>
-      <a onclick="scrollToSection('category-bar')" style="font-size:0.85rem; color:var(--gold-main); cursor:pointer;">ดูทั้งหมด <i class="fa-solid fa-chevron-right"></i></a>
+<section class="popular-astro-section">
+  <div class="popular-header">
+    <h3 style="color:var(--gold-bright); font-size:1.25rem;"><i class="fa-solid fa-fire"></i> ดูดวงตามศาสตร์ยอดนิยม</h3>
+    <a onclick="scrollToSection('category-bar')" style="font-size:0.85rem; color:var(--gold-main); cursor:pointer;">ดูทั้งหมด <i class="fa-solid fa-chevron-right"></i></a>
+  </div>
+
+  <div class="popular-grid">
+
+    <!-- 1. คำนวณเลขมงคล (แถว 1 ช่อง 1) -->
+    <div class="popular-card" onclick="openLottoModal()">
+      <img class="popular-card-img" src="1.jpg" alt="คำนวณเลขมงคล">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">คำนวณเลขมงคล</h4>
+        <p class="popular-card-desc">เลขเด่นประจำวัน เลขเฉพาะดวง วิเคราะห์ตัวเลขเสริมพลังบวก</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
+      </div>
     </div>
 
-<div class="popular-grid" style="display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 20px !important;">
-      
-<!-- 1. คำนวณเลขมงคล (แถว 1 ช่อง 1) -->
-<div class="popular-card" onclick="openLottoModal()">
-  <img class="popular-card-img" src="1.jpg" alt="คำนวณเลขมงคล">
-  <div class="popular-card-body">
-    <h4 class="popular-card-title">คำนวณเลขมงคล</h4>
-    <p class="popular-card-desc">เลขเด่นประจำวัน เลขเฉพาะดวง วิเคราะห์ตัวเลขเสริมพลังบวก</p>
-    <span class="btn-popular-view">ดูเพิ่มเติม</span>
-  </div>
-</div>
-      <!-- 2. ดูดวงตามลัคนา (แถว 1 ช่อง 2) -->
-      <div class="popular-card" onclick="scrollToFormVip()">
-        <img class="popular-card-img" src="2.jpg" alt="ดูดวงตามลัคนา">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">ดูดวงตามลัคนา</h4>
-          <p class="popular-card-desc">เจาะลึกความเป็นตัวตน เส้นทางชีวิต และวิเคราะห์ 12 ภพชะตา</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <!-- 2. ดูดวงตามลัคนา (แถว 1 ช่อง 2) -->
+    <div class="popular-card" onclick="scrollToFormVip()">
+      <img class="popular-card-img" src="2.jpg" alt="ดูดวงตามลัคนา">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">ดูดวงตามลัคนา</h4>
+        <p class="popular-card-desc">เจาะลึกความเป็นตัวตน เส้นทางชีวิต และวิเคราะห์ 12 ภพชะตา</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
+    </div>
 
-      <!-- 3. ไพ่ทาโรต์ (แถว 1 ช่อง 3) -->
-      <div class="popular-card" onclick="openFeatureModal('tarot')">
-        <img class="popular-card-img" src="3.jpg" alt="ไพ่ทาโรต์">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">ไพ่ทาโรต์</h4>
-          <p class="popular-card-desc">เปิดไพ่สื่อสารกับจักรวาล ถอดรหัสคำตอบที่คุณอาจยังไม่เคยรู้</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <!-- 3. ไพ่ทาโรต์ (แถว 1 ช่อง 3) -->
+    <div class="popular-card" onclick="openFeatureModal('tarot')">
+      <img class="popular-card-img" src="3.jpg" alt="ไพ่ทาโรต์">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">ไพ่ทาโรต์</h4>
+        <p class="popular-card-desc">เปิดไพ่สื่อสารกับจักรวาล ถอดรหัสคำตอบที่คุณอาจยังไม่เคยรู้</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
+    </div>
 
-      <!-- 4. ปาจื่อ BaZi (แถว 1 ช่อง 4) -->
-      <div class="popular-card" onclick="openFeatureModal('bazi'); calcBaziEngine();">
-        <img class="popular-card-img" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?q=80&w=800&auto=format&fit=crop" alt="ปาจื่อ BaZi">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">ปาจื่อ (BaZi)</h4>
-          <p class="popular-card-desc">วิเคราะห์ดวงจีน 4 เสาหลัก 5 ธาตุ หยิน-หยาง และฮวงจุ้ยเฉพาะตน</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <!-- 4. ปาจื่อ BaZi (แถว 1 ช่อง 4) -->
+    <div class="popular-card" onclick="openFeatureModal('bazi'); calcBaziEngine();">
+      <img class="popular-card-img" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?q=80&w=800&auto=format&fit=crop" alt="ปาจื่อ BaZi">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">ปาจื่อ (BaZi)</h4>
+        <p class="popular-card-desc">วิเคราะห์ดวงจีน 4 เสาหลัก 5 ธาตุ หยิน-หยาง และฮวงจุ้ยเฉพาะตน</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
+    </div>
 
-      <!-- 5. กราฟชีวิต (แถว 2 ช่อง 1 -> ตรงใต้หวยมงคลเป๊ะๆ) -->
-      <div class="popular-card" onclick="var bD=document.getElementById('birthDay')?document.getElementById('birthDay').value:''; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{window.location.href='life-graph.html';}">
-        <img class="popular-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="กราฟชีวิต">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">กราฟชีวิต</h4>
-          <p class="popular-card-desc">พยากรณ์ชะตาชีวิต 12 เรือนภพ จุดสูงสุดและจังหวะรุ่งโรจน์ของชีวิต</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <!-- 5. กราฟชีวิต (แถว 2 ช่อง 1) -->
+    <div class="popular-card" onclick="var bD=document.getElementById('birthDay')?document.getElementById('birthDay').value:''; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{window.location.href='life-graph.html';}">
+      <img class="popular-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="กราฟชีวิต">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">กราฟชีวิต</h4>
+        <p class="popular-card-desc">พยากรณ์ชะตาชีวิต 12 เรือนภพ จุดสูงสุดและจังหวะรุ่งโรจน์ของชีวิต</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
+    </div>
 
-      <!-- 6. ฮวงจุ้ยดวงชะตา (แถว 2 ช่อง 2 -> ตรงใต้ลัคนาเป๊ะๆ) -->
-      <div class="popular-card" onclick="window.location.href='fengshui-compass.html';">
-        <img class="popular-card-img" src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80" alt="ฮวงจุ้ยดวงชะตา">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">ฮวงจุ้ยดวงชะตา</h4>
-          <p class="popular-card-desc">วิเคราะห์รหัสกัว ทิศโต๊ะทำงาน ทิศทรัพย์ และทิศหัวนอนเฉพาะคุณ</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <!-- 6. ฮวงจุ้ยดวงชะตา (แถว 2 ช่อง 2) -->
+    <div class="popular-card" onclick="window.location.href='fengshui-compass.html';">
+      <img class="popular-card-img" src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80" alt="ฮวงจุ้ยดวงชะตา">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">ฮวงจุ้ยดวงชะตา</h4>
+        <p class="popular-card-desc">วิเคราะห์รหัสกัว ทิศโต๊ะทำงาน ทิศทรัพย์ และทิศหัวนอนเฉพาะคุณ</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
+    </div>
 
     <!-- 7. ดาวย้าย จักรราศีและภพชะตา -->
-      <div class="popular-card" onclick="window.location.href='transit-planets.html';">
-        <img class="popular-card-img" src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80" alt="ดาวย้าย จักรราศีและภพชะตา">
-        <div class="popular-card-body">
-          <h4 class="popular-card-title">ดาวย้าย</h4>
-          <p class="popular-card-desc">วิเคราะห์ตำแหน่งดาวจร 10 ดวง กงล้อดวงดาว และปฏิทินดาวย้าย 30 ปี</p>
-          <span class="btn-popular-view">ดูเพิ่มเติม</span>
-        </div>
+    <div class="popular-card" onclick="window.location.href='transit-planets.html';">
+      <img class="popular-card-img" src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80" alt="ดาวย้าย จักรราศีและภพชะตา">
+      <div class="popular-card-body">
+        <h4 class="popular-card-title">ดาวย้าย</h4>
+        <p class="popular-card-desc">วิเคราะห์ตำแหน่งดาวจร 10 ดวง กงล้อดวงดาว และปฏิทินดาวย้าย 30 ปี</p>
+        <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
-    
     </div>
-  </section>
+
+  </div>
+</section>
 
 <style>
+  .popular-astro-section .popular-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
   @media (max-width: 768px) {
     .popular-astro-section .popular-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1981,13 +1987,14 @@ header.navbar {
     }
     .popular-astro-section .popular-card {
       min-width: 0 !important;
+      width: 100% !important;
       height: auto !important;
       display: flex !important;
       flex-direction: column !important;
     }
     .popular-astro-section .popular-card-img {
       width: 100% !important;
-      height: 115px !important;
+      height: 110px !important;
       object-fit: cover !important;
     }
     .popular-astro-section .popular-card-body {
@@ -1998,7 +2005,7 @@ header.navbar {
       justify-content: space-between !important;
     }
     .popular-astro-section .popular-card-title {
-      font-size: 0.92rem !important;
+      font-size: 0.9rem !important;
       line-height: 1.25 !important;
       margin: 0 0 5px !important;
     }
@@ -2011,6 +2018,8 @@ header.navbar {
       margin-top: auto !important;
       font-size: 0.75rem !important;
       padding: 5px 10px !important;
+      white-space: nowrap !important;
+      text-align: center !important;
     }
   }
 </style>
