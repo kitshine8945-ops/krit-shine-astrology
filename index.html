@@ -1892,7 +1892,7 @@ header.navbar {
                </div>
      </main>
 
- <!-- 4. เซกชันดูดวงตามศาสตร์ยอดนิยม -->
+<!-- 4. เซกชันดูดวงตามศาสตร์ยอดนิยม -->
   <section class="popular-astro-section">
     <div class="popular-header">
       <h3 style="color:var(--gold-bright); font-size:1.25rem;"><i class="fa-solid fa-fire"></i> ดูดวงตามศาสตร์ยอดนิยม</h3>
@@ -1972,6 +1972,48 @@ header.navbar {
     
     </div>
   </section>
+
+<style>
+  @media (max-width: 768px) {
+    .popular-astro-section .popular-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .popular-astro-section .popular-card {
+      min-width: 0 !important;
+      height: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .popular-astro-section .popular-card-img {
+      width: 100% !important;
+      height: 115px !important;
+      object-fit: cover !important;
+    }
+    .popular-astro-section .popular-card-body {
+      padding: 10px 8px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      justify-content: space-between !important;
+    }
+    .popular-astro-section .popular-card-title {
+      font-size: 0.92rem !important;
+      line-height: 1.25 !important;
+      margin: 0 0 5px !important;
+    }
+    .popular-astro-section .popular-card-desc {
+      font-size: 0.75rem !important;
+      line-height: 1.35 !important;
+      margin: 0 0 8px !important;
+    }
+    .popular-astro-section .btn-popular-view {
+      margin-top: auto !important;
+      font-size: 0.75rem !important;
+      padding: 5px 10px !important;
+    }
+  }
+</style>
 
   <!-- 6. แบนเนอร์พุทธปัญญาด้านล่าง - Cosmic Gold Edition (Bright & Clear: 5.jpg) -->
 <section class="wisdom-quote-banner" style="max-width: 1400px; margin: 40px auto; padding: 0 4%;">
