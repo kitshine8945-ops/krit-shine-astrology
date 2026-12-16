@@ -1109,21 +1109,43 @@ header.navbar {
   </header>
 
 <!-- 2. Hero Section -->
-<section class="hero" style="background-color: #060d1d; background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.72) 0%, rgba(4, 8, 22, 0.90) 90%), url('hero-bg-mobile.png') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; padding-top: 120px !important; padding-bottom: 36px !important;">
-  <div class="hero-badge-thai" style="font-size: 0.72rem !important; padding: 4px 12px !important; margin-bottom: 8px !important;">
+<section class="hero hero-responsive">
+  <div class="hero-badge-thai">
     <i class="fa-solid fa-star-and-crescent"></i> KRIT SHINE STATION <i class="fa-solid fa-sparkles"></i>
   </div>
-  <div class="hero-subbrand" style="font-size: 0.85rem !important; letter-spacing: 1px !important; margin-bottom: 6px !important;">Krit Shine Astrology</div>
-  <h2 class="hero-title" style="font-size: 1.45rem !important; line-height: 1.35 !important; margin-bottom: 10px !important;">เช็กดวงชะตา...เปิดเส้นทางชีวิต<br>ด้วยศาสตร์แห่งดวงดาว และพลังแห่งศรัทธา</h2>
-  <p class="hero-tagline-quote" style="font-size: 0.8rem !important; line-height: 1.55 !important; margin-bottom: 14px !important; padding: 0 8px;">
+  <div class="hero-subbrand">Krit Shine Astrology</div>
+  <h2 class="hero-title">เช็กดวงชะตา...เปิดเส้นทางชีวิต<br>ด้วยศาสตร์แห่งดวงดาว และพลังแห่งศรัทธา</h2>
+  <p class="hero-tagline-quote">
     ให้เราเป็นส่วนหนึ่งในการค้นหาคำตอบของชีวิต ผ่านการดูดวงที่แม่นยำ พร้อมคำแนะนำที่ช่วยให้คุณก้าวไปข้างหน้าได้อย่างมั่นใจ
   </p>
-  <a href="#birth-form" class="btn-hero-start" style="font-size: 0.85rem !important; padding: 7px 18px !important; border-radius: 20px !important; margin: 3px auto !important;">เริ่มดูดวงเลย <i class="fa-solid fa-chevron-right"></i></a>
+  <a href="#birth-form" class="btn-hero-start" style="font-size: 0.95rem; padding: 9px 24px; border-radius: 25px;">เริ่มดูดวงเลย <i class="fa-solid fa-chevron-right"></i></a>
   <!-- ปุ่มดาวน์โหลด E-Book เฉพาะสมาชิก VIP -->
-  <button type="button" onclick="downloadVipEbook()" style="background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); color: #1a0f00; font-weight: 700; padding: 7px 14px !important; border-radius: 20px !important; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem !important; margin: 3px auto !important;">
+  <button type="button" onclick="downloadVipEbook()" style="background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); color: #1a0f00; font-weight: 700; padding: 8px 18px; border-radius: 25px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem;">
     <i class="fa-solid fa-download"></i> ดาวน์โหลดคู่มือสวดมนต์ VIP (PDF)
   </button>
 </section>
+<style>
+  .hero.hero-responsive {
+    background-color: #060d1d !important;
+    background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.65) 0%, rgba(4, 8, 22, 0.88) 85%), url('hero-bg_3.png') !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+  @media (max-width: 768px) {
+    .hero.hero-responsive {
+      background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.72) 0%, rgba(4, 8, 22, 0.90) 90%), url('hero-bg-mobile.png') !important;
+      padding-top: 120px !important;
+      padding-bottom: 36px !important;
+    }
+    .hero.hero-responsive .hero-badge-thai { font-size: 0.72rem !important; padding: 4px 12px !important; margin-bottom: 8px !important; }
+    .hero.hero-responsive .hero-subbrand { font-size: 0.85rem !important; letter-spacing: 1px !important; margin-bottom: 6px !important; }
+    .hero.hero-responsive .hero-title { font-size: 1.45rem !important; line-height: 1.35 !important; margin-bottom: 10px !important; }
+    .hero.hero-responsive .hero-tagline-quote { font-size: 0.8rem !important; line-height: 1.55 !important; margin-bottom: 14px !important; padding: 0 8px; }
+    .hero.hero-responsive .btn-hero-start { font-size: 0.85rem !important; padding: 7px 18px !important; border-radius: 20px !important; margin: 3px auto !important; }
+    .hero.hero-responsive button[onclick="downloadVipEbook()"] { padding: 7px 14px !important; border-radius: 20px !important; gap: 6px; font-size: 0.78rem !important; margin: 3px auto !important; }
+  }
+</style>
 <!-- 3. Category Bar (ศาสตร์ครบวงจร) -->
   <section class="category-section" id="category-bar">
     <h3 class="category-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> ศูนย์รวมศาสตร์พยากรณ์ชั้นสูง (ศาสตร์ครบวงจร)</h3>
