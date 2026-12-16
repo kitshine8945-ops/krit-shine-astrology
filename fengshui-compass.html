@@ -82,6 +82,57 @@
     .tag-bubble { background: #0f172a; border: 1px solid #334155; padding: 16px; border-radius: 8px; font-size: 0.93rem; line-height: 1.75; margin-bottom: 18px; color: #e2e8f0; }
     .time-stamp { float: right; color: var(--gold-light); font-size: 0.8rem; font-weight: normal; }
     .empty-state { text-align: center; padding: 40px 20px; color: var(--text-sub); background: var(--inner-bg); border-radius: 12px; border: 1px dashed #334155; }
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 8px;
+      }
+      .modal-container {
+        padding: 20px 12px;
+        border-radius: 12px;
+      }
+      .close-btn {
+        top: 10px;
+        right: 12px;
+        font-size: 1.3rem;
+        z-index: 5;
+      }
+      .test-panel {
+        padding: 24px 12px 14px;
+      }
+      .test-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .btn-submit-test {
+        grid-column: span 1;
+      }
+      .birth-date-group {
+        grid-template-columns: 72px minmax(0, 1fr) 82px;
+        gap: 6px;
+      }
+      .birth-date-group input,
+      .birth-date-group select,
+      .input-field input,
+      .input-field select {
+        min-width: 0;
+        width: 100%;
+        padding: 8px 6px;
+        font-size: 0.82rem;
+      }
+      .compass-grid {
+        gap: 6px;
+      }
+      .compass-status {
+        font-size: 0.75rem;
+        line-height: 1.3;
+      }
+      .dim-card {
+        padding: 16px 14px;
+      }
+      .dim-card p {
+        text-align: left;
+      }
+    }
   </style>
 </head>
 <body>
