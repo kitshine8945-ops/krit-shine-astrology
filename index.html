@@ -209,14 +209,18 @@
       line-height: 1.2 !important;
     }
 
-    /* Hero Section */
+/* Hero Section */
 .hero {
   position: relative;
   min-height: 480px;
   padding: 95px 6% 75px;
   text-align: center;
-  background: radial-gradient(circle at center, rgba(6, 13, 29, 0.72) 0%, rgba(4, 8, 22, 0.90) 85%),
-              url('hero-bg.png') center center / cover no-repeat;
+  background-color: #060d1d;
+  background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.55) 0%, rgba(4, 8, 22, 0.78) 85%),
+                    url('hero-bg.png');
+  background-position: center center;
+  background-size: contain;
+  background-repeat: no-repeat;
   overflow: hidden;
   border-bottom: 2px solid rgba(245, 196, 105, 0.35);
 }
@@ -325,10 +329,14 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 400px;
-    padding: 64px 5% 48px;
-    background: radial-gradient(circle at center, rgba(6, 13, 29, 0.78) 0%, rgba(4, 8, 22, 0.94) 90%),
-                url('hero-bg.png') center center / cover no-repeat;
+    min-height: 280px;
+    padding: 56px 5% 44px;
+    background-color: #060d1d;
+    background-image: radial-gradient(circle at center, rgba(6, 13, 29, 0.65) 0%, rgba(4, 8, 22, 0.88) 90%),
+                      url('hero-bg.png');
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
   }
 
   .hero-title {
@@ -349,7 +357,6 @@
     margin: 4px auto;
   }
 }
-
     /* Category Bar Expanded Grid - Cosmic Gold Edition */
 .category-section { max-width: 1400px; margin: 30px auto 45px; padding: 0 4%; scroll-margin-top: 85px; }
 .category-section-title { color: #f59e0b; font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; text-align: center; text-shadow: 0 0 12px rgba(245, 158, 11, 0.3); letter-spacing: 0.5px; }
