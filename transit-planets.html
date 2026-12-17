@@ -1115,10 +1115,8 @@ function renderTransitMoving() {
   container.appendChild(title);
 
   const getNextMoveText = function(planetKey) {
-    if (planetKey === 'moon' || planetKey === 'ketu') {
-      const pNum = (planetKey === 'moon') ? 2 : 9;
-      const stepHr = (planetKey === 'moon') ? 4 : 24;
-      const nextMs = findMathNextTransitMs(pNum, tDate, stepHr).nextMs;
+    if (planetKey === 'moon') {
+      const nextMs = findMathNextTransitMs(2, tDate, 4).nextMs;
       const dObj = new Date(nextMs);
       const hr = String(dObj.getHours()).padStart(2, '0');
       const mn = String(dObj.getMinutes()).padStart(2, '0');
