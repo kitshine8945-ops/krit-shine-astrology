@@ -971,31 +971,70 @@ function renderTransitAtHome() {
 }
 
 // =========================================================================
-// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ตัดประโยคโหลออกทั้งหมด)
+// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบ 1 - 0 / ตัดประโยคโหล)
 // =========================================================================
 function renderHomeAtTransit() {
   const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
   container.innerHTML = '';
+
+  if (!window.calcState || !calcState.planetsTransit) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
 
   const title = document.createElement('div');
   title.style.cssText = 'color:var(--gold-light); font-weight:700; margin-bottom:16px; font-size:1.1rem;';
-  title.textContent = '🏠 คำพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบทั้ง 12 เรือนชะตา)';
+  title.textContent = '🏠 คำพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบทั้ง 1 - 0)';
   container.appendChild(title);
 
-  for (let h = 0; h < 12; h++) {
-    let houseZodiac = (calcState.ascSign + h) % 12;
-    let lordPlanet = SIGN_RULERS[houseZodiac];
-    let lordTransitSign = calcState.planetsTransit[lordPlanet];
-    let targetHouseIdx = (lordTransitSign - calcState.ascSign + 12) % 12;
+  // หาว่าดาวแต่ละดวง (1 - 0) เป็นเจ้าเรือนราศี/ภพใดบ้าง
+  const ownedSignsByStar = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
+  for (let z = 0; z < 12; z++) {
+    const ruler = SIGN_RULERS[z];
+    if (ownedSignsByStar[ruler]) {
+      ownedSignsByStar[ruler].push(z);
+    }
+  }
 
-    let srcHouse = HOUSE_ASTRO_MEANING[h];
-    let dstHouse = HOUSE_ASTRO_MEANING[targetHouseIdx];
-    let lordInfo = PLANET_ASTRO_MEANING[lordPlanet];
-    let digObj = getStarDignityDetail(lordPlanet, lordTransitSign);
+  const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
-    let isTargetBad = (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11);
-    let isSelfHouse = (h === targetHouseIdx);
-    let borderColor = isTargetBad ? 'rgba(248, 113, 113, 0.35)' : 'rgba(251, 191, 36, 0.35)';
+  for (const pNum of starOrder) {
+    const rawTransitSign = calcState.planetsTransit[pNum];
+    const lordTransitSign = (typeof rawTransitSign === 'number' && !isNaN(rawTransitSign))
+      ? ((rawTransitSign % 12) + 12) % 12
+      : 0;
+
+    const targetHouseIdx = (lordTransitSign - calcState.ascSign + 12) % 12;
+    const ownedSigns = ownedSignsByStar[pNum] || [];
+    const primaryHouseIdx = ownedSigns.length > 0 ? ((ownedSigns[0] - calcState.ascSign + 12) % 12) : targetHouseIdx;
+
+    const srcHouse = (typeof HOUSE_ASTRO_MEANING !== 'undefined' && HOUSE_ASTRO_MEANING[primaryHouseIdx])
+      ? HOUSE_ASTRO_MEANING[primaryHouseIdx]
+      : { name: 'ภพ' + THAI_HOUSES[primaryHouseIdx], area: 'เรื่อง' + THAI_HOUSES[primaryHouseIdx] };
+
+    const dstHouse = (typeof HOUSE_ASTRO_MEANING !== 'undefined' && HOUSE_ASTRO_MEANING[targetHouseIdx])
+      ? HOUSE_ASTRO_MEANING[targetHouseIdx]
+      : { name: 'ภพ' + THAI_HOUSES[targetHouseIdx], area: 'เรื่อง' + THAI_HOUSES[targetHouseIdx] };
+
+    const lordInfo = (typeof PLANET_ASTRO_MEANING !== 'undefined' && PLANET_ASTRO_MEANING[pNum])
+      ? PLANET_ASTRO_MEANING[pNum]
+      : { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
+
+    const digObj = (typeof getStarDignityDetail === 'function')
+      ? getStarDignityDetail(pNum, lordTransitSign)
+      : { label: '', desc: '' };
+
+    const isTargetBad = (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11);
+    const isSelfHouse = ownedSigns.includes(lordTransitSign);
+    const borderColor = isTargetBad ? 'rgba(248, 113, 113, 0.35)' : 'rgba(251, 191, 36, 0.35)';
+
+    const homeRoleText = ownedSigns.length > 0
+      ? ownedSigns.map(function(z) {
+          const hIdx = (z - calcState.ascSign + 12) % 12;
+          return 'เจ้าเรือน' + THAI_HOUSES[hIdx] + ' (' + ZODIAC_NAMES[z] + ')';
+        }).join(' และ ')
+      : 'ดาวจรพิเศษ/เงาดวง (ไม่มีเรือนเกษตรประจำราศี)';
 
     const card = document.createElement('div');
     card.style.cssText = 'background: rgba(15, 23, 42, 0.85); border: 1px solid ' + borderColor + '; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);';
@@ -1005,11 +1044,11 @@ function renderHomeAtTransit() {
 
     const spanLord = document.createElement('span');
     spanLord.style.cssText = 'color: #fbbf24; font-size: 1.05rem; font-weight: 700; white-space: nowrap;';
-    spanLord.textContent = 'ดาว ' + lordPlanet + ' • ' + lordInfo.name;
+    spanLord.textContent = 'ดาว ' + pNum + ' • ' + lordInfo.name;
 
     const spanHouse = document.createElement('span');
     spanHouse.style.cssText = 'color: #ffffff; font-weight: 700; font-size: 0.98rem;';
-    spanHouse.textContent = 'เจ้าเรือน' + THAI_HOUSES[h] + ' ➔ สถิตภพ' + THAI_HOUSES[targetHouseIdx] + ' ' + digObj.label;
+    spanHouse.textContent = homeRoleText + ' ➔ สถิตภพ' + THAI_HOUSES[targetHouseIdx] + (digObj.label ? ' ' + digObj.label : '');
 
     const spanZodiac = document.createElement('span');
     spanZodiac.style.cssText = 'color: #38bdf8; font-weight: 600; font-size: 0.95rem; white-space: nowrap;';
@@ -1020,22 +1059,27 @@ function renderHomeAtTransit() {
     header.appendChild(spanZodiac);
     card.appendChild(header);
 
-    // การเชื่อมโยงดวงชะตาแบบเฉพาะตัว ไม่มีประโยคสำเร็จรูปรบกวน
-    let deepAnalysis = `เจ้าเรือนภพ${THAI_HOUSES[h]} (${srcHouse.area}) ของคุณคือ ${lordInfo.name} ซึ่งในรอบเวลานี้ได้โคจรไปสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
+    let deepAnalysis = '';
+    if (ownedSigns.length > 0) {
+      deepAnalysis = `ในฐานะ${homeRoleText} (${srcHouse.area}) ดาว ${pNum} (${lordInfo.name}) ได้โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
+    } else {
+      deepAnalysis = `ดาว ${pNum} (${lordInfo.name}) โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
+    }
+
     if (isSelfHouse) {
       deepAnalysis += `ได้ตำแหน่งพิเศษ "เกษตรเจ้าเรือน" ทำให้เรื่องราวของ${srcHouse.area} มีความมั่นคง เข้มแข็ง และเป็นปึกแผ่นสูงสุด เจ้าชะตาสามารถควบคุมจัดการและกำหนดทิศทางเรื่องนี้ได้ด้วยตนเองอย่างเต็มที่ `;
     } else if (isTargetBad) {
-      deepAnalysis += `เป็นการโคจรเข้าสู่เรือนทุสถานภพ บ่งบอกว่าเรื่องราวของ${srcHouse.area} กำลังเผชิญกับการปรับเปลี่ยน โครงสร้างสะดุด หรือมีภาระที่ต้องเข้าไปเกี่ยวข้องกับปัญหาในเรื่อง${dstHouse.area} `;
+      deepAnalysis += `เป็นการโคจรเข้าสู่เรือนทุสถานภพ บ่งบอกว่าเรื่องราวที่เกี่ยวข้องกำลังเผชิญกับการปรับเปลี่ยน โครงสร้างสะดุด หรือมีภาระที่ต้องเข้าไปเกี่ยวข้องกับเรื่อง${dstHouse.area} `;
     } else {
-      deepAnalysis += `ส่งผลให้เรื่องราวของ${srcHouse.area} เชื่อมโยงเข้าหากิจกรรมในเรื่อง${dstHouse.area} โดยตรง `;
+      deepAnalysis += `ส่งผลให้เรื่องราวที่เกี่ยวข้องเชื่อมโยงเข้าหากิจกรรมในเรื่อง${dstHouse.area} โดยตรง `;
     }
-    deepAnalysis += `${digObj.desc}`;
+    deepAnalysis += `${digObj.desc || ''}`;
 
     const sections = [
       { label: '🔮 การเชื่อมโยงดวงชะตา: ', text: deepAnalysis, color: '#f1f5f9' },
-      { label: '💼 ผลกระทบต่อการงานและการเงิน: ', text: lordInfo.workFinance, color: '#f1f5f9' },
-      { label: '🧭 คำแนะนำในการดำเนินชีวิต: ', text: lordInfo.advice, color: '#fde68a' },
-      { label: '🙏 วิธีเสริมสิริมงคล: ', text: lordInfo.remedy, color: '#93c5fd' }
+      { label: '💼 ผลกระทบต่อการงานและการเงิน: ', text: lordInfo.workFinance || '-', color: '#f1f5f9' },
+      { label: '🧭 คำแนะนำในการดำเนินชีวิต: ', text: lordInfo.advice || '-', color: '#fde68a' },
+      { label: '🙏 วิธีเสริมสิริมงคล: ', text: lordInfo.remedy || '-', color: '#93c5fd' }
     ];
 
     sections.forEach(function(sec) {
