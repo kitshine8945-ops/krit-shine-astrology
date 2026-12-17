@@ -20,7 +20,7 @@
       --accent: #38bdf8;
     }
 
- * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
 body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 8px; min-height: 100vh; overflow-x: hidden; }
 .modal-container { width: 100%; max-width: 840px; background-color: var(--card-bg); border: 1.5px solid #d97706; box-shadow: 0 0 25px rgba(245, 158, 11, 0.2); border-radius: 16px; padding: 14px 10px; position: relative; box-sizing: border-box; overflow-x: hidden; }
 .close-btn { position: absolute; top: 14px; right: 14px; color: var(--text-sub); font-size: 1.5rem; text-decoration: none; cursor: pointer; line-height: 1; }
@@ -172,14 +172,14 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
             <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
             <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
           </select>
-                  <input type="number" id="inTransitYearBE" placeholder="ปี พ.ศ. จร">
-      </div>
-      <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 0.9rem; color: #94a3b8; white-space: nowrap;">🕒 เวลาจร (น.) :</span>
-        <input type="number" id="inTransitHour" min="0" max="23" placeholder="ชม." style="width: 70px; text-align: center;">
-        <span style="font-weight: bold;">:</span>
-        <input type="number" id="inTransitMinute" min="0" max="59" placeholder="นาที" style="width: 70px; text-align: center;">
-      </div>
+          <input type="number" id="inTransitYearBE" placeholder="ปี พ.ศ. จร">
+        </div>
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.9rem; color: #94a3b8; white-space: nowrap;">🕒 เวลาจร (น.) :</span>
+          <input type="number" id="inTransitHour" min="0" max="23" placeholder="ชม." style="width: 70px; text-align: center;">
+          <span style="font-weight: bold;">:</span>
+          <input type="number" id="inTransitMinute" min="0" max="59" placeholder="นาที" style="width: 70px; text-align: center;">
+        </div>
       </div>
 
       <button type="button" class="btn-submit-test" id="btnCalc">คำนวณวางลัคนา & สัมพันธ์ดาวจร</button>
@@ -196,7 +196,8 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <div>📅 วันกำเนิด: <b id="dspBirth">-</b> | ลัคนาสถิต: <b id="dspAsc" style="color:var(--gold-light);">-</b> | พระอาทิตย์อุทัย: <b id="dspSunrise" style="color:#38bdf8;">-</b></div>
       <div>📍 สถานที่: <b id="dspLoc">-</b> | ⚡ วันเวลาจรที่ตรวจสอบ: <b id="dspTransit" style="color:var(--accent);">-</b></div>
     </div>
-<!-- 🌟 ส่วนกงล้อดวงดาวและแถบสี (วางไว้นอกกล่อง เพื่อให้โหมดฟรีและ VIP มองเห็นวงล้อได้ตลอดเวลา) -->
+
+    <!-- ส่วนกงล้อดวงดาวและแถบสี -->
     <div class="star-legend-bar">
       <div class="legend-item"><span class="legend-color" style="background:#1e3a8a;"></span> <span style="color:#93c5fd;">ดาวพื้นดวงกำเนิด (วงใน)</span></div>
       <div class="legend-item"><span class="legend-color" style="background:#ea580c;"></span> <span style="color:#fb923c;">ดาวจรปัจจุบัน (วงนอก)</span></div>
@@ -206,37 +207,40 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <svg id="astroWheelSvg" class="transit-wheel-svg" viewBox="0 0 540 540"></svg>
     </div>
 
-    <!-- 1. กล่องโหมดฟรี (แสดงตารางย่อตามรูปตัวอย่าง) -->
+    <!-- 1. กล่องโหมดฟรี -->
     <div id="transit-free-box" style="display: block;">
       <div class="astro-nav-tabs">
         <span class="astro-tab-link active" onclick="switchFreeSubView('atHome', this)">จรอยู่บ้าน</span>
         <span class="astro-tab-link" onclick="switchFreeSubView('homeTransit', this)">เจ้าบ้านจร</span>
         <span class="astro-tab-link" onclick="switchFreeSubView('moving', this)">ดาวย้าย</span>
+        <span class="astro-tab-link" onclick="switchFreeSubView('natal', this)">พื้นดวง</span>
       </div>
       <div class="result-box" id="freeResultDisplayBox"></div>
     </div>
 
-    <!-- 2. กล่องโหมด VIP (แสดงเฉพาะคำพยากรณ์เชิงลึกเดิม) -->
+    <!-- 2. กล่องโหมด VIP -->
     <div id="transit-vip-box" style="display: none;">
       <div class="astro-nav-tabs">
         <span class="astro-tab-link active" onclick="switchView('transitAtHome', this)">จรอยู่บ้าน (เชิงลึก)</span>
         <span class="astro-tab-link" onclick="switchView('homeAtTransit', this)">เจ้าบ้านจร (เชิงลึก)</span>
         <span class="astro-tab-link" onclick="switchView('transitMoving', this)">ดาวย้าย (เชิงลึก)</span>
+        <span class="astro-tab-link" onclick="switchView('natalDeep', this)">พื้นดวง (เชิงลึก)</span>
       </div>
 
       <div class="mobile-rotate-tip" style="width: 100%; max-width: 100%; text-align: center; font-size: 0.82rem; color: var(--gold-light); margin: 12px 0 16px 0; padding: 8px 10px; background: rgba(234, 179, 8, 0.08); border-radius: 10px; border: 1.5px dashed rgba(234, 179, 8, 0.4); box-sizing: border-box; word-break: break-word;">
-  ✨ คำแนะนำเพื่อการวิเคราะห์ดวงชะตาที่คมชัด: พลิกหน้าจอโทรศัพท์เป็นแนวนอนเพื่อรับชมตารางเชิงลึกแบบเต็มตา
-</div>
+        ✨ คำแนะนำเพื่อการวิเคราะห์ดวงชะตาที่คมชัด: พลิกหน้าจอโทรศัพท์เป็นแนวนอนเพื่อรับชมตารางเชิงลึกแบบเต็มตา
+      </div>
       <div class="result-box" id="resultDisplayBox"></div>
     </div>
 
   </div>
 </div>
+
 <!-- ดึงข้อมูลดาวย้าย 30 ปีชุดเดียวกับเว็บหลัก -->
 <script src="transit-data.js"></script>
 
 <script>
- // ฟังก์ชันสลับโหมดระหว่าง ฟรี และ VIP
+// ฟังก์ชันสลับโหมดระหว่าง ฟรี และ VIP
 function switchTransitTier(tier) {
   const isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
 
@@ -250,15 +254,14 @@ function switchTransitTier(tier) {
   const btnFree = document.getElementById('btn-transit-free');
   const btnVip = document.getElementById('btn-transit-vip');
 
-  // สลับสถานะและใส่สีส้มแบบบังคับตรงนี้เลย
   if (btnFree) {
     btnFree.classList.toggle('active', tier === 'free');
-    btnFree.style.background = (tier === 'free') ? '#f59e0b' : 'transparent'; // สีส้มเมื่อเลือกฟรี
+    btnFree.style.background = (tier === 'free') ? '#f59e0b' : 'transparent';
     btnFree.style.color = (tier === 'free') ? '#000' : '#fff';
   }
   if (btnVip) {
     btnVip.classList.toggle('active', tier === 'vip');
-    btnVip.style.background = (tier === 'vip') ? '#f59e0b' : 'transparent'; // สีส้มเมื่อเลือก VIP
+    btnVip.style.background = (tier === 'vip') ? '#f59e0b' : 'transparent';
     btnVip.style.color = (tier === 'vip') ? '#000' : '#fff';
   }
   
@@ -290,22 +293,22 @@ function switchFreeSubView(subView, el) {
 
 function renderFreeView() {
   const container = document.getElementById('freeResultDisplayBox');
-  if (!container || typeof calcState === 'undefined' || !calcState) return;
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!container || !activeState) return;
   container.innerHTML = '';
   
   if (currentFreeSubView === 'atHome') {
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
-      let pSign = calcState.planetsTransit[p];
-      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">${THAI_HOUSES[(pSign - calcState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
+      let pSign = activeState.planetsTransit[p];
+      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
     });
   } else if (currentFreeSubView === 'homeTransit') {
     for (let h = 0; h < 12; h++) {
-      let lord = SIGN_RULERS[(calcState.ascSign + h) % 12];
-      let tSign = calcState.planetsTransit[lord];
-      container.innerHTML += `<div class="result-row"><span class="star-code" style="width:75px;">${lord} ${THAI_HOUSES[h]}</span><span class="house-label">- ${THAI_HOUSES[(tSign - calcState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[tSign]}</span></div>`;
+      let lord = SIGN_RULERS[(activeState.ascSign + h) % 12];
+      let tSign = activeState.planetsTransit[lord];
+      container.innerHTML += `<div class="result-row"><span class="star-code" style="width:75px;">${lord} ${THAI_HOUSES[h]}</span><span class="house-label">- ${THAI_HOUSES[(tSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[tSign]}</span></div>`;
     }
   } else if (currentFreeSubView === 'moving') {
-    // โหมดฟรี: แสดงตารางวันดาวย้ายจริงเหมือนรูปตัวอย่าง
     const allPlanets = [
       { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) ย้ายราศี' },
       { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) ย้ายราศี' },
@@ -320,7 +323,7 @@ function renderFreeView() {
     ];
 
     allPlanets.forEach(item => {
-      let nextMoveStr = typeof getAccurateTransitEndDate === 'function' ? getAccurateTransitEndDate(item.key, calcState.targetTransitDate) : 'ดูรายละเอียด';
+      let nextMoveStr = typeof getAccurateTransitEndDate === 'function' ? getAccurateTransitEndDate(item.key, activeState.targetTransitDate) : 'ดูรายละเอียด';
       container.innerHTML += `
         <div class="result-row">
           <span class="star-code">${item.code}</span>
@@ -328,6 +331,11 @@ function renderFreeView() {
           <span class="star-dignity">${nextMoveStr}</span>
         </div>
       `;
+    });
+  } else if (currentFreeSubView === 'natal') {
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
+      let pSign = activeState.planetsNatal[p];
+      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">พื้นดวงภพ${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
     });
   }
 }
@@ -424,7 +432,7 @@ function initProvinceDropdown() {
     opt.textContent = pName;
     pSelect.appendChild(opt);
   }
-pSelect.value = "กรุงเทพมหานคร";
+  pSelect.value = "กรุงเทพมหานคร";
   onProvinceChange();
 }
 
@@ -468,7 +476,7 @@ function getExactThaiSunriseMinute(day, month, yearBE, lat = 13.78, lon = 100.54
 
   var gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
   var decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
-             - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
+    - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
 
   var latRad = lat * Math.PI / 180.0;
   var zenithRad = 90.833 * Math.PI / 180.0;
@@ -477,7 +485,7 @@ function getExactThaiSunriseMinute(day, month, yearBE, lat = 13.78, lon = 100.54
   var hourAngle = Math.acos(Math.max(-1, Math.min(1, cosHA))) * (180.0 / Math.PI);
 
   var eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
-                 - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+    - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
   
   var lonOffsetMinutes = (105.0 - lon) * 4.0;
   var timeOffset = eqtime - lonOffsetMinutes;
@@ -485,7 +493,6 @@ function getExactThaiSunriseMinute(day, month, yearBE, lat = 13.78, lon = 100.54
 
   return Math.round(sunriseMinutes);
 }
-
 
 // =========================================================================
 // 5. คำนวณลัคนาสุริยยาตร์ไทยแท้ (ตัดตามอุทัยกาลจริงเว็บหลัก)
@@ -595,6 +602,7 @@ function handleCalculate() {
     planetsNatal,
     planetsTransit
   };
+  window.calcState = calcState;
 
   const sH = Math.floor(sunriseMin / 60);
   const sM = sunriseMin % 60;
@@ -610,22 +618,21 @@ function handleCalculate() {
   document.getElementById('dspLoc').textContent = `จ.${pName} - อ.${ampName}`;
   document.getElementById('dspTransit').textContent = `${tD}/${tM}/${tY} เวลา ${String(tH).padStart(2,'0')}:${String(tMin).padStart(2,'0')} น.`;
 
-drawWheelFixedZodiac(ascSign, planetsNatal, planetsTransit);
-    renderFreeView();
+  drawWheelFixedZodiac(ascSign, planetsNatal, planetsTransit);
+  renderFreeView();
 
-    // เช็กว่าปัจจุบันอยู่แท็บไหน แล้วเปิดแสดงผลให้ตรงกัน
-    const vipBox = document.getElementById('transit-vip-box');
-    const freeBox = document.getElementById('transit-free-box');
-    const isVipTabActive = document.getElementById('btn-transit-vip') && document.getElementById('btn-transit-vip').classList.contains('active');
+  const vipBox = document.getElementById('transit-vip-box');
+  const freeBox = document.getElementById('transit-free-box');
+  const isVipTabActive = document.getElementById('btn-transit-vip') && document.getElementById('btn-transit-vip').classList.contains('active');
 
-    if (isVipTabActive) {
-      renderTransitAtHome(); // เรนเดอร์เฉพาะตอนอยู่แท็บ VIP จริงๆ เท่านั้น
-      if (vipBox) vipBox.style.display = 'block';
-      if (freeBox) freeBox.style.display = 'none';
-    } else {
-      if (vipBox) vipBox.style.display = 'none';
-      if (freeBox) freeBox.style.display = 'block';
-    }
+  if (isVipTabActive) {
+    renderTransitAtHome();
+    if (vipBox) vipBox.style.display = 'block';
+    if (freeBox) freeBox.style.display = 'none';
+  } else {
+    if (vipBox) vipBox.style.display = 'none';
+    if (freeBox) freeBox.style.display = 'block';
+  }
 }
 
 window.handleCalculate = handleCalculate;
@@ -726,7 +733,7 @@ function drawWheelFixedZodiac(ascSign, pNatal, pTransit) {
 }
 
 // =========================================================================
-// 9. ระบบพยากรณ์โหราศาสตร์ไทยแบบเจาะลึก (ปรับปรุงใหม่: ข้อความเฉพาะตัว ไม่ซ้ำซาก)
+// 9. ระบบพยากรณ์โหราศาสตร์ไทยแบบเจาะลึก
 // =========================================================================
 
 const PLANET_ASTRO_MEANING = {
@@ -887,26 +894,32 @@ function getStarDignityDetail(p, sign) {
     }
   };
   
-  // 🌟 แก้ไขตรงนี้ให้เป็นค่าว่าง หรือข้อความสั้นๆ ที่ไม่ซ้ำซากครับ
   return (table[p] && table[p][sign]) ? table[p][sign] : { label: "", desc: "" };
 }
 
 // =========================================================================
-// 1. ฟังก์ชันพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก (ตัดประโยคโหลออกทั้งหมด)
+// 1. ฟังก์ชันพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก
 // =========================================================================
 function renderTransitAtHome() {
   const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
   container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsTransit) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
 
   const title = document.createElement('div');
   title.style.cssText = 'color:var(--gold-light); font-weight:700; margin-bottom:16px; font-size:1.1rem;';
-  title.textContent = '🪐 คำพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก (ณ วันที่ ' + calcState.tD + '/' + calcState.tM + '/' + calcState.tY + ')';
+  title.textContent = '🪐 คำพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก (ณ วันที่ ' + activeState.tD + '/' + activeState.tM + '/' + activeState.tY + ')';
   container.appendChild(title);
 
-  const planetOrder = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 0);
+  const planetOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
   planetOrder.forEach(function(p) {
-    let pSign = calcState.planetsTransit[p];
-    let houseIdx = (pSign - calcState.ascSign + 12) % 12;
+    let pSign = activeState.planetsTransit[p];
+    let houseIdx = (pSign - activeState.ascSign + 12) % 12;
     let digObj = getStarDignityDetail(p, pSign);
     let pInfo = PLANET_ASTRO_MEANING[p];
     let hInfo = HOUSE_ASTRO_MEANING[houseIdx];
@@ -945,7 +958,6 @@ function renderTransitAtHome() {
     badge.textContent = statusTag;
     card.appendChild(badge);
 
-    // ภาพรวมดึงเนื้อหาดาวและภพมาผสมกันตรงๆ ไม่มีประโยคโหล
     let overviewText = `ในช่วงเวลานี้ ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) ส่งผลกระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) โดยมีกำลังหลักด้าน${pInfo.core} ${digObj.desc}`;
 
     const sections = [
@@ -971,14 +983,15 @@ function renderTransitAtHome() {
 }
 
 // =========================================================================
-// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบ 1 - 0 / ตัดประโยคโหล)
+// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบ 1 - 0)
 // =========================================================================
 function renderHomeAtTransit() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
 
-  if (!window.calcState || !calcState.planetsTransit) {
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsTransit) {
     container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
     return;
   }
@@ -988,7 +1001,6 @@ function renderHomeAtTransit() {
   title.textContent = '🏠 คำพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบทั้ง 1 - 0)';
   container.appendChild(title);
 
-  // หาว่าดาวแต่ละดวง (1 - 0) เป็นเจ้าเรือนราศี/ภพใดบ้าง
   const ownedSignsByStar = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
   for (let z = 0; z < 12; z++) {
     const ruler = SIGN_RULERS[z];
@@ -1000,30 +1012,19 @@ function renderHomeAtTransit() {
   const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
   for (const pNum of starOrder) {
-    const rawTransitSign = calcState.planetsTransit[pNum];
+    const rawTransitSign = activeState.planetsTransit[pNum];
     const lordTransitSign = (typeof rawTransitSign === 'number' && !isNaN(rawTransitSign))
       ? ((rawTransitSign % 12) + 12) % 12
       : 0;
 
-    const targetHouseIdx = (lordTransitSign - calcState.ascSign + 12) % 12;
+    const targetHouseIdx = (lordTransitSign - activeState.ascSign + 12) % 12;
     const ownedSigns = ownedSignsByStar[pNum] || [];
-    const primaryHouseIdx = ownedSigns.length > 0 ? ((ownedSigns[0] - calcState.ascSign + 12) % 12) : targetHouseIdx;
+    const primaryHouseIdx = ownedSigns.length > 0 ? ((ownedSigns[0] - activeState.ascSign + 12) % 12) : targetHouseIdx;
 
-    const srcHouse = (typeof HOUSE_ASTRO_MEANING !== 'undefined' && HOUSE_ASTRO_MEANING[primaryHouseIdx])
-      ? HOUSE_ASTRO_MEANING[primaryHouseIdx]
-      : { name: 'ภพ' + THAI_HOUSES[primaryHouseIdx], area: 'เรื่อง' + THAI_HOUSES[primaryHouseIdx] };
-
-    const dstHouse = (typeof HOUSE_ASTRO_MEANING !== 'undefined' && HOUSE_ASTRO_MEANING[targetHouseIdx])
-      ? HOUSE_ASTRO_MEANING[targetHouseIdx]
-      : { name: 'ภพ' + THAI_HOUSES[targetHouseIdx], area: 'เรื่อง' + THAI_HOUSES[targetHouseIdx] };
-
-    const lordInfo = (typeof PLANET_ASTRO_MEANING !== 'undefined' && PLANET_ASTRO_MEANING[pNum])
-      ? PLANET_ASTRO_MEANING[pNum]
-      : { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
-
-    const digObj = (typeof getStarDignityDetail === 'function')
-      ? getStarDignityDetail(pNum, lordTransitSign)
-      : { label: '', desc: '' };
+    const srcHouse = HOUSE_ASTRO_MEANING[primaryHouseIdx] || { name: 'ภพ' + THAI_HOUSES[primaryHouseIdx], area: 'เรื่อง' + THAI_HOUSES[primaryHouseIdx] };
+    const dstHouse = HOUSE_ASTRO_MEANING[targetHouseIdx] || { name: 'ภพ' + THAI_HOUSES[targetHouseIdx], area: 'เรื่อง' + THAI_HOUSES[targetHouseIdx] };
+    const lordInfo = PLANET_ASTRO_MEANING[pNum] || { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
+    const digObj = getStarDignityDetail(pNum, lordTransitSign);
 
     const isTargetBad = (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11);
     const isSelfHouse = ownedSigns.includes(lordTransitSign);
@@ -1031,7 +1032,7 @@ function renderHomeAtTransit() {
 
     const homeRoleText = ownedSigns.length > 0
       ? ownedSigns.map(function(z) {
-          const hIdx = (z - calcState.ascSign + 12) % 12;
+          const hIdx = (z - activeState.ascSign + 12) % 12;
           return 'เจ้าเรือน' + THAI_HOUSES[hIdx] + ' (' + ZODIAC_NAMES[z] + ')';
         }).join(' และ ')
       : 'ดาวจรพิเศษ/เงาดวง (ไม่มีเรือนเกษตรประจำราศี)';
@@ -1096,13 +1097,17 @@ function renderHomeAtTransit() {
   }
 }
 
+// =========================================================================
+// 3. ฟังก์ชันปฏิทินดาวย้าย (ครบทั้ง 10 ดวงดาว)
+// =========================================================================
 function renderTransitMoving() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
 
-  const tDate = calcState ? calcState.targetTransitDate : new Date();
-  const thMonths = new Array('ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.');
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  const tDate = activeState ? activeState.targetTransitDate : new Date();
+  const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
   const title = document.createElement('div');
   title.style.cssText = 'color:var(--gold-light); font-weight:700; margin-bottom:14px; font-size:1.05rem;';
@@ -1139,7 +1144,7 @@ function renderTransitMoving() {
     return 'สถิตในราศีเดิม';
   };
 
-  const allPlanets = new Array(
+  const allPlanets = [
     { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) ย้ายราศีรอบถัดไป' },
     { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) ย้ายราศีรอบถัดไป' },
     { code: '๓', key: 'mars', name: 'ดาวอังคาร (๓) ย้ายราศีรอบถัดไป' },
@@ -1150,7 +1155,7 @@ function renderTransitMoving() {
     { code: '๘', key: 'rahu', name: 'พระราหู (๘) ย้ายราศีรอบถัดไป' },
     { code: '๙', key: 'ketu', name: 'พระเกตุ (๙) ย้ายราศีรอบถัดไป' },
     { code: '๐', key: 'uranus', name: 'ดาวมฤตยู (๐) ย้ายราศีรอบถัดไป' }
-  );
+  ];
 
   allPlanets.forEach(function(item) {
     const row = document.createElement('div');
@@ -1175,19 +1180,107 @@ function renderTransitMoving() {
   });
 }
 
+// =========================================================================
+// 4. ฟังก์ชันพยากรณ์ดาวพื้นดวงกำเนิดแบบเจาะลึก (ครบ 1 - 0)
+// =========================================================================
+function renderNatalDeep() {
+  const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsNatal) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
+
+  const title = document.createElement('div');
+  title.style.cssText = 'color:var(--gold-light); font-weight:700; margin-bottom:16px; font-size:1.1rem;';
+  title.textContent = '🌟 คำพยากรณ์ดาวพื้นดวงกำเนิดแบบเจาะลึก (ครบ 1 - 0)';
+  container.appendChild(title);
+
+  const planetOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  planetOrder.forEach(function(p) {
+    const pSign = activeState.planetsNatal[p];
+    const houseIdx = (pSign - activeState.ascSign + 12) % 12;
+    const digObj = getStarDignityDetail(p, pSign);
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
+
+    const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+    const toneColor = isBadHouse ? '#f87171' : '#34d399';
+    const borderColor = isBadHouse ? 'rgba(248, 113, 113, 0.35)' : 'rgba(251, 191, 36, 0.35)';
+    const statusTag = isBadHouse ? '⚠️ บททดสอบในพื้นชะตา (เรือนทุสถานภพ)' : '✨ พลังส่งเสริมในพื้นชะตา (ให้คุณเด่นชัด)';
+
+    const card = document.createElement('div');
+    card.style.cssText = 'background: rgba(15, 23, 42, 0.85); border: 1px solid ' + borderColor + '; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);';
+
+    const header = document.createElement('div');
+    header.style.cssText = 'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; margin-bottom: 12px;';
+
+    const spanStar = document.createElement('span');
+    spanStar.style.cssText = 'color: #fbbf24; font-size: 1.05rem; font-weight: 700; white-space: nowrap;';
+    spanStar.textContent = p + ' - ' + pInfo.name;
+
+    const spanHouse = document.createElement('span');
+    spanHouse.style.cssText = 'color: #ffffff; font-weight: 700; font-size: 0.98rem;';
+    spanHouse.textContent = 'พื้นดวงสถิตภพ' + THAI_HOUSES[houseIdx] + (digObj.label ? ' ' + digObj.label : '');
+
+    const spanZodiac = document.createElement('span');
+    spanZodiac.className = 'star-dignity';
+    spanZodiac.style.cssText = 'font-size: 0.95rem; white-space: nowrap;';
+    spanZodiac.textContent = ZODIAC_NAMES[pSign];
+
+    header.appendChild(spanStar);
+    header.appendChild(spanHouse);
+    header.appendChild(spanZodiac);
+    card.appendChild(header);
+
+    const badge = document.createElement('div');
+    badge.style.cssText = 'display: inline-block; font-size: 0.8rem; font-weight: 700; color: ' + toneColor + '; background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;';
+    badge.textContent = statusTag;
+    card.appendChild(badge);
+
+    const overviewText = `ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงโดยตรงกับเรื่อง${hInfo.area} (${hInfo.focus}) ${digObj.desc}`;
+
+    const sections = [
+      { label: '📌 ภาพรวมพื้นดวงกำเนิด: ', text: overviewText, color: '#f1f5f9' },
+      { label: '💼 การงานและการเงิน: ', text: pInfo.workFinance + ' (ผูกพันกับเรือน' + THAI_HOUSES[houseIdx] + ')', color: '#f1f5f9' },
+      { label: '❤️ ความรักและสังคม: ', text: pInfo.loveSocial, color: '#f1f5f9' },
+      { label: '🧭 แนวทางปฏิบัติประจำตัว: ', text: pInfo.advice, color: '#fde68a' },
+      { label: '🙏 เคล็ดลับเสริมวาสนา: ', text: pInfo.remedy, color: '#93c5fd' }
+    ];
+
+    sections.forEach(function(sec) {
+      const pEl = document.createElement('p');
+      pEl.style.cssText = 'margin: 0 0 8px 0; font-size: 0.93rem; line-height: 1.7; color: ' + sec.color + ';';
+      const bEl = document.createElement('strong');
+      bEl.textContent = sec.label;
+      pEl.appendChild(bEl);
+      pEl.appendChild(document.createTextNode(sec.text));
+      card.appendChild(pEl);
+    });
+
+    container.appendChild(card);
+  });
+}
+
 function switchView(viewName, el) {
-  document.querySelectorAll('.astro-tab-link').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('#transit-vip-box .astro-tab-link').forEach(btn => btn.classList.remove('active'));
   if (el) el.classList.add('active');
 
   if (viewName === 'transitAtHome') renderTransitAtHome();
   else if (viewName === 'homeAtTransit') renderHomeAtTransit();
   else if (viewName === 'transitMoving') renderTransitMoving();
+  else if (viewName === 'natalDeep') renderNatalDeep();
 }
 
 window.renderTransitAtHome = renderTransitAtHome;
 window.renderHomeAtTransit = renderHomeAtTransit;
 window.renderTransitMoving = renderTransitMoving;
+window.renderNatalDeep = renderNatalDeep;
 window.switchView = switchView;
+
 // =========================================================================
 // ส่วนที่ 1: ปลดล็อกค่าฟิกวันเกิดใน initApp() (เปิดมาเป็นช่องว่าง รอรับค่าจริง)
 // =========================================================================
@@ -1196,7 +1289,7 @@ function initApp() {
     initProvinceDropdown();
   }
 
-   // ตั้งค่าวันและเวลาจรเริ่มต้นเป็นปัจจุบัน
+  // ตั้งค่าวันและเวลาจรเริ่มต้นเป็นปัจจุบัน
   const now = new Date();
   const dInput = document.getElementById('inTransitDay');
   const mInput = document.getElementById('inTransitMonth');
@@ -1209,7 +1302,6 @@ function initApp() {
   if (yInput) yInput.value = now.getFullYear() + 543;
   if (hInput) hInput.value = String(now.getHours()).padStart(2, '0');
   if (minInput) minInput.value = String(now.getMinutes()).padStart(2, '0');
-
 
   // ล้างค่าวันเกิดเก่าออกให้หมด (เปิดมาเป็นช่องว่าง รอผู้ใช้กรอกเอง)
   const bD = document.getElementById('inDay');
@@ -1228,6 +1320,7 @@ function initApp() {
     calcBtn.addEventListener('click', handleCalculate);
   }
 }
+
 // =========================================================================
 // ส่วนที่ 2: สูตรคำนวณสมผุสดาวคัมภีร์สุริยยาตร์ไทยแท้ (แก้ไขพระเกตุ ๙ ตรง 100%)
 // =========================================================================
@@ -1279,7 +1372,7 @@ function calcSuriyayatraMinutes(yCE, m, d, h, mn) {
     return norm(p3 + sighraEq(p3, sigLong, sMax));
   };
 
-  // สมการพระจันทร์ (๒) ละเอียดตามวงโคจรจริงเทียบอายนางศ์ไทย (แม่นยำทุกยุคสมัย)
+  // สมการพระจันทร์ (๒) ละเอียดตามวงโคจรจริงเทียบอายนางศ์ไทย
   const ayanamsa = 23.853056 + 1.396042 * T;
   const M_sun = normDeg(357.52911 + 35999.05029 * T) * (Math.PI / 180.0);
   const L_m = normDeg(218.3164477 + 481267.88123421 * T);
@@ -1287,7 +1380,7 @@ function calcSuriyayatraMinutes(yCE, m, d, h, mn) {
   const M_m = normDeg(134.9633964 + 477198.8675055 * T) * (Math.PI / 180.0);
   const F = normDeg(93.2720950 + 483202.0175233 * T) * (Math.PI / 180.0);
   const dL_m = 6.288774 * Math.sin(M_m) + 1.274027 * Math.sin(2 * D - M_m) + 0.658314 * Math.sin(2 * D)
-             + 0.213618 * Math.sin(2 * M_m) - 0.185116 * Math.sin(M_sun) - 0.114332 * Math.sin(2 * F);
+    + 0.213618 * Math.sin(2 * M_m) - 0.185116 * Math.sin(M_sun) - 0.114332 * Math.sin(2 * F);
   const moonMin = norm(normDeg(L_m + dL_m - ayanamsa) * 60);
 
   // สมการพระเกตุ (๙) ย้อนจักรตามสุริยยาตร์ไทย
