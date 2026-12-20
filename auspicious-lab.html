@@ -35,7 +35,7 @@
     h2 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent); }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
     .row-2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
-    .override-grid { display: grid; grid-template-columns: 1.4fr 0.8fr auto auto; gap: 8px; align-items: end; }
+    .override-grid { display: grid; grid-template-columns: 1.8fr 0.8fr auto auto; gap: 8px; align-items: end; }
     @media (max-width: 700px) { .override-grid { grid-template-columns: 1fr; } }
     select, input, button {
       width: 100%; padding: 8px 10px; border-radius: 8px;
@@ -126,7 +126,7 @@
       <div class="row-3">
         <select id="tDay"></select>
         <select id="tMonth"></select>
-        <input id="tYearBE" type="number" min="2561" max="2650" value="2569" />
+        <input id="tYearBE" type="number" min="2561" max="2650" />
       </div>
       <div class="row-2">
         <button id="runBtn" type="button">ประมวลผลทั้ง 4 โหมด</button>
@@ -201,8 +201,12 @@
       <div class="muted" style="margin-bottom:8px;">ข้อมูลที่เติมจะเก็บในเบราว์เซอร์ของคุณ (<code>localStorage</code>) เพื่อใช้คำนวณรอบถัดไปทันที โดยไม่กระทบฐานกลางของเว็บ</div>
       <div class="override-grid">
         <div>
-          <label class="muted">วันที่รอบ (เช่น 20 ธ.ค. 2569)</label>
-          <input id="manualLabel" type="text" placeholder="20 ธ.ค. 2569" />
+          <label class="muted">วันที่รอบ (เลือกวัน / เดือน / ปี พ.ศ.)</label>
+          <div class="row-3">
+            <select id="mDay"></select>
+            <select id="mMonth"></select>
+            <select id="mYearBE"></select>
+          </div>
         </div>
         <div>
           <label class="muted">เลขมงคล 2 หลัก</label>
@@ -313,8 +317,15 @@
       { no: 16, name: "เว้นรอบนาน", fn: h => { const seen={}; h.forEach((x,i)=>seen[x.last2]=i); return Array.from({length:100},(_,i)=>({num:pad2(i),gap:pad2(i) in seen?(h.length-1-seen[pad2(i)]):h.length})).sort((a,b)=>b.gap-a.gap).slice(0,6).map(x=>x.num); } }
     ];
 
-    document.getElementById("tDay").innerHTML = Array.from({length:31},(_,i)=>`<option value="${i+1}">${pad2(i+1)}</option>`).join("");
-    document.getElementById("tMonth").innerHTML = MONTHS_TH.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+    const dayOptions = Array.from({length:31},(_,i)=>`<option value="${i+1}">${pad2(i+1)}</option>`).join("");
+    const monthOptions = MONTHS_TH.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+    const yearOptions = Array.from({length:20},(_,i)=>{const y=2561+i;return `<option value="${y}">${y}</option>`;}).join("");
+
+    document.getElementById("tDay").innerHTML = dayOptions;
+    document.getElementById("tMonth").innerHTML = monthOptions;
+    document.getElementById("mDay").innerHTML = dayOptions;
+    document.getElementById("mMonth").innerHTML = monthOptions;
+    document.getElementById("mYearBE").innerHTML = yearOptions;
 
     let activeTab = "combined";
     let copyMap = { combined: [], lab1: [], lab2: [], lab3: [], lab4: [] };
@@ -445,7 +456,7 @@
     function render() {
       const day = +document.getElementById("tDay").value;
       const monthIdx = +document.getElementById("tMonth").value - 1;
-      const yearBE = +document.getElementById("tYearBE").value || 2569;
+      const yearBE = +document.getElementById("tYearBE").value || (new Date().getFullYear() + 543);
       const sortKey = yearBE*10000 + (monthIdx+1)*100 + day;
       const weekdayIdx = new Date(yearBE-543, monthIdx, day).getDay();
       const target = { day, monthIdx, yearBE, weekdayIdx };
@@ -521,10 +532,7 @@
 
       const latestDraw = draws.at(-1);
       const isCurrentDate = sortKey === todayDrawKey;
-      const isNextUpcoming = isFuture && latestDraw && (
-        (latestDraw.yearBE === 2569 && latestDraw.monthIdx === 11 && sortKey === 25700102) ||
-        (sortKey - latestDraw.sortKey <= 100)
-      );
+      const isNextUpcoming = isFuture && latestDraw && (sortKey - latestDraw.sortKey <= 100);
       const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate && !isNextUpcoming);
 
       if (shouldShowSyncAlert) {
@@ -615,6 +623,9 @@
       document.getElementById("tDay").value = String(todayDay);
       document.getElementById("tMonth").value = String(todayMonth);
       document.getElementById("tYearBE").value = String(todayYearBE);
+      document.getElementById("mDay").value = String(todayDay);
+      document.getElementById("mMonth").value = String(todayMonth);
+      document.getElementById("mYearBE").value = String(todayYearBE);
       render();
     }
 
@@ -627,21 +638,20 @@
     });
 
     document.getElementById("saveLocalBtn").addEventListener("click", () => {
-      const label = document.getElementById("manualLabel").value.trim();
+      const mDay = +document.getElementById("mDay").value;
+      const mMonthIdx = +document.getElementById("mMonth").value - 1;
+      const mYearBE = +document.getElementById("mYearBE").value;
       const numRaw = (document.getElementById("manualNum").value || "").replace(/\D/g, "");
       if (numRaw.length !== 2) {
         alert("กรุณากรอกเลขมงคล 2 หลัก (00–99)");
         return;
       }
-      const parsed = parseItem([label || "20 ธ.ค. 2569", numRaw]);
-      if (!parsed) {
-        alert("รูปแบบวันที่ควรเป็น เช่น 20 ธ.ค. 2569");
-        return;
-      }
+      const label = `${pad2(mDay)} ${MONTHS_TH[mMonthIdx]} ${mYearBE}`;
+      const parsed = parseItem([label, numRaw]);
+      if (!parsed) return;
       localDraws = localDraws.filter(x => x.sortKey !== parsed.sortKey);
       localDraws.push(parsed);
       localStorage.setItem(LOCAL_KEY, JSON.stringify(localDraws.map(x => ({ label: x.label, last2: x.last2 }))));
-      document.getElementById("manualLabel").value = "";
       document.getElementById("manualNum").value = "";
       rebuildDraws();
       render();
