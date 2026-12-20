@@ -548,21 +548,27 @@
       document.getElementById("metaLine").innerHTML =
         `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchor.last2}</strong> (${anchor.label}) · ${syncText} (${draws.length} รอบ)`;
 
-     if (syncStatus !== "live" || isFuture) {
-  document.getElementById("syncAlertBox").innerHTML = `
-    <div class="fallback-alert">
-      <span>${syncStatus !== "live" ? "⚠️ ไม่พบการซิงก์ไฟล์ datadraws.json อัตโนมัติ" : "ℹ️ รอบนี้ยังไม่มีข้อมูลในฐานหลัก"} — สามารถเติมเลขรอบล่าสุดในกล่องด้านล่างได้ทันที</span>
-      <button type="button" class="secondary" id="jumpManualBtn">ไปที่ช่องเติมเลข</button>
-    </div>`;
-  const jumpBtn = document.getElementById("jumpManualBtn");
-  if (jumpBtn) {
-    jumpBtn.addEventListener("click", () => {
-      document.getElementById("manualCard").scrollIntoView({ behavior: "smooth" });
-    });
-  }
-} else {
-  document.getElementById("syncAlertBox").innerHTML = "";
-}
+  const latestDrawKey = draws.length ? draws.at(-1).sortKey : 0;
+      const isNextUpcoming = isFuture && (sortKey <= 25700102 || sortKey === latestDrawKey);
+      const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isNextUpcoming);
+
+      if (shouldShowSyncAlert) {
+        document.getElementById("syncAlertBox").innerHTML = `
+          <div class="fallback-alert">
+            <span>${syncStatus !== "live"
+              ? "⚠️ ไม่พบการซิงก์ไฟล์ datadraws.json อัตโนมัติ"
+              : "ℹ️ ยังไม่มีข้อมูลรอบก่อนหน้าสำหรับงวดที่เลือก"} — สามารถเติมเลขรอบล่าสุดในกล่องด้านล่างได้ทันที</span>
+            <button type="button" class="secondary" id="jumpManualBtn">ไปที่ช่องเติมเลข</button>
+          </div>`;
+        const jumpBtn = document.getElementById("jumpManualBtn");
+        if (jumpBtn) {
+          jumpBtn.addEventListener("click", () => {
+            document.getElementById("manualCard").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+      } else {
+        document.getElementById("syncAlertBox").innerHTML = "";
+      }
 
       const allPills = [
         ...matchedL1.map(f => `<span class="pill">M1 แบบ ${f.no}</span>`),
