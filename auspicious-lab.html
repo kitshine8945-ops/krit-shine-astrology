@@ -282,6 +282,7 @@
     let localDraws = [];
     let draws = [];
     let syncStatus = "fallback";
+    let defaultNextDrawKey = 0;
 
     function rebuildDraws() {
       const map = new Map();
@@ -291,6 +292,45 @@
       document.getElementById("localStatus").textContent = localDraws.length
         ? `มีรายการเสริมในเครื่อง ${localDraws.length} รอบ: ${localDraws.map(x => `${x.label} (${x.last2})`).join(", ")}`
         : "ยังไม่มีรายการเสริมในเครื่องนี้";
+    }
+
+    function getDefaultNextDraw(latestDraw, now = new Date()) {
+      const todayYearBE = now.getFullYear() + 543;
+      const todayMonthIdx = now.getMonth();
+      const todayDay = now.getDate();
+      const todayKey = todayYearBE * 10000 + (todayMonthIdx + 1) * 100 + todayDay;
+
+      let yearBE = latestDraw ? latestDraw.yearBE : todayYearBE;
+      let monthIdx = latestDraw ? latestDraw.monthIdx : todayMonthIdx;
+      let day = monthIdx === 0 ? 2 : 1;
+
+      if (latestDraw) {
+        if (latestDraw.day <= 5) {
+          day = 16;
+        } else {
+          monthIdx += 1;
+          if (monthIdx > 11) {
+            monthIdx = 0;
+            yearBE += 1;
+          }
+          day = monthIdx === 0 ? 2 : 1;
+        }
+      }
+
+      const candidateKey = yearBE * 10000 + (monthIdx + 1) * 100 + day;
+      if (candidateKey < todayKey - 200) {
+        yearBE = todayYearBE;
+        monthIdx = todayMonthIdx;
+        if (todayDay <= 15) {
+          day = 16;
+        } else {
+          monthIdx = (monthIdx + 1) % 12;
+          if (monthIdx === 0) yearBE += 1;
+          day = monthIdx === 0 ? 2 : 1;
+        }
+      }
+
+      return { day, month: monthIdx + 1, yearBE };
     }
 
     const FORMULAS = [
@@ -312,8 +352,8 @@
       { no: 16, name: "เว้นรอบนาน", fn: h => { const seen={}; h.forEach((x,i)=>seen[x.last2]=i); return Array.from({length:100},(_,i)=>({num:pad2(i),gap:pad2(i) in seen?(h.length-1-seen[pad2(i)]):h.length})).sort((a,b)=>b.gap-a.gap).slice(0,6).map(x=>x.num); } }
     ];
 
-    document.getElementById("tDay").innerHTML = Array.from({length:31},(_,i)=>`<option value="${i+1}" ${i+1===2?"selected":""}>${pad2(i+1)}</option>`).join("");
-    document.getElementById("tMonth").innerHTML = MONTHS_TH.map((m,i)=>`<option value="${i+1}" ${i+1===1?"selected":""}>${m}</option>`).join("");
+    document.getElementById("tDay").innerHTML = Array.from({length:31},(_,i)=>`<option value="${i+1}">${pad2(i+1)}</option>`).join("");
+    document.getElementById("tMonth").innerHTML = MONTHS_TH.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
 
     let activeTab = "combined";
     let copyMap = { combined: [], lab1: [], lab2: [], lab3: [], lab4: [] };
@@ -518,8 +558,7 @@
       document.getElementById("metaLine").innerHTML =
         `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchor.last2}</strong> (${anchor.label}) · ${syncText} (${draws.length} รอบ)`;
 
-      const latestDrawKey = draws.length ? draws.at(-1).sortKey : 0;
-      const isNextUpcoming = isFuture && (sortKey <= 25700102 || sortKey === latestDrawKey);
+      const isNextUpcoming = isFuture && sortKey <= defaultNextDrawKey;
       const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isNextUpcoming);
 
       if (shouldShowSyncAlert) {
@@ -602,6 +641,11 @@
       } catch (_) {}
 
       rebuildDraws();
+      const nextDraw = getDefaultNextDraw(draws.at(-1));
+      defaultNextDrawKey = nextDraw.yearBE * 10000 + nextDraw.month * 100 + nextDraw.day;
+      document.getElementById("tDay").value = String(nextDraw.day);
+      document.getElementById("tMonth").value = String(nextDraw.month);
+      document.getElementById("tYearBE").value = String(nextDraw.yearBE);
       render();
     }
 
