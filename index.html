@@ -14390,8 +14390,49 @@ function calculateAllTransitPlanets(targetDate) {
         </script>
 
         <!-- 🟢 แยกไฟล์แชท AI ออกมาไว้นอกสคริปต์เดิมอย่างถูกต้อง -->
-        <script src="ai-chat.js"></script>
-      
+       <script src="ai-chat.js"></script>
+
+<style>
+  @media (max-width: 768px) {
+    #ks-ai-top-left-badge {
+      top: 66px !important;
+      left: 10px !important;
+      padding: 5px 8px !important;
+      gap: 5px !important;
+      border-radius: 10px !important;
+      transform: scale(0.86);
+      transform-origin: top left;
+    }
+    #ks-ai-top-left-badge > span:first-child {
+      width: 7px !important;
+      height: 7px !important;
+    }
+    #ks-ai-top-left-badge > div > div:first-child {
+      font-size: 0.68rem !important;
+    }
+    #ks-ai-top-left-badge > div > div:last-child {
+      font-size: 0.54rem !important;
+    }
+
+    #planetTransitPopup {
+      top: 104px !important;
+      left: 10px !important;
+      padding: 5px 8px !important;
+      gap: 5px !important;
+      border-radius: 10px !important;
+      transform: scale(0.86);
+      transform-origin: top left;
+    }
+    #planetTransitPopup > span:first-child {
+      width: 7px !important;
+      height: 7px !important;
+    }
+    #planetTransitPopup > div > div:first-child {
+      font-size: 0.68rem !important;
+    }
+  }
+</style>
+
 <!-- ปุ่มลอยมุมซ้ายบน กดแล้วเลื่อนไปหาหมอดู AI อันเดิม -->
 <div id="ks-ai-top-left-badge" onclick="jumpToAiAstrologer()" style="position: fixed; top: 118px; left: 16px; z-index: 2147483640; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(255, 215, 0, 0.3);">
   <span style="width: 9px; height: 9px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; flex-shrink: 0;"></span>
