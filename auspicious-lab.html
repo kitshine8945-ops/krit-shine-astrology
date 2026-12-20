@@ -532,7 +532,11 @@
 
       const latestDraw = draws.at(-1);
       const isCurrentDate = sortKey === todayDrawKey;
-      const isNextUpcoming = isFuture && latestDraw && (sortKey - latestDraw.sortKey <= 100);
+      const isNextUpcoming = Boolean(isFuture && latestDraw && (
+        (latestDraw.monthIdx === 11 && yearBE === latestDraw.yearBE + 1 && monthIdx === 0 && day <= 5) ||
+        (yearBE === latestDraw.yearBE && monthIdx === latestDraw.monthIdx && latestDraw.day <= 5 && day >= 14 && day <= 18) ||
+        (yearBE === latestDraw.yearBE && monthIdx === latestDraw.monthIdx + 1 && day <= 5)
+      ));
       const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate && !isNextUpcoming);
 
       if (shouldShowSyncAlert) {
