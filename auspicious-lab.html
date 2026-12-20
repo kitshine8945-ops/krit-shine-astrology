@@ -50,7 +50,7 @@
       font-weight: 600; font-size: 0.84rem; padding: 6px 10px;
     }
     .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
- @media (max-width: 680px) {
+    @media (max-width: 680px) {
       .tabs {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -225,7 +225,7 @@
       <div class="row-3">
         <select id="tDay"></select>
         <select id="tMonth"></select>
-        <input id="tYearBE" type="number" min="2561" max="2650" />
+        <select id="tYearBE"></select>
       </div>
       <div class="row-2">
         <button id="runBtn" type="button">ประมวลผลทั้ง 4 โหมด</button>
@@ -433,10 +433,11 @@
 
     const dayOptions = Array.from({length:31},(_,i)=>`<option value="${i+1}">${pad2(i+1)}</option>`).join("");
     const monthOptions = MONTHS_TH.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
-    const yearOptions = Array.from({length:20},(_,i)=>{const y=2561+i;return `<option value="${y}">${y}</option>`;}).join("");
+    const yearOptions = Array.from({length:30},(_,i)=>{const y=2561+i;return `<option value="${y}">${y}</option>`;}).join("");
 
     document.getElementById("tDay").innerHTML = dayOptions;
     document.getElementById("tMonth").innerHTML = monthOptions;
+    document.getElementById("tYearBE").innerHTML = yearOptions;
     document.getElementById("mDay").innerHTML = dayOptions;
     document.getElementById("mMonth").innerHTML = monthOptions;
     document.getElementById("mYearBE").innerHTML = yearOptions;
@@ -740,10 +741,14 @@
       todayDrawKey = todayYearBE * 10000 + todayMonth * 100 + todayDay;
       document.getElementById("tDay").value = String(todayDay);
       document.getElementById("tMonth").value = String(todayMonth);
-      document.getElementById("tYearBE").value = String(todayYearBE);
+      const tYearEl = document.getElementById("tYearBE");
+      tYearEl.value = String(todayYearBE);
+      if (!tYearEl.value && tYearEl.options.length) tYearEl.value = tYearEl.options[tYearEl.options.length - 1].value;
       document.getElementById("mDay").value = String(todayDay);
       document.getElementById("mMonth").value = String(todayMonth);
-      document.getElementById("mYearBE").value = String(todayYearBE);
+      const mYearEl = document.getElementById("mYearBE");
+      mYearEl.value = String(todayYearBE);
+      if (!mYearEl.value && mYearEl.options.length) mYearEl.value = mYearEl.options[mYearEl.options.length - 1].value;
       render();
     }
 
