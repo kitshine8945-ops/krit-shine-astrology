@@ -519,8 +519,13 @@
       document.getElementById("metaLine").innerHTML =
         `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchor.last2}</strong> (${anchor.label}) · ${syncText} (${draws.length} รอบ)`;
 
+      const latestDraw = draws.at(-1);
       const isCurrentDate = sortKey === todayDrawKey;
-      const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate);
+      const isNextUpcoming = isFuture && latestDraw && (
+        (latestDraw.yearBE === 2569 && latestDraw.monthIdx === 11 && sortKey === 25700102) ||
+        (sortKey - latestDraw.sortKey <= 100)
+      );
+      const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate && !isNextUpcoming);
 
       if (shouldShowSyncAlert) {
         document.getElementById("syncAlertBox").innerHTML = `
