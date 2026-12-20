@@ -126,7 +126,7 @@
       <div class="row-3">
         <select id="tDay"></select>
         <select id="tMonth"></select>
-        <input id="tYearBE" type="number" min="2561" max="2650" value="2570" />
+        <input id="tYearBE" type="number" min="2561" max="2650" value="2569" />
       </div>
       <div class="row-2">
         <button id="runBtn" type="button">ประมวลผลทั้ง 4 โหมด</button>
@@ -201,8 +201,8 @@
       <div class="muted" style="margin-bottom:8px;">ข้อมูลที่เติมจะเก็บในเบราว์เซอร์ของคุณ (<code>localStorage</code>) เพื่อใช้คำนวณรอบถัดไปทันที โดยไม่กระทบฐานกลางของเว็บ</div>
       <div class="override-grid">
         <div>
-          <label class="muted">วันที่รอบ (เช่น 02 ม.ค. 2570)</label>
-          <input id="manualLabel" type="text" placeholder="02 ม.ค. 2570" />
+          <label class="muted">วันที่รอบ (เช่น 20 ธ.ค. 2569)</label>
+          <input id="manualLabel" type="text" placeholder="20 ธ.ค. 2569" />
         </div>
         <div>
           <label class="muted">เลขมงคล 2 หลัก</label>
@@ -282,7 +282,7 @@
     let localDraws = [];
     let draws = [];
     let syncStatus = "fallback";
-    let defaultNextDrawKey = 0;
+    let todayDrawKey = 0;
 
     function rebuildDraws() {
       const map = new Map();
@@ -292,45 +292,6 @@
       document.getElementById("localStatus").textContent = localDraws.length
         ? `มีรายการเสริมในเครื่อง ${localDraws.length} รอบ: ${localDraws.map(x => `${x.label} (${x.last2})`).join(", ")}`
         : "ยังไม่มีรายการเสริมในเครื่องนี้";
-    }
-
-    function getDefaultNextDraw(latestDraw, now = new Date()) {
-      const todayYearBE = now.getFullYear() + 543;
-      const todayMonthIdx = now.getMonth();
-      const todayDay = now.getDate();
-      const todayKey = todayYearBE * 10000 + (todayMonthIdx + 1) * 100 + todayDay;
-
-      let yearBE = latestDraw ? latestDraw.yearBE : todayYearBE;
-      let monthIdx = latestDraw ? latestDraw.monthIdx : todayMonthIdx;
-      let day = monthIdx === 0 ? 2 : 1;
-
-      if (latestDraw) {
-        if (latestDraw.day <= 5) {
-          day = 16;
-        } else {
-          monthIdx += 1;
-          if (monthIdx > 11) {
-            monthIdx = 0;
-            yearBE += 1;
-          }
-          day = monthIdx === 0 ? 2 : 1;
-        }
-      }
-
-      const candidateKey = yearBE * 10000 + (monthIdx + 1) * 100 + day;
-      if (candidateKey < todayKey - 200) {
-        yearBE = todayYearBE;
-        monthIdx = todayMonthIdx;
-        if (todayDay <= 15) {
-          day = 16;
-        } else {
-          monthIdx = (monthIdx + 1) % 12;
-          if (monthIdx === 0) yearBE += 1;
-          day = monthIdx === 0 ? 2 : 1;
-        }
-      }
-
-      return { day, month: monthIdx + 1, yearBE };
     }
 
     const FORMULAS = [
@@ -484,7 +445,7 @@
     function render() {
       const day = +document.getElementById("tDay").value;
       const monthIdx = +document.getElementById("tMonth").value - 1;
-      const yearBE = +document.getElementById("tYearBE").value || 2570;
+      const yearBE = +document.getElementById("tYearBE").value || 2569;
       const sortKey = yearBE*10000 + (monthIdx+1)*100 + day;
       const weekdayIdx = new Date(yearBE-543, monthIdx, day).getDay();
       const target = { day, monthIdx, yearBE, weekdayIdx };
@@ -558,8 +519,8 @@
       document.getElementById("metaLine").innerHTML =
         `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchor.last2}</strong> (${anchor.label}) · ${syncText} (${draws.length} รอบ)`;
 
-      const isNextUpcoming = isFuture && sortKey <= defaultNextDrawKey;
-      const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isNextUpcoming);
+      const isCurrentDate = sortKey === todayDrawKey;
+      const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate);
 
       if (shouldShowSyncAlert) {
         document.getElementById("syncAlertBox").innerHTML = `
@@ -641,11 +602,14 @@
       } catch (_) {}
 
       rebuildDraws();
-      const nextDraw = getDefaultNextDraw(draws.at(-1));
-      defaultNextDrawKey = nextDraw.yearBE * 10000 + nextDraw.month * 100 + nextDraw.day;
-      document.getElementById("tDay").value = String(nextDraw.day);
-      document.getElementById("tMonth").value = String(nextDraw.month);
-      document.getElementById("tYearBE").value = String(nextDraw.yearBE);
+      const now = new Date();
+      const todayDay = now.getDate();
+      const todayMonth = now.getMonth() + 1;
+      const todayYearBE = now.getFullYear() + 543;
+      todayDrawKey = todayYearBE * 10000 + todayMonth * 100 + todayDay;
+      document.getElementById("tDay").value = String(todayDay);
+      document.getElementById("tMonth").value = String(todayMonth);
+      document.getElementById("tYearBE").value = String(todayYearBE);
       render();
     }
 
@@ -664,9 +628,9 @@
         alert("กรุณากรอกเลขมงคล 2 หลัก (00–99)");
         return;
       }
-      const parsed = parseItem([label || "02 ม.ค. 2570", numRaw]);
+      const parsed = parseItem([label || "20 ธ.ค. 2569", numRaw]);
       if (!parsed) {
-        alert("รูปแบบวันที่ควรเป็น เช่น 02 ม.ค. 2570");
+        alert("รูปแบบวันที่ควรเป็น เช่น 20 ธ.ค. 2569");
         return;
       }
       localDraws = localDraws.filter(x => x.sortKey !== parsed.sortKey);
