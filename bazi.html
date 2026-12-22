@@ -43,6 +43,14 @@
     }
     .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
     .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(245, 196, 105, 0.45);
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; flex-shrink: 0;
+    }
+    .btn-exit-x:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
     .vip-pill {
       display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
       color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
@@ -109,6 +117,10 @@
     .month-cell.good { border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.08); }
     .month-cell.warn { border-color: rgba(248,113,113,0.55); background: rgba(239,68,68,0.09); }
     .month-cell.fuyin { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.09); }
+    .scroll-hint {
+      display: none; align-items: center; gap: 6px;
+      font-size: 0.74rem; color: var(--gold-bright); margin-bottom: 6px;
+    }
     .table-scroll {
       width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
       border-radius: 12px; border: 1px solid rgba(245, 196, 105, 0.2); margin-bottom: 16px;
@@ -116,6 +128,15 @@
     .table-scroll table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.84rem; }
     .table-scroll th, .table-scroll td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; vertical-align: top; }
     .table-scroll td.wrap-col { white-space: normal; min-width: 190px; }
+    .mobile-cards { display: none; }
+    .m-row-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(245,196,105,0.24);
+      border-radius: 12px; padding: 12px; font-size: 0.83rem;
+    }
+    .m-row-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 6px; color: var(--gold-bright); font-weight: 700;
+    }
     #elemSummary { margin-top: 12px; font-size: 0.83rem; color: #dbeafe; overflow-wrap: anywhere; }
     .vip-lock {
       background: rgba(234,179,8,0.08); border: 1.5px dashed var(--gold-main);
@@ -125,7 +146,7 @@
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .navbar { padding: 10px 3.5%; gap: 8px; }
       .brand { font-size: 0.92rem; }
       .nav-actions { width: 100%; gap: 6px; }
@@ -148,17 +169,20 @@
       .month-cell { padding: 8px 9px; font-size: 0.75rem; }
       .luck-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .badge-clash { font-size: 0.72rem; }
+      .scroll-hint { display: inline-flex; }
+      .table-scroll { display: none; }
+      .mobile-cards { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 16px; }
     }
-    @media (min-width: 601px) and (max-width: 900px) {
+    @media (min-width: 641px) and (max-width: 900px) {
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .luck-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @page { margin: 12mm; }
     @media print {
-      .navbar, .mode-bar, .no-print { display: none !important; }
+      .navbar, .mode-bar, .no-print, .scroll-hint, .mobile-cards { display: none !important; }
       body { background: #fff; color: #111; }
-      .table-scroll { overflow: visible; border: none; }
+      .table-scroll { display: block !important; overflow: visible; border: none; }
       .table-scroll table { min-width: 0; }
       .card, .pillar-card, .clash-banner, .free-box, .luck-item, .month-cell, .vip-highlight {
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
@@ -176,6 +200,7 @@
       <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
       <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
       <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
+      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" onclick="exitBaziPage()"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </header>
 
@@ -420,6 +445,14 @@
     let isVip = false;
     let chartInstance = null;
     let lastComputed = null;
+
+    function exitBaziPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
 
     function initSelects() {
       const dSel = document.getElementById('baziDay');
@@ -873,33 +906,62 @@
           return `<div class="month-cell ${cls}"><strong>${mObj.m}</strong><div style="color:#cbd5e1;">${tag}</div></div>`;
         }).join('');
 
-        const yearlyRows = Array.from({ length: 5 }, (_, idx) => {
+        const yearlyItems = Array.from({ length: 5 }, (_, idx) => {
           const yBE = transitBE + idx;
           const sI = ((((yBE - 543) - 4) % 10) + 10) % 10;
           const bI = ((((yBE - 543) - 4) % 12) + 12) % 12;
-          const rel = evaluateClash(yearBranchIdx, bI);
-          return `
-            <tr>
-              <td>พ.ศ. ${yBE}</td>
-              <td style="color:#ffd700;font-weight:700;">${STEMS[sI].ch}${BRANCHES[bI].ch} (${BRANCHES[bI].th})</td>
-              <td>${getTenGod(dayStemIdx, sI)}</td>
-              <td><span class="badge-clash ${rel.cls}">${rel.level}</span></td>
-            </tr>
-          `;
-        }).join('');
+          return { yBE, sI, bI, god: getTenGod(dayStemIdx, sI), rel: evaluateClash(yearBranchIdx, bI) };
+        });
 
-        const pillarMatrixRows = pillars.map(p => {
+        const yearlyRows = yearlyItems.map(item => `
+          <tr>
+            <td>พ.ศ. ${item.yBE}</td>
+            <td style="color:#ffd700;font-weight:700;">${STEMS[item.sI].ch}${BRANCHES[item.bI].ch} (${BRANCHES[item.bI].th})</td>
+            <td>${item.god}</td>
+            <td><span class="badge-clash ${item.rel.cls}">${item.rel.level}</span></td>
+          </tr>
+        `).join('');
+
+        const yearlyCardsMobile = yearlyItems.map(item => `
+          <div class="m-row-card">
+            <div class="m-row-head">
+              <span>พ.ศ. ${item.yBE}</span>
+              <span class="badge-clash ${item.rel.cls}">${item.rel.level}</span>
+            </div>
+            <div style="color:#ffd700;font-weight:600;">${STEMS[item.sI].ch}${BRANCHES[item.bI].ch} (${BRANCHES[item.bI].th})</div>
+            <div style="color:#cbd5e1;margin-top:2px;">สิบเทพจร: ${item.god}</div>
+          </div>
+        `).join('');
+
+        const pillarItems = pillars.map(p => {
           const st = STEMS[p.s], br = BRANCHES[p.b];
-          const hiddenNames = br.hidden.map(h => `${STEMS[h].ch} (${getTenGod(dayStemIdx, h).split(' ')[0]})`).join(', ');
-          return `
-            <tr>
-              <td>${p.label}</td>
-              <td>${p.isDay ? 'ดิถี (日主)' : getTenGod(dayStemIdx, p.s)}</td>
-              <td style="color:#ffd700;">${st.th} / ${br.th}</td>
-              <td class="wrap-col">${hiddenNames}</td>
-            </tr>
-          `;
-        }).join('');
+          return {
+            label: p.label,
+            god: p.isDay ? 'ดิถี (日主)' : getTenGod(dayStemIdx, p.s),
+            signText: `${st.th} / ${br.th}`,
+            hiddenNames: br.hidden.map(h => `${STEMS[h].ch} (${getTenGod(dayStemIdx, h).split(' ')[0]})`).join(', ')
+          };
+        });
+
+        const pillarMatrixRows = pillarItems.map(item => `
+          <tr>
+            <td>${item.label}</td>
+            <td>${item.god}</td>
+            <td style="color:#ffd700;">${item.signText}</td>
+            <td class="wrap-col">${item.hiddenNames}</td>
+          </tr>
+        `).join('');
+
+        const pillarCardsMobile = pillarItems.map(item => `
+          <div class="m-row-card">
+            <div class="m-row-head">
+              <span>${item.label}</span>
+              <span style="color:#81c784;font-size:0.78rem;">${item.god}</span>
+            </div>
+            <div style="color:#ffd700;font-weight:600;">${item.signText}</div>
+            <div style="color:#cbd5e1;margin-top:4px;font-size:0.78rem;">กิ่งแฝง: ${item.hiddenNames}</div>
+          </div>
+        `).join('');
 
         vipSec.innerHTML = `
           <div class="card" style="border-color:rgba(255,215,0,0.65);">
@@ -930,12 +992,14 @@
             </div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">1. ตารางสิบเทพและกิ่งแฝงทั้ง 4 เสา</h4>
+            <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
             <div class="table-scroll">
               <table>
                 <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>เสาหลัก</th><th>สิบเทพ</th><th>ราศี/ธาตุ</th><th>กิ่งแฝง & บทบาท</th></tr></thead>
                 <tbody>${pillarMatrixRows}</tbody>
               </table>
             </div>
+            <div class="mobile-cards">${pillarCardsMobile}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. มหาจร 10 ปี (ทิศทาง: ${dirForward ? 'เดินหน้า' : 'ถอยหลัง'} · เริ่มประมาณอายุ ${startAge} ปี)</h4>
             <div class="luck-strip" style="margin-bottom:16px;">${cyclesHtml}</div>
@@ -950,12 +1014,14 @@
             <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี & เกณฑ์ชง/ชงร่วม (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
+            <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
             <div class="table-scroll">
               <table>
                 <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>ปีจร</th><th>เสาปีจร</th><th>สิบเทพจร</th><th>สถานะชง</th></tr></thead>
                 <tbody>${yearlyRows}</tbody>
               </table>
             </div>
+            <div class="mobile-cards">${yearlyCardsMobile}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">6. บทวิเคราะห์เจาะลึก 4 ด้าน (VIP Synthesis)</h4>
             <div class="free-reading-grid">
