@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ซาจู (Saju · 사주팔자) เจาะลึก 4 เสาชะตาเกาหลี &amp; ปีชง - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background: radial-gradient(circle at top, #101b38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc;
+      font-family: 'Prompt', sans-serif;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 4%; background: rgba(4, 7, 18, 0.95);
+      border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--gold-bright); text-decoration: none; font-weight: 700; min-width: 0; }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(245, 196, 105, 0.45);
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; flex-shrink: 0;
+    }
+    .btn-exit-x:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1180px; margin: 28px auto 60px; padding: 0 4%; }
+    .hero-box {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid rgba(234,179,8,0.55); border-radius: 20px; padding: 24px; margin-bottom: 22px; min-width: 0;
+    }
+    .hero-box h1 { color: var(--gold-bright); font-size: 1.65rem; margin-bottom: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(234,179,8,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; align-items: center; }
+    .mode-btn.active { box-shadow: 0 0 18px rgba(255,215,0,0.45); outline: 2px solid #ffe49e; }
+    .notice-empty {
+      background: rgba(15,23,42,0.85); border: 1px dashed var(--border-soft);
+      border-radius: 16px; padding: 28px; text-align: center; color: var(--text-muted); margin-bottom: 20px;
+    }
+    .clash-banner {
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 20px;
+      border: 1.5px solid rgba(245,196,105,0.45); background: rgba(15,23,42,0.94); min-width: 0; scroll-margin-top: 96px;
+    }
+    .clash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .clash-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; }
+    .badge-clash { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .badge-direct { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+    .badge-co { background: rgba(250,204,21,0.2); color: #fde047; border: 1px solid rgba(250,204,21,0.5); }
+    .badge-safe { background: rgba(74,222,128,0.18); color: #86efac; border: 1px solid rgba(74,222,128,0.45); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    @media (max-width: 768px) { .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .pillar-card {
+      background: rgba(13,20,38,0.94); border: 1px solid var(--border-soft);
+      border-radius: 16px; padding: 16px; text-align: center; min-width: 0;
+    }
+    .pillar-role { font-size: 0.8rem; color: var(--text-muted); }
+    .pillar-god { font-size: 0.78rem; color: #81c784; margin: 4px 0; font-weight: 600; }
+    .pillar-char { font-size: 2rem; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
+    .pillar-th { font-size: 0.9rem; color: #fff; margin-top: 4px; }
+    .pillar-hidden { font-size: 0.76rem; color: #cbd5e1; margin-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); padding-top: 8px; overflow-wrap: anywhere; }
+    .panel-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .panel-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(12,19,36,0.94); border: 1px solid var(--border-soft);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px; min-width: 0; scroll-margin-top: 96px;
+    }
+    .card h3 { color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 12px; }
+    .free-reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .free-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 14px; font-size: 0.88rem; min-width: 0; }
+    .free-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; font-size: 0.93rem; }
+    .vip-highlight {
+      background: linear-gradient(135deg, rgba(245,196,105,0.16), rgba(56,189,248,0.08));
+      border: 1.5px solid rgba(255,215,0,0.65); border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .luck-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; }
+    .luck-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 10px; text-align: center; min-width: 0; }
+    .luck-item.current-luck { border-color: #ffd700; background: rgba(255,215,0,0.12); box-shadow: 0 0 14px rgba(255,215,0,0.22); }
+    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
+    .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); font-size: 0.8rem; min-width: 0; }
+    .month-cell.good { border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.08); }
+    .month-cell.warn { border-color: rgba(248,113,113,0.55); background: rgba(239,68,68,0.09); }
+    .month-cell.fuyin { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.09); }
+    .scroll-hint {
+      display: none; align-items: center; gap: 6px;
+      font-size: 0.74rem; color: var(--gold-bright); margin-bottom: 6px;
+    }
+    .table-scroll {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 12px; border: 1px solid rgba(245, 196, 105, 0.2); margin-bottom: 16px;
+    }
+    .table-scroll table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.84rem; }
+    .table-scroll th, .table-scroll td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; vertical-align: top; }
+    .table-scroll td.wrap-col { white-space: normal; min-width: 190px; }
+    .mobile-cards { display: none; }
+    .m-row-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(245,196,105,0.24);
+      border-radius: 12px; padding: 12px; font-size: 0.83rem;
+    }
+    .m-row-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 6px; color: var(--gold-bright); font-weight: 700;
+    }
+    #elemSummary { margin-top: 12px; font-size: 0.83rem; color: #dbeafe; overflow-wrap: anywhere; }
+    .vip-lock {
+      background: rgba(234,179,8,0.08); border: 1.5px dashed var(--gold-main);
+      border-radius: 16px; padding: 24px; text-align: center;
+    }
+    .pdpa {
+      font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
+      border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
+    }
+    @media (max-width: 640px) {
+      .navbar { padding: 10px 3.5%; gap: 8px; }
+      .brand { font-size: 0.92rem; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+      .container { margin: 16px auto 44px; padding: 0 3.5%; }
+      .hero-box { padding: 16px; border-radius: 16px; }
+      .hero-box h1 { font-size: 1.25rem; line-height: 1.35; }
+      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mode-bar .btn { width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px 8px; }
+      .clash-banner { padding: 14px; }
+      .clash-grid { grid-template-columns: 1fr; gap: 8px; }
+      .pillars-grid { gap: 8px; }
+      .pillar-card { padding: 12px 8px; border-radius: 12px; }
+      .pillar-char { font-size: 1.55rem; }
+      .pillar-th { font-size: 0.78rem; }
+      .free-reading-grid { grid-template-columns: 1fr; gap: 10px; }
+      .free-box { padding: 12px; font-size: 0.84rem; }
+      .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .month-cell { padding: 8px 9px; font-size: 0.75rem; }
+      .luck-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .badge-clash { font-size: 0.72rem; }
+      .scroll-hint { display: inline-flex; }
+      .table-scroll { display: none; }
+      .mobile-cards { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 16px; }
+    }
+    @media (min-width: 641px) and (max-width: 900px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .luck-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @page { margin: 12mm; }
+    @media print {
+      .navbar, .mode-bar, .no-print, .scroll-hint, .mobile-cards { display: none !important; }
+      body { background: #fff; color: #111; }
+      .table-scroll { display: block !important; overflow: visible; border: none; }
+      .table-scroll table { min-width: 0; }
+      .card, .pillar-card, .clash-banner, .free-box, .luck-item, .month-cell, .vip-highlight {
+        break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-compass"></i>
+      <span>Krit Shine Astrology · ซาจู (Saju · 사주팔자)</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <a class="btn btn-ghost" href="bazi.html"><i class="fa-solid fa-yin-yang"></i> ปาจื่อ (BaZi)</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
+      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" onclick="exitSajuPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-box">
+      <h1><i class="fa-solid fa-compass"></i> ห้องวิเคราะห์ซาจู พัลจา (Saju · 사주팔자) โหราศาสตร์เกาหลี</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        กรอกวันเดือนปีเกิดและเวลา (ชั่วโมง:นาที) เพื่อคำนวณ 4 เสาชะตา (연주·월주·일주·시주) ตรวจปีชง/ชงร่วม ถอดรหัสอิลจู (Ilju) และรายงาน VIP อุนเซ (운세) ฉบับสมบูรณ์ (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
+      </p>
+
+      <div class="form-grid no-print">
+        <div class="field">
+          <label>ชื่อเจ้าชะตา</label>
+          <input id="sajuName" class="control" type="text" placeholder="ระบุชื่อ">
+        </div>
+        <div class="field">
+          <label>เพศ (ใช้คำนวณทิศแดอุน / 대운)</label>
+          <select id="sajuGender" class="control">
+            <option value="male">ชาย (양 · หยาง)</option>
+            <option value="female">หญิง (음 · หยิน)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>วันเกิด</label>
+          <select id="sajuDay" class="control"></select>
+        </div>
+        <div class="field">
+          <label>เดือนเกิด</label>
+          <select id="sajuMonth" class="control"></select>
+        </div>
+        <div class="field">
+          <label>ปีเกิด (พ.ศ.)</label>
+          <select id="sajuYearBE" class="control"></select>
+        </div>
+        <div class="field">
+          <label>เวลาเกิด (ชม. : นาที)</label>
+          <div class="time-pair">
+            <select id="sajuHour" class="control" aria-label="ชั่วโมงเกิด"></select>
+            <select id="sajuMinute" class="control" aria-label="นาทีเกิด"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>ปีจรที่ต้องการตรวจชง (พ.ศ.)</label>
+          <select id="transitYearBE" class="control"></select>
+        </div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">อิลจู &amp; พื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</button>
+        <button type="button" class="btn btn-gold" onclick="renderSaju()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
+        <button type="button" class="btn btn-ghost" onclick="clearFormAndStorage()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
+      </div>
+    </section>
+
+    <div id="emptyNotice" class="notice-empty">
+      ยังไม่ได้เลือกวันเดือนปีเกิดและเวลาเกิด — กรุณาเลือกข้อมูลด้านบนแล้วกด <strong>คำนวณ</strong>
+    </div>
+
+    <div id="resultWrap" style="display:none;">
+      <section class="clash-banner" id="clashBanner"></section>
+      <section class="pillars-grid" id="pillarsGrid"></section>
+
+      <section class="card" id="freeReadingSection">
+        <h3><i class="fa-solid fa-book-open"></i> คำทำนายพื้นดวงซาจู (โหมดฟรี · อิลจู 10 ชอนกัน)</h3>
+        <div class="free-reading-grid" id="freeReadingGrid"></div>
+      </section>
+
+      <section class="panel-grid">
+        <div class="card">
+          <h3><i class="fa-solid fa-chart-pie"></i> สมดุล 5 ธาตุ (오행 · ไม้ · ไฟ · ดิน · ทอง · น้ำ)</h3>
+          <canvas id="elemChart" height="190"></canvas>
+          <p id="elemSummary"></p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-compass-drafting"></i> ภาพรวมอิลจู &amp; การปะทะจีจี (지지충)</h3>
+          <div id="dayMasterBox" style="font-size: 0.9rem; color: #e2e8f0;"></div>
+        </div>
+      </section>
+
+      <section id="vipSection"></section>
+    </div>
+
+    <div class="pdpa">
+      <strong>หมายเหตุทางโหราศาสตร์ &amp; PDPA:</strong> หากเกิดก่อน 4 ก.พ. ตามจุดเปลี่ยนอิปชุน (입춘 · 立春) ระบบจะปรับเสาปีถอยหลัง 1 ปีให้อัตโนมัติ ระบบไม่มีการจัดเก็บหรือบันทึกดวงชะตาลงฐานข้อมูลภายนอก
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const STEMS = [
+      { ch: '甲', kr: '갑목', th: 'กั๊บ (ไม้หยาง)', elem: 'wood', pol: 'yang' },
+      { ch: '乙', kr: '을목', th: 'อึล (ไม้หยิน)', elem: 'wood', pol: 'yin' },
+      { ch: '丙', kr: '병화', th: 'พยอง (ไฟหยาง)', elem: 'fire', pol: 'yang' },
+      { ch: '丁', kr: '정화', th: 'จอง (ไฟหยิน)', elem: 'fire', pol: 'yin' },
+      { ch: '戊', kr: '무토', th: 'มู (ดินหยาง)', elem: 'earth', pol: 'yang' },
+      { ch: '己', kr: '기토', th: 'กี (ดินหยิน)', elem: 'earth', pol: 'yin' },
+      { ch: '庚', kr: '경금', th: 'คยอง (ทองหยาง)', elem: 'metal', pol: 'yang' },
+      { ch: '辛', kr: '신금', th: 'ชิน (ทองหยิน)', elem: 'metal', pol: 'yin' },
+      { ch: '壬', kr: '임수', th: 'อิม (น้ำหยาง)', elem: 'water', pol: 'yang' },
+      { ch: '癸', kr: '계수', th: 'คเย (น้ำหยิน)', elem: 'water', pol: 'yin' }
+    ];
+
+    const BRANCHES = [
+      { ch: '子', kr: '자수', th: 'จา (ชวด)', elem: 'water', pol: 'yang', hidden: [9] },
+      { ch: '丑', kr: '축토', th: 'ชุก (ฉลู)', elem: 'earth', pol: 'yin', hidden: [5, 9, 7] },
+      { ch: '寅', kr: '인목', th: 'อิน (ขาล)', elem: 'wood', pol: 'yang', hidden: [0, 2, 4] },
+      { ch: '卯', kr: '묘목', th: 'มโย (เถาะ)', elem: 'wood', pol: 'yin', hidden: [1] },
+      { ch: '辰', kr: '진토', th: 'จิน (มะโรง)', elem: 'earth', pol: 'yang', hidden: [4, 1, 9] },
+      { ch: '巳', kr: '사화', th: 'ซา (มะเส็ง)', elem: 'fire', pol: 'yin', hidden: [2, 6, 4] },
+      { ch: '午', kr: '오화', th: 'โอ (มะเมีย)', elem: 'fire', pol: 'yang', hidden: [3, 5] },
+      { ch: '未', kr: '미토', th: 'มี (มะแม)', elem: 'earth', pol: 'yin', hidden: [5, 3, 1] },
+      { ch: '申', kr: '신금', th: 'ชิน (วอก)', elem: 'metal', pol: 'yang', hidden: [6, 8, 4] },
+      { ch: '酉', kr: '유금', th: 'ยู (ระกา)', elem: 'metal', pol: 'yin', hidden: [7] },
+      { ch: '戌', kr: '술토', th: 'ซุล (จอ)', elem: 'earth', pol: 'yang', hidden: [4, 7, 3] },
+      { ch: '亥', kr: '해수', th: 'แฮ (กุน)', elem: 'water', pol: 'yin', hidden: [8, 0] }
+    ];
+
+    const ILJU_TEN_STEMS = {
+      '甲': 'อิลจู 갑목 (甲) เปรียบเสมือนต้นไม้ใหญ่ที่ยืนหยัดมั่นคง มีความเป็นผู้นำสูง รักศักดิ์ศรี ซื่อตรง ไม่ชอบเอาเปรียบใคร แต่บางครั้งอาจแข็งเกินไปจนยอมหักไม่ยอมงอ',
+      '乙': 'อิลจู 을목 (乙) เปรียบเสมือนไม้เลื้อยหรือดอกไม้ที่งดงาม มีความยืดหยุ่น ปรับตัวเข้ากับสภาพแวดล้อมและผู้คนได้เก่ง ฉลาดในการเอาตัวรอด อ่อนนอกแต่แข็งใน',
+      '丙': 'อิลจู 병화 (丙) เปรียบเสมือนดวงอาทิตย์ที่ส่องสว่าง เปิดเผย จริงใจ มีพลังดึงดูดผู้คนและสร้างแรงบันดาลใจให้คนรอบข้างได้ง่าย แต่ใจร้อนและเก็บความรู้สึกไม่เก่ง',
+      '丁': 'อิลจู 정화 (丁) เปรียบเสมือนแสงเทียนหรือดวงดาว มีความละเมียดละไม ช่างสังเกต อบอุ่น ใส่ใจรายละเอียด และมีสัญชาตญาณเฉียบคม แต่คิดมากและอารมณ์อ่อนไหวง่าย',
+      '戊': 'อิลจู 무토 (戊) เปรียบเสมือนภูเขาสูงใหญ่ หนักแน่น น่าเชื่อถือ รักษาคำพูด เป็นที่พึ่งพาให้คนรอบข้างได้เสมอ แต่เปลี่ยนใจยากและไม่ชอบการเปลี่ยนแปลงกะทันหัน',
+      '己': 'อิลจู 기토 (己) เปรียบเสมือนผืนดินที่อุดมสมบูรณ์ โอบอ้อมอารี เรียนรู้ไว จัดการเรื่องจุกจิกเก่ง และปรับตัวเข้ากับสถานการณ์ได้ดี แต่อาจลังเลและแบกรับเรื่องคนอื่นมากเกินไป',
+      '庚': 'อิลจู 경금 (庚) เปรียบเสมือนเหล็กกล้าหรือขวานศึก เด็ดขาด กล้าได้กล้าเสีย รักความยุติธรรม ลุยงานหนักเก่ง ไม่ยอมแพ้อุปสรรค แต่คำพูดตรงไปตรงมาจนอาจบาดใจคนฟัง',
+      '辛': 'อิลจู 신금 (辛) เปรียบเสมือนอัญมณีล้ำค่า รักความสมบูรณ์แบบ มีรสนิยมดี ละเอียดอ่อน ช่างเลือก และให้คุณค่ากับภาพลักษณ์ แต่เจ้าระเบียบและกังวลกับสายตาคนรอบข้าง',
+      '壬': 'อิลจู 임수 (壬) เปรียบเสมือนแม่น้ำใหญ่หรือมหาสมุทร มีวิสัยทัศน์กว้างไกล ฉลาดหลักแหลม ชอบความท้าทายและการเดินทาง ไม่ชอบอยู่นิ่ง แต่บางครั้งใจร้อนและเปลี่ยนเป้าหมายไว',
+      '癸': 'อิลจู 계수 (癸) เปรียบเสมือนสายฝนหรือน้ำค้าง อ่อนโยน ช่างจินตนาการ มีไหวพริบดี อ่านใจคนเก่ง และปรับตัวเข้ากับทุกสถานการณ์ได้เนียน แต่คิดลึกและเก็บความกังวลไว้คนเดียว'
+    };
+
+    const FREE_READING_BY_ELEM = {
+      wood: {
+        strength: 'มีวิสัยทัศน์ไกล ช่างต่อยอด มีเมตตาและให้กำลังใจคนรอบข้างเก่ง',
+        career: 'เด่นด้านวางแผน การศึกษา การพัฒนาผลิตภัณฑ์ งานสร้างสรรค์ หรือธุรกิจที่ขยายสาขาได้',
+        wealth: 'รายได้เติบโตตามความสามารถ ระวังการกระจายทุนหลายทางเกินไปโดยไม่ปิดจ็อบ',
+        love: 'ให้ความสำคัญกับความเข้าใจและพื้นที่ส่วนตัว ควรระวังการใช้อารมณ์เงียบใส่กัน',
+        health: 'ดูแลตับ สายตา ระบบประสาท และอาการตึงกล้ามเนื้อจากการนั่งนาน',
+        caution: 'ระวังความดื้อเงียบ ฝืนทำเกินกำลัง หรือเปลี่ยนใจกลางคัน',
+        remedy: 'เสริมธาตุน้ำ/ไฟตามสมดุลตาราง จัดโต๊ะทำงานให้โปร่ง มีแสงสว่างเพียงพอ'
+      },
+      fire: {
+        strength: 'กล้าตัดสินใจ สื่อสารทรงพลัง มีภาวะผู้นำและไฟในการทำงานสูง',
+        career: 'เหมาะกับงานแบรนด์ การตลาด สื่อสาร พิธีกร บริหารทีม หรือธุรกิจที่ต้องสร้างการรับรู้',
+        wealth: 'เงินเข้าไวแต่รายจ่ายทางสังคมและภาพลักษณ์ก็สูง ควรกันเงินสำรองและออมอัตโนมัติ',
+        love: 'รักจริง ทุ่มเท และเปิดเผย ระวังความใจร้อนหรือความคาดหวังสูงเกินไป',
+        health: 'ดูแลหัวใจ ความดันโลหิต การพักผ่อน และการนอนหลับให้ตรงเวลา',
+        caution: 'ระวังอารมณ์ขึ้นลงเร็ว ความหงุดหงิดง่าย และอาการเบิร์นเอาต์',
+        remedy: 'ฝึกหายใจช้าๆ ลดการรับงานซ้อนหลายอย่าง และหาเวลาพักสายตา'
+      },
+      earth: {
+        strength: 'รับผิดชอบสูง วางรากฐานเก่ง ซื่อสัตย์ และประคองสถานการณ์ยากๆ ได้ดี',
+        career: 'เด่นด้านอสังหาริมทรัพย์ บริหารจัดการ บัญชี การเงิน ก่อสร้าง หรือกิจการครอบครัว',
+        wealth: 'เหมาะกับการสะสมทรัพย์สินระยะยาวและลดหนี้สิน มากกว่าการเก็งกำไรระยะสั้น',
+        love: 'มั่นคงและดูแลเอาใจใส่ในทางปฏิบัติ แต่อาจแสดงความรู้สึกหวานซึ้งไม่เก่ง',
+        health: 'ดูแลกระเพาะอาหาร ระบบย่อยอาหาร และกล้ามเนื้อช่วงลำตัว',
+        caution: 'ระวังความลังเล ปรับตัวช้า หรือแบกรับภาระแทนคนอื่นจนเกินตัว',
+        remedy: 'กำหนดขอบเขตงานให้ชัด แยกบัญชีส่วนตัวกับบัญชีงานออกจากกัน'
+      },
+      metal: {
+        strength: 'แก้ปัญหาตรงจุด มีมาตรฐานสูง เจรจาต่อรองเก่ง และรักษาคำมั่นสัญญา',
+        career: 'เหมาะกับกฎหมาย เทคโนโลยี วิศวกรรม การค้าขาย การเงิน หรือการวางระบบคุณภาพ',
+        wealth: 'มีทักษะสร้างผลตอบแทนชัด ควรระวังข้อพิพาทด้านสัญญาหรือค่าปรับ',
+        love: 'ชัดเจนและให้เกียรติกัน ควรระวังคำพูดที่ตรงหรือคมเกินไปในยามเครียด',
+        health: 'ดูแลปอด ระบบทางเดินหายใจ ภูมิแพ้ ผิวหนัง และลำไส้ใหญ่',
+        caution: 'ระวังความตึงเครียดสะสม การตัดสินคนเร็วเกินไป หรือความกดดันตัวเอง',
+        remedy: 'ออกกำลังกายคาร์ดิโอเบาๆ และเว้นจังหวะก่อนตอบโต้ในที่ประชุม'
+      },
+      water: {
+        strength: 'ไหวพริบดี เรียนรู้ไว เชื่อมโยงข้อมูลเก่ง และพลิกสถานการณ์ได้คล่องตัว',
+        career: 'เหมาะกับงานวิเคราะห์ การทูต ดิจิทัล การเงินหมุนเวียน ที่ปรึกษา หรือการค้าข้ามพื้นที่',
+        wealth: 'กระแสเงินสดคล่องตัว แต่ต้องมีวินัยเก็บออมไม่ให้รั่วไหลไปกับเรื่องยิบย่อย',
+        love: 'เข้าอกเข้าใจเก่ง มีเสน่ห์เฉพาะตัว ควรระวังความลังเลหรือเก็บความกังวลไว้คนเดียว',
+        health: 'ดูแลไต ระบบขับถ่าย การดื่มน้ำสะอาด และคุณภาพการนอน',
+        caution: 'ระวังการคิดมากเกินเหตุ ขาดจุดยืนเมื่อเจอแรงกดดัน หรือผัดวันประกันพรุ่ง',
+        remedy: 'ตั้งเป้าหมายรายสัปดาห์ให้ชัด และปิดรับข่าวสารก่อนนอนอย่างน้อย 30 นาที'
+      }
+    };
+
+    const SIPSIN_LIFE_STAGES = {
+      '비견': 'เด่นเรื่องการพึ่งพาตนเอง มีความมุ่งมั่นสูง กล้าคิดกล้าทำด้วยลำแข้งของตัวเอง แต่อาจต้องระวังการแข่งขันหรือความเห็นต่างกับคนใกล้ชิด',
+      '겁재': 'มีความกระตือรือร้นสูง ชอบเข้าสังคมและหาโอกาสใหม่ๆ อยู่เสมอ ควรระวังเรื่องการใช้จ่ายตามใจหรือการร่วมลงทุนโดยไม่ตรวจสอบให้รอบคอบ',
+      '식신': 'มีความอุดมสมบูรณ์ มีความคิดสร้างสรรค์ รักอิสระ และมีเสน่ห์ในการสื่อสาร มักมีผู้ใหญ่หรือคนรอบข้างเอ็นดูและหยิบยื่นโอกาสที่ดีให้',
+      '상관': 'มีไหวพริบเฉียบแหลม ฉลาดหลักแหลม ชอบคิดนอกกรอบและไม่ชอบถูกบังคับ เหมาะกับการสร้างผลงานเฉพาะตัว แต่ต้องระวังคำพูดที่ตรงเกินไป',
+      '편재': 'มีหัวการค้า มองเห็นช่องทางสร้างรายได้หลายทาง ใจกว้างและเข้าสังคมเก่ง มีเกณฑ์ได้โชคลาภหรือรายได้ก้อนโตจากงานพิเศษและธุรกิจ',
+      '정재': 'มีความขยันอดทน รอบคอบ และให้ความสำคัญกับความมั่นคงทางการเงิน รายได้เติบโตอย่างสม่ำเสมอจากการลงมือทำจริงและวางแผนระยะยาว',
+      '편관': 'มีภาวะผู้นำสูง กล้าเผชิญหน้ากับปัญหาและความท้าทาย เติบโตได้ดีในงานที่ต้องใช้การตัดสินใจเด็ดขาด แต่ต้องระวังความเครียดและแรงกดดันสะสม',
+      '정관': 'รักความถูกต้อง มีระเบียบวินัย และได้รับความไว้วางใจจากผู้ใหญ่หรือองค์กร มีเกณฑ์ได้เลื่อนตำแหน่งหรือสร้างชื่อเสียงจากความรับผิดชอบ',
+      '편인': 'มีความคิดลึกซึ้ง สนใจศาสตร์เฉพาะทางหรืองานเบื้องหลัง มีสัญชาตญาณแม่นยำ แต่บางช่วงอาจชอบเก็บตัวหรือคิดทบทวนมากเกินไป',
+      '정인': 'มีผู้ใหญ่อุปถัมภ์ค้ำชู รักการเรียนรู้ มีจิตใจเมตตา และมักแคล้วคลาดจากอุปสรรคใหญ่ได้เสมอ เหมาะกับงานวิชาการ ที่ปรึกษา และงานบริหาร'
+    };
+
+    const SPOUSE_BY_DAY_BRANCH = {
+      '子': 'ฐานคู่ครองเป็นจา (ชวด·น้ำ) คู่ครองมักเป็นคนฉลาด ไหวพริบดี ปรับตัวเก่ง และมีเสน่ห์ แต่บางครั้งอาจเก็บความรู้สึกหรือคิดมาก',
+      '丑': 'ฐานคู่ครองเป็นชุก (ฉลู·ดิน) คู่ครองมักเป็นคนขยัน อดทน หนักแน่น และรับผิดชอบครอบครัวดี แต่อาจพูดน้อยและดื้อเงียบในบางเรื่อง',
+      '寅': 'ฐานคู่ครองเป็นอิน (ขาล·ไม้) คู่ครองมักเป็นคนกระตือรือร้น มีความเป็นผู้นำ กล้าตัดสินใจ และชอบความก้าวหน้า แต่อาจใจร้อนไปบ้าง',
+      '卯': 'ฐานคู่ครองเป็นมโย (เถาะ·ไม้) คู่ครองมักเป็นคนสุภาพ อ่อนโยน มีรสนิยมดี ช่างเอาใจใส่ และรักความสงบ ช่วยประคองบรรยากาศในบ้านได้ดี',
+      '辰': 'ฐานคู่ครองเป็นจิน (มะโรง·ดิน) คู่ครองมักเป็นคนมีวิสัยทัศน์ ใจกว้าง ชอบช่วยเหลือผู้อื่น และมีบารมีในสังคม แต่อาจคาดหวังสูง',
+      '巳': 'ฐานคู่ครองเป็นซา (มะเส็ง·ไฟ) คู่ครองมักเป็นคนช่างคิด วางแผนเก่ง มีเสน่ห์น่าค้นหา และคล่องแคล่วในการทำงาน แต่อาจขี้ระแวงเล็กน้อย',
+      '午': 'ฐานคู่ครองเป็นโอ (มะเมีย·ไฟ) คู่ครองมักเป็นคนเปิดเผย ร่าเริง จริงใจ และมีพลังบวกสูง แต่อาจอารมณ์ขึ้นลงเร็วและไม่ชอบถูกจำกัดอิสระ',
+      '未': 'ฐานคู่ครองเป็นมี (มะแม·ดิน) คู่ครองมักเป็นคนจิตใจดี โอบอ้อมอารี ใส่ใจรายละเอียด และรักครอบครัว แต่อาจลังเลเวลาต้องตัดสินใจเรื่องใหญ่',
+      '申': 'ฐานคู่ครองเป็นชิน (วอก·ทอง) คู่ครองมักเป็นคนฉลาดทันคน อารมณ์ดี แก้ปัญหาเฉพาะหน้าเก่ง และชอบเรียนรู้สิ่งใหม่ แต่ไม่ชอบความจำเจ',
+      '酉': 'ฐานคู่ครองเป็นยู (ระกา·ทอง) คู่ครองมักเป็นคนรักความสมบูรณ์แบบ เจ้าระเบียบ แต่งตัวดี ตรงไปตรงมา และให้คำปรึกษาเรื่องงานได้ดี',
+      '戌': 'ฐานคู่ครองเป็นซุล (จอ·ดิน) คู่ครองมักเป็นคนซื่อสัตย์ จริงใจ รักความยุติธรรม และปกป้องคนรักเก่ง แต่อาจขี้กังวลและคิดเผื่ออนาคตมาก',
+      '亥': 'ฐานคู่ครองเป็นแฮ (กุน·น้ำ) คู่ครองมักเป็นคนมีน้ำใจ มองโลกในแง่ดี ใจเย็น และเข้ากับคนง่าย ช่วยทำให้ชีวิตคู่มีความอบอุ่นและผ่อนคลาย'
+    };
+
+    const HEALTH_BY_ELEMENT = {
+      wood:  'ตับ ถุงน้ำดี สายตา เส้นเอ็น และอาการตึงกล้ามเนื้อบริเวณคอ บ่า ไหล่',
+      fire:  'หัวใจ ระบบไหลเวียนโลหิต ความดันโลหิต ดวงตา และการนอนหลับพักผ่อน',
+      earth: 'กระเพาะอาหาร ม้าม ระบบย่อยอาหาร กรดไหลย้อน และระบบขับถ่าย',
+      metal: 'ปอด ระบบทางเดินหายใจ ภูมิแพ้ ผิวหนัง และลำไส้ใหญ่',
+      water: 'ไต กระเพาะปัสสาวะ ระบบฮอร์โมน กระดูกข้อต่อ และความอ่อนล้าสะสม'
+    };
+
+    const FENGSHUI_BY_ELEM = {
+      wood:  { dir: 'ทิศตะวันออก / ตะวันออกเฉียงใต้', color: 'เขียวมรกต, เขียวใบไม้', num: '3, 8', avoidColor: 'เขียวมรกต, เขียวใบไม้' },
+      fire:  { dir: 'ทิศใต้', color: 'แดงทับทิม, ชมพู, ส้ม', num: '2, 7', avoidColor: 'แดงทับทิม, ชมพู, ส้ม' },
+      earth: { dir: 'ทิศตะวันออกเฉียงเหนือ / ตะวันตกเฉียงใต้', color: 'เหลืองทอง, น้ำตาลดิน', num: '5, 0', avoidColor: 'เหลืองทอง, น้ำตาลดิน' },
+      metal: { dir: 'ทิศตะวันตก / ตะวันตกเฉียงเหนือ', color: 'ขาวเงิน, ทองคำขาว', num: '4, 9', avoidColor: 'ขาวเงิน, ทองคำขาว' },
+      water: { dir: 'ทิศเหนือ', color: 'น้ำเงินกรมท่า, ฟ้าเข้ม, ดำ', num: '1, 6', avoidColor: 'ดำ, น้ำเงินกรมท่า, ฟ้าเข้ม' }
+    };
+
+    const MONTH_PICTURE_TH = [
+      { m: 'ม.ค. (ชุก·ฉลู)', branch: 1 }, { m: 'ก.พ. (อิน·ขาล)', branch: 2 }, { m: 'มี.ค. (มโย·เถาะ)', branch: 3 },
+      { m: 'เม.ย. (จิน·มะโรง)', branch: 4 }, { m: 'พ.ค. (ซา·มะเส็ง)', branch: 5 }, { m: 'มิ.ย. (โอ·มะเมีย)', branch: 6 },
+      { m: 'ก.ค. (มี·มะแม)', branch: 7 }, { m: 'ส.ค. (ชิน·วอก)', branch: 8 }, { m: 'ก.ย. (ยู·ระกา)', branch: 9 },
+      { m: 'ต.ค. (ซุล·จอ)', branch: 10 }, { m: 'พ.ย. (แฮ·กุน)', branch: 11 }, { m: 'ธ.ค. (จา·ชวด)', branch: 0 }
+    ];
+
+    const DIRECT_CLASH = { 0: 6, 6: 0, 1: 7, 7: 1, 2: 8, 8: 2, 3: 9, 9: 3, 4: 10, 10: 4, 5: 11, 11: 5 };
+    const CO_CLASH_SIX_COMB = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+    const SELF_PUNISHMENT = new Set([4, 6, 9, 11]);
+    const ELEM_TH = { wood: 'ไม้ (목)', fire: 'ไฟ (화)', earth: 'ดิน (토)', metal: 'ทอง (금)', water: 'น้ำ (수)' };
+    const ELEM_COLORS = { wood: '#4ade80', fire: '#f87171', earth: '#facc15', metal: '#e2e8f0', water: '#38bdf8' };
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+    let currentMode = 'free';
+    let isVip = false;
+    let chartInstance = null;
+    let lastComputed = null;
+
+    function exitSajuPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    function initSelects() {
+      const dSel = document.getElementById('sajuDay');
+      const mSel = document.getElementById('sajuMonth');
+      const ySel = document.getElementById('sajuYearBE');
+      const hSel = document.getElementById('sajuHour');
+      const minSel = document.getElementById('sajuMinute');
+      const tSel = document.getElementById('transitYearBE');
+
+      dSel.add(new Option('-- วัน --', ''));
+      mSel.add(new Option('-- เดือน --', ''));
+      ySel.add(new Option('-- ปี พ.ศ. --', ''));
+      hSel.add(new Option('-- ชม. --', ''));
+      minSel.add(new Option('-- นาที --', ''));
+
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+      for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
+      for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
+      for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
+
+      const nowBE = new Date().getFullYear() + 543;
+      tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : '2569';
+    }
+
+    function clearFormAndStorage() {
+      ['saved_birthDay','saved_birthMonth','saved_birthBE','saved_birthHour','saved_birthMinute'].forEach(k => localStorage.removeItem(k));
+      document.getElementById('sajuName').value = '';
+      document.getElementById('sajuDay').value = '';
+      document.getElementById('sajuMonth').value = '';
+      document.getElementById('sajuYearBE').value = '';
+      document.getElementById('sajuHour').value = '';
+      document.getElementById('sajuMinute').value = '';
+      lastComputed = null;
+      document.getElementById('emptyNotice').style.display = 'block';
+      document.getElementById('resultWrap').style.display = 'none';
+    }
+
+    function updateVipUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', currentMode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', currentMode === 'vip');
+    }
+
+    function goToVipMembership() {
+      window.location.href = 'index.html#modal-member';
+    }
+
+    async function checkVipAndSession() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase
+              .from('profiles')
+              .select('is_vip,vip_expire_date')
+              .eq('id', session.user.id)
+              .maybeSingle();
+            const isFlagVip = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const notExpired = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(isFlagVip && notExpired);
+          }
+        } catch (e) {
+          console.warn('Supabase VIP check failed:', e);
+          active = false;
+        }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) currentMode = 'free';
+      updateVipUi();
+    }
+
+    function setMode(mode) {
+      if (mode === 'vip' && !isVip) {
+        currentMode = 'free';
+        updateVipUi();
+        if (lastComputed) renderSaju();
+        alert('ฟีเจอร์รายงาน VIP & อุนเซ 4 ฤดูสงวนสิทธิ์สำหรับสมาชิก VIP กรุณาเข้าสู่ระบบและสมัครสมาชิกก่อนครับ');
+        goToVipMembership();
+        return;
+      }
+      currentMode = mode;
+      updateVipUi();
+      if (lastComputed) renderSaju();
+    }
+
+    function getSipSin(dayStemIdx, targetStemIdx) {
+      const dm = STEMS[dayStemIdx], tg = STEMS[targetStemIdx];
+      const samePol = dm.pol === tg.pol;
+      const cycle = ['wood', 'fire', 'earth', 'metal', 'water'];
+      const dI = cycle.indexOf(dm.elem), tI = cycle.indexOf(tg.elem);
+      if (dI === tI) return samePol ? 'บีคยอน (비견)' : 'คอบแจ (겁재)';
+      if ((dI + 1) % 5 === tI) return samePol ? 'ชิกชิน (식신)' : 'ซังกวาน (상관)';
+      if ((dI + 2) % 5 === tI) return samePol ? 'พยอนแจ (편재)' : 'จองแจ (정재)';
+      if ((dI + 3) % 5 === tI) return samePol ? 'พยอนกวาน (편관)' : 'จองกวาน (정관)';
+      return samePol ? 'พยอนอิน (편인)' : 'จองอิน (정인)';
+    }
+
+    function extractGodKey(godLabel) {
+      const match = godLabel.match(/\(([^)]+)\)/);
+      return match ? match[1] : '비견';
+    }
+
+    function getCareerByMonthGod(godText) {
+      if (godText.includes('상관') || godText.includes('식신')) {
+        return 'เหมาะกับงานไอเดีย ที่ปรึกษา งานอิสระ คอนเทนต์ หรือธุรกิจที่สร้างจุดขายเฉพาะตัว ไม่เหมาะกับระบบราชการหรือกรอบตายตัวเกินไป';
+      }
+      if (godText.includes('정관') || godText.includes('편관')) {
+        return 'เหมาะกับงานบริหาร องค์กรขนาดใหญ่ กฎหมาย การคุมระเบียบ หรือตำแหน่งที่มีอำนาจตัดสินใจชัดเจน';
+      }
+      if (godText.includes('재')) {
+        return 'เหมาะกับการค้าขาย การเงิน การลงทุน การเจรจาดีล หรือธุรกิจที่หมุนเวียนยอดขายและส่วนแบ่งกำไร';
+      }
+      if (godText.includes('인')) {
+        return 'เหมาะกับงานวิชาการ วิจัย ครู/โค้ช หรืองานเบื้องหลังที่ต้องอาศัยความเชี่ยวชาญและเครือข่ายผู้ใหญ่';
+      }
+      return 'เหมาะกับงานร่วมทีม พันธมิตร หรือการสร้างแบรนด์ชุมชนที่พึ่งพาแรงสนับสนุนจากคนรอบข้าง';
+    }
+
+    function jdnFromGregorian(y, m, d) {
+      const a = Math.floor((14 - m) / 12);
+      const y2 = y + 4800 - a;
+      const m2 = m + 12 * a - 3;
+      return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+    }
+
+    function calcStartDaewoonAge(yearCE, month, day, dirForward) {
+      const birthDate = new Date(yearCE, month - 1, day);
+      const termDay = 5;
+      const refDate = dirForward
+        ? (day < termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month, termDay))
+        : (day >= termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month - 2, termDay));
+      return Math.max(1, Math.round(Math.max(1, Math.abs((birthDate - refDate) / 86400000)) / 3));
+    }
+
+    function calcFiveElementScores(pillars) {
+      const scores = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+      pillars.forEach((p, idx) => {
+        scores[STEMS[p.s].elem] += 10;
+        scores[BRANCHES[p.b].elem] += (idx === 1 ? 30 : 15);
+        BRANCHES[p.b].hidden.forEach(h => { scores[STEMS[h].elem] += 5; });
+      });
+      return scores;
+    }
+
+    function getYongJiShen(dayMasterElem, scores) {
+      const relations = {
+        wood:  { gen: 'water', out: 'fire',  wealth: 'earth', power: 'metal' },
+        fire:  { gen: 'wood',  out: 'earth', wealth: 'metal', power: 'water' },
+        earth: { gen: 'fire',  out: 'metal', wealth: 'water', power: 'wood' },
+        metal: { gen: 'earth', out: 'water', wealth: 'wood',  power: 'fire' },
+        water: { gen: 'metal', out: 'wood',  wealth: 'fire',  power: 'earth' }
+      };
+      const rel = relations[dayMasterElem];
+      const totalScore = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+      const supportScore = scores[dayMasterElem] + scores[rel.gen];
+      const supportRatio = supportScore / totalScore;
+
+      let strength = '', yongPrimary = '', yongSecondary = '';
+      if (supportRatio < 0.38) {
+        strength = 'อิลจูอ่อน (신약)';
+        yongPrimary = scores[rel.gen] <= scores[dayMasterElem] ? rel.gen : dayMasterElem;
+        yongSecondary = yongPrimary === rel.gen ? dayMasterElem : rel.gen;
+      } else if (supportRatio > 0.58) {
+        strength = 'อิลจูแข็งแรง (신강)';
+        const drainGroup = [rel.out, rel.wealth, rel.power].sort((a, b) => scores[a] - scores[b]);
+        yongPrimary = drainGroup[0];
+        yongSecondary = drainGroup[1];
+      } else {
+        strength = supportRatio >= 0.48 ? 'อิลจูสมดุลกึ่งแข็ง (중화편강)' : 'อิลจูสมดุลกึ่งอ่อน (중화편약)';
+        const allSorted = Object.keys(scores).sort((a, b) => scores[a] - scores[b]);
+        yongPrimary = allSorted[0];
+        yongSecondary = allSorted[1] === rel.power && allSorted[2] ? allSorted[2] : allSorted[1];
+      }
+
+      const remaining = Object.keys(scores)
+        .filter(el => el !== yongPrimary && el !== yongSecondary)
+        .sort((a, b) => scores[b] - scores[a]);
+
+      return {
+        strength, supportScore, totalScore, supportRatio, rel,
+        yongPrimary, yongSecondary, jiPrimary: remaining[0], jiSecondary: remaining[1]
+      };
+    }
+
+    function evaluateClash(birthBranchIdx, transitBranchIdx) {
+      if (birthBranchIdx === transitBranchIdx) {
+        return { level: 'ทับปีเกิด (본명운)', cls: 'badge-co', advice: 'ปีแห่งการเปลี่ยนแปลงบทบาทหรือภาระหนัก ควรระวังการตัดสินใจฉับพลันและวางแผนการเงินให้รัดกุม' };
+      }
+      if (DIRECT_CLASH[birthBranchIdx] === transitBranchIdx) {
+        return { level: 'ชงตรง (충·沖)', cls: 'badge-direct', advice: 'ปะทะโดยตรงกับปีเกิด ระวังการเดินทางไกล โยกย้ายงาน การเงินผันผวน และสุขภาพ' };
+      }
+      if (CO_CLASH_SIX_COMB[birthBranchIdx] === transitBranchIdx) {
+        return { level: 'ชงร่วม / ผสาน (육합·六合)', cls: 'badge-co', advice: 'มีความผูกพัน/ดึงดูดสูง ทั้งเกื้อหนุนเรื่องหุ้นส่วน-ความรัก และมีเกณฑ์ถูกดึงเข้าสู่ความรับผิดชอบใหม่' };
+      }
+      return { level: 'ไม่ชงตรง', cls: 'badge-safe', advice: 'จีจีปีไม่ปะทะตรงกับปีจร เน้นดูสมดุล 5 ธาตุและชิบชินในเสาเดือน/เสาวันเป็นหลัก' };
+    }
+
+    function renderSaju() {
+      const dayVal = document.getElementById('sajuDay').value;
+      const monthVal = document.getElementById('sajuMonth').value;
+      const yearBEVal = document.getElementById('sajuYearBE').value;
+      const hourVal = document.getElementById('sajuHour').value;
+      const minVal = document.getElementById('sajuMinute').value;
+      const transitBE = +document.getElementById('transitYearBE').value;
+
+      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '') {
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
+
+      const day = +dayVal, month = +monthVal, yearBE = +yearBEVal, hour = +hourVal, minute = +minVal;
+      const gender = document.getElementById('sajuGender').value;
+      const yearCE = yearBE - 543;
+      const beforeIpChun = (month === 1) || (month === 2 && day < 4);
+      const sajuYearCE = beforeIpChun ? yearCE - 1 : yearCE;
+
+      const yearStemIdx = (((sajuYearCE - 4) % 10) + 10) % 10;
+      const yearBranchIdx = (((sajuYearCE - 4) % 12) + 12) % 12;
+
+      const monthBranchMap = [1,2,3,4,5,6,7,8,9,10,11,0];
+      const monthBranchIdx = monthBranchMap[month - 1];
+      const tigerStart = [2,4,6,8,0][yearStemIdx % 5];
+      const monthStemIdx = (tigerStart + (((monthBranchIdx - 2) % 12) + 12) % 12) % 10;
+
+      const jdn = jdnFromGregorian(yearCE, month, day);
+      const dayStemIdx = (((jdn + 9) % 10) + 10) % 10;
+      const dayBranchIdx = (((jdn + 1) % 12) + 12) % 12;
+
+      const hourBranchIdx = Math.floor((((hour + minute / 60) + 1) % 24) / 2);
+      const ratStart = [0,2,4,6,8][dayStemIdx % 5];
+      const hourStemIdx = (ratStart + hourBranchIdx) % 10;
+      const nearBoundary = (minute <= 5 || minute >= 55) && (hour % 2 === 1);
+
+      const transitCE = transitBE - 543;
+      const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
+      const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
+
+      const clash = evaluateClash(yearBranchIdx, tBranchIdx);
+      const pillars = [
+        { label: 'ยอนจู (연주 · เสาปี)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
+        { label: 'วอลจู (월주 · เสาเดือน)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
+        { label: 'อิลจู (일주 · เสาวัน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
+        { label: 'ชีจู (시주 · เสายาม)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
+      ];
+
+      document.getElementById('emptyNotice').style.display = 'none';
+      document.getElementById('resultWrap').style.display = 'block';
+
+      document.getElementById('clashBanner').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง &amp; ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].kr} · ${BRANCHES[tBranchIdx].th})</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted);">
+              เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
+              ${beforeIpChun ? '· ปรับเสาปีตามเกณฑ์ก่อนอิปชุน (4 ก.พ.)' : ''}
+              ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
+            </div>
+          </div>
+          <span class="badge-clash ${clash.cls}">${clash.level}</span>
+        </div>
+        <div class="clash-grid">
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">จีจีปีเกิดของคุณ</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[yearBranchIdx].kr} · ${BRANCHES[yearBranchIdx].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง (충)</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (육합)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}</div></div>
+        </div>
+        <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice}</p>
+      `;
+
+      const scores = calcFiveElementScores(pillars);
+      document.getElementById('pillarsGrid').innerHTML = pillars.map(p => {
+        const st = STEMS[p.s], br = BRANCHES[p.b];
+        const hiddenText = br.hidden.map(h => `${STEMS[h].kr}`).join(' · ');
+        const god = p.isDay ? 'อิลจูเจ้าชะตา (일간)' : getSipSin(dayStemIdx, p.s);
+        return `
+          <div class="pillar-card" style="${p.isDay ? 'border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,0.2);' : ''}">
+            <div class="pillar-role">${p.label}</div>
+            <div class="pillar-god">${god}</div>
+            <div class="pillar-char">${st.ch}${br.ch}</div>
+            <div class="pillar-th">${st.th}<br>${br.th}</div>
+            <div class="pillar-hidden">จีจีแฝง: ${hiddenText}</div>
+          </div>
+        `;
+      }).join('');
+
+      const dm = STEMS[dayStemIdx];
+      const r = FREE_READING_BY_ELEM[dm.elem];
+      document.getElementById('freeReadingGrid').innerHTML = `
+        <div class="free-box" style="grid-column:1/-1;"><strong>1. พื้นดวง &amp; อิลจู (${dm.th})</strong>${ILJU_TEN_STEMS[dm.ch]}</div>
+        <div class="free-box"><strong>2. จุดแข็งประจำตัว</strong>${r.strength}</div>
+        <div class="free-box"><strong>3. การงาน &amp; อาชีพ</strong>${r.career}</div>
+        <div class="free-box"><strong>4. การเงิน &amp; ทรัพย์สิน</strong>${r.wealth}</div>
+        <div class="free-box"><strong>5. ความรัก &amp; คู่ครอง</strong>${r.love}</div>
+        <div class="free-box"><strong>6. สุขภาพ</strong>${r.health}</div>
+        <div class="free-box"><strong>7. จุดควรระวัง</strong>${r.caution}</div>
+        <div class="free-box"><strong>8. แนวทางเสริมดวง</strong>${r.remedy}</div>
+      `;
+
+      const reactionsInChart = [];
+      const seenSelfPunish = new Set();
+      for (let i = 0; i < pillars.length; i++) {
+        const bIdx = pillars[i].b;
+        if (SELF_PUNISHMENT.has(bIdx)) {
+          const samePillars = pillars.filter(x => x.b === bIdx);
+          if (samePillars.length >= 2 && !seenSelfPunish.has(bIdx)) {
+            seenSelfPunish.add(bIdx);
+            const roles = samePillars.map(x => x.label.split(' ')[0]).join('และ');
+            reactionsInChart.push(
+              `พบเกณฑ์자형 (โทษตนเอง · ${BRANCHES[bIdx].th}ซ้ำ) ใน${roles} — ส่งผลให้คิดมาก กดดันตัวเองสูง ควรระวังความลังเลหรือเก็บความเครียดไว้คนเดียว`
+            );
+          }
+        }
+        for (let j = i + 1; j < pillars.length; j++) {
+          if (DIRECT_CLASH[pillars[i].b] === pillars[j].b) {
+            reactionsInChart.push(
+              `${pillars[i].label.split(' ')[0]} (${BRANCHES[pillars[i].b].th}) ชง ${pillars[j].label.split(' ')[0]} (${BRANCHES[pillars[j].b].th})`
+            );
+          }
+        }
+      }
+
+      document.getElementById('dayMasterBox').innerHTML = `
+        <p><strong>อิลจูเกิด:</strong> <span style="color:#ffd700;">${dm.kr} · ${dm.th}</span></p>
+        <p style="margin-top:8px;"><strong>ลักษณะธาตุ:</strong> ${dm.pol === 'yang' ? '양 (หยาง) — เปิดเผย ชัดเจน มีแรงขับเคลื่อน' : '음 (หยิน) — ละเมียดละไม ปรับตัวเก่ง'}</p>
+        <p style="margin-top:8px;"><strong>ปะทะใน 4 เสา:</strong> ${reactionsInChart.length ? reactionsInChart.join(' · ') : 'ไม่พบคู่ชงตรงภายใน 4 เสาชะตา'}</p>
+      `;
+
+      const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const lowestElem = sortedScores[sortedScores.length - 1][0];
+      document.getElementById('elemSummary').innerHTML =
+        `คะแนนธาตุ: ${Object.keys(scores).map(k => `<strong>${ELEM_TH[k]}</strong> ${scores[k]}`).join(' · ')} (สูงสุด: ${ELEM_TH[sortedScores[0][0]]} / ต่ำสุด: ${ELEM_TH[lowestElem]})`;
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(document.getElementById('elemChart'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(scores).map(k => ELEM_TH[k]),
+          datasets: [{ data: Object.values(scores), backgroundColor: Object.keys(scores).map(k => ELEM_COLORS[k]) }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#cbd5e1' } }, x: { ticks: { color: '#ffd700' } } } }
+      });
+
+      const vipSec = document.getElementById('vipSection');
+      if (currentMode === 'vip' && isVip) {
+        const yj = getYongJiShen(dm.elem, scores);
+        const fs = FENGSHUI_BY_ELEM[yj.yongPrimary];
+        const fsSec = FENGSHUI_BY_ELEM[yj.yongSecondary];
+        const fsAvoid = FENGSHUI_BY_ELEM[yj.jiPrimary];
+        const fsAvoidSec = FENGSHUI_BY_ELEM[yj.jiSecondary];
+
+        const dirForward = (gender === 'male' && dm.pol === 'yang') || (gender === 'female' && dm.pol === 'yin');
+        const startAge = calcStartDaewoonAge(yearCE, month, day, dirForward);
+        const currentAgeYang = Math.max(1, (transitBE - yearBE) + 1);
+
+        const luckList = Array.from({ length: 6 }, (_, i) => {
+          const sIdx = dirForward ? (monthStemIdx + i + 1) % 10 : (monthStemIdx - i - 1 + 100) % 10;
+          const bIdx = dirForward ? (monthBranchIdx + i + 1) % 12 : (monthBranchIdx - i - 1 + 120) % 12;
+          const ageStart = startAge + i * 10;
+          const ageEnd = ageStart + 9;
+          const isCurrent = currentAgeYang >= ageStart && currentAgeYang <= ageEnd;
+          return { sIdx, bIdx, ageStart, ageEnd, isCurrent, god: getSipSin(dayStemIdx, sIdx) };
+        });
+        const currentLuck = luckList.find(x => x.isCurrent) || luckList[0];
+
+        const cyclesHtml = luckList.map(x => `
+          <div class="luck-item ${x.isCurrent ? 'current-luck' : ''}">
+            <div style="font-size:0.75rem;color:#9bb0d3;">อายุ ${x.ageStart}–${x.ageEnd} ปี${x.isCurrent ? ' · ปัจจุบัน' : ''}</div>
+            <div style="font-size:1.35rem;color:#ffd700;font-weight:700;">${STEMS[x.sIdx].ch}${BRANCHES[x.bIdx].ch}</div>
+            <div style="font-size:0.75rem;color:#cbd5e1;">${x.god.split(' ')[0]}</div>
+            <div style="font-size:0.7rem;color:#81c784;">${ELEM_TH[STEMS[x.sIdx].elem]}</div>
+          </div>
+        `).join('');
+
+        const yearGod = getSipSin(dayStemIdx, yearStemIdx);
+        const monthGod = getSipSin(dayStemIdx, monthStemIdx);
+        const hourGod = getSipSin(dayStemIdx, hourStemIdx);
+        const dayHiddenMainKey = extractGodKey(getSipSin(dayStemIdx, BRANCHES[dayBranchIdx].hidden[0]));
+
+        const allGodKeys = [
+          extractGodKey(yearGod), extractGodKey(monthGod), extractGodKey(hourGod),
+          ...pillars.flatMap(p => BRANCHES[p.b].hidden.map(h => extractGodKey(getSipSin(dayStemIdx, h))))
+        ];
+        const hasDirectWealth = allGodKeys.includes('정재');
+        const hasIndirectWealth = allGodKeys.includes('편재');
+
+        const workAnalysis =
+          `ในแดอุนปัจจุบัน (${STEMS[currentLuck.sIdx].kr}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในวอลจูมาใช้ร่วมกับธาตุยงชิน ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
+          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}`;
+
+        let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
+        if (hasDirectWealth && hasIndirectWealth) {
+          wealthAnalysis += `มีทั้ง정재 (ทรัพย์หลัก) และ편재 (ทรัพย์นอก) ใน 4 เสา จึงมีโอกาสรับทั้งรายได้ประจำและเงินก้อนจากงานพิเศษ `;
+        } else if (hasIndirectWealth) {
+          wealthAnalysis += `โดดเด่นทาง편재 (ทรัพย์นอก) มีเกณฑ์ได้เงินก้อนจากช่องทางพิเศษ การค้า หรือโปรเจกต์เสริม `;
+        } else if (hasDirectWealth) {
+          wealthAnalysis += `เด่นทาง정재 (ทรัพย์หลัก) มั่นคงจากการทำงานต่อเนื่องและวางแผนงบประมาณ `;
+        } else {
+          wealthAnalysis += `ควรสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
+        }
+        wealthAnalysis += `หลีกเลี่ยงการค้ำประกันหรือความเสี่ยงสูงในช่วงที่จีจีปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}`;
+
+        const loveAnalysis =
+          `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
+          `หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
+
+        const healthAnalysis =
+          `ควรดูแลอวัยวะที่เกี่ยวกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
+          `พร้อมระวังธาตุกีชิน (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
+          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
+
+        const neutralLabels = ['ทบทวนแผนงาน', 'ทรงตัว / เก็บงาน', 'วางระบบภายใน', 'ประเมินความเสี่ยง'];
+        let neutralIdx = 0;
+
+        const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
+          const mElem = BRANCHES[mObj.branch].elem;
+          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch;
+          const isFuYinMonth = yearBranchIdx === mObj.branch;
+          const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
+          const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
+          let cls = '', tag = '';
+          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังชงปีเกิด'; }
+          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีเกิด · ทบทวนแผน'; }
+          else if (isWarn) { cls = 'warn'; tag = 'ประคองตัว / เลี่ยงเสี่ยง'; }
+          else if (isGood) { cls = 'good'; tag = 'จังหวะลุย / เจรจา'; }
+          else { tag = neutralLabels[neutralIdx % neutralLabels.length]; neutralIdx++; }
+          return `<div class="month-cell ${cls}"><strong>${mObj.m}</strong><div style="color:#cbd5e1;">${tag}</div></div>`;
+        }).join('');
+
+        const yearlyItems = Array.from({ length: 5 }, (_, idx) => {
+          const yBE = transitBE + idx;
+          const sI = ((((yBE - 543) - 4) % 10) + 10) % 10;
+          const bI = ((((yBE - 543) - 4) % 12) + 12) % 12;
+          return { yBE, sI, bI, god: getSipSin(dayStemIdx, sI), rel: evaluateClash(yearBranchIdx, bI) };
+        });
+
+        const yearlyRows = yearlyItems.map(item => `
+          <tr>
+            <td>พ.ศ. ${item.yBE}</td>
+            <td style="color:#ffd700;font-weight:700;">${STEMS[item.sI].kr} · ${BRANCHES[item.bI].th}</td>
+            <td>${item.god}</td>
+            <td><span class="badge-clash ${item.rel.cls}">${item.rel.level}</span></td>
+          </tr>
+        `).join('');
+
+        const yearlyCardsMobile = yearlyItems.map(item => `
+          <div class="m-row-card">
+            <div class="m-row-head">
+              <span>พ.ศ. ${item.yBE}</span>
+              <span class="badge-clash ${item.rel.cls}">${item.rel.level}</span>
+            </div>
+            <div style="color:#ffd700;font-weight:600;">${STEMS[item.sI].kr} · ${BRANCHES[item.bI].th}</div>
+            <div style="color:#cbd5e1;margin-top:2px;">십신จร: ${item.god}</div>
+          </div>
+        `).join('');
+
+        const pillarItems = pillars.map(p => {
+          const st = STEMS[p.s], br = BRANCHES[p.b];
+          return {
+            label: p.label,
+            god: p.isDay ? 'อิลจู (일간)' : getSipSin(dayStemIdx, p.s),
+            signText: `${st.th} / ${br.th}`,
+            hiddenNames: br.hidden.map(h => `${STEMS[h].kr} (${getSipSin(dayStemIdx, h).split(' ')[0]})`).join(', ')
+          };
+        });
+
+        const pillarMatrixRows = pillarItems.map(item => `
+          <tr>
+            <td>${item.label}</td>
+            <td>${item.god}</td>
+            <td style="color:#ffd700;">${item.signText}</td>
+            <td class="wrap-col">${item.hiddenNames}</td>
+          </tr>
+        `).join('');
+
+        const pillarCardsMobile = pillarItems.map(item => `
+          <div class="m-row-card">
+            <div class="m-row-head">
+              <span>${item.label}</span>
+              <span style="color:#81c784;font-size:0.78rem;">${item.god}</span>
+            </div>
+            <div style="color:#ffd700;font-weight:600;">${item.signText}</div>
+            <div style="color:#cbd5e1;margin-top:4px;font-size:0.78rem;">จีจีแฝง: ${item.hiddenNames}</div>
+          </div>
+        `).join('');
+
+        vipSec.innerHTML = `
+          <div class="card" style="border-color:rgba(255,215,0,0.65);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <h3 style="margin:0;"><i class="fa-solid fa-crown"></i> คัมภีร์เจาะลึกซาจู VIP &amp; อุนเซ 4 ฤดู</h3>
+              <span style="font-size:0.82rem;color:#ffd700;">${yj.strength} · ยงชิน: ${ELEM_TH[yj.yongPrimary]} / ${ELEM_TH[yj.yongSecondary]} · กีชิน: ${ELEM_TH[yj.jiPrimary]} / ${ELEM_TH[yj.jiSecondary]}</span>
+            </div>
+
+            <div class="vip-highlight">
+              <strong style="color:#ffd700;font-size:1rem;">แดอุนปัจจุบัน (อายุย่าง ${currentAgeYang} ปี): ${STEMS[currentLuck.sIdx].kr} · ${BRANCHES[currentLuck.bIdx].th} (${currentLuck.god}) · ช่วงอายุ ${currentLuck.ageStart}–${currentLuck.ageEnd} ปี</strong>
+              <p style="margin-top:6px;font-size:0.88rem;color:#e2e8f0;">
+                กระแสหลักของ 10 ปีนี้อยู่ที่ธาตุ${ELEM_TH[STEMS[currentLuck.sIdx].elem]} ควรใช้ธาตุ${ELEM_TH[yj.yongPrimary]} เป็นตัวเชื่อมสมดุล และวางจังหวะขยายงานให้สอดคล้องกับปีจร
+              </p>
+            </div>
+
+            <div class="free-reading-grid" style="margin-bottom:16px;">
+              <div class="free-box"><strong>คะแนนพลังอิลจู</strong>สัดส่วนหนุน: ${yj.supportScore}/${yj.totalScore} (${(yj.supportRatio * 100).toFixed(1)}%) · <b>${yj.strength}</b></div>
+              <div class="free-box"><strong>กีชิน (ธาตุที่ควรเลี่ยง)</strong>หลัก: ${ELEM_TH[yj.jiPrimary]} (${scores[yj.jiPrimary]} · เลี่ยงสี: ${fsAvoid.avoidColor}) · รอง: ${ELEM_TH[yj.jiSecondary]} (${scores[yj.jiSecondary]} · เลี่ยงสี: ${fsAvoidSec.avoidColor})</div>
+              <div class="free-box"><strong>ฮวงจุ้ยตามยงชิน</strong>ทิศ: ${fs.dir} · สี: ${fs.color} (สำรอง: ${fsSec.color}) · เลข: ${fs.num}</div>
+            </div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">เจาะลึกพื้นฐานชีวิต 4 ช่วงวัย (จาก 4 เสาชะตา)</h4>
+            <div class="free-reading-grid" style="margin-bottom:16px;">
+              <div class="free-box"><strong>วัยเด็ก / ครอบครัวเดิม (1–16 ปี · ${yearGod})</strong>${SIPSIN_LIFE_STAGES[extractGodKey(yearGod)]}</div>
+              <div class="free-box"><strong>วัยสร้างตัว / การงาน (17–32 ปี · ${monthGod})</strong>${SIPSIN_LIFE_STAGES[extractGodKey(monthGod)]}</div>
+              <div class="free-box"><strong>วัยกลางคน / ชีวิตคู่ (33–48 ปี · ฐานวัน ${BRANCHES[dayBranchIdx].th})</strong>${SIPSIN_LIFE_STAGES[dayHiddenMainKey]}</div>
+              <div class="free-box"><strong>วัยผู้ใหญ่ / บั้นปลาย (49 ปีขึ้นไป · ${hourGod})</strong>${SIPSIN_LIFE_STAGES[extractGodKey(hourGod)]}</div>
+            </div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">1. ตาราง십신 (Sip-sin) และจีจีแฝงทั้ง 4 เสา</h4>
+            <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>เสาชะตา</th><th>십신</th><th>ชอนกัน/จีจี</th><th>จีจีแฝง &amp; บทบาท</th></tr></thead>
+                <tbody>${pillarMatrixRows}</tbody>
+              </table>
+            </div>
+            <div class="mobile-cards">${pillarCardsMobile}</div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. แดอุน 10 ปี (ทิศทาง: ${dirForward ? '순행 · เดินหน้า' : '역행 · ถอยหลัง'} · เริ่มประมาณอายุ ${startAge} ปี)</h4>
+            <div class="luck-strip" style="margin-bottom:16px;">${cyclesHtml}</div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">3. ปฏิกิริยาในดวงเดิม &amp; วิถีทำมาหากินจากวอลจู</h4>
+            <div class="free-reading-grid" style="margin-bottom:16px;">
+              <div class="free-box"><strong>ปฏิกิริยาใน 4 เสา</strong>${reactionsInChart.length ? reactionsInChart.join(' · ') : 'ไม่พบคู่ชงตรงภายใน 4 เสาชะตา'}</div>
+              <div class="free-box"><strong>วิถีธุรกิจตามวอลจู (${monthGod})</strong>${getCareerByMonthGod(monthGod)}</div>
+            </div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">4. ปฏิทิน 12 เดือน ประจำปีจร พ.ศ. ${transitBE}</h4>
+            <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี &amp; เกณฑ์ชง/ชงร่วม (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
+            <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>ปีจร</th><th>เสาปีจร</th><th>십신จร</th><th>สถานะชง</th></tr></thead>
+                <tbody>${yearlyRows}</tbody>
+              </table>
+            </div>
+            <div class="mobile-cards">${yearlyCardsMobile}</div>
+
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">6. บทวิเคราะห์เจาะลึก 4 ด้าน (VIP Synthesis)</h4>
+            <div class="free-reading-grid">
+              <div class="free-box"><strong>การงาน &amp; ตำแหน่ง</strong>${workAnalysis}</div>
+              <div class="free-box"><strong>การเงิน &amp; โชคลาภ</strong>${wealthAnalysis}</div>
+              <div class="free-box"><strong>ความรัก &amp; คู่ครอง</strong>${loveAnalysis}</div>
+              <div class="free-box"><strong>สุขภาพ &amp; การแก้เคล็ด</strong>${healthAnalysis}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        vipSec.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</h3>
+            <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
+              ต้องเข้าสู่ระบบและสมัครสมาชิก VIP ก่อนจึงจะเปิดดูแดอุนปัจจุบัน ยงชิน/กีชิน ตาราง 5 ปี และบทวิเคราะห์ 4 ด้านได้
+            </p>
+            <button type="button" class="btn btn-gold" onclick="goToVipMembership()">
+              <i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP
+            </button>
+          </div>
+        `;
+      }
+
+      lastComputed = { name: document.getElementById('sajuName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, transitBE };
+    }
+
+    initSelects();
+    checkVipAndSession();
+  </script>
+</body>
+</html>
