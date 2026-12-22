@@ -185,7 +185,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> คำนวณระบบ Tropical Zodiac อิง UTC+7 และใช้ <code>astronomy-engine</code> หากพร้อมใช้งาน (พร้อมสมการ Kepler สำรอง) ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> คำนวณระบบ Tropical Zodiac อิง UTC+7 และใช้ <code>astronomy-engine</code> (GeoVector + Ecliptic) หากพร้อมใช้งาน พร้อมสมการ Kepler Geocentric สำรอง ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -206,6 +206,37 @@
       '7th · คู่ครอง & หุ้นส่วน', '8th · การเปลี่ยนแปลง & ทรัพยากรร่วม', '9th · การศึกษา & ต่างประเทศ',
       '10th · อาชีพ & ชื่อเสียง (MC)', '11th · มิตรภาพ & เป้าหมาย', '12th · เบื้องหลัง & การพักฟื้น'
     ];
+
+    const ASPECT_PAIR_NOTES = {
+      'Venus — Saturn': 'บทเรียนเรื่องความรักและการเงิน ต้องสร้างความมั่นคงทีละขั้น ไม่เร่งรัด',
+      'Saturn — Venus': 'บทเรียนเรื่องความรักและการเงิน ต้องสร้างความมั่นคงทีละขั้น ไม่เร่งรัด',
+      'Mars — Jupiter': 'พลังลุยเกินร้อย ขยายงานไว แต่ต้องคุมงบประมาณและจังหวะไม่ให้หักโหม',
+      'Jupiter — Mars': 'พลังลุยเกินร้อย ขยายงานไว แต่ต้องคุมงบประมาณและจังหวะไม่ให้หักโหม',
+      'Mercury — ASC': 'ความคิดไว สื่อสารตรงไปตรงมา ควรระวังคำพูดที่เร็วกว่าความคิด',
+      'ASC — Mercury': 'ความคิดไว สื่อสารตรงไปตรงมา ควรระวังคำพูดที่เร็วกว่าความคิด',
+      'Moon — Venus': 'ผสานความอ่อนโยนเข้ากับเสน่ห์เฉพาะตัว มีรสนิยมและได้รับความเมตตาเอ็นดูง่าย',
+      'Venus — Moon': 'ผสานความอ่อนโยนเข้ากับเสน่ห์เฉพาะตัว มีรสนิยมและได้รับความเมตตาเอ็นดูง่าย',
+      'Sun — Saturn': 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากยิ่งมั่นคง',
+      'Saturn — Sun': 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากยิ่งมั่นคง',
+      'Saturn — ASC': 'บทเรียนเรื่องการสร้างสมดุลระหว่างตัวตนกับความคาดหวังของสังคม เติบโตจากประสบการณ์จริง',
+      'ASC — Saturn': 'บทเรียนเรื่องการสร้างสมดุลระหว่างตัวตนกับความคาดหวังของสังคม เติบโตจากประสบการณ์จริง'
+    };
+
+    const HOUSE_PLANET_NOTES = {
+      'Sun|2': 'สร้างรายได้จากตัวตนและแบรนด์ส่วนตัว ควรตั้งมาตรฐานมูลค่าให้ชัด',
+      'Moon|2': 'กระแสเงินขึ้นลงตามอารมณ์และจังหวะความต้องการ ควรกันเงินสำรองแยกบัญชี',
+      'Mercury|2': 'หาเงินเก่งจากการเจรจา นายหน้า ข้อมูล และงานสื่อสาร',
+      'Venus|2': 'มีรสนิยมทางทรัพย์สิน เหมาะกับงานความงาม ศิลปะ หรือสินค้าพรีเมียม',
+      'Mars|2': 'หาเงินเก่ง กล้าลงทุนและสร้างรายได้ด้วยลำแข้ง แต่มีเกณฑ์ใช้จ่ายไวตามอารมณ์ ควรแยกบัญชีเก็บออมให้ชัดเจน',
+      'Jupiter|2': 'ขยายฐานทุนและทรัพย์สินได้ดี มีโอกาสรับเงินก้อนหรือผลตอบแทนเกินคาด',
+      'Saturn|2': 'การเงินเติบโตช้าแต่ทนทาน เน้นอสังหาฯ วินัยออม และลดหนี้ระยะยาว',
+      'Sun|10': 'โดดเด่นด้านตำแหน่ง ภาวะผู้นำ และผลงานที่สังคมมองเห็นชัดเจน',
+      'Jupiter|10': 'ผู้ใหญ่หนุนหลังสายอาชีพ ขยายกิจการและชื่อเสียงได้ไกล',
+      'Saturn|10': 'สร้างอำนาจและฐานะจากความรับผิดชอบสูง ต้องรักษามาตรฐานต่อเนื่อง',
+      'Jupiter|11': 'มีโชคจากเครือข่าย ผู้ใหญ่และเพื่อนฝูงคอยเกื้อหนุน ยิ่งเข้าสังคมยิ่งเปิดโอกาสใหม่',
+      'Venus|11': 'ได้แรงหนุนจากกลุ่มเพื่อน คอมมูนิตี และพาร์ทเนอร์ที่ถูกคอ',
+      'Moon|4': 'ผูกพันกับครอบครัวและที่อยู่อาศัยสูง มีเกณฑ์สร้างหลักปักฐานหรือทำธุรกิจเกี่ยวกับอสังหาฯ/ของใช้ในบ้านได้ดี'
+    };
 
     const WESTERN_TEMPLATES = {
       sun: {
@@ -348,7 +379,40 @@
       }
     };
 
-    function buildWesternPredictionPack({ natal, transitYearBE = 2569 }) {
+    function buildTransitHighlights2569(natal, transit, ascIdx, transitYearBE) {
+      const majorAngles = [0, 60, 90, 120, 180];
+      const hits = [];
+      transit.forEach((tr) => {
+        if (tr.key === 'ASC') return;
+        const tHouse = (tr.signIdx - ascIdx + 12) % 12 + 1;
+        natal.forEach((na) => {
+          const raw = Math.abs(tr.deg - na.deg);
+          const diff = raw > 180 ? 360 - raw : raw;
+          for (const ang of majorAngles) {
+            const orb = Math.abs(diff - ang);
+            if (orb <= 4.5 && (['Jupiter', 'Saturn', 'Mars', 'Sun'].includes(tr.key))) {
+              hits.push({
+                orb,
+                title: `${tr.key} จร (${formatSignDeg(tr.deg)} · เรือนที่ ${tHouse}) ทำมุม ${ang}° กับ ${na.key} กำเนิด`,
+                detail: `ระยะคลาดเคลื่อน ${orb.toFixed(1)}° — กระตุ้นเรื่อง${HOUSE_TOPICS[tHouse - 1].split('·')[1].trim()} ให้เกิดการขยับหรือบททดสอบชัดเจนในปี พ.ศ. ${transitYearBE}`
+              });
+              break;
+            }
+          }
+        });
+      });
+      if (!hits.length) {
+        const jup = transit.find((p) => p.key === 'Jupiter');
+        const sat = transit.find((p) => p.key === 'Saturn');
+        return [
+          `พฤหัสฯ จร ${formatSignDeg(jup.deg)} เข้าเรือนที่ ${((jup.signIdx - ascIdx + 12) % 12) + 1} เน้นการขยายโอกาสและผู้ใหญ่หนุน`,
+          `เสาร์ จร ${formatSignDeg(sat.deg)} เข้าเรือนที่ ${((sat.signIdx - ascIdx + 12) % 12) + 1} เน้นวินัยและโครงสร้างระยะยาว`
+        ];
+      }
+      return hits.sort((a, b) => a.orb - b.orb).slice(0, 6).map((h) => `<strong>${h.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${h.detail}</div>`);
+    }
+
+    function buildWesternPredictionPack({ natal, transit, transitYearBE = 2569 }) {
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
       const ascIdx = byKey.ASC.signIdx;
       const mcIdx = (ascIdx + 9) % 12;
@@ -358,7 +422,7 @@
       natal.forEach((p) => {
         if (p.key !== 'ASC') {
           const hIdx = (p.signIdx - ascIdx + 12) % 12;
-          planetsInHouse[hIdx].push(p.name);
+          planetsInHouse[hIdx].push(p);
         }
       });
 
@@ -380,16 +444,21 @@
       const housesDetailed = HOUSE_TOPICS.map((topic, idx) => {
         const signIdx = (ascIdx + idx) % 12;
         const occupants = planetsInHouse[idx];
+        const houseNo = idx + 1;
+        const specificNotes = occupants.map((p) => {
+          const hit = HOUSE_PLANET_NOTES[`${p.key}|${houseNo}`];
+          return hit ? `${p.name}: ${hit}` : `${p.name} สถิตในเรือนนี้ ส่งแรงผลักด้าน${topic.split('·')[1].trim()}`;
+        });
         return {
-          houseIndex: idx + 1,
+          houseIndex: houseNo,
           topic,
           signName: SIGNS_TH[signIdx],
           signEn: SIGNS_EN[signIdx],
           active: occupants.length > 0,
-          occupants,
+          occupants: occupants.map((p) => p.name),
           text: occupants.length > 0
-            ? `มี ${occupants.join(', ')} สถิต — เรือนเด่นที่ส่งผลชัด ควรใช้พลังดาวให้ตรงจุดและคุมความเสี่ยง`
-            : `ไม่มีดาวกำเนิดสถิต — อ่านตามจังหวะดาวจรและราศีเจ้าเรือน`
+            ? specificNotes.join(' · ')
+            : `ไม่มีดาวกำเนิดสถิต — อ่านตามจังหวะดาวจรและราศีเจ้าเรือน (${SIGNS_TH[signIdx]})`
         };
       });
 
@@ -401,9 +470,12 @@
         free: { big3Synthesis, careerText, driveText },
         vip: {
           transitYearNotes,
+          transitHighlights: buildTransitHighlights2569(natal, transit, ascIdx, transitYearBE),
           housesDetailed,
           mapAspect: (angle, pair) => {
             const meta = WESTERN_TEMPLATES.aspects[angle];
+            const pairNote = ASPECT_PAIR_NOTES[pair];
+            if (pairNote) return `${pairNote} (${meta ? meta.name : angle + '°'})`;
             return meta
               ? `${pair} (${meta.name}) — จุดแข็ง: ${meta.strength} | ข้อควรระวัง: ${meta.caution}`
               : `${pair} — มุมสัมพันธ์รอง`;
@@ -500,7 +572,7 @@
       const N = mod360(body.N0 + body.dN * T);
       const M = mod360(L - w) * Math.PI / 180;
       let E = M;
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 10; i++) {
         E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
       }
       const xv = a * (Math.cos(E) - e);
@@ -513,14 +585,14 @@
       const yh = r * (Math.sin(Nr) * Math.cos(arg) + Math.cos(Nr) * Math.sin(arg) * Math.cos(I));
       const xe = sunR * Math.cos(sunLonRad);
       const ye = sunR * Math.sin(sunLonRad);
-      return mod360(Math.atan2(yh + ye, xh + xe) * 180 / Math.PI);
+      return mod360(Math.atan2(yh - ye, xh - xe) * 180 / Math.PI);
     }
 
     function calcWesternPlanets(dateObj) {
       const asc = calcAscendantTropical(dateObj, BKK_LAT, BKK_LON);
       const sunDeg = calcSunLonTropical(dateObj);
 
-      if (window.Astronomy && typeof window.Astronomy.EclipticLongitude === 'function') {
+      if (window.Astronomy && typeof window.Astronomy.GeoVector === 'function' && typeof window.Astronomy.Ecliptic === 'function') {
         try {
           const t = window.Astronomy.MakeTime(dateObj);
           const bodies = [
@@ -533,11 +605,11 @@
           ];
           const raw = [
             { key: 'Sun', name: 'อาทิตย์ (Sun)', deg: sunDeg },
-            ...bodies.map((b) => ({
-              key: b.key,
-              name: b.name,
-              deg: mod360(window.Astronomy.EclipticLongitude(b.body, t))
-            })),
+            ...bodies.map((b) => {
+              const vec = window.Astronomy.GeoVector(b.body, t, true);
+              const ecl = window.Astronomy.Ecliptic(vec);
+              return { key: b.key, name: b.name, deg: mod360(ecl.elon) };
+            }),
             { key: 'ASC', name: 'ลัคนา (Ascendant)', deg: asc }
           ];
           return raw.map((p) => {
@@ -696,7 +768,7 @@
       const natal = calcWesternPlanets(natalDate);
       const transit = calcWesternPlanets(transitDate);
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
-      const pack = buildWesternPredictionPack({ natal, transitYearBE: tBE });
+      const pack = buildWesternPredictionPack({ natal, transit, transitYearBE: tBE });
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -736,6 +808,10 @@
           .map((n) => `<div class="sub-box">${n}</div>`)
           .join('');
 
+        const highlightsHtml = pack.vip.transitHighlights
+          .map((hItem) => `<div class="sub-box">${hItem}</div>`)
+          .join('');
+
         const aspectsHtml = findMajorAspects(natal).map((a) => `
           <div class="sub-box"><strong>${a.pair} · Orb ${a.orb}°</strong>${pack.vip.mapAspect(a.angle, a.pair)}</div>
         `).join('');
@@ -764,6 +840,9 @@
           <section class="card" style="border-color:rgba(255,215,0,0.65);">
             <h3 class="section-label">เจาะลึกกลุ่มดาวจรปี พ.ศ. ${tBE}</h3>
             <div class="grid-2">${notesHtml}</div>
+
+            <h3 class="section-label">ไฮไลต์จุดจรสำคัญประจำปี พ.ศ. ${tBE} (Transit Aspects)</h3>
+            <div class="grid-2">${highlightsHtml}</div>
 
             <h3 class="section-label">ตารางตำแหน่งดาวหลัก (กำเนิด vs จร พ.ศ. ${tBE})</h3>
             <div class="table-wrap">
