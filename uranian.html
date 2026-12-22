@@ -254,6 +254,8 @@
     const ELEM_BY_SIGN = ['ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ'];
     const MODE_BY_SIGN = ['คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล'];
 
+    const PLANET_ORDER = ['Cupido', 'Hades', 'Zeus', 'Kronos', 'Apollon', 'Admetos', 'Vulkanus', 'Poseidon'];
+
     const URANIAN_PAIR_PREDICTIONS = {
       Cupido_Cupido: '🤝 จังหวะขยายเครือข่ายและครอบครัว: มีเรื่องน่ายินดีในครอบครัว กลุ่มเพื่อน หรือองค์กร ได้พบปะผู้คนใหม่ๆ ที่ช่วยส่งเสริมภาพลักษณ์และความสัมพันธ์',
       Cupido_Hades: '🧩 สะสางเรื่องค้างคาในครอบครัวหรือหุ้นส่วน: ถึงเวลาเปิดอกคุยและจัดการปัญหาที่ซ่อนอยู่ในทีมงานหรือความสัมพันธ์ เพื่อให้ทุกอย่างกลับมาโปร่งใส',
@@ -336,8 +338,19 @@
     function getUranianPrediction(planet1, planet2) {
       const k1 = TNP_EN_KEY[planet1] || planet1;
       const k2 = TNP_EN_KEY[planet2] || planet2;
-      const key = [k1, k2].sort().join('_');
-      return URANIAN_PAIR_PREDICTIONS[key] || '✨ จังหวะกระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
+      const pair = [k1, k2].sort((a, b) => {
+        const ia = PLANET_ORDER.indexOf(a);
+        const ib = PLANET_ORDER.indexOf(b);
+        if (ia === -1 && ib === -1) return a.localeCompare(b);
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+      const forwardKey = pair.join('_');
+      const reverseKey = [...pair].reverse().join('_');
+      return URANIAN_PAIR_PREDICTIONS[forwardKey]
+        || URANIAN_PAIR_PREDICTIONS[reverseKey]
+        || '✨ จังหวะกระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
     }
 
     function modAngle(deg, period) {
@@ -725,13 +738,16 @@
           `;
         }).join('');
 
-        const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic).map((mp) => `
-          <div class="sub-box">
-            <strong>${mp.label} (${mp.pair})</strong>
-            ${getUranianPrediction(mp.pair.split(' / ')[0], mp.pair.split(' / ')[1])}
-            <div class="tech-note">พิกัดจริง ${mp.signPos} (${mp.mid360}°) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}° · เทียบลัคนา 90°: ${mp.ascRef}°</div>
-          </div>
-        `).join('');
+        const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic).map((mp) => {
+          const [a, b] = mp.pair.split(' / ');
+          return `
+            <div class="sub-box">
+              <strong>${mp.label} (${mp.pair})</strong>
+              ${getUranianPrediction(a, b)}
+              <div class="tech-note">พิกัดจริง ${mp.signPos} (${mp.mid360}°) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}° · เทียบลัคนา 90°: ${mp.ascRef}°</div>
+            </div>
+          `;
+        }).join('');
 
         const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
