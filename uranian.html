@@ -89,7 +89,7 @@
     .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
     .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.8rem; }
     .month-cell.peak { border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.09); }
-    .month-cell.focus { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.09); }
+    .month-cell.focus { border-color: rgba(250,204,21,0.45); background: rgba(250,204,21,0.06); }
     .planets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
     .planet-card {
       background: rgba(13,20,38,0.92); border: 1px solid rgba(100,181,246,0.35);
@@ -161,7 +161,7 @@
 
       <div class="mode-bar no-print">
         <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">ยูเรเนียนพื้นฐาน 8 หัวข้อ (ฟรี)</button>
-        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; จุดจร 22.5°</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับเต็ม &amp; จุดจร 22.5°</button>
         <button type="button" class="btn btn-gold" onclick="renderUranian()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
         <button type="button" class="btn btn-ghost" onclick="clearUranian()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
       </div>
@@ -207,6 +207,17 @@
       'ราศีมีน (Pisces) — อ่อนโยน มีจินตนาการสูง เข้าอกเข้าใจผู้อื่นเก่ง และมีสัมผัสพิเศษที่เฉียบคม'
     ];
 
+    const natalFocusKeywords = {
+      'คิวปิโด': 'เรื่องความรัก ครอบครัว และหุ้นส่วนธุรกิจ',
+      'ฮาเดส': 'เรื่องอดีต ปัญหาค้างคา และงานเบื้องหลัง',
+      'เซอุส': 'เรื่องเป้าหมาย การเริ่มต้นใหม่ และภาวะผู้นำ',
+      'โครโนส': 'เรื่องตำแหน่งหน้าที่ อำนาจ และผู้ใหญ่',
+      'อพอลลอน': 'เรื่องการขยายตัว เครือข่าย และการค้าทางไกล',
+      'แอดเมตอส': 'เรื่องรากฐานชีวิต อสังหาริมทรัพย์ และความมั่นคง',
+      'วัลคานุส': 'เรื่องพลังขับเคลื่อน อิทธิพล และภาระงานใหญ่',
+      'โพไซดอน': 'เรื่องวิสัยทัศน์ ปัญญา และแนวคิดระยะยาว'
+    };
+
     const uranianTNPMeanings = {
       'คิวปิโด': {
         natal: 'เด่นเรื่องความสัมพันธ์ ครอบครัว การสร้างทีม และงานศิลปะ มีเสน่ห์ดึงดูดผู้คนและมักประสบความสำเร็จจากการทำงานร่วมกับหุ้นส่วนหรือกลุ่มสังคม',
@@ -251,10 +262,10 @@
     };
 
     const TRANSNEPTUNIANS = [
-      { key: 'คิวปิโด', name: 'คิวปิโด (Cupido)',     base: 265.68, rate: 1.37142 },
-      { key: 'ฮาเดส',   name: 'ฮาเดส (Hades)',       base: 110.12, rate: 0.99824 },
-      { key: 'เซอุส',   name: 'เซอุส (Zeus)',        base: 171.44, rate: 0.78950 },
-      { key: 'โครโนส', name: 'โครโนส (Kronos)',     base: 87.56,  rate: 0.69092 },
+      { key: 'คิวปิโด',  name: 'คิวปิโด (Cupido)',     base: 265.68, rate: 1.37142 },
+      { key: 'ฮาเดส',    name: 'ฮาเดส (Hades)',       base: 110.12, rate: 0.99824 },
+      { key: 'เซอุส',    name: 'เซอุส (Zeus)',        base: 171.44, rate: 0.78950 },
+      { key: 'โครโนส',  name: 'โครโนส (Kronos)',     base: 87.56,  rate: 0.69092 },
       { key: 'อพอลลอน', name: 'อพอลลอน (Apollon)',   base: 211.40, rate: 0.62500 },
       { key: 'แอดเมตอส',name: 'แอดเมตอส (Admetos)',  base: 55.58,  rate: 0.58350 },
       { key: 'วัลคานุส',name: 'วัลคานุส (Vulkanus)', base: 106.41, rate: 0.54300 },
@@ -283,6 +294,12 @@
       return `${d}°${String(m).padStart(2, '0')}' ${ZODIAC_SHORT[signIdx]}`;
     }
 
+    function discDiff22_5(degA, degB) {
+      let diff = Math.abs(parseFloat(degA) - parseFloat(degB));
+      if (diff > 11.25) diff = 22.5 - diff;
+      return diff;
+    }
+
     function calculateTNP360(dateObj) {
       const parsedDate = dateObj instanceof Date ? dateObj : new Date(dateObj);
       if (Number.isNaN(parsedDate.getTime())) {
@@ -307,25 +324,85 @@
       });
     }
 
-    function findUranianTransits(natalResults, transitResults) {
+    function findUranianTransits(natalResults, transitResults = natalResults) {
       const hits = [];
       const orbLimit = 1.5;
 
+      if (!Array.isArray(natalResults) || !Array.isArray(transitResults)) return hits;
+
       natalResults.forEach((natal) => {
         transitResults.forEach((transit) => {
-          let diff = Math.abs(parseFloat(natal.deg22_5) - parseFloat(transit.deg22_5));
-          if (diff > 11.25) diff = 22.5 - diff;
+          const diff = discDiff22_5(natal.deg22_5, transit.deg22_5);
           if (diff <= orbLimit) {
+            const transitShort = (transit.key || transit.name || '').split(' ')[0];
+            const natalShort = (natal.key || natal.name || '').split(' ')[0];
+            const focusText = natalFocusKeywords[natalShort] || natalShort;
+            const transitText = uranianTNPMeanings[transitShort]?.transit || '';
             hits.push({
               diff,
-              title: `${transit.key}จร สัมพันธ์ ${natal.key}กำเนิด (ระยะห่าง ${diff.toFixed(2)}° บนจาน 22.5°)`,
-              desc: uranianTNPMeanings[transit.key]?.transit || ''
+              title: `${transitShort}จร สัมพันธ์ ${natalShort}กำเนิด (ระยะห่าง ${diff.toFixed(2)}° บนจาน 22.5°)`,
+              desc: `กระตุ้น${focusText} — ${transitText}`
             });
           }
         });
       });
 
       return hits.sort((a, b) => a.diff - b.diff).slice(0, 3);
+    }
+
+    function generateUranianMonthlyCalendar(transitYearCE, tnpResults) {
+      const monthNames = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน',
+        'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม',
+        'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+
+      const monthlyActionTheme = {
+        'คิวปิโด': 'เด่นเรื่องหุ้นส่วน ทีมงาน และความสัมพันธ์',
+        'ฮาเดส': 'เคลียร์งานค้าง ตรวจสอบเอกสาร และพักผ่อน',
+        'เซอุส': 'ลุยโปรเจกต์ใหม่ กล้าตัดสินใจและเป็นผู้นำ',
+        'โครโนส': 'ติดต่อผู้ใหญ่ ยกระดับผลงานและตำแหน่ง',
+        'อพอลลอน': 'ขยายเครือข่าย เปิดตลาดใหม่ และการสื่อสาร',
+        'แอดเมตอส': 'วางรากฐานระยะยาว อสังหาฯ และอดทนรอจังหวะ',
+        'วัลคานุส': 'ทุ่มเทสร้างผลงานใหญ่ ระวังโหมงานหนัก',
+        'โพไซดอน': 'วางกลยุทธ์ การเรียนรู้ และสร้างแรงบันดาลใจ'
+      };
+
+      if (!Array.isArray(tnpResults) || tnpResults.length === 0) return [];
+
+      const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
+
+      return monthNames.map((monthName, monthIndex) => {
+        const midMonthUTC = Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0);
+        const d = (midMonthUTC - j2000) / 86400000;
+        const L = (280.460 + 0.9856474 * d) % 360;
+        const g = ((357.528 + 0.9856003 * d) % 360) * (Math.PI / 180);
+        let sunDeg360 = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360;
+        if (sunDeg360 < 0) sunDeg360 += 360;
+
+        const sunDeg22_5 = sunDeg360 % 22.5;
+
+        let closestTNP = tnpResults[0];
+        let minDiff = 999;
+
+        tnpResults.forEach((item) => {
+          const diff = discDiff22_5(item.deg22_5, sunDeg22_5);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestTNP = item;
+          }
+        });
+
+        const shortName = (closestTNP.key || closestTNP.name || '').split(' ')[0];
+
+        return {
+          month: monthName,
+          sun22_5: `${sunDeg22_5.toFixed(2)}°`,
+          planet: `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)`,
+          minDiff,
+          advice: monthlyActionTheme[shortName] || 'ประคองจังหวะและวางแผนรอบคอบ'
+        };
+      });
     }
 
     function getSolarSignIndex(day, month) {
@@ -411,7 +488,7 @@
         currentMode = 'free';
         updateVipUi();
         if (lastInput) renderUranian();
-        alert('รายงาน VIP A4 & จุดจร 22.5° สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        alert('รายงาน VIP ฉบับเต็ม & จุดจร 22.5° สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
         window.location.href = 'index.html#modal-member';
         return;
       }
@@ -485,10 +562,17 @@
           ? hits.map((hItem) => `<div class="hit-item"><strong>${hItem.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${hItem.desc}</div></div>`).join('')
           : `<div class="hit-item" style="color:#cbd5e1;">ไม่พบคู่ทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้ — ใช้จังหวะเดินหน้าวางโครงสร้างระยะยาวจากตารางด้านล่างได้</div>`;
 
-        const monthsHtml = MONTHS_TH.map((mName, idx) => {
-          const focusPlanet = TRANSNEPTUNIANS[idx % TRANSNEPTUNIANS.length].key;
-          const isPeak = idx === (m - 1) || idx === ((m + 5) % 12);
-          return `<div class="month-cell ${isPeak ? 'peak' : 'focus'}"><strong>${mName}</strong><div style="color:#cbd5e1;">แกนเด่น: ${focusPlanet} (${byKey[focusPlanet].deg22_5}°)</div></div>`;
+        const monthlyCal = generateUranianMonthlyCalendar(tBE - 543, natalTnp);
+        const monthsHtml = monthlyCal.map((row) => {
+          const isPeak = row.minDiff <= 1.5;
+          return `
+            <div class="month-cell ${isPeak ? 'peak' : 'focus'}">
+              <strong>${row.month}</strong>
+              <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5} (จาน 22.5°)</div>
+              <div style="color:#cbd5e1;margin-top:2px;">กระตุ้น: <strong style="color:#ffd700;">${row.planet}</strong></div>
+              <div style="color:#9bb0d3;font-size:0.74rem;margin-top:2px;">${row.advice}</div>
+            </div>
+          `;
         }).join('');
 
         const cardsHtml = natalTnp.map((p, idx) => {
@@ -520,7 +604,7 @@
               <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส ${byKey['ฮาเดส'].deg90}° · วัลคานุส ${byKey['วัลคานุส'].deg22_5}°)</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
             </div>
 
-            <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE}</h3>
+            <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (เทียบองศาอาทิตย์จรบนจาน 22.5°)</h3>
             <div class="month-grid">${monthsHtml}</div>
 
             <h3 class="section-label">ตารางพยากรณ์ 8 ดาวทิพย์ &amp; จุดจร (ฉบับเต็ม)</h3>
@@ -530,7 +614,7 @@
       } else {
         vipSec.innerHTML = `
           <div class="vip-lock">
-            <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน VIP A4 &amp; จุดจร 22.5°</h3>
+            <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับเต็ม &amp; จุดจร 22.5°</h3>
             <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
               เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกไฮไลต์ Transit 22.5° 4 แกนหลัก ปฏิทิน 12 เดือน และตาราง 8 ดาวทิพย์เต็มรูปแบบ
             </p>
