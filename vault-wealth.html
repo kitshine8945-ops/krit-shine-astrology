@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ขุมทรัพย์มหาเศรษฐี - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #2a1d08 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.7;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1040px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(28,22,10,0.92), rgba(8,12,24,0.96));
+      border: 1.5px solid rgba(245,196,105,0.5); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(245,196,105,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 16px rgba(255,215,0,0.35); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .vip-lock { text-align: center; padding: 24px; border: 1px dashed var(--border-soft); border-radius: 16px; }
+
+    @media (max-width: 768px) {
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .btn-exit-x { width: 32px; height: 32px; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .card h1 { font-size: 1.2rem !important; line-height: 1.35; }
+      .form-grid, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mode-bar .btn:last-child { grid-column: 1 / -1; justify-content: center; }
+      .sub-box { padding: 13px 12px; font-size: 0.86rem; line-height: 1.65; }
+    }
+
+    @media print { .navbar, .mode-bar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-coins"></i>
+      <span>Krit Shine Astrology · ขุมทรัพย์มหาเศรษฐี</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()" title="ออก"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.5rem;">ขุมทรัพย์มหาเศรษฐี · รหัสเรียกทรัพย์ &amp; ฐานะการเงิน</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">วิเคราะห์ช่องทางสร้างรายได้ จุดรั่วไหลของเงินทุน และกลยุทธ์สะสมความมั่งคั่งเฉพาะบุคคล</p>
+
+      <div class="form-grid no-print">
+        <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
+        <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
+        <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
+        <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">รหัสทรัพย์พื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> ตำราขุมทรัพย์ (VIP)</button>
+        <button type="button" class="btn btn-gold" onclick="renderWealthVault()"><i class="fa-solid fa-sack-dollar"></i> ถอดรหัสทรัพย์</button>
+      </div>
+    </section>
+
+    <section id="freeCard" class="card" style="display:none;"></section>
+    <section id="vipCard" class="card" style="display:none;"></section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+    const WEALTH_PROFILES = {
+      1: {
+        vaultTitle: 'ขุมทรัพย์ผู้บุกเบิก (รหัส 1)',
+        channel: 'รายได้เด่นจากการเป็นหัวหอก เปิดแบรนด์ส่วนตัว งานที่ต้องตัดสินใจเด็ดขาด และโครงการนำร่องที่สร้างผลลัพธ์ชัดเจน',
+        leak: 'การใช้จ่ายเพื่อรักษาหน้าตาหรือยิงงบขยายเร็วเกินไปก่อนปิดรอบยอดขาย รวมถึงการออกเงินสำรองแทนทีมงานโดยไม่ตั้งกติกาคืนทุน',
+        vipModel: 'ปั้นสินค้าเรือธง (Flagship) 1–2 รายการที่มาร์จิ้นสูง แล้วใช้ยอดขายจริงเป็นทุนต่อยอดแทนการกู้หรือเปิดหลายสายพร้อมกัน',
+        vipNegotiation: 'คุมอำนาจต่อรองด้วยตัวเลขและกรอบเวลาที่ชัดเจน ไม่ลดราคาเพื่อแลกดีลที่กำไรบางเกินไป',
+        vipRisk: 'ห้ามค้ำประกัน ห้ามให้ยืมเงินก้อนใหญ่ และตรวจทานเงื่อนไขค่าปรับในสัญญาทุกฉบับ',
+        vipReserve: 'แยกบัญชีเงินสดสำรอง 3–6 เดือนไว้ต่างหาก และแบ่งกำไรสุทธิเข้าพอร์ตระยะยาวทันทีที่ปิดงวด',
+        vipMerit: 'ทำบุญถวายแสงสว่าง หลอดไฟ หรือร่วมสร้างสาธารณประโยชน์ที่เปิดทางให้คนเห็นคุณค่าและสนับสนุนงาน',
+        vipRule: 'เงินใหญ่จะอยู่กับคนที่วางระบบก่อนขยายตัว และปิดดีลด้วยเหตุผลมากกว่าอารมณ์'
+      },
+      2: {
+        vaultTitle: 'ขุมทรัพย์พันธมิตรและบริการ (รหัส 2)',
+        channel: 'รายได้ไหลเข้าจากงานบริการเฉพาะทาง งานนายหน้า/ตัวกลาง การเจรจาต่อรอง และฐานลูกค้าประจำที่ซื้อซ้ำ',
+        leak: 'การเกรงใจจนยอมลดราคา การรับเครดิตยืดเยื้อ และการช่วยเหลือคนใกล้ชิดจนเงินหมุนในมือไม่พอใช้',
+        vipModel: 'สร้างรายได้แบบต่อเนื่อง (Recurring) เช่น สมาชิก รายเดือน แพ็กเกจดูแล หรือส่วนแบ่งรายได้ (Revenue Share)',
+        vipNegotiation: 'เก็บเงินมัดจำล่วงหน้าให้ชัด และระบุขอบเขตงานเพิ่มเติม (Scope) เป็นลายลักษณ์อักษรตั้งแต่ต้น',
+        vipRisk: 'ระวังการถูกดึงไปรับผิดชอบหนี้หรือภาระของคนอื่นในนามความผูกพันหรือความเกรงใจ',
+        vipReserve: 'ตั้งบัญชีกันภาษีและค่าใช้จ่ายคงที่อัตโนมัติทันทีที่รับเงินลูกค้า',
+        vipMerit: 'ทำบุญน้ำดื่มสะอาด ช่วยเหลือโรงพยาบาล หรือสนับสนุนงานด้านการศึกษาและสตรี',
+        vipRule: 'ความใจดีต้องมีเกณฑ์รับ-จ่ายที่ชัดเจน เงินถึงจะไม่รั่วไหลออกทางความเกรงใจ'
+      },
+      3: {
+        vaultTitle: 'ขุมทรัพย์สื่อสารและกระแส (รหัส 3)',
+        channel: 'รายได้เด่นจากคอนเทนต์ สื่อดิจิทัล การสอน การขายไอเดีย งานอีเวนต์ และการตลาดที่เข้าถึงคนหมู่มากได้ไว',
+        leak: 'การซื้อเครื่องมือ/คอร์สซ้ำซ้อนตามกระแส การใช้จ่ายตามอารมณ์ และการรับงานหลายชิ้นจนส่งมอบล่าช้าหรือเสียค่าปรับ',
+        vipModel: 'สร้างช่องทางขายหลายจุดที่เชื่อมโยงกัน (เช่น คลิปสั้น -> หน้าขาย/สินค้าดิจิทัล -> บริการต่อยอด)',
+        vipNegotiation: 'คิดค่าตัวตามมูลค่าผลลัพธ์และสิทธิ์การใช้งาน ไม่ใช่คิดตามชั่วโมงทำงานเพียงอย่างเดียว',
+        vipRisk: 'ระวังข้อพิพาทเรื่องลิขสิทธิ์ สัญญาไม่ครบถ้วน และความผันผวนของรายได้ช่วงเปลี่ยนอัลกอริทึม',
+        vipReserve: 'กันเงินเก็บก้อนแรกทันทีที่ยอดเข้า (อย่างน้อย 20%) ก่อนใช้จ่ายหมุนเวียน',
+        vipMerit: 'ทำบุญหนังสือ สื่อธรรมะ หรือสนับสนุนทุนการเรียนรู้เพื่อเสริมบารมีด้านวาจาและชื่อเสียง',
+        vipRule: 'ไอเดียทำเงินได้จริงเมื่อถูกแปลงเป็นระบบส่งมอบที่ซ้ำได้และวัดผลได้'
+      },
+      4: {
+        vaultTitle: 'ขุมทรัพย์โครงสร้างและสินทรัพย์ (รหัส 4)',
+        channel: 'ฐานะเติบโตแบบขั้นบันไดจากอสังหาริมทรัพย์ ที่ดิน ธุรกิจมีระบบ งานวิศวกรรม บัญชี และสินค้ามาตรฐานสูง',
+        leak: 'ค่าซ่อมบำรุงที่ปล่อยค้างจนบานปลาย การถือครองสินทรัพย์ที่สภาพคล่องต่ำเกินไป และความตึงเครียดจากการทำทุกอย่างเอง',
+        vipModel: 'สะสมสินทรัพย์ที่สร้างกระแสเงินสดหรือมูลค่าเพิ่มระยะยาว ควบคู่กับการทำระบบมาตรฐานที่ลดต้นทุนต่อหน่วย',
+        vipNegotiation: 'ใช้ข้อมูลประวัติย้อนหลังและเงื่อนไขระยะยาวเป็นจุดแข็งในการต่อรองราคา',
+        vipRisk: 'ระวังภาษีย้อนหลัง ใบอนุญาตหมดอายุ และความล่าช้าในการปรับตัวรับเทคโนโลยีใหม่',
+        vipReserve: 'จัดงบซ่อมบำรุงและประกันความเสี่ยงแยกขาดจากเงินทุนขยายกิจการ',
+        vipMerit: 'ทำบุญสร้างฐานพระ ถวายวัสดุก่อสร้าง หรือร่วมบุญซ่อมแซมถาวรวัตถุ',
+        vipRule: 'ความมั่งคั่งที่ยั่งยืนเกิดจากวินัยการออมและโครงสร้างที่ไม่เปราะบาง'
+      },
+      5: {
+        vaultTitle: 'ขุมทรัพย์ข้ามแดนและนวัตกรรม (รหัส 5)',
+        channel: 'รายได้เด่นจากงานต่างประเทศ การค้าออนไลน์ การเดินทาง โลจิสติกส์ เทคโนโลยี และตลาดใหม่ที่ยังไม่ถูกจับจอง',
+        leak: 'ค่าเดินทาง/โลจิสติกส์ที่เกินงบ การลงทุนตามข่าวลือ และการเปลี่ยนโมเดลเร็วเกินไปก่อนเก็บกำไร',
+        vipModel: 'ทดลองตลาดด้วยงบจำกัด (MVP) เมื่อเห็นยอดขายจริงค่อยขยายสเกลและเปิดตลาดข้ามเขต',
+        vipNegotiation: 'ล็อกอัตราแลกเปลี่ยน ค่าส่ง และเงื่อนไขการคืนสินค้าให้ชัดก่อนเริ่มดีล',
+        vipRisk: 'ระวังกฎระเบียบ/ภาษีข้ามพื้นที่ และความประมาทในธุรกรรมออนไลน์',
+        vipReserve: 'กันทุนสำรองฉุกเฉินห้ามแตะต้องเด็ดขาดในช่วงที่กำลังทดลองโมเดลใหม่',
+        vipMerit: 'ไถ่ชีวิตสัตว์หรือสนับสนุนค่าเดินทาง/ค่ารักษาพยาบาลผู้ขาดแคลน',
+        vipRule: 'เคลื่อนที่เร็วได้ แต่ต้องมีจุดจอดพักและจุดล็อกกำไรเสมอ'
+      },
+      6: {
+        vaultTitle: 'ขุมทรัพย์ความงามและคุณค่า (รหัส 6)',
+        channel: 'รายได้โดดเด่นจากอาหาร เครื่องดื่ม ความงาม ของแต่งบ้าน งานศิลปะ สุขภาพ และธุรกิจครอบครัว',
+        leak: 'การใช้จ่ายเพื่อภาพลักษณ์หรือของฟุ่มเฟือย การให้เครดิตคนรู้จัก และความใจอ่อนเมื่อคนในครอบครัวเดือดร้อน',
+        vipModel: 'ยกระดับประสบการณ์ลูกค้าและสร้างสินค้าพรีเมียมที่เน้นคุณภาพ ความประณีต และความน่าเชื่อถือ',
+        vipNegotiation: 'ขายคุณค่าและความสบายใจของลูกค้าเป็นหลัก หลีกเลี่ยงการแข่งตัดราคา',
+        vipRisk: 'ระวังการปะปนเงินกองกลางครอบครัวกับเงินทุนธุรกิจจนคำนวณกำไรพลาด',
+        vipReserve: 'กำหนดเพดานงบรับรองและงบช่วยเหลือรายเดือนให้ชัดเจนตั้งแต่ต้นเดือน',
+        vipMerit: 'ถวายภัตตาหาร เครื่องนุ่งห่ม หรือร่วมบริจาคเครื่องมือแพทย์',
+        vipRule: 'ความน่าเชื่อถือและคุณภาพที่สม่ำเสมอคือแม่เหล็กดึงดูดลูกค้าชั้นดี'
+      },
+      7: {
+        vaultTitle: 'ขุมทรัพย์ผู้เชี่ยวชาญเฉพาะทาง (รหัส 7)',
+        channel: 'รายได้สูงจากงานที่ปรึกษา วิจัย วิเคราะห์ข้อมูล ระบบหลังบ้าน เทคโนโลยีเฉพาะกลุ่ม และศาสตร์พยากรณ์/จิตวิทยา',
+        leak: 'การรับงานต่ำกว่ามูลค่าจริงเพราะไม่อยากขายของ การเสียเวลาแก้ปัญหาให้คนอื่นฟรี และความล้าทางใจที่กระทบประสิทธิภาพ',
+        vipModel: 'ออกแบบแพ็กเกจความรู้หรือระบบที่ทำซ้ำได้ (คอร์ส คู่มือ ที่ปรึกษาเฉพาะเคส) เพื่อลดการพึ่งพาแรงกาย',
+        vipNegotiation: 'วางกรอบขอบเขตคำปรึกษาและค่าตอบแทนล่วงหน้าอย่างชัดเจน',
+        vipRisk: 'ระวังการรั่วไหลของข้อมูล/ความลับทางธุรกิจ และข้อตกลงที่ไม่รัดกุม',
+        vipReserve: 'สะสมเงินสดในสินทรัพย์ปลอดภัยและกระจายความเสี่ยงอย่างมีสัดส่วน',
+        vipMerit: 'สร้างสถานปฏิบัติธรรม สนับสนุนการเผยแผ่ความรู้ หรือทำบุญกับผู้ป่วยติดเตียง',
+        vipRule: 'ความลึกซึ้งมีมูลค่าสูงเสมอเมื่อสื่อสารออกมาให้คนเข้าใจง่าย'
+      },
+      8: {
+        vaultTitle: 'ขุมทรัพย์มหาอำนาจและพอร์ตใหญ่ (รหัส 8)',
+        channel: 'รายได้ระดับก้อนใหญ่จากการบริหารพอร์ต การเจรจาสัญญามูลค่าสูง ธุรกิจขนาดกลาง-ใหญ่ และหุ้นส่วนเชิงกลยุทธ์',
+        leak: 'การขยายใหญ่เกินสภาพคล่อง ความขัดแย้งทางผลประโยชน์ และค่าใช้จ่ายทางกฎหมาย/ค่าปรับจากการละเลยรายละเอียด',
+        vipModel: 'จัดพอร์ตรายได้ให้มีทั้งกระแสเงินสดรายเดือนและดีลก้อนใหญ่ พร้อมทีมกฎหมาย/บัญชีที่แข็งแรง',
+        vipNegotiation: 'เจรจาบนฐานข้อมูลจริงและเงื่อนไขที่เป็นธรรมทั้งสองฝ่ายเพื่อรักษาความสัมพันธ์ระยะยาว',
+        vipRisk: 'ระวังการค้ำประกัน การรับความเสี่ยงแทนผู้อื่น และภาษีย้อนหลัง',
+        vipReserve: 'กระจายสินทรัพย์หลายประเภทและกันงบสำรองรับความผันผวนของตลาด',
+        vipMerit: 'ช่วยเหลือผู้ประสบภัย บริจาคโลงศพ หรือร่วมสร้างสาธารณประโยชน์ขนาดใหญ่',
+        vipRule: 'อำนาจและทรัพย์ใหญ่จะอยู่กับผู้ที่ยึดกติกาและโปร่งใสเสมอ'
+      },
+      9: {
+        vaultTitle: 'ขุมทรัพย์บารมีและเครือข่าย (รหัส 9)',
+        channel: 'รายได้จากแบรนด์ที่มีชื่อเสียง งานระดับสากล โครงการเพื่อสังคม/สิ่งแวดล้อม และโอกาสที่ผู้ใหญ่หรือเครือข่ายส่งต่อให้',
+        leak: 'การแบกรับภาระแทนคนอื่นเกินกำลัง การปิดจบโปรเจกต์เก่าไม่ลง และการตั้งงบการกุศล/ช่วยเหลือเกินสัดส่วนรายได้',
+        vipModel: 'สร้างระบบส่งต่อหน้าที่และขยายผลผ่านเครือข่ายพันธมิตร เพื่อให้รายได้เดินต่อได้โดยไม่ผูกกับตัวบุคคลเพียงคนเดียว',
+        vipNegotiation: 'เลือกดีลที่สอดคล้องกับภาพลักษณ์และเป้าหมายระยะยาวของแบรนด์',
+        vipRisk: 'ระวังความประมาทหลังความสำเร็จ และค่าใช้จ่ายก้อนใหญ่ที่ไม่ได้วางแผนล่วงหน้า',
+        vipReserve: 'แยกงบทำบุญ/ช่วยเหลือออกจากเงินทุนหมุนเวียนและเงินเก็บหลักอย่างเด็ดขาด',
+        vipMerit: 'ทำนุบำรุงพระพุทธศาสนา สร้างพระพุทธรูป หรือมอบทุนการศึกษา',
+        vipRule: 'ยิ่งให้ด้วยสติและขอบเขตที่เหมาะสม บารมีและโอกาสยิ่งกลับมาเกื้อหนุน'
+      }
+    };
+
+    let isVip = false;
+    let mode = 'free';
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+
+    function initForm() {
+      const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+    }
+
+    async function checkVip() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) mode = 'free';
+      updateModeUi();
+    }
+
+    function updateModeUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', mode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', mode === 'vip');
+    }
+
+    function setMode(nextMode) {
+      if (nextMode === 'vip' && !isVip) {
+        mode = 'free';
+        updateModeUi();
+        alert('โหมด VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      mode = nextMode;
+      updateModeUi();
+      const freeCard = document.getElementById('freeCard');
+      if (freeCard && freeCard.style.display === 'block') renderWealthVault();
+    }
+
+    function calcWealthKey(d, m, yBE) {
+      let sum = `${d}${m}${yBE}`.replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
+      while (sum > 9) sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      return sum || 1;
+    }
+
+    function renderWealthVault() {
+      const d = +document.getElementById('fDay').value;
+      const m = +document.getElementById('fMonth').value;
+      const yBE = +document.getElementById('fYearBE').value;
+      if (!d || !m || !yBE) {
+        alert('กรุณาเลือกวัน เดือน และปีเกิดให้ครบก่อนครับ');
+        return;
+      }
+
+      const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
+      const key = calcWealthKey(d, m, yBE);
+      const item = WEALTH_PROFILES[key] || WEALTH_PROFILES[1];
+      const freeCard = document.getElementById('freeCard');
+      const vipCard = document.getElementById('vipCard');
+
+      freeCard.style.display = 'block';
+      freeCard.innerHTML = `
+        <h3 style="color:var(--gold-bright);">รหัสทรัพย์พื้นฐานและจุดรั่วไหล (ฟรี)</h3>
+        <div class="grid-2">
+          <div class="sub-box"><strong>เจ้าชะตา &amp; รหัสขุมทรัพย์ (${key})</strong>${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE}<br><span style="color:#ffd700;">${item.vaultTitle}</span></div>
+          <div class="sub-box"><strong>ช่องทางสร้างรายได้เด่น</strong>${item.channel}</div>
+          <div class="sub-box"><strong>จุดที่ทำให้เงินทุนรั่วไหล</strong>${item.leak}</div>
+          <div class="sub-box"><strong>คำแนะนำเบื้องต้น</strong>แยกเงินทุนหมุนเวียนออกจากค่าใช้จ่ายส่วนตัวให้ชัดก่อนขยายงาน</div>
+        </div>
+      `;
+
+      vipCard.style.display = 'block';
+      if (mode === 'vip' && isVip) {
+        vipCard.innerHTML = `
+          <h3 style="color:var(--gold-bright);"><i class="fa-solid fa-crown"></i> ตำราขุมทรัพย์มหาเศรษฐีเชิงลึก (VIP)</h3>
+          <div class="grid-2">
+            <div class="sub-box"><strong>1. โมเดลสร้างรายได้หลัก</strong>${item.vipModel}</div>
+            <div class="sub-box"><strong>2. กลยุทธ์การเจรจาและปิดดีล</strong>${item.vipNegotiation}</div>
+            <div class="sub-box"><strong>3. ความเสี่ยงทางการเงินที่ต้องกัน</strong>${item.vipRisk}</div>
+            <div class="sub-box"><strong>4. การกันทุนและวินัยการออม</strong>${item.vipReserve}</div>
+            <div class="sub-box"><strong>5. สายบุญหนุนทรัพย์เฉพาะรหัส</strong>${item.vipMerit}</div>
+            <div class="sub-box"><strong>6. กฎเหล็กเรียกทรัพย์</strong>${item.vipRule}</div>
+          </div>
+        `;
+      } else {
+        vipCard.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700; margin-bottom:6px;"><i class="fa-solid fa-crown"></i> โหมด VIP ถูกล็อก</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกโมเดลรายได้ กลยุทธ์เจรจา และกฎเหล็กเรียกทรัพย์</p>
+            <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+    }
+
+    initForm();
+    checkVip();
+  </script>
+</body>
+</html>
