@@ -14474,6 +14474,41 @@ function calculateAllTransitPlanets(targetDate) {
     #planetTransitPopup > div > div:first-child {
       font-size: 0.68rem !important;
     }
+
+    /* แก้กล่องใน .category-grid ให้สูงเท่ากันบนมือถือ */
+    .category-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      align-items: stretch !important;
+    }
+    .category-grid > .cat-item,
+    .category-grid > a[id$="-gate-new"] {
+      height: 100% !important;
+      min-height: 132px !important;
+      padding: 10px 6px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 6px !important;
+      box-sizing: border-box !important;
+    }
+    .category-grid > .cat-item .cat-name {
+      white-space: normal !important;
+      font-size: 0.72rem !important;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .category-grid > a[id$="-gate-new"] > span:last-child {
+      margin-top: auto;
+    }
+    .category-grid > .cat-item .cat-sub,
+    .category-grid > a[id$="-gate-new"] > span:last-child {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   }
 </style>
 
