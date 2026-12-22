@@ -252,6 +252,43 @@
       }
     };
 
+    const DAY_KARMA = {
+      0: { dayName: 'วันอาทิตย์', title: 'กรรมจากอำนาจและบริวาร', desc: 'เคยมีอำนาจวาสนาสูงในอดีต ชาตินี้จึงมักทำคุณคนไม่ขึ้น ช่วยเหลือใครมักไม่ได้รับความกตัญญูตอบแทน ควรทำบุญโดยไม่หวังผลและแผ่เมตตาให้บริวารเสมอ' },
+      1: { dayName: 'วันจันทร์', title: 'กรรมจากความผูกพันและคำสัญญา', desc: 'จิตใจอ่อนไหวและผูกพันกับคนในครอบครัวสูง มักมีเรื่องให้ต้องเป็นห่วงหรือคอยดูแลความรู้สึกคนรอบข้างอยู่เสมอ ควรฝึกปล่อยวางและไม่เก็บคำพูดคนอื่นมาคิดมาก' },
+      2: { dayName: 'วันอังคาร', title: 'กรรมจากการต่อสู้และอารมณ์', desc: 'เคยผ่านการต่อสู้ฟันฝ่าอุปสรรคหนักในอดีต ชาตินี้จึงเป็นคนใจร้อน กล้าได้กล้าเสีย และมักเจอคู่แข่งหรือแรงปะทะ ควรฝึกสติและความใจเย็นก่อนตัดสินใจเรื่องใหญ่' },
+      3: { dayName: 'วันพุธ', title: 'กรรมจากวาจาและการสื่อสาร', desc: 'คำพูดมีพลังมาก พูดดีเรียกทรัพย์ พูดแรงสร้างศัตรู มักมีบททดสอบเรื่องเอกสาร สัญญา หรือความเข้าใจผิดจากการสื่อสาร ควรรักษาสัจจะและหลีกเลี่ยงการรับปากส่งๆ' },
+      4: { dayName: 'วันพฤหัสบดี', title: 'กรรมจากครูบาอาจารย์และสัจธรรม', desc: 'มีสิ่งศักดิ์สิทธิ์และครูบาอาจารย์คุ้มครอง แต่หากหลงลืมการสวดมนต์ไหว้พระหรือทำผิดศีลธรรม ชีวิตจะติดขัดทันที ควรหมั่นทำบุญสร้างปัญญาและรักษาศีล 5' },
+      5: { dayName: 'วันศุกร์', title: 'กรรมจากความรักและกิเลสตัณหา', desc: 'มีเสน่ห์ดึงดูดผู้คน แต่ความรักมักมีบททดสอบเรื่องความคาดหวังหรือรักซ้อน มักเสียเงินไปกับความสุขและความสวยงาม ควรฝึกความพอดีและเมตตาต่อคู่ครอง' },
+      6: { dayName: 'วันเสาร์', title: 'กรรมจากการแบกรับภาระและวิบากเก่า', desc: 'ดวงแข็ง อดทนสูง แต่ต้องแบกรับภาระหนักแทนครอบครัวหรือคนใกล้ชิด กว่าจะสำเร็จต้องผ่านความเหนื่อยยากก่อนเสมอ ควรหมั่นปล่อยชีวิตสัตว์และทำบุญโลงศพ' }
+    };
+
+    const ZODIAC_KARMA = [
+      { name: 'ปีวอก (ลิง)', role: 'สายญาณนักปราชญ์เจ้าปัญญา · โดดเด่นด้านไหวพริบและการพลิกแพลงสถานการณ์' },
+      { name: 'ปีระกา (ไก่)', role: 'สายญาณผู้รักษาสัจจะ · มีความละเอียดรอบคอบ รักเกียรติและศักดิ์ศรีสูง' },
+      { name: 'ปีจอ (สุนัข)', role: 'สายญาณผู้พิทักษ์และซื่อสัตย์ · ยึดมั่นในความถูกต้อง รักพวกพ้องและครอบครัว' },
+      { name: 'ปีกุน (หมู)', role: 'สายญาณผู้มีบุญเก่าและอุดมสมบูรณ์ · ใจกว้าง มีเมตตา มักมีคนอุปถัมภ์ยามคับขัน' },
+      { name: 'ปีชวด (หนู)', role: 'สายญาณนักวางแผนและผู้เริ่มต้น · สมองไว มองเห็นโอกาสก่อนคนอื่นเสมอ' },
+      { name: 'ปีฉลู (วัว)', role: 'สายญาณผู้สร้างรากฐาน · อดทนหนักแน่น ยิ่งขยันและซื่อสัตย์ยิ่งสร้างฐานะได้มั่นคง' },
+      { name: 'ปีขาล (เสือ)', role: 'สายญาณนักรบและผู้นำ · มีบารมีในตัวเอง กล้าคิดกล้าทำ ไม่ยอมก้มหัวให้ความอยุติธรรม' },
+      { name: 'ปีเถาะ (กระต่าย)', role: 'สายญาณผู้มีเมตตาและศิลปะ · อ่อนโยน มีเสน่ห์ เข้ากับผู้คนง่ายและรักความสงบ' },
+      { name: 'ปีมะโรง (พญานาค/มังกร)', role: 'สายญาณพญานาคและผู้มีบารมีเก่า · มีเซนส์แม่นยำ สิ่งศักดิ์สิทธิ์คุ้มครอง ทำบุญขึ้นไวมาก' },
+      { name: 'ปีมะเส็ง (งูเล็ก)', role: 'สายญาณผู้หยั่งรู้และลึกลับ · อ่านคนขาด มีสัญชาตญาณเฉียบคม เหมาะกับงานวางกลยุทธ์' },
+      { name: 'ปีมะเมีย (ม้า)', role: 'สายญาณนักเดินทางและผู้รักอิสระ · พลังงานสูง ชอบความก้าวหน้าและไม่หยุดอยู่กับที่' },
+      { name: 'ปีมะแม (แพะ)', role: 'สายญาณผู้เสียสละและอ่อนโยน · มีหัวใจของนักให้ เข้าใจความทุกข์ของผู้อื่นลึกซึ้ง' }
+    ];
+
+    const YEAR_CYCLE_KARMA = {
+      1: 'ปีแห่งการเริ่มต้นวัฏจักรใหม่: วิบากเก่าเริ่มคลี่คลาย เป็นจังหวะเปิดทางชีวิต เริ่มงานใหม่ หรือเปลี่ยนทิศทางสู่อนาคตที่ดีกว่า',
+      2: 'ปีแห่งการรอคอยและประสานสัมพันธ์: ต้องใช้ความใจเย็น อดทน และอาศัยความร่วมมือจากหุ้นส่วนหรือคนรอบข้าง ห้ามใจร้อนเร่งรัด',
+      3: 'ปีแห่งการเปิดรับโอกาสและข่าวดี: บุญเก่าเริ่มส่งผลด้านการเจรจา การเงินคล่องตัวขึ้น มีเกณฑ์ได้ขยับขยายหรือเปิดตัวผลงานใหม่',
+      4: 'ปีแห่งการวางรากฐานและบททดสอบวินัย: ต้องเหนื่อยกับการจัดระบบงานและแก้ปัญหาเก่าให้จบสิ้น อย่าลัดขั้นตอนแล้วจะมั่นคงระยะยาว',
+      5: 'ปีแห่งการเปลี่ยนแปลงและโยกย้าย: ชะตามีจุดเปลี่ยนสำคัญ ทั้งเรื่องงาน ที่อยู่อาศัย หรือการเดินทาง ยิ่งกล้าปรับตัวยิ่งได้โอกาสใหม่',
+      6: 'ปีแห่งครอบครัวและพันธะสัญญา: มีเกณฑ์ดูแลเรื่องบ้าน ครอบครัว ความรัก หรือรับผิดชอบภาระสำคัญของคนใกล้ชิด',
+      7: 'ปีแห่งการทบทวนและชำระล้างจิตใจ: เป็นปีที่ต้องใช้สติและปัญญาสูง เหมาะกับการปฏิบัติธรรม ศึกษาความรู้เชิงลึก และระวังความเครียด',
+      8: 'ปีแห่งการเก็บเกี่ยวผลกรรมและทรัพย์ใหญ่: ทำดีส่งผลรวยและสำเร็จชัดเจน แต่ต้องระวังเรื่องสัญญา เอกสาร และการใช้จ่ายก้อนใหญ่',
+      9: 'ปีแห่งการปิดจบและปลดปล่อยวิบากเก่า: อะไรที่ไม่ใช่จะหลุดออกไปจากชีวิต เพื่อเคลียร์พื้นที่เตรียมพร้อมรับการเริ่มต้นใหม่ในปีถัดไป'
+    };
+
     let isVip = false;
     let mode = 'free';
 
@@ -320,6 +357,67 @@
       return sum || 1;
     }
 
+    function getVipExtraHtml(d, m, yBE, name, code, data) {
+      const yCE = yBE - 543;
+      const birthDateObj = new Date(yCE, m - 1, d);
+      const dayOfWeek = birthDateObj.getDay();
+      const dayInfo = DAY_KARMA[dayOfWeek] || DAY_KARMA[0];
+      const zodiacInfo = ZODIAC_KARMA[((yCE % 12) + 12) % 12];
+
+      const targetYears = [2569, 2570, 2571];
+      const yearRows = targetYears.map((yr) => {
+        let pYear = calcLifeNumber(d, m, yr);
+        if (pYear === 11) pYear = 2;
+        if (pYear === 22) pYear = 4;
+        return `
+          <div style="padding:12px; border-bottom:1px solid rgba(245,196,105,0.2);">
+            <strong style="color:#ffe49e; display:inline-block; margin-right:8px;">ปี พ.ศ. ${yr} (รหัสปีจร ${pYear})</strong>
+            <p style="margin-top:4px; color:#e2e8f0; font-size:0.88rem;">${YEAR_CYCLE_KARMA[pYear] || YEAR_CYCLE_KARMA[1]}</p>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <h3 style="color:var(--gold-bright); margin-bottom:12px;"><i class="fa-solid fa-crown"></i> ${FEATURE_CONFIG.vipTitle}</h3>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="sub-box" style="border-color:rgba(255,215,0,0.45); background:rgba(255,215,0,0.04);">
+            <strong><i class="fa-solid fa-dragon"></i> สายญาณบารมีอดีตชาติ (${zodiacInfo.name})</strong>
+            ${zodiacInfo.role}
+          </div>
+          <div class="sub-box" style="border-color:rgba(255,215,0,0.45); background:rgba(255,215,0,0.04);">
+            <strong><i class="fa-solid fa-calendar-day"></i> เศษกรรมประจำ${dayInfo.dayName} · ${dayInfo.title}</strong>
+            ${dayInfo.desc}
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="sub-box"><strong><i class="fa-solid fa-heart"></i> พันธะกรรมด้านความรักและครอบครัว</strong>${data.vipLove}</div>
+          <div class="sub-box"><strong><i class="fa-solid fa-coins"></i> รหัสกรรมด้านการเงินและการสร้างฐานะ</strong>${data.vipMoney}</div>
+          <div class="sub-box"><strong><i class="fa-solid fa-shield-halved"></i> เจ้ากรรมนายเวร &amp; จุดที่ต้องระวังเป็นพิเศษ</strong>${data.vipKarma}</div>
+          <div class="sub-box"><strong><i class="fa-solid fa-hands-praying"></i> เคล็ดลับการทำบุญพลิกชะตาเฉพาะรหัส ${code}</strong>${data.vipMerit}</div>
+          <div class="sub-box"><strong><i class="fa-solid fa-om"></i> คาถา / บทสวดตัดวิบากเฉพาะรหัสฐาน</strong>${data.vipChant}</div>
+          <div class="sub-box"><strong><i class="fa-solid fa-compass"></i> คำแนะนำการใช้ชีวิตให้พ้นวิบาก</strong>${data.vipAdvice}</div>
+        </div>
+
+        <div class="sub-box" style="margin-bottom:16px; background:rgba(15,23,42,0.75);">
+          <strong style="font-size:1rem; margin-bottom:8px;"><i class="fa-solid fa-hourglass-half"></i> พยากรณ์วงรอบวิบากกรรมและจังหวะรับผลบุญ (พ.ศ. 2569 – 2571)</strong>
+          ${yearRows}
+        </div>
+
+        <div class="sub-box" style="border:1.5px solid rgba(255,215,0,0.6); background:linear-gradient(145deg, rgba(255,215,0,0.08), rgba(15,23,42,0.9));">
+          <strong style="font-size:1.05rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-scroll"></i> คู่มือพิธีขอขมากรรม &amp; บทอธิษฐานถอนคำสาบาน (ทำได้เองที่บ้าน)</strong>
+          <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:10px;">
+            <strong>วิธีปฏิบัติ:</strong> จุดธูป 5 ดอก (หรือพนมมือหน้าพระพุทธรูปที่บ้าน) ตั้งนะโม 3 จบ แล้วกล่าวคำอธิษฐานด้านล่างนี้ด้วยจิตที่ตั้งมั่น (แนะนำให้ทำในวันพระ หรือวันเกิดของตนเอง)
+          </p>
+          <div style="background:rgba(4,8,22,0.85); padding:14px; border-radius:12px; border:1px solid rgba(245,196,105,0.3); font-size:0.9rem; line-height:1.8; color:#fff;">
+            "ข้าพเจ้า <strong>${name}</strong> ขอตั้งจิตอธิษฐานต่อหน้าพระพุทธ พระธรรม พระสงฆ์ และสิ่งศักดิ์สิทธิ์ทั่วสากลโลก หากในอดีตชาติก็ดี ปัจจุบันชาติก็ดี ข้าพเจ้าเคยล่วงเกินต่อบิดามารดา ครูบาอาจารย์ ผู้มีพระคุณ หรือเจ้ากรรมนายเวรทั้งหลาย ด้วยกายกรรม วจีกรรม มโนกรรม ทั้งที่ตั้งใจและไม่ตั้งใจก็ดี<br><br>
+            รวมถึงคำสาบาน คำอธิษฐาน หรือคำสาปแช่งใดๆ ที่เคยผูกมัดไว้ในทุกภพทุกชาติ ข้าพเจ้าขอถอนคำสาบานและขออโหสิกรรมต่อท่านทั้งหลาย ณ บัดนี้ ขอให้วิบากกรรมทั้งปวงจงเป็นอโหสิกรรม อย่าได้จองเวรซึ่งกันและกันอีกต่อไป และขอให้บุญกุศลที่ข้าพเจ้าได้กระทำมา จงเปิดทางให้ชีวิตของข้าพเจ้าพบเจอแต่ความสว่าง ความคล่องตัว และความสุขความเจริญนับตั้งแต่บัดนี้เป็นต้นไปเทอญ"
+          </div>
+        </div>
+      `;
+    }
+
     function renderFeature() {
       const d = +document.getElementById('fDay').value;
       const m = +document.getElementById('fMonth').value;
@@ -358,35 +456,7 @@
 
       vipCard.style.display = 'block';
       if (mode === 'vip' && isVip) {
-        vipCard.innerHTML = `
-          <h3 style="color:var(--gold-bright);"><i class="fa-solid fa-crown"></i> ${FEATURE_CONFIG.vipTitle}</h3>
-          <div class="grid-2">
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-heart"></i> พันธะกรรมด้านความรักและครอบครัว</strong>
-              ${data.vipLove}
-            </div>
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-coins"></i> กรรมด้านการเงินและการงาน</strong>
-              ${data.vipMoney}
-            </div>
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-shield-halved"></i> เจ้ากรรมนายเวรที่ต้องระวัง</strong>
-              ${data.vipKarma}
-            </div>
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-hands-praying"></i> เคล็ดลับการทำบุญพลิกชะตา (รหัส ${code})</strong>
-              ${data.vipMerit}
-            </div>
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-om"></i> คาถา / บทสวดตัดวิบากเฉพาะรหัสฐาน</strong>
-              ${data.vipChant}
-            </div>
-            <div class="sub-box">
-              <strong><i class="fa-solid fa-route"></i> คำแนะนำการใช้ชีวิตให้พ้นวิบาก</strong>
-              ${data.vipAdvice}
-            </div>
-          </div>
-        `;
+        vipCard.innerHTML = getVipExtraHtml(d, m, yBE, name, code, data);
       } else {
         vipCard.innerHTML = `
           <div class="vip-lock">
