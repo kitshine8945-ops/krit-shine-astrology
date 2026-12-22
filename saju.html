@@ -840,6 +840,13 @@
           extractGodKey(yearGod), extractGodKey(monthGod), extractGodKey(hourGod),
           ...pillars.flatMap(p => BRANCHES[p.b].hidden.map(h => extractGodKey(getSipSin(dayStemIdx, h))))
         ];
+const sipsinLabel = {
+      '正財': 'จองแจ (정재 · ทรัพย์หลัก)',
+      '偏財': 'พยอนแจ (편재 · ทรัพย์นอก)',
+      '정재': 'จองแจ (정재 · ทรัพย์หลัก)',
+      '편재': 'พยอนแจ (편재 · ทรัพย์นอก)'
+    };
+
         const hasDirectWealth = allGodKeys.includes('정재');
         const hasIndirectWealth = allGodKeys.includes('편재');
 
@@ -849,11 +856,11 @@
 
         let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
-          wealthAnalysis += `มีทั้ง정재 (ทรัพย์หลัก) และ편재 (ทรัพย์นอก) ใน 4 เสา จึงมีโอกาสรับทั้งรายได้ประจำและเงินก้อนจากงานพิเศษ `;
+          wealthAnalysis += `มีทั้ง ${sipsinLabel['정재']} และ ${sipsinLabel['편재']} ในโครงสร้าง 4 เสา จึงมีโอกาสรับทั้งรายได้ประจำและเงินก้อนจากงานพิเศษ `;
         } else if (hasIndirectWealth) {
-          wealthAnalysis += `โดดเด่นทาง편재 (ทรัพย์นอก) มีเกณฑ์ได้เงินก้อนจากช่องทางพิเศษ การค้า หรือโปรเจกต์เสริม `;
+          wealthAnalysis += `โดดเด่นทาง ${sipsinLabel['편재']} มีเกณฑ์ได้เงินก้อนจากช่องทางพิเศษ การค้า หรือโปรเจกต์เสริม `;
         } else if (hasDirectWealth) {
-          wealthAnalysis += `เด่นทาง정재 (ทรัพย์หลัก) มั่นคงจากการทำงานต่อเนื่องและวางแผนงบประมาณ `;
+          wealthAnalysis += `เด่นทาง ${sipsinLabel['정재']} มั่นคงจากการทำงานต่อเนื่องและวางแผนงบประมาณ `;
         } else {
           wealthAnalysis += `ควรสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
@@ -971,7 +978,7 @@
               <div class="free-box"><strong>วัยผู้ใหญ่ / บั้นปลาย (49 ปีขึ้นไป · ${hourGod})</strong>${SIPSIN_LIFE_STAGES[extractGodKey(hourGod)]}</div>
             </div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">1. ตาราง십신 (Sip-sin) และจีจีแฝงทั้ง 4 เสา</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">1. ตารางชิบชิน (십신) และจีจีแฝงทั้ง 4 เสา</h4>
             <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
             <div class="table-scroll">
               <table>
