@@ -326,7 +326,6 @@
       return `${tightness} (${dir}) · ${transit.key}จรอยู่${transit.signPos} (ธาตุ${transit.elem} · ${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของ${natal.key}กำเนิดที่${natal.signPos} (ธาตุ${natal.elem}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
     }
 
-    // คำนวณคู่ดาว 2 ดวงที่ระบุตรงๆ (ไม่มีการสลับตัวแปรดาวไปดวงอื่น)
     function synthesizeExactPairReading(label, keyA, keyB, natalMap, transitMap, ascHarmonic) {
       const nA = natalMap[keyA];
       const nB = natalMap[keyB];
@@ -411,11 +410,29 @@
       });
     }
 
-    function calcTnpElementBalance(tnpList) {
+    function calcTnpElementBalance(tnpList, anchorElems = []) {
       const counts = { ไฟ: 0, ดิน: 0, ลม: 0, น้ำ: 0 };
       tnpList.forEach((p) => { counts[p.elem] += 1; });
-      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      return { counts, dominant: sorted[0][0], weakest: sorted[sorted.length - 1][0] };
+
+      const entries = Object.entries(counts);
+      const minVal = Math.min(...entries.map(([, v]) => v));
+      const maxVal = Math.max(...entries.map(([, v]) => v));
+
+      const weakestList = entries.filter(([, v]) => v === minVal).map(([k]) => k);
+      const dominantList = entries.filter(([, v]) => v === maxVal).map(([k]) => k);
+
+      const weakest = weakestList.find((elem) => anchorElems.includes(elem)) || weakestList[0];
+      const dominant = dominantList.find((elem) => anchorElems.includes(elem)) || dominantList[0];
+
+      return {
+        counts,
+        minVal,
+        maxVal,
+        dominant,
+        dominantList,
+        weakest,
+        weakestList
+      };
     }
 
     function generateUranianMonthlyCalendar(transitYearCE, tnpResults) {
@@ -582,9 +599,14 @@
       const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
 
       const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
-      const elemBal = calcTnpElementBalance(natalTnp);
+      const elemBal = calcTnpElementBalance(natalTnp, [sunElem, ascHarmonic.elem]);
+      const weakLabel = elemBal.weakestList.length > 1
+        ? `${elemBal.weakestList.join(' และ ')} (เท่ากัน ${elemBal.minVal}/8 · อิงแก้เคล็ด ${elemBal.weakest})`
+        : `${elemBal.weakest} (${elemBal.minVal}/8)`;
+      const domLabel = elemBal.dominantList.length > 1
+        ? `${elemBal.dominantList.join(' และ ')} (เท่ากัน ${elemBal.maxVal}/8)`
+        : `${elemBal.dominant} (${elemBal.maxVal}/8)`;
 
-      // ผูกคู่ดาวตรงตามหัวข้อ 100% ไม่มีตัวแปรสลับข้ามคู่
       const workText = synthesizeExactPairReading('การงานและอำนาจ', 'โครโนส', 'เซอุส', natalMap, transitMap, ascHarmonic);
       const moneyText = synthesizeExactPairReading('การเงินและการขยายตัว', 'อพอลลอน', 'แอดเมตอส', natalMap, transitMap, ascHarmonic);
       const loveText = synthesizeExactPairReading('ความรักและหุ้นส่วน', 'คิวปิโด', 'โพไซดอน', natalMap, transitMap, ascHarmonic);
@@ -601,8 +623,8 @@
         <div class="sub-box"><strong>4. การเงินและทรัพย์สิน (อพอลลอน / แอดเมตอส)</strong>${moneyText}</div>
         <div class="sub-box"><strong>5. ความรักและหุ้นส่วน (คิวปิโด / โพไซดอน)</strong>${loveText}</div>
         <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต (ฮาเดส / วัลคานุส)</strong>${healthText}</div>
-        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>ธาตุที่อ่อนสุดใน 8 ดาวคือ ${elemBal.weakest} (${elemBal.counts[elemBal.weakest]}/8) — ${ELEM_RULE[elemBal.weakest].risk}</div>
-        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ฐานเด่นคือ ${elemBal.dominant} (${elemBal.counts[elemBal.dominant]}/8) — ${ELEM_RULE[elemBal.weakest].drive} พร้อมรักษาขอบเขต${TNP_AXIS_TAG['โครโนส'].domain}</div>
+        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>ธาตุต่ำสุดใน 8 ดาวคือ ${weakLabel} — ${ELEM_RULE[elemBal.weakest].risk}</div>
+        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ฐานสูงสุดคือ ${domLabel} — ${ELEM_RULE[elemBal.weakest].drive} พร้อมรักษาขอบเขต${TNP_AXIS_TAG['โครโนส'].domain}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -698,7 +720,7 @@
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
             <div class="month-grid">${monthsHtml}</div>
 
-            <h3 class="section-label">สมดุล 4 ธาตุของ 8 ดาวทิพย์ (เด่น: ${elemBal.dominant} · อ่อน: ${elemBal.weakest})</h3>
+            <h3 class="section-label">สมดุล 4 ธาตุของ 8 ดาวทิพย์ (เด่น: ${domLabel} · อ่อน: ${weakLabel})</h3>
             <div class="sub-box">
               ไฟ ${elemBal.counts['ไฟ']} · ดิน ${elemBal.counts['ดิน']} · ลม ${elemBal.counts['ลม']} · น้ำ ${elemBal.counts['น้ำ']} —
               ${ELEM_RULE[elemBal.weakest].drive} พร้อมระวัง${ELEM_RULE[elemBal.weakest].risk}
