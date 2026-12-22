@@ -2834,18 +2834,18 @@ header.navbar {
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">ปลดล็อกรายงานดวง 12 ภพชะตา กราฟชีวิตตลอดชีพ และฟีเจอร์พรีเมียมครบวงจร</p>
       <div class="vip-plan-grid">
   <div class="vip-plan-card" onclick="selectVipPackage(19, 'รายวัน', this)"><div style="font-size:0.82rem; color:#fff;">รายวัน</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">19.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 24 ชม.</div></div>
-  <div class="vip-plan-card" onclick="selectVipPackage(29, 'รายสัปดาห์', this)"><div style="font-size:0.82rem; color:#fff;">รายสัปดาห์</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">29.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 7 วัน</div></div>
-  <div class="vip-plan-card" onclick="selectVipPackage(39, 'รายเดือน', this)"><div style="font-size:0.82rem; color:#fff;">รายเดือน</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">39.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 30 วัน</div></div>
-  <div class="vip-plan-card selected" onclick="selectVipPackage(299, 'รายปี', this)"><div style="font-size:0.82rem; color:#fff;">รายปี</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">299.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 365 วัน</div></div>
+  <div class="vip-plan-card" onclick="selectVipPackage(39, 'รายสัปดาห์', this)"><div style="font-size:0.82rem; color:#fff;">รายสัปดาห์</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">39.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 7 วัน</div></div>
+  <div class="vip-plan-card" onclick="selectVipPackage(59, 'รายเดือน', this)"><div style="font-size:0.82rem; color:#fff;">รายเดือน</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">59.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 30 วัน</div></div>
+  <div class="vip-plan-card selected" onclick="selectVipPackage(499, 'รายปี', this)"><div style="font-size:0.82rem; color:#fff;">รายปี</div><div style="font-size:1.3rem; color:#ffd700; font-weight:700;">499.-</div><div style="font-size:0.68rem; color:var(--text-muted);">ใช้งานได้ 365 วัน</div></div>
 </div>
 
 <div style="font-size: 0.78rem; color: #ffd700; text-align: center; margin-top: 6px; margin-bottom: 10px; font-weight: 500;">
   * บริการสมาชิกอ่านคำพยากรณ์เชิงลึก (ไม่รวมไฟล์ภาพวอลเปเปอร์)
 </div>
       <div style="background: rgba(255,255,255,0.04); border-radius: 12px; padding: 15px; margin-bottom: 15px;">
-        <div style="font-size: 0.9rem; color: #fff; margin-bottom: 8px;">แพ็กเกจที่เลือก: <strong id="selected-package-name" style="color:var(--gold-bright);">รายปี</strong> (ยอดชำระ <strong id="selected-package-price" style="color:#ffd700;">299</strong> บาท)</div>
+        <div style="font-size: 0.9rem; color: #fff; margin-bottom: 8px;">แพ็กเกจที่เลือก: <strong id="selected-package-name" style="color:var(--gold-bright);">รายปี</strong> (ยอดชำระ <strong id="selected-package-price" style="color:#ffd700;">499</strong> บาท)</div>
         <div style="background: #fff; padding: 10px; display: inline-block; border-radius: 10px; margin-bottom: 6px;">
-          <img id="qr-image" src="qr-299.jpg" alt="PromptPay" style="display:block; margin: 0 auto; max-width: 180px; width: 100%; border-radius: 8px;">
+          <img id="qr-image" src="qr-499.jpg" alt="PromptPay" style="display:block; margin: 0 auto; max-width: 180px; width: 100%; border-radius: 8px;">
         </div>
       </div>
 
@@ -3341,7 +3341,7 @@ function getSwissPlanets(yearBE, month, day, hour, minute) {
       currentUranianMode: 'free',
       currentWesternMode: 'free',
       currentCompMode: 'love',
-      currentChosenPrice: 299,
+      currentChosenPrice: 499,
       currentChosenPlanName: 'รายปี',
       userName: '',
       birthDay: '',
@@ -6930,9 +6930,9 @@ const FULL_TAROT_DECK = [
       document.getElementById('selected-package-price').textContent = price;
       let qrFile = 'promptpay.jpg';
       if (price == 19) qrFile = 'qr-19.jpg';
-      else if (price == 29) qrFile = 'qr-29.jpg';
       else if (price == 39) qrFile = 'qr-39.jpg';
-      else if (price == 299) qrFile = 'qr-299.jpg';
+      else if (price == 59) qrFile = 'qr-59.jpg';
+      else if (price == 499) qrFile = 'qr-499.jpg';
 
       document.getElementById('qr-image').src = qrFile;
     }
