@@ -1176,6 +1176,13 @@ header.navbar {
   }
 </style>
 <!-- 3. Category Bar (ศาสตร์ครบวงจร) -->
+  <style>
+    .category-grid .cat-item.ks-new-gate {
+      height: 100%;
+      justify-content: flex-start;
+      text-decoration: none;
+    }
+  </style>
   <section class="category-section" id="category-bar">
     <h3 class="category-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> ศูนย์รวมศาสตร์พยากรณ์ชั้นสูง (ศาสตร์ครบวงจร)</h3>
     <div class="category-grid">
@@ -1301,39 +1308,39 @@ header.navbar {
       </div>
         
    <!-- กล่องใหม่แยกขาด (ไม่แตะของเก่า) -->
-<a id="karma-gate-new" href="karma-code.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;border:1.5px solid #ffd700;background:linear-gradient(160deg,#1e293b,#0a0f1e);color:#ffd700;text-decoration:none;text-align:center;">
-  <span style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,158,11,0.22);border:1.5px solid #ffd700;font-size:1.25rem;">
+<a id="karma-gate-new" href="karma-code.html" class="cat-item ks-new-gate" style="border-color:#ffd700;background:linear-gradient(160deg,#1e293b,#0a0f1e);color:#ffd700;">
+  <span class="cat-icon-circle" style="background:rgba(245,158,11,0.22);border:1.5px solid #ffd700;color:#ffd700;">
     <i class="fa-solid fa-scroll"></i>
   </span>
-  <span style="font-weight:700;font-size:0.9rem;">กรรมข้ามภพ</span>
-  <span style="font-size:0.72rem;color:#9bb0d3;">เปิดหน้าใหม่</span>
+  <span class="cat-name" style="color:#ffd700;">กรรมข้ามภพ</span>
+  <span class="cat-sub">เปิดหน้าใหม่</span>
 </a>
         
     <!-- กล่องใหม่ 12.2: มหาพิชัยสงคราม -->
-<a id="war-gate-new" href="war-cycle.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;border:1.5px solid #38bdf8;background:linear-gradient(160deg,#1e293b,#0a0f1e);color:#bae6fd;text-decoration:none;text-align:center;">
-  <span style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,0.2);border:1.5px solid #38bdf8;font-size:1.25rem;">
+<a id="war-gate-new" href="war-cycle.html" class="cat-item ks-new-gate" style="border-color:#38bdf8;background:linear-gradient(160deg,#1e293b,#0a0f1e);color:#bae6fd;">
+  <span class="cat-icon-circle" style="background:rgba(56,189,248,0.2);border:1.5px solid #38bdf8;color:#bae6fd;">
     <i class="fa-solid fa-shield-halved"></i>
   </span>
-  <span style="font-weight:700;font-size:0.9rem;">มหาพิชัยสงคราม</span>
-  <span style="font-size:0.72rem;color:#9bb0d3;">เปิดหน้าใหม่</span>
+  <span class="cat-name" style="color:#bae6fd;">มหาพิชัยสงคราม</span>
+  <span class="cat-sub">เปิดหน้าใหม่</span>
 </a>
         
     <!-- กล่องใหม่ 12.3: ถอดรหัสจิตวิญญาณ -->
-<a id="soul-gate-new" href="soul-aura.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;border:1.5px solid #c084fc;background:linear-gradient(160deg,#1e1b4b,#090d1e);color:#e9d5ff;text-decoration:none;text-align:center;">
-  <span style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(192,132,252,0.22);border:1.5px solid #c084fc;font-size:1.25rem;">
+<a id="soul-gate-new" href="soul-aura.html" class="cat-item ks-new-gate" style="border-color:#c084fc;background:linear-gradient(160deg,#1e1b4b,#090d1e);color:#e9d5ff;">
+  <span class="cat-icon-circle" style="background:rgba(192,132,252,0.22);border:1.5px solid #c084fc;color:#e9d5ff;">
     <i class="fa-solid fa-atom"></i>
   </span>
-  <span style="font-weight:700;font-size:0.9rem;">ถอดรหัสจิตวิญญาณ</span>
-  <span style="font-size:0.72rem;color:#9bb0d3;">เปิดหน้าใหม่</span>
+  <span class="cat-name" style="color:#e9d5ff;">ถอดรหัสจิตวิญญาณ</span>
+  <span class="cat-sub">เปิดหน้าใหม่</span>
 </a>   
 
   <!-- กล่องใหม่ 12.4: ขุมทรัพย์มหาเศรษฐี -->
-<a id="vault-gate-new" href="vault-wealth.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;border:1.5px solid #f59e0b;background:linear-gradient(160deg,#271d08,#090d1a);color:#fde68a;text-decoration:none;text-align:center;">
-  <span style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,158,11,0.22);border:1.5px solid #fbbf24;font-size:1.25rem;">
+<a id="vault-gate-new" href="vault-wealth.html" class="cat-item ks-new-gate" style="border-color:#f59e0b;background:linear-gradient(160deg,#271d08,#090d1a);color:#fde68a;">
+  <span class="cat-icon-circle" style="background:rgba(245,158,11,0.22);border:1.5px solid #fbbf24;color:#fde68a;">
     <i class="fa-solid fa-coins"></i>
   </span>
-  <span style="font-weight:700;font-size:0.9rem;">ขุมทรัพย์มหาเศรษฐี</span>
-  <span style="font-size:0.72rem;color:#9bb0d3;">เปิดหน้าใหม่</span>
+  <span class="cat-name" style="color:#fde68a;">ขุมทรัพย์มหาเศรษฐี</span>
+  <span class="cat-sub">เปิดหน้าใหม่</span>
 </a>
         
       <!-- 14. ดูดวงรายวัน -->
