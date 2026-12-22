@@ -86,10 +86,10 @@
       background: rgba(8,12,24,0.75); border: 1px solid rgba(255,215,0,0.35);
       border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.86rem;
     }
-    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; margin-top: 10px; }
     .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.8rem; }
     .month-cell.peak { border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.09); }
-    .month-cell.focus { border-color: rgba(250,204,21,0.45); background: rgba(250,204,21,0.06); }
+    .month-cell.focus { border-color: rgba(148,163,184,0.35); background: rgba(15,23,42,0.65); }
     .planets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
     .planet-card {
       background: rgba(13,20,38,0.92); border: 1px solid rgba(100,181,246,0.35);
@@ -287,10 +287,19 @@
     }
 
     function formatSignDegMin(deg360) {
-      const signIdx = Math.floor(deg360 / 30) % 12;
-      const inSign = deg360 - signIdx * 30;
-      const d = Math.floor(inSign);
-      const m = Math.round((inSign - d) * 60);
+      const normalized = modAngle(deg360, 360);
+      let signIdx = Math.floor(normalized / 30) % 12;
+      const inSign = normalized - signIdx * 30;
+      let d = Math.floor(inSign);
+      let m = Math.round((inSign - d) * 60);
+      if (m >= 60) {
+        m = 0;
+        d += 1;
+      }
+      if (d >= 30) {
+        d = 0;
+        signIdx = (signIdx + 1) % 12;
+      }
       return `${d}°${String(m).padStart(2, '0')}' ${ZODIAC_SHORT[signIdx]}`;
     }
 
@@ -370,17 +379,16 @@
 
       if (!Array.isArray(tnpResults) || tnpResults.length === 0) return [];
 
+      const orbLimit = 1.5;
       const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
 
       return monthNames.map((monthName, monthIndex) => {
         const midMonthUTC = Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0);
         const d = (midMonthUTC - j2000) / 86400000;
-        const L = (280.460 + 0.9856474 * d) % 360;
-        const g = ((357.528 + 0.9856003 * d) % 360) * (Math.PI / 180);
-        let sunDeg360 = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360;
-        if (sunDeg360 < 0) sunDeg360 += 360;
-
-        const sunDeg22_5 = sunDeg360 % 22.5;
+        const L = modAngle(280.460 + 0.9856474 * d, 360);
+        const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
+        const sunDeg360 = modAngle(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
+        const sunDeg22_5 = modAngle(sunDeg360, 22.5);
 
         let closestTNP = tnpResults[0];
         let minDiff = 999;
@@ -394,13 +402,45 @@
         });
 
         const shortName = (closestTNP.key || closestTNP.name || '').split(' ')[0];
+        const inOrb = minDiff <= orbLimit;
 
         return {
           month: monthName,
-          sun22_5: `${sunDeg22_5.toFixed(2)}°`,
-          planet: `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)`,
+          sun22_5: `${formatDeg(sunDeg22_5)}°`,
+          inOrb,
           minDiff,
-          advice: monthlyActionTheme[shortName] || 'ประคองจังหวะและวางแผนรอบคอบ'
+          planet: inOrb
+            ? `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)`
+            : `นอกระยะ Orb (ใกล้สุด ${shortName} ห่าง ${minDiff.toFixed(2)}°)`,
+          advice: inOrb
+            ? (monthlyActionTheme[shortName] || 'ประคองจังหวะและวางแผนรอบคอบ')
+            : 'ไม่มีดาวทิพย์ทับระยะ 1.5° — เน้นเดินตามแผนงานและสมดุลชีวิต'
+        };
+      });
+    }
+
+    function buildUranianMidpoints(natalTnp, hour, minute) {
+      const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
+      const sunDeg = parseFloat(byKey['คิวปิโด'].deg360);
+      const ascDeg = modAngle(sunDeg + hour * 15 + minute * 0.25, 360);
+
+      const pairs = [
+        ['คิวปิโด', 'โครโนส', 'แกนหุ้นส่วน / อำนาจ'],
+        ['อพอลลอน', 'แอดเมตอส', 'แกนขยายตัว / รากฐาน'],
+        ['ฮาเดส', 'โพไซดอน', 'แกนเบื้องหลัง / ปัญญา']
+      ];
+
+      return pairs.map(([a, b, label]) => {
+        const degA = parseFloat(byKey[a].deg360);
+        const degB = parseFloat(byKey[b].deg360);
+        const mid360 = modAngle((degA + degB) / 2, 360);
+        return {
+          label,
+          pair: `${a} / ${b}`,
+          mid360: formatDeg(mid360),
+          mid90: formatDeg(modAngle(mid360, 90)),
+          mid22_5: formatDeg(modAngle(mid360, 22.5)),
+          ascRef: formatDeg(modAngle(ascDeg, 90))
         };
       });
     }
@@ -562,18 +602,24 @@
           ? hits.map((hItem) => `<div class="hit-item"><strong>${hItem.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${hItem.desc}</div></div>`).join('')
           : `<div class="hit-item" style="color:#cbd5e1;">ไม่พบคู่ทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้ — ใช้จังหวะเดินหน้าวางโครงสร้างระยะยาวจากตารางด้านล่างได้</div>`;
 
+        const midpoints = buildUranianMidpoints(natalTnp, h, min);
+        const midpointsHtml = midpoints.map((mp) => `
+          <div class="sub-box">
+            <strong>${mp.label} (${mp.pair})</strong>
+            360°: ${mp.mid360}° · 90°: ${mp.mid90}° · 22.5°: ${mp.mid22_5}°
+            <div style="color:#93c5fd;font-size:0.78rem;margin-top:4px;">เทียบจุดอ้างอิง 90°: ${mp.ascRef}°</div>
+          </div>
+        `).join('');
+
         const monthlyCal = generateUranianMonthlyCalendar(tBE - 543, natalTnp);
-        const monthsHtml = monthlyCal.map((row) => {
-          const isPeak = row.minDiff <= 1.5;
-          return `
-            <div class="month-cell ${isPeak ? 'peak' : 'focus'}">
-              <strong>${row.month}</strong>
-              <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5} (จาน 22.5°)</div>
-              <div style="color:#cbd5e1;margin-top:2px;">กระตุ้น: <strong style="color:#ffd700;">${row.planet}</strong></div>
-              <div style="color:#9bb0d3;font-size:0.74rem;margin-top:2px;">${row.advice}</div>
-            </div>
-          `;
-        }).join('');
+        const monthsHtml = monthlyCal.map((row) => `
+          <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
+            <strong>${row.month}</strong>
+            <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5} (จาน 22.5°)</div>
+            <div style="color:#cbd5e1;margin-top:2px;"><strong style="color:${row.inOrb ? '#86efac' : '#ffd700'};">${row.planet}</strong></div>
+            <div style="color:#9bb0d3;font-size:0.74rem;margin-top:2px;">${row.advice}</div>
+          </div>
+        `).join('');
 
         const cardsHtml = natalTnp.map((p, idx) => {
           const tr = transitTnp[idx];
@@ -596,6 +642,9 @@
               ${hitsHtml}
             </div>
 
+            <h3 class="section-label">สมการศูนย์รังสี (Midpoints)</h3>
+            <div class="grid-2">${midpointsHtml}</div>
+
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
             <div class="grid-2">
               <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส ${byKey['โครโนส'].deg90}° · เซอุส ${byKey['เซอุส'].deg22_5}°)</strong>${uranianTNPMeanings['โครโนส'].aspect} ${uranianTNPMeanings['เซอุส'].aspect}</div>
@@ -604,7 +653,7 @@
               <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส ${byKey['ฮาเดส'].deg90}° · วัลคานุส ${byKey['วัลคานุส'].deg22_5}°)</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
             </div>
 
-            <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (เทียบองศาอาทิตย์จรบนจาน 22.5°)</h3>
+            <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
             <div class="month-grid">${monthsHtml}</div>
 
             <h3 class="section-label">ตารางพยากรณ์ 8 ดาวทิพย์ &amp; จุดจร (ฉบับเต็ม)</h3>
@@ -616,7 +665,7 @@
           <div class="vip-lock">
             <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับเต็ม &amp; จุดจร 22.5°</h3>
             <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
-              เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกไฮไลต์ Transit 22.5° 4 แกนหลัก ปฏิทิน 12 เดือน และตาราง 8 ดาวทิพย์เต็มรูปแบบ
+              เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกไฮไลต์ Transit 22.5° ศูนย์รังสี 4 แกนหลัก ปฏิทิน 12 เดือน และตาราง 8 ดาวทิพย์เต็มรูปแบบ
             </p>
             <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
           </div>
