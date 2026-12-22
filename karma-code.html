@@ -389,7 +389,9 @@
       const dayInfo = DAY_KARMA[dayOfWeek] || DAY_KARMA[0];
       const zodiacInfo = ZODIAC_KARMA[((yCE % 12) + 12) % 12];
 
-      const targetYears = [2569, 2570, 2571];
+      const currentBE = new Date().getFullYear() + 543;
+      const startBE = Math.max(2569, currentBE);
+      const targetYears = [startBE, startBE + 1, startBE + 2];
       const yearRows = targetYears.map((yr) => {
         let pYear = calcLifeNumber(d, m, yr);
         if (pYear === 11) pYear = 2;
@@ -426,7 +428,7 @@
         </div>
 
         <div class="sub-box" style="margin-bottom:16px; background:rgba(15,23,42,0.75);">
-          <strong style="font-size:1rem; margin-bottom:8px;"><i class="fa-solid fa-hourglass-half"></i> พยากรณ์วงรอบวิบากกรรมและจังหวะรับผลบุญ (พ.ศ. 2569 – 2571)</strong>
+          <strong style="font-size:1rem; margin-bottom:8px;"><i class="fa-solid fa-hourglass-half"></i> พยากรณ์วงรอบวิบากกรรมและจังหวะรับผลบุญ (พ.ศ. ${targetYears[0]} – ${targetYears[targetYears.length - 1]})</strong>
           ${yearRows}
         </div>
 
