@@ -1179,26 +1179,98 @@ header.navbar {
   <section class="category-section" id="category-bar">
     <h3 class="category-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> ศูนย์รวมศาสตร์พยากรณ์ชั้นสูง (ศาสตร์ครบวงจร)</h3>
     <div class="category-grid">
-     <!-- เมนูวอลเปเปอร์มงคล -->
-<div class="cat-item" onclick="window.location.href='wallpaper.html'">
-  <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
-    <i class="fa-solid fa-mobile-screen-button" style="color: #ffd700;"></i>
-  </div>
-  <div class="cat-name" style="color: #ffd700;">วอลเปเปอร์มงคล</div>
-  <div class="cat-sub">ออกแบบเสริมดวงเฉพาะคุณ (สินค้าดิจิทัล 59 บาท/ภาพ)</div>
-</div>
- <div class="cat-item" onclick="window.location.href='transit-planets.html';">
-  <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
-    <i class="fa-solid fa-satellite-dish" style="color: #ffd700;"></i>
-  </div>
-  <div class="cat-name" style="color: #ffd700;">ดาวย้าย</div>
-  <div class="cat-sub">เช็กตำแหน่งดาวจร 10 ดวง</div>
-</div>       
-     <!-- 4 เมนูพยากรณ์พรีเมียม -->
+      <!-- 1. วอลเปเปอร์มงคล -->
+      <div class="cat-item" onclick="window.location.href='wallpaper.html'">
+        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
+          <i class="fa-solid fa-mobile-screen-button" style="color: #ffd700;"></i>
+        </div>
+        <div class="cat-name" style="color: #ffd700;">วอลเปเปอร์มงคล</div>
+        <div class="cat-sub">ออกแบบเสริมดวงเฉพาะคุณ (สินค้าดิจิทัล 59 บาท/ภาพ)</div>
+      </div>
+
+      <!-- 2. ดาวย้าย -->
+      <div class="cat-item" onclick="window.location.href='transit-planets.html';">
+        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
+          <i class="fa-solid fa-satellite-dish" style="color: #ffd700;"></i>
+        </div>
+        <div class="cat-name" style="color: #ffd700;">ดาวย้าย</div>
+        <div class="cat-sub">เช็กตำแหน่งดาวจร 10 ดวง</div>
+      </div>
+
+      <!-- 3. สถิติเลขมงคล -->
+      <div class="cat-item" onclick="window.location.href='auspicious-lab.html'">
+        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
+          <i class="fa-solid fa-chart-column" style="color: #ffd700;"></i>
+        </div>
+        <div class="cat-name" style="color: #ffd700;">สถิติเลขมงคล</div>
+        <div class="cat-sub">Lab 1–4 ซิงก์ฐานข้อมูล</div>
+      </div>
+
+      <!-- 4. คำนวณเลขมงคล -->
+      <div class="cat-item" onclick="openLottoModal()">
+        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.2); border: 1px solid #f59e0b;">
+          <i class="fa-solid fa-ticket" style="color: #f59e0b;"></i>
+        </div>
+        <div class="cat-name">คำนวณเลขมงคล</div>
+        <div class="cat-sub">เลขเด่นประจำวัน &amp; เสริมโชค</div>
+      </div>
+
+      <!-- 5. ปาจื่อ (BaZi) -->
+      <div class="cat-item" onclick="window.location.href='bazi.html';">
+        <div class="cat-icon-circle"><i class="fa-solid fa-yin-yang"></i></div>
+        <div class="cat-name">ปาจื่อ (BaZi)</div>
+        <div class="cat-sub">4 เสาหลัก &amp; ฮวงจุ้ย</div>
+      </div>
+
+      <!-- 6. ซาจู (Saju) -->
+      <div class="cat-item" onclick="window.location.href='saju.html';">
+        <div class="cat-icon-circle"><i class="fa-solid fa-compass"></i></div>
+        <div class="cat-name">ซาจู (Saju)</div>
+        <div class="cat-sub">4 เสาชะตาเกาหลี</div>
+      </div>
+
+      <!-- 7. ยูเรเนียน -->
+      <div class="cat-item" onclick="window.location.href='uranian.html';">
+        <div class="cat-icon-circle"><i class="fa-solid fa-atom"></i></div>
+        <div class="cat-name">ยูเรเนียน</div>
+        <div class="cat-sub">ฮาร์มอนิก &amp; ดาวทิพย์</div>
+      </div>
+
+      <!-- 8. โหราศาสตร์สากล -->
+      <div class="cat-item" onclick="window.location.href='western.html';">
+        <div class="cat-icon-circle"><i class="fa-solid fa-compass"></i></div>
+        <div class="cat-name">โหราศาสตร์สากล</div>
+        <div class="cat-sub">Natal Chart Big 3</div>
+      </div>
+
+      <!-- 9. กราฟชีวิต -->
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{window.location.href='life-graph.html';}">
+        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
+          <i class="fa-solid fa-chart-line" style="color: #ffd700;"></i>
+        </div>
+        <div class="cat-name" style="color: #ffd700;">กราฟชีวิต</div>
+        <div class="cat-sub">พยากรณ์ชะตา 1-84 ปี</div>
+      </div>
+
+      <!-- 10. เลข 7 ตัว 4/9 ฐาน -->
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('num7base');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-table-cells"></i></div>
+        <div class="cat-name">เลข 7 ตัว 4/9 ฐาน</div>
+        <div class="cat-sub">ฟรี vs VIP คลังทำนาย</div>
+      </div>
+
+      <!-- 11. ไพ่ทาโรต์ -->
+      <div class="cat-item" onclick="openFeatureModal('tarot')">
+        <div class="cat-icon-circle"><i class="fa-solid fa-clone"></i></div>
+        <div class="cat-name">ไพ่ทาโรต์</div>
+        <div class="cat-sub">3 ใบ (ฟรี) &amp; 10 ใบ (VIP)</div>
+      </div>
+
+      <!-- 12. 4 เมนูพยากรณ์พรีเมียม -->
       <div class="cat-item" onclick="if(typeof window.getKsUserBirthData === 'function' ? !window.getKsUserBirthData() : !document.getElementById('birthDay').value){alert('⚠️ กรุณากรอกวันเดือนปีเกิดในระบบก่อนทำการถอดรหัสชะตากรรมครับ'); if(typeof scrollToForm==='function')scrollToForm(); else document.getElementById('birth-form').scrollIntoView({behavior:'smooth'});}else{openNewPremModal('karmic');}">
         <div class="cat-icon-circle" style="background: rgba(212,175,55,0.2); border: 1px solid #d4af37;"><i class="fa-solid fa-scroll" style="color: #f1c40f;"></i></div>
         <div class="cat-name">รหัสกรรมข้ามภพ</div>
-        <div class="cat-sub">ถอดบทเรียนชีวิต & วาสนา</div>
+        <div class="cat-sub">ถอดบทเรียนชีวิต &amp; วาสนา</div>
       </div>
 
       <div class="cat-item" onclick="if(typeof window.getKsUserBirthData === 'function' ? !window.getKsUserBirthData() : !document.getElementById('birthDay').value){alert('⚠️ กรุณากรอกวันเดือนปีเกิดในระบบก่อนตรวจจังหวะรุก-รับครับ'); if(typeof scrollToForm==='function')scrollToForm(); else document.getElementById('birth-form').scrollIntoView({behavior:'smooth'});}else{openNewPremModal('lifeturn');}">
@@ -1216,74 +1288,49 @@ header.navbar {
       <div class="cat-item" onclick="if(typeof window.getKsUserBirthData === 'function' ? !window.getKsUserBirthData() : !document.getElementById('birthDay').value){alert('⚠️ กรุณากรอกวันเดือนปีเกิดในระบบก่อนเปิดคลังทรัพย์ครับ'); if(typeof scrollToForm==='function')scrollToForm(); else document.getElementById('birth-form').scrollIntoView({behavior:'smooth'});}else{openNewPremModal('wealth');}">
         <div class="cat-icon-circle" style="background: rgba(46,204,113,0.2); border: 1px solid #2ecc71;"><i class="fa-solid fa-coins" style="color: #2ecc71;"></i></div>
         <div class="cat-name">ขุมทรัพย์มหาเศรษฐี</div>
-        <div class="cat-sub">เปิดสายธารเงิน & รหัสรวย</div>
-      </div>
-      
-     <!-- เมนูคำนวณเลขมงคล -->
-     <div class="cat-item" onclick="openLottoModal()">
-     <div class="cat-icon-circle" style="background: rgba(245,158,11,0.2); border: 1px solid #f59e0b;"><i class="fa-solid fa-ticket" style="color: #f59e0b;"></i></div>
-     <div class="cat-name">คำนวณเลขมงคล</div>
-     <div class="cat-sub">เลขเด่นประจำวัน & เสริมโชค</div>
-  </div>
-   <!-- เมนูห้องปฏิบัติการสถิติเลขมงคล -->
-      <div class="cat-item" onclick="window.location.href='auspicious-lab.html'">
-        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
-          <i class="fa-solid fa-chart-column" style="color: #ffd700;"></i>
-        </div>
-        <div class="cat-name" style="color: #ffd700;">สถิติเลขมงคล</div>
-        <div class="cat-sub">Lab 1–4 ซิงก์ฐานข้อมูล</div>
-      </div>
-<div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('daily');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-sun"></i></div>
-        <div class="cat-name">ดูดวงรายวัน</div>
-        <div class="cat-sub">ดวงประจำวันตามลัคนา</div>
+        <div class="cat-sub">เปิดสายธารเงิน &amp; รหัสรวย</div>
       </div>
 
-      <div class="cat-item" onclick="openFeatureModal('zodiac')">
-        <div class="cat-icon-circle"><i class="fa-solid fa-star-and-crescent"></i></div>
-        <div class="cat-name">ดวงตามราศี</div>
-        <div class="cat-sub">12 ราศี รายเดือน/ปี</div>
-      </div>
-
-     <!-- 
-<div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('lifegraph');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-chart-line"></i></div>
-        <div class="cat-name">กราฟชีวิต</div>
-        <div class="cat-sub">พยากรณ์ชะตา 1-80 ปี</div>
-      </div>
--->
-
- <!-- เมนูกราฟชีวิต 12 เรือนภพ (เช็กวันเกิดก่อน ถ้ายังไม่กรอกให้เด้งเตือน) -->
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{window.location.href='life-graph.html';}">
-        <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
-          <i class="fa-solid fa-chart-line" style="color: #ffd700;"></i>
-        </div>
-        <div class="cat-name" style="color: #ffd700;">กราฟชีวิต</div>
-        <div class="cat-sub">พยากรณ์ชะตา 1-84 ปี</div>
-      </div>
-
-<!-- เมนูฮวงจุ้ยเฉพาะบุคคล -->
+      <!-- 13. ฮวงจุ้ยดวงชะตา -->
       <div class="cat-item" onclick="window.location.href='fengshui-compass.html';">
         <div class="cat-icon-circle" style="background: rgba(245,158,11,0.25); border: 1.5px solid #ffd700;">
           <i class="fa-solid fa-compass" style="color: #ffd700;"></i>
         </div>
         <div class="cat-name" style="color: #ffd700;">ฮวงจุ้ยดวงชะตา</div>
-        <div class="cat-sub">เข็มทิศ & ทิศมงคล 8 ทิศ</div>
+        <div class="cat-sub">เข็มทิศ &amp; ทิศมงคล 8 ทิศ</div>
       </div>
-      
-<!-- ปุ่มปาจื่อ (ชี้ไปหน้าแยก bazi.html โดยไม่บังคับกรอกวันเกิดหน้าหลัก) -->
-<div class="cat-item" onclick="window.location.href='bazi.html';">
-  <div class="cat-icon-circle"><i class="fa-solid fa-yin-yang"></i></div>
-  <div class="cat-name">ปาจื่อ (BaZi)</div>
-  <div class="cat-sub">4 เสาหลัก & ฮวงจุ้ย</div>
-</div>
 
-   <!-- ปุ่มซาจู (หน้าแยกแบบปาจื่อ) -->
-  <div class="cat-item" onclick="window.location.href='saju.html';">
-    <div class="cat-icon-circle"><i class="fa-solid fa-compass"></i></div>
-    <div class="cat-name">ซาจู (Saju)</div>
-    <div class="cat-sub">4 เสาชะตาเกาหลี</div>
-  </div>
+      <!-- 14. ดูดวงรายวัน -->
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('daily');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-sun"></i></div>
+        <div class="cat-name">ดูดวงรายวัน</div>
+        <div class="cat-sub">ดวงประจำวันตามลัคนา</div>
+      </div>
+
+      <!-- 15. เป็นต้นไป -->
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('mahataksa');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-ring"></i></div>
+        <div class="cat-name">มหาทักษาเสวยอายุ</div>
+        <div class="cat-sub">เทวดาเสวยอายุ &amp; แทรก</div>
+      </div>
+
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('chatra');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="cat-name">ดวงฉัตรสามชั้น</div>
+        <div class="cat-sub">วิเคราะห์ 3 ระดับชะตา</div>
+      </div>
+
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('compatibility');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-heart-circle-bolt"></i></div>
+        <div class="cat-name">สมพงษ์คู่ &amp; หุ้นส่วน</div>
+        <div class="cat-sub">เช็กเกณฑ์รัก &amp; ธุรกิจ</div>
+      </div>
+
+      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('auspicious');}">
+        <div class="cat-icon-circle"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="cat-name">ฤกษ์มงคลเฉพาะตน</div>
+        <div class="cat-sub">เปิดร้าน ออกรถ ไม่ชง</div>
+      </div>
 
       <div class="cat-item" onclick="openFeatureModal('numerology')">
         <div class="cat-icon-circle"><i class="fa-solid fa-arrow-down-9-1"></i></div>
@@ -1303,59 +1350,10 @@ header.navbar {
         <div class="cat-sub">พลังกำลังดาวร่มเย็น</div>
       </div>
 
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('compatibility');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-heart-circle-bolt"></i></div>
-        <div class="cat-name">สมพงษ์คู่ & หุ้นส่วน</div>
-        <div class="cat-sub">เช็กเกณฑ์รัก & ธุรกิจ</div>
-      </div>
-
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('num7base');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-table-cells"></i></div>
-        <div class="cat-name">เลข 7 ตัว 4/9 ฐาน</div>
-        <div class="cat-sub">ฟรี vs VIP คลังทำนาย</div>
-      </div>
-
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('mahataksa');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-ring"></i></div>
-        <div class="cat-name">มหาทักษาเสวยอายุ</div>
-        <div class="cat-sub">เทวดาเสวยอายุ & แทรก</div>
-      </div>
-
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('chatra');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
-        <div class="cat-name">ดวงฉัตรสามชั้น</div>
-        <div class="cat-sub">วิเคราะห์ 3 ระดับชะตา</div>
-      </div>
-
-      <!-- กล่องทำนายฝัน -->
       <div class="cat-item" onclick="openFeatureModal('dream')">
         <div class="cat-icon-circle"><i class="fa-solid fa-cloud-moon"></i></div>
         <div class="cat-name">ทำนายฝัน</div>
         <div class="cat-sub">ถอดรหัสเลขเด็ด</div>
-      </div>
-
-      <div class="cat-item" onclick="openFeatureModal('tarot')">
-        <div class="cat-icon-circle"><i class="fa-solid fa-clone"></i></div>
-        <div class="cat-name">ไพ่ทาโรต์</div>
-        <div class="cat-sub">3 ใบ (ฟรี) & 10 ใบ (VIP)</div>
-      </div>
-
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('auspicious');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-calendar-check"></i></div>
-        <div class="cat-name">ฤกษ์มงคลเฉพาะตน</div>
-        <div class="cat-sub">เปิดร้าน ออกรถ ไม่ชง</div>
-      </div>
-
-      <div class="cat-item" onclick="window.location.href='uranian.html';">
-     <div class="cat-icon-circle"><i class="fa-solid fa-atom"></i></div>
-     <div class="cat-name">ยูเรเนียน</div>
-     <div class="cat-sub">ฮาร์มอนิก &amp; ดาวทิพย์</div>
-   </div>
-
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('western');}">
-        <div class="cat-icon-circle"><i class="fa-solid fa-compass"></i></div>
-        <div class="cat-name">โหราศาสตร์สากล</div>
-        <div class="cat-sub">Natal Chart Big 3</div>
       </div>
     </div>
   </section>
