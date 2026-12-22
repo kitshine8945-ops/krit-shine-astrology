@@ -1271,8 +1271,8 @@ header.navbar {
         <div class="cat-sub">เข็มทิศ & ทิศมงคล 8 ทิศ</div>
       </div>
       
- <!-- ปุ่มปาจื่อ (แก้ไขแล้ว) -->
-<div class="cat-item" onclick="var bD=document.getElementById('birthDay')?document.getElementById('birthDay').value:''; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('bazi'); if(typeof calcBaziEngine==='function')calcBaziEngine();}">
+<!-- ปุ่มปาจื่อ (ชี้ไปหน้าแยก bazi.html โดยไม่บังคับกรอกวันเกิดหน้าหลัก) -->
+<div class="cat-item" onclick="window.location.href='bazi.html';">
   <div class="cat-icon-circle"><i class="fa-solid fa-yin-yang"></i></div>
   <div class="cat-name">ปาจื่อ (BaZi)</div>
   <div class="cat-sub">4 เสาหลัก & ฮวงจุ้ย</div>
@@ -1899,8 +1899,8 @@ header.navbar {
       </div>
     </div>
 
-    <!-- 4. ปาจื่อ BaZi (แถว 1 ช่อง 4) -->
-    <div class="popular-card" onclick="openFeatureModal('bazi'); calcBaziEngine();">
+   <!-- 4. ปาจื่อ BaZi (แถว 1 ช่อง 4) -->
+    <div class="popular-card" onclick="window.location.href='bazi.html';">
       <img class="popular-card-img" src="4.png?v=2" alt="ปาจื่อ BaZi">
       <div class="popular-card-body">
         <h4 class="popular-card-title">ปาจื่อ (BaZi)</h4>
