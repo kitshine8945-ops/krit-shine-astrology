@@ -14361,8 +14361,8 @@ function calculateAllTransitPlanets(targetDate) {
   window.addEventListener('DOMContentLoaded', positionLeftFloatingWidgets);
   window.addEventListener('resize', positionLeftFloatingWidgets);
 </script>   
- <script>
-document.addEventListener('DOMContentLoaded', function() {
+<script>
+document.addEventListener('DOMContentLoaded', function () {
   const backImg = document.getElementById('tarotBackPattern');
   if (backImg && backImg.tagName !== 'IMG') {
     const imgEl = document.createElement('img');
@@ -14370,12 +14370,12 @@ document.addEventListener('DOMContentLoaded', function() {
     imgEl.src = 'tarot-3card-2-present.png';
     imgEl.alt = 'หลังไพ่ทาโรต์นำทาง';
     imgEl.style.cssText = 'width: 100%; height: 100%; object-fit: cover; display: block;';
-    imgEl.onerror = function() { this.style.display = 'none'; };
+    imgEl.onerror = function () { this.style.display = 'none'; };
     backImg.replaceWith(imgEl);
   }
 });
 
-window.drawTarotCard = function() {
+window.drawTarotCard = function () {
   if (typeof FULL_TAROT_DECK === 'undefined' || !FULL_TAROT_DECK.length) return;
 
   const backEl = document.getElementById('tarotBackPattern');
@@ -14399,10 +14399,8 @@ window.drawTarotCard = function() {
   if (meaningEl) meaningEl.textContent = picked.desc;
   if (resultEl) resultEl.style.display = 'block';
 };
+</script>
 
-function drawTarotCard() {
-  window.drawTarotCard();
-}
 <script>
 (function () {
   const ROUTES = {
@@ -14452,6 +14450,6 @@ function drawTarotCard() {
     }
   }, true);
 })();
-</script>  
+</script>
 </body>
 </html>
