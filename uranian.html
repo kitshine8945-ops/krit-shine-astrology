@@ -223,7 +223,6 @@
       'น้ำ':  { drive: 'อ่านแรงกดดันและปรับตัว', risk: 'สะสมความเครียดในเงา' }
     };
 
-    // ค่า Epoch J2000.0 (2000-01-01 12:00 UTC) ปรับจูนตามปฏิทินดาราศาสตร์ยูเรเนียนสากล
     const TRANSNEPTUNIANS = [
       { key: 'คิวปิโด',  name: 'คิวปิโด (Cupido)',     base: 263.48, rate: 1.37142 },
       { key: 'ฮาเดส',    name: 'ฮาเดส (Hades)',       base: 113.18, rate: 0.99824 },
@@ -317,7 +316,6 @@
       });
     }
 
-    // แก้จุดที่ 1: ดึงชื่อราศีและองศาจริงของทั้งดาวกำเนิด (natal) และดาวจร (transit) แยกกันชัดเจนไม่สลับช่อง
     function synthesizeTransitLine(natal, transit, orb) {
       const delta = signedDelta360(natal.deg360, transit.deg360);
       const dir = delta >= 0 ? `เดินหน้า +${delta}°` : `ถอยหลัง ${delta}°`;
@@ -328,7 +326,6 @@
       return `${tightness} (${dir}) · ${transit.key}จรอยู่${transit.signPos} (ธาตุ${transit.elem} · ${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของ${natal.key}กำเนิดที่${natal.signPos} (ธาตุ${natal.elem}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
     }
 
-    // แก้จุดที่ 4: แสดงองศาจริงในราศี (mid.signPos) คู่กับค่าจาน 90° และ 22.5°
     function synthesizeDomainReading(label, ranked, ascHarmonic) {
       const top = ranked[0];
       const sec = ranked[1];
@@ -360,7 +357,6 @@
       return list.sort((a, b) => a.orb - b.orb);
     }
 
-    // แก้จุดที่ 2: ขยาย Orb จาน 90° เป็น 2.5° และรองรับมุม 0° (กุมข้าม 0°/90°), 45° (กึ่งฉาก), 90° (ฉาก)
     function findUranian90Aspects(tnpList, orbLimit = 2.5) {
       const aspects = [];
       const targets = [0, 45, 90];
@@ -595,13 +591,13 @@
       const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
       const workRank = rankByDomain(natalTnp, transitTnp, ['โครโนส', 'เซอุส', 'วัลคานุส']);
       const moneyRank = rankByDomain(natalTnp, transitTnp, ['อพอลลอน', 'แอดเมตอส', 'คิวปิโด']);
-      const loveRank = rankByDomain(natalTnp, transitTnp, ['คิวปิโด', 'โพไซดอน', 'โครโนส']);
+      const loveRank = rankByDomain(natalTnp, transitTnp, ['คิวปิโด', 'โพไซดอน', 'วัลคานุส']);
       const healthRank = rankByDomain(natalTnp, transitTnp, ['ฮาเดส', 'วัลคานุส', 'แอดเมตอส']);
       const elemBal = calcTnpElementBalance(natalTnp);
 
       const workText = synthesizeDomainReading('การงาน', workRank, ascHarmonic);
       const moneyText = synthesizeDomainReading('การเงิน', moneyRank, ascHarmonic);
-      const loveText = synthesizeDomainReading('ความรัก', loveRank, ascHarmonic);
+      const loveText = synthesizeDomainReading('ความรักและหุ้นส่วน (คิวปิโด / โพไซดอน)', loveRank, ascHarmonic);
       const healthText = synthesizeDomainReading('สุขภาพ', healthRank, ascHarmonic);
 
       document.getElementById('emptyNotice').style.display = 'none';
@@ -705,7 +701,7 @@
             <div class="grid-2">
               <div class="sub-box"><strong>การงาน &amp; อำนาจ</strong>${workText}</div>
               <div class="sub-box"><strong>การเงิน &amp; การขยายตัว</strong>${moneyText}</div>
-              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน</strong>${loveText}</div>
+              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด / โพไซดอน)</strong>${loveText}</div>
               <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด</strong>${healthText}</div>
             </div>
 
