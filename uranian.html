@@ -229,6 +229,13 @@
       'โพไซดอน': 'วิสัยทัศน์ ปัญญา และแนวคิดระยะยาว'
     };
 
+    const balanceAdviceByWeakElem = {
+      'ไฟ': 'ลดการเลื่อนแผนและเพิ่มกรอบเวลาลงมือทำจริง หลีกเลี่ยงการลังเลจนเสียจังหวะเปิดงาน',
+      'ดิน': 'จัดระเบียบเงินสำรอง สัญญา และทรัพย์สินที่จับต้องได้ให้เป็นลายลักษณ์อักษรก่อนขยายตัว',
+      'ลม': 'เปิดรับข้อมูลจากเครือข่ายและทบทวนมุมมองคู่ค้า ไม่ยึดติดกับวิธีเดิมเพียงทางเดียว',
+      'น้ำ': 'จัดเวลาพักฟื้นจิตใจ ลดแรงกดดันสะสม และตรวจสอบเงื่อนไขเบื้องหลังก่อนรับภาระเพิ่ม'
+    };
+
     const uranianTNPMeanings = {
       'คิวปิโด': {
         natal: 'เด่นเรื่องความสัมพันธ์ ครอบครัว การสร้างทีม และงานศิลปะ มีเสน่ห์ดึงดูดผู้คนและมักประสบความสำเร็จจากการทำงานร่วมกับหุ้นส่วนหรือกลุ่มสังคม',
@@ -354,24 +361,82 @@
       });
     }
 
-    function findUranianTransits(natalResults, transitResults = natalResults) {
-      const hits = [];
-      const orbLimit = 1.5;
-      natalResults.forEach((natal) => {
-        transitResults.forEach((transit) => {
-          const diff = getOrb22_5(natal.deg22_5, transit.deg22_5);
-          if (diff <= orbLimit) {
+    function findAllUranianTransits(natalList, transitList, orbLimit = 1.5) {
+      const list = [];
+      natalList.forEach((natal) => {
+        transitList.forEach((transit) => {
+          const orb = getOrb22_5(natal.deg22_5, transit.deg22_5);
+          if (orb <= orbLimit) {
             const tKey = (transit.key || transit.name || '').split(' ')[0];
             const nKey = (natal.key || natal.name || '').split(' ')[0];
-            hits.push({
-              diff,
-              title: `${tKey}จร สัมพันธ์ ${nKey}กำเนิด (ห่าง ${diff.toFixed(2)}° บนจาน 22.5°)`,
+            const tier = orb <= 0.5 ? 'ทับสนิท' : orb <= 1.0 ? 'แรง' : 'ประชิด';
+            list.push({
+              tier,
+              orb,
+              title: `${tKey}จร สัมพันธ์ ${nKey}กำเนิด (ห่าง ${orb.toFixed(2)}° บนจาน 22.5°)`,
               desc: getTransitMeaning(tKey, nKey, uranianTNPMeanings[tKey]?.transit || '', natalFocusKeywords[nKey] || nKey)
             });
           }
         });
       });
-      return hits.sort((a, b) => a.diff - b.diff).slice(0, 3);
+      return list.sort((a, b) => a.orb - b.orb);
+    }
+
+    function findUranian90Aspects(tnpList, orbLimit = 1.5) {
+      const aspects = [];
+      const targets = [0, 45, 90];
+      for (let i = 0; i < tnpList.length; i++) {
+        for (let j = i + 1; j < tnpList.length; j++) {
+          const a = tnpList[i], b = tnpList[j];
+          const diff = Math.abs(parseFloat(a.deg90) - parseFloat(b.deg90));
+          const folded = diff > 45 ? 90 - diff : diff;
+          for (const t of targets) {
+            const orb = Math.abs(folded - t);
+            if (orb <= orbLimit) {
+              const label = t === 0 ? 'กุม/ทับ (0°/90°)' : t === 45 ? 'กึ่งฉาก (45°)' : 'ฉาก (90°)';
+              aspects.push({
+                pair: `${a.key} — ${b.key}`,
+                label,
+                orb: Number(orb.toFixed(2)),
+                meaning: `${uranianTNPMeanings[a.key].aspect} ผสาน${natalFocusKeywords[b.key]}`
+              });
+              break;
+            }
+          }
+        }
+      }
+      return aspects.sort((x, y) => x.orb - y.orb);
+    }
+
+    function calcAntisciaList(tnpList) {
+      return tnpList.map((p) => {
+        const deg = parseFloat(p.deg360);
+        const antiscia = modAngle(180 - deg, 360);
+        const contra = modAngle(antiscia + 180, 360);
+        const nearHit = tnpList.find((other) => {
+          if (other.key === p.key) return false;
+          const d1 = Math.min(Math.abs(parseFloat(other.deg360) - antiscia), 360 - Math.abs(parseFloat(other.deg360) - antiscia));
+          const d2 = Math.min(Math.abs(parseFloat(other.deg360) - contra), 360 - Math.abs(parseFloat(other.deg360) - contra));
+          return Math.min(d1, d2) <= 2.0;
+        });
+        return {
+          key: p.key,
+          antisciaPos: formatSignDegMin(antiscia),
+          contraPos: formatSignDegMin(contra),
+          linkText: nearHit ? `เชื่อมโยงกับ ${nearHit.key} (≤ 2.0°)` : 'ไม่มีดาวทิพย์อื่นเชื่อมโยงในระยะ 2.0°'
+        };
+      });
+    }
+
+    function calcTnpElementBalance(tnpList) {
+      const elemMap = ['ไฟ','ดิน','ลม','น้ำ'];
+      const counts = { ไฟ: 0, ดิน: 0, ลม: 0, น้ำ: 0 };
+      tnpList.forEach((p) => {
+        const signIdx = Math.floor(parseFloat(p.deg360) / 30) % 12;
+        counts[elemMap[signIdx % 4]] += 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      return { counts, dominant: sorted[0][0], weakest: sorted[sorted.length - 1][0] };
     }
 
     function generateUranianMonthlyCalendar(transitYearCE, tnpResults) {
@@ -544,9 +609,9 @@
 
       const vipSec = document.getElementById('vipSection');
       if (currentMode === 'vip' && isVip) {
-        const hits = findUranianTransits(natalTnp, transitTnp);
-        const hitsHtml = hits.length
-          ? hits.map((hItem) => `<div class="hit-item"><strong>${hItem.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${hItem.desc}</div></div>`).join('')
+        const allTransits = findAllUranianTransits(natalTnp, transitTnp, 1.5);
+        const hitsHtml = allTransits.length
+          ? allTransits.slice(0, 3).map((hItem) => `<div class="hit-item"><strong>[${hItem.tier}] ${hItem.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${hItem.desc}</div></div>`).join('')
           : `<div class="hit-item" style="color:#cbd5e1;">ไม่พบคู่ทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้</div>`;
 
         const tableRows = natalTnp.map((p, idx) => {
@@ -583,6 +648,26 @@
           </div>
         `).join('');
 
+        const aspects90 = findUranian90Aspects(natalTnp, 1.5);
+        const antisciaList = calcAntisciaList(natalTnp);
+        const elemBal = calcTnpElementBalance(natalTnp);
+
+        const aspects90Html = aspects90.length
+          ? aspects90.map((a) => `<div class="sub-box"><strong>${a.pair} · ${a.label} (Orb ${a.orb}°)</strong>${a.meaning}</div>`).join('')
+          : '<div class="sub-box">ไม่พบมุม 90° ในระยะ Orb 1.5° สำหรับดวงนี้</div>';
+
+        const antisciaHtml = antisciaList.map((x) => `
+          <div class="sub-box">
+            <strong>${x.key}</strong>
+            สะท้อน: ${x.antisciaPos} · ตรงข้ามสะท้อน: ${x.contraPos}
+            <div style="color:#93c5fd;font-size:0.8rem;margin-top:4px;">${x.linkText}</div>
+          </div>
+        `).join('');
+
+        const allTransitsHtml = allTransits.length
+          ? allTransits.map((t) => `<div class="sub-box"><strong>[${t.tier}] ${t.title}</strong>${t.desc}</div>`).join('')
+          : '<div class="sub-box">ไม่มีคู่จรทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้</div>';
+
         vipSec.innerHTML = `
           <section class="card" style="border-color:rgba(255,215,0,0.65);">
             <div class="vip-highlight">
@@ -615,6 +700,21 @@
 
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
             <div class="month-grid">${monthsHtml}</div>
+
+            <h3 class="section-label">สมดุล 4 ธาตุของ 8 ดาวทิพย์ (เด่น: ${elemBal.dominant} · อ่อน: ${elemBal.weakest})</h3>
+            <div class="sub-box">
+              ไฟ ${elemBal.counts['ไฟ']} · ดิน ${elemBal.counts['ดิน']} · ลม ${elemBal.counts['ลม']} · น้ำ ${elemBal.counts['น้ำ']} —
+              ${balanceAdviceByWeakElem[elemBal.weakest]}
+            </div>
+
+            <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 1.5°)</h3>
+            <div class="grid-2">${aspects90Html}</div>
+
+            <h3 class="section-label">จุดสะท้อน (Antiscia &amp; Contra-Antiscia)</h3>
+            <div class="grid-2">${antisciaHtml}</div>
+
+            <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
+            <div class="grid-2">${allTransitsHtml}</div>
           </section>
         `;
       } else {
