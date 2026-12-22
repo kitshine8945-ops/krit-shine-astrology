@@ -84,7 +84,7 @@
   <main class="container">
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.5rem;">ถอดรหัสกรรมข้ามภพ &amp; วาสนาตั้งต้น</h1>
-      <p style="color:var(--text-muted); font-size:0.88rem;">เลือกวันเดือนปีเกิดเพื่อคำนวณรหัสกรรมข้ามภพเฉพาะหน้า</p>
+      <p style="color:var(--text-muted); font-size:0.88rem;">เลือกวันเดือนปีเกิดแล้วกดปุ่ม วิเคราะห์ เพื่อคำนวณรหัสกรรมข้ามภพเฉพาะหน้า</p>
 
       <div class="form-grid no-print">
         <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
@@ -299,7 +299,6 @@
 
     function initForm() {
       const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
-      const nameEl = document.getElementById('fName');
       [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
@@ -308,12 +307,6 @@
       dSel.value = '';
       mSel.value = '';
       ySel.value = '';
-
-      const onChange = () => {
-        if (dSel.value && mSel.value && ySel.value) renderFeature();
-      };
-      [dSel, mSel, ySel].forEach(s => s.addEventListener('change', onChange));
-      if (nameEl) nameEl.addEventListener('input', onChange);
     }
 
     async function checkVip() {
@@ -345,14 +338,16 @@
       if (nextMode === 'vip' && !isVip) {
         mode = 'free';
         updateModeUi();
-        renderFeature();
         alert('ฟีเจอร์ VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
         window.location.href = 'index.html#modal-member';
         return;
       }
       mode = nextMode;
       updateModeUi();
-      renderFeature();
+      const freeCard = document.getElementById('freeCard');
+      if (freeCard && freeCard.style.display === 'block') {
+        renderFeature();
+      }
     }
 
     function sumDigits(val) {
@@ -435,7 +430,10 @@
       const d = +document.getElementById('fDay').value;
       const m = +document.getElementById('fMonth').value;
       const yBE = +document.getElementById('fYearBE').value;
-      if (!d || !m || !yBE) return;
+      if (!d || !m || !yBE) {
+        alert('กรุณาเลือกวัน เดือน และปีเกิดให้ครบก่อนครับ');
+        return;
+      }
 
       const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
       const code = calcLifeNumber(d, m, yBE);
@@ -482,9 +480,7 @@
     }
 
     initForm();
-    checkVip().then(() => {
-      if (document.getElementById('fDay').value) renderFeature();
-    });
+    checkVip();
   </script>
 </body>
 </html>
