@@ -326,16 +326,18 @@
       return `${tightness} (${dir}) · ${transit.key}จรอยู่${transit.signPos} (ธาตุ${transit.elem} · ${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของ${natal.key}กำเนิดที่${natal.signPos} (ธาตุ${natal.elem}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
     }
 
-    function synthesizeDomainReading(label, ranked, ascHarmonic) {
-      const top = ranked[0];
-      const sec = ranked[1];
-      const mid = calculateMidpoint(top.n.deg360, sec.n.deg360);
+    // คำนวณคู่ดาว 2 ดวงที่ระบุตรงๆ (ไม่มีการสลับตัวแปรดาวไปดวงอื่น)
+    function synthesizeExactPairReading(label, keyA, keyB, natalMap, transitMap, ascHarmonic) {
+      const nA = natalMap[keyA];
+      const nB = natalMap[keyB];
+      const tA = transitMap[keyA];
+      const mid = calculateMidpoint(nA.deg360, nB.deg360);
       const ascDiff = getOrb22_5(mid.deg22_5, ascHarmonic.deg22_5);
-      const delta = signedDelta360(top.n.deg360, top.t.deg360);
-      const tTag = TNP_AXIS_TAG[top.key];
-      const sTag = TNP_AXIS_TAG[sec.key];
+      const deltaA = signedDelta360(nA.deg360, tA.deg360);
+      const tagA = TNP_AXIS_TAG[keyA];
+      const tagB = TNP_AXIS_TAG[keyB];
       const rule = ELEM_RULE[mid.elem];
-      return `แกน${label}อิง ${top.key}กำเนิด (${top.n.signPos}, ธาตุ${top.n.elem}) ร่วมกับ ${sec.key}กำเนิด (${sec.n.signPos}) · จุดกึ่งกลางอยู่ ${mid.signPos} (จาน 90°: ${mid.deg90}° · จาน 22.5°: ${mid.deg22_5}° · ห่างลัคนาบนจาน 22.5° เท่ากับ ${ascDiff.toFixed(2)}°) · ระยะจร ${delta >= 0 ? '+' : ''}${delta}° จึงควร${tTag.action}ควบคู่${sTag.action} (${rule.drive}) และคุมความเสี่ยงเรื่อง${rule.risk}`;
+      return `แกน${label} (${keyA} / ${keyB}) อิง ${keyA}กำเนิด (${nA.signPos}, ธาตุ${nA.elem}) ร่วมกับ ${keyB}กำเนิด (${nB.signPos}, ธาตุ${nB.elem}) · จุดกึ่งกลางอยู่ ${mid.signPos} (จาน 90°: ${mid.deg90}° · จาน 22.5°: ${mid.deg22_5}° · ห่างลัคนาบนจาน 22.5° เท่ากับ ${ascDiff.toFixed(2)}°) · ระยะจรของ${keyA} ${deltaA >= 0 ? '+' : ''}${deltaA}° จึงควร${tagA.action}ควบคู่${tagB.action} (${rule.drive}) และคุมความเสี่ยงเรื่อง${rule.risk}`;
     }
 
     function findAllUranianTransits(natalList, transitList, orbLimit = 1.5) {
@@ -492,18 +494,6 @@
       return 11;
     }
 
-    function rankByDomain(natalList, transitList, candidates) {
-      return candidates
-        .map((key) => {
-          const n = natalList.find((x) => x.key === key);
-          const t = transitList.find((x) => x.key === key);
-          const orb = getOrb22_5(n.deg22_5, t.deg22_5);
-          const score = (22.5 - orb) + (parseFloat(n.deg90) / 90);
-          return { key, n, t, orb, score };
-        })
-        .sort((a, b) => b.score - a.score);
-    }
-
     function exitPage() {
       if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
       else window.location.href = 'index.html';
@@ -581,6 +571,9 @@
       const name = document.getElementById('uranName').value.trim() || 'เจ้าชะตา';
       const natalTnp = calculateTNP360(new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0)));
       const transitTnp = calculateTNP360(new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0)));
+      const natalMap = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
+      const transitMap = Object.fromEntries(transitTnp.map((p) => [p.key, p]));
+
       const sunIdx = getSolarSignIndex(d, m);
       const sunSign = ZODIAC_SHORT[sunIdx];
       const sunElem = ELEM_BY_SIGN[sunIdx];
@@ -589,16 +582,13 @@
       const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
 
       const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
-      const workRank = rankByDomain(natalTnp, transitTnp, ['โครโนส', 'เซอุส', 'วัลคานุส']);
-      const moneyRank = rankByDomain(natalTnp, transitTnp, ['อพอลลอน', 'แอดเมตอส', 'คิวปิโด']);
-      const loveRank = rankByDomain(natalTnp, transitTnp, ['คิวปิโด', 'โพไซดอน', 'วัลคานุส']);
-      const healthRank = rankByDomain(natalTnp, transitTnp, ['ฮาเดส', 'วัลคานุส', 'แอดเมตอส']);
       const elemBal = calcTnpElementBalance(natalTnp);
 
-      const workText = synthesizeDomainReading('การงาน', workRank, ascHarmonic);
-      const moneyText = synthesizeDomainReading('การเงิน', moneyRank, ascHarmonic);
-      const loveText = synthesizeDomainReading('ความรักและหุ้นส่วน (คิวปิโด / โพไซดอน)', loveRank, ascHarmonic);
-      const healthText = synthesizeDomainReading('สุขภาพ', healthRank, ascHarmonic);
+      // ผูกคู่ดาวตรงตามหัวข้อ 100% ไม่มีตัวแปรสลับข้ามคู่
+      const workText = synthesizeExactPairReading('การงานและอำนาจ', 'โครโนส', 'เซอุส', natalMap, transitMap, ascHarmonic);
+      const moneyText = synthesizeExactPairReading('การเงินและการขยายตัว', 'อพอลลอน', 'แอดเมตอส', natalMap, transitMap, ascHarmonic);
+      const loveText = synthesizeExactPairReading('ความรักและหุ้นส่วน', 'คิวปิโด', 'โพไซดอน', natalMap, transitMap, ascHarmonic);
+      const healthText = synthesizeExactPairReading('สุขภาพและพลังชีวิต', 'ฮาเดส', 'วัลคานุส', natalMap, transitMap, ascHarmonic);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -607,12 +597,12 @@
       document.getElementById('freeEightGrid').innerHTML = `
         <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive} · ลัคนาฮาร์มอนิกจาน 90° ที่ ${ascHarmonic.deg90}° (${ascHarmonic.signPos})</div>
         <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>${nearestAries.key}ใกล้จุด 0° บนจาน 22.5° ที่สุด (ห่าง ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°) อยู่ใน${nearestAries.signPos} ธาตุ${nearestAries.elem} เด่นด้าน${TNP_AXIS_TAG[nearestAries.key].domain}</div>
-        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${workText}</div>
-        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${moneyText}</div>
-        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน</strong>${loveText}</div>
-        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต</strong>${healthText}</div>
+        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม (โครโนส / เซอุส)</strong>${workText}</div>
+        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน (อพอลลอน / แอดเมตอส)</strong>${moneyText}</div>
+        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน (คิวปิโด / โพไซดอน)</strong>${loveText}</div>
+        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต (ฮาเดส / วัลคานุส)</strong>${healthText}</div>
         <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>ธาตุที่อ่อนสุดใน 8 ดาวคือ ${elemBal.weakest} (${elemBal.counts[elemBal.weakest]}/8) — ${ELEM_RULE[elemBal.weakest].risk}</div>
-        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ฐานเด่นคือ ${elemBal.dominant} (${elemBal.counts[elemBal.dominant]}/8) — ${ELEM_RULE[elemBal.weakest].drive} พร้อมรักษาขอบเขต${TNP_AXIS_TAG[workRank[0].key].domain}</div>
+        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ฐานเด่นคือ ${elemBal.dominant} (${elemBal.counts[elemBal.dominant]}/8) — ${ELEM_RULE[elemBal.weakest].drive} พร้อมรักษาขอบเขต${TNP_AXIS_TAG['โครโนส'].domain}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -699,10 +689,10 @@
 
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
             <div class="grid-2">
-              <div class="sub-box"><strong>การงาน &amp; อำนาจ</strong>${workText}</div>
-              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว</strong>${moneyText}</div>
+              <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส / เซอุส)</strong>${workText}</div>
+              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (อพอลลอน / แอดเมตอส)</strong>${moneyText}</div>
               <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด / โพไซดอน)</strong>${loveText}</div>
-              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด</strong>${healthText}</div>
+              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส / วัลคานุส)</strong>${healthText}</div>
             </div>
 
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
