@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ยูเรเนียน (Uranian Astrology) เจาะลึกจุดสะท้อน &amp; 8 ดาวทิพย์ - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background: radial-gradient(circle at top, #101b38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc;
+      font-family: 'Prompt', sans-serif;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 4%; background: rgba(4, 7, 18, 0.95);
+      border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(245, 196, 105, 0.45);
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; flex-shrink: 0;
+    }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1120px; margin: 28px auto 60px; padding: 0 4%; }
+    .hero-box, .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid rgba(234,179,8,0.5); border-radius: 20px; padding: 22px; margin-bottom: 20px;
+    }
+    .hero-box h1 { color: var(--gold-bright); font-size: 1.6rem; margin-bottom: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(234,179,8,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .mode-btn.active { box-shadow: 0 0 18px rgba(255,215,0,0.45); outline: 2px solid #ffe49e; }
+    .notice-empty, .vip-lock {
+      background: rgba(15,23,42,0.85); border: 1px dashed var(--border-soft);
+      border-radius: 16px; padding: 26px; text-align: center; color: var(--text-muted); margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .planets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .planet-card {
+      background: rgba(13,20,38,0.92); border: 1px solid rgba(100,181,246,0.35);
+      border-radius: 14px; padding: 14px;
+    }
+    .planet-deg { color: #81c784; font-weight: 700; font-size: 0.95rem; margin: 4px 0; }
+    .pdpa {
+      font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
+      border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
+    }
+    @media print {
+      .navbar, .mode-bar, .no-print { display: none !important; }
+      body { background: #fff; color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-atom"></i>
+      <span>Krit Shine Astrology · ยูเรเนียน (Uranian)</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <a class="btn btn-ghost" href="bazi.html"><i class="fa-solid fa-yin-yang"></i> ปาจื่อ</a>
+      <a class="btn btn-ghost" href="saju.html"><i class="fa-solid fa-compass"></i> ซาจู</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / PDF</button>
+      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-box">
+      <h1><i class="fa-solid fa-atom"></i> ห้องวิเคราะห์โหราศาสตร์ยูเรเนียน (Uranian Astrology)</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        คำนวณจุดสะท้อน ฮาร์มอนิก ศูนย์รังสี (Midpoints) และถอดรหัส 8 ดาวทิพย์ (Transneptunian Planets) แบบแยกหน้าเฉพาะ
+      </p>
+
+      <div class="form-grid no-print">
+        <div class="field">
+          <label>ชื่อเจ้าชะตา</label>
+          <input id="uranName" class="control" type="text" placeholder="ระบุชื่อ">
+        </div>
+        <div class="field">
+          <label>วันเกิด</label>
+          <select id="uranDay" class="control"></select>
+        </div>
+        <div class="field">
+          <label>เดือนเกิด</label>
+          <select id="uranMonth" class="control"></select>
+        </div>
+        <div class="field">
+          <label>ปีเกิด (พ.ศ.)</label>
+          <select id="uranYearBE" class="control"></select>
+        </div>
+        <div class="field">
+          <label>เวลาเกิด (ชม. : นาที)</label>
+          <div class="time-pair">
+            <select id="uranHour" class="control"></select>
+            <select id="uranMinute" class="control"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>ปีจรที่ต้องการตรวจ (พ.ศ.)</label>
+          <select id="transitYearBE" class="control"></select>
+        </div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">ยูเรเนียนพื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> 8 ดาวทิพย์ &amp; ศูนย์รังสี (VIP)</button>
+        <button type="button" class="btn btn-gold" onclick="renderUranian()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
+        <button type="button" class="btn btn-ghost" onclick="clearUranian()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
+      </div>
+    </section>
+
+    <div id="emptyNotice" class="notice-empty">
+      กรุณาเลือกวันเดือนปีเกิดและเวลาเกิดด้านบน แล้วกด <strong>คำนวณ</strong>
+    </div>
+
+    <div id="resultWrap" style="display:none;">
+      <section class="card">
+        <h3 id="summaryTitle" style="color: var(--gold-bright); margin-bottom: 12px;"></h3>
+        <div class="grid-2" id="freeMidpointsGrid"></div>
+      </section>
+      <section id="vipSection"></section>
+    </div>
+
+    <div class="pdpa">
+      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณอิงฮาร์มอนิก/จุดสะท้อนเบื้องต้นเพื่อประกอบการวิเคราะห์ดวงชะตา ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const TRANSNEPTUNIANS = [
+      { name: 'คิวปิโด (Cupido)', theme: 'ครอบครัว หุ้นส่วน ศิลปะ กลุ่มสังคม' },
+      { name: 'ฮาเดส (Hades)', theme: 'อดีต ปมค้างคา ความลับ การฟื้นฟู' },
+      { name: 'เซอุส (Zeus)', theme: 'ภาวะผู้นำ เป้าหมาย แรงขับเคลื่อน เครื่องจักร' },
+      { name: 'โครโนส (Kronos)', theme: 'อำนาจ รัฐบาล ตำแหน่งสูง ความเป็นมืออาชีพ' },
+      { name: 'อพอลลอน (Apollon)', theme: 'การขยายตัว สื่อ วิทยาศาสตร์ เครือข่ายกว้าง' },
+      { name: 'แอดเมตอส (Admetos)', theme: 'รากฐานลึก อสังหาฯ ความอดทน ข้อจำกัด' },
+      { name: 'วัลคานุส (Vulkanus)', theme: 'พลังสูงสุด อิทธิพลเด่น ความเข้มข้น' },
+      { name: 'โพไซดอน (Poseidon)', theme: 'ปัญญา จิตวิญญาณ ความจริง การสื่อสารชั้นสูง' }
+    ];
+
+    let currentMode = 'free';
+    let isVip = false;
+    let lastInput = null;
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    function initSelects() {
+      const dSel = document.getElementById('uranDay');
+      const mSel = document.getElementById('uranMonth');
+      const ySel = document.getElementById('uranYearBE');
+      const hSel = document.getElementById('uranHour');
+      const minSel = document.getElementById('uranMinute');
+      const tSel = document.getElementById('transitYearBE');
+
+      dSel.add(new Option('-- วัน --', ''));
+      mSel.add(new Option('-- เดือน --', ''));
+      ySel.add(new Option('-- ปี พ.ศ. --', ''));
+      hSel.add(new Option('-- ชม. --', ''));
+      minSel.add(new Option('-- นาที --', ''));
+
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+      for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
+      for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
+      for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
+      tSel.value = '2569';
+    }
+
+    function updateVipUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', currentMode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', currentMode === 'vip');
+    }
+
+    async function checkVipAndSession() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase
+              .from('profiles')
+              .select('is_vip,vip_expire_date')
+              .eq('id', session.user.id)
+              .maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) {
+          active = false;
+        }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) currentMode = 'free';
+      updateVipUi();
+    }
+
+    function setMode(mode) {
+      if (mode === 'vip' && !isVip) {
+        currentMode = 'free';
+        updateVipUi();
+        if (lastInput) renderUranian();
+        alert('ฟีเจอร์ 8 ดาวทิพย์ & ศูนย์รังสี VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      currentMode = mode;
+      updateVipUi();
+      if (lastInput) renderUranian();
+    }
+
+    function clearUranian() {
+      document.getElementById('uranName').value = '';
+      document.getElementById('uranDay').value = '';
+      document.getElementById('uranMonth').value = '';
+      document.getElementById('uranYearBE').value = '';
+      document.getElementById('uranHour').value = '';
+      document.getElementById('uranMinute').value = '';
+      lastInput = null;
+      document.getElementById('emptyNotice').style.display = 'block';
+      document.getElementById('resultWrap').style.display = 'none';
+    }
+
+    function renderUranian() {
+      const d = +document.getElementById('uranDay').value;
+      const m = +document.getElementById('uranMonth').value;
+      const yBE = +document.getElementById('uranYearBE').value;
+      const h = +document.getElementById('uranHour').value;
+      const min = +document.getElementById('uranMinute').value;
+      const tBE = +document.getElementById('transitYearBE').value;
+
+      if (!d || !m || !yBE || Number.isNaN(h) || Number.isNaN(min)) {
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
+
+      const name = document.getElementById('uranName').value.trim() || 'เจ้าชะตา';
+      const seed = (yBE * 13 + m * 37 + d * 19 + h * 7 + min) % 360;
+      const sunDeg = (seed * 1.03) % 30;
+      const ascDeg = ((seed + h * 15 + min * 0.25) % 30);
+      const midDeg = ((sunDeg + ascDeg) / 2) % 30;
+
+      document.getElementById('emptyNotice').style.display = 'none';
+      document.getElementById('resultWrap').style.display = 'block';
+      document.getElementById('summaryTitle').textContent =
+        `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
+
+      document.getElementById('freeMidpointsGrid').innerHTML = `
+        <div class="sub-box">
+          <strong>แกนอาทิตย์ / พฤหัสบดี (เกียรติยศ &amp; ลาภผล)</strong>
+          พิกัดฮาร์มอนิก ${sunDeg.toFixed(1)}° — สะท้อนจังหวะเปิดโอกาส การยอมรับ และการขยายขอบเขตงาน
+        </div>
+        <div class="sub-box">
+          <strong>แกนเมอริเดียน / อพอลลอน (ศูนย์รังสี ${midDeg.toFixed(1)}°)</strong>
+          ลัคนาฮาร์มอนิก ${ascDeg.toFixed(1)}° — สะท้อนพลังการสื่อสาร การต่อยอดผลงาน และเครือข่าย
+        </div>
+      `;
+
+      const vipSec = document.getElementById('vipSection');
+      if (currentMode === 'vip' && isVip) {
+        const cards = TRANSNEPTUNIANS.map((p, idx) => {
+          const deg = ((seed + idx * 45 + (tBE - yBE) * 3.2) % 360).toFixed(1);
+          const axis = (deg % 22.5).toFixed(1);
+          return `
+            <div class="planet-card">
+              <strong style="color:#ffd700;">${p.name}</strong>
+              <div class="planet-deg">360°: ${deg}° · 22.5°: ${axis}°</div>
+              <div style="font-size:0.82rem;color:#cbd5e1;">${p.theme}</div>
+            </div>
+          `;
+        }).join('');
+
+        vipSec.innerHTML = `
+          <section class="card" style="border-color:rgba(255,215,0,0.65);">
+            <h3 style="color:#ffd700;"><i class="fa-solid fa-crown"></i> ถอดรหัส 8 ดาวทิพย์ &amp; จุดจรประจำปี พ.ศ. ${tBE}</h3>
+            <div class="planets-grid">${cards}</div>
+          </section>
+        `;
+      } else {
+        vipSec.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน 8 ดาวทิพย์ &amp; ศูนย์รังสี VIP</h3>
+            <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
+              เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกพิกัด 8 ดาวทิพย์และแกนจรรายปี
+            </p>
+            <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+
+      lastInput = { name, d, m, yBE, h, min, tBE };
+    }
+
+    initSelects();
+    checkVipAndSession();
+  </script>
+</body>
+</html>
