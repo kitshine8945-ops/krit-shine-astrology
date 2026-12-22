@@ -299,6 +299,7 @@
 
     function initForm() {
       const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
+      const nameEl = document.getElementById('fName');
       [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
@@ -307,6 +308,12 @@
       dSel.value = '';
       mSel.value = '';
       ySel.value = '';
+
+      const onChange = () => {
+        if (dSel.value && mSel.value && ySel.value) renderFeature();
+      };
+      [dSel, mSel, ySel].forEach(s => s.addEventListener('change', onChange));
+      if (nameEl) nameEl.addEventListener('input', onChange);
     }
 
     async function checkVip() {
@@ -348,13 +355,19 @@
       renderFeature();
     }
 
+    function sumDigits(val) {
+      return String(val || '')
+        .replace(/\D/g, '')
+        .split('')
+        .reduce((acc, ch) => acc + Number(ch), 0);
+    }
+
     function calcLifeNumber(d, m, yBE) {
-      const digits = `${d}${m}${yBE}`.replace(/\D/g, '').split('').map(Number);
-      let sum = digits.reduce((a, b) => a + b, 0);
-      while (sum > 9 && sum !== 11 && sum !== 22) {
-        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      let total = sumDigits(d) + sumDigits(m) + sumDigits(yBE);
+      while (total > 9 && total !== 11 && total !== 22) {
+        total = sumDigits(total);
       }
-      return sum || 1;
+      return total || 1;
     }
 
     function getVipExtraHtml(d, m, yBE, name, code, data) {
