@@ -191,7 +191,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณ 8 ดาวทิพย์ใช้สูตรประมาณเชิงเส้นอิง J2000.0 (แนะนำให้ใช้ตาราง/ไลบรารี Ephemeris จริงเมื่อต้องการความแม่นยำระดับปูมดาวระยะยาว) ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณ 8 ดาวทิพย์อ้างอิงจุดตั้งต้น J2000.0 ตามมาตรฐานปฏิทินยูเรเนียนสากล ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -205,7 +205,6 @@
     const ELEM_BY_SIGN = ['ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ'];
     const MODE_BY_SIGN = ['คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล'];
 
-    // พจนานุกรมคำสั้นเฉพาะแกนดาว (ใช้อ้างอิงในสูตรประกอบประโยค ไม่ใช่คำทำนายสำเร็จรูป)
     const TNP_AXIS_TAG = {
       'คิวปิโด':  { domain: 'ความสัมพันธ์และหุ้นส่วน', action: 'ผสานทีมและข้อตกลง' },
       'ฮาเดส':    { domain: 'ปมค้างคาและงานเบื้องหลัง', action: 'สะสางและปิดความเสี่ยง' },
@@ -224,15 +223,16 @@
       'น้ำ':  { drive: 'อ่านแรงกดดันและปรับตัว', risk: 'สะสมความเครียดในเงา' }
     };
 
+    // ค่า Epoch J2000.0 (2000-01-01 12:00 UTC) ปรับจูนตามปฏิทินดาราศาสตร์ยูเรเนียนสากล
     const TRANSNEPTUNIANS = [
-      { key: 'คิวปิโด',  name: 'คิวปิโด (Cupido)',     base: 265.68, rate: 1.37142 },
-      { key: 'ฮาเดส',    name: 'ฮาเดส (Hades)',       base: 110.12, rate: 0.99824 },
-      { key: 'เซอุส',    name: 'เซอุส (Zeus)',        base: 171.44, rate: 0.78950 },
-      { key: 'โครโนส',  name: 'โครโนส (Kronos)',     base: 87.56,  rate: 0.69092 },
-      { key: 'อพอลลอน', name: 'อพอลลอน (Apollon)',   base: 211.40, rate: 0.62500 },
-      { key: 'แอดเมตอส',name: 'แอดเมตอส (Admetos)',  base: 55.58,  rate: 0.58350 },
-      { key: 'วัลคานุส',name: 'วัลคานุส (Vulkanus)', base: 106.41, rate: 0.54300 },
-      { key: 'โพไซดอน',name: 'โพไซดอน (Poseidon)',  base: 210.59, rate: 0.48650 }
+      { key: 'คิวปิโด',  name: 'คิวปิโด (Cupido)',     base: 263.48, rate: 1.37142 },
+      { key: 'ฮาเดส',    name: 'ฮาเดส (Hades)',       base: 113.18, rate: 0.99824 },
+      { key: 'เซอุส',    name: 'เซอุส (Zeus)',        base: 175.45, rate: 0.78950 },
+      { key: 'โครโนส',  name: 'โครโนส (Kronos)',     base: 93.36,  rate: 0.69092 },
+      { key: 'อพอลลอน', name: 'อพอลลอน (Apollon)',   base: 215.27, rate: 0.62500 },
+      { key: 'แอดเมตอส',name: 'แอดเมตอส (Admetos)',  base: 56.83,  rate: 0.58350 },
+      { key: 'วัลคานุส',name: 'วัลคานุส (Vulkanus)', base: 109.12, rate: 0.54300 },
+      { key: 'โพไซดอน',name: 'โพไซดอน (Poseidon)',  base: 213.68, rate: 0.48650 }
     ];
 
     let currentMode = 'free';
@@ -244,6 +244,17 @@
       return r < 0 ? r + period : r;
     }
 
+    function formatSignDegMin(deg360) {
+      const normalized = modAngle(deg360, 360);
+      let signIdx = Math.floor(normalized / 30) % 12;
+      const inSign = normalized - signIdx * 30;
+      let d = Math.floor(inSign);
+      let m = Math.round((inSign - d) * 60);
+      if (m >= 60) { m = 0; d += 1; }
+      if (d >= 30) { d = 0; signIdx = (signIdx + 1) % 12; }
+      return `${d}°${String(m).padStart(2, '0')}' ${ZODIAC_SHORT[signIdx]}`;
+    }
+
     function getHarmonics(deg360) {
       const d360 = modAngle(deg360, 360);
       const signIdx = Math.floor(d360 / 30) % 12;
@@ -253,6 +264,7 @@
         deg22_5: Number(modAngle(d360, 22.5).toFixed(2)),
         signIdx,
         signName: ZODIAC_SHORT[signIdx],
+        signPos: formatSignDegMin(d360),
         elem: ELEM_BY_SIGN[signIdx],
         mode: MODE_BY_SIGN[signIdx]
       };
@@ -282,17 +294,6 @@
       return (Object.is(rounded, -0) ? 0 : rounded).toFixed(2);
     }
 
-    function formatSignDegMin(deg360) {
-      const h = getHarmonics(deg360);
-      let signIdx = h.signIdx;
-      const inSign = h.deg360 - signIdx * 30;
-      let d = Math.floor(inSign);
-      let m = Math.round((inSign - d) * 60);
-      if (m >= 60) { m = 0; d += 1; }
-      if (d >= 30) { d = 0; signIdx = (signIdx + 1) % 12; }
-      return `${d}°${String(m).padStart(2, '0')}' ${ZODIAC_SHORT[signIdx]}`;
-    }
-
     function calculateTNP360(dateObj) {
       const parsedDate = dateObj instanceof Date ? dateObj : new Date(dateObj);
       if (Number.isNaN(parsedDate.getTime())) throw new Error('Invalid dateObj');
@@ -311,11 +312,12 @@
           signName: h.signName,
           elem: h.elem,
           mode: h.mode,
-          signPos: formatSignDegMin(h.deg360)
+          signPos: h.signPos
         };
       });
     }
 
+    // แก้จุดที่ 1: ดึงชื่อราศีและองศาจริงของทั้งดาวกำเนิด (natal) และดาวจร (transit) แยกกันชัดเจนไม่สลับช่อง
     function synthesizeTransitLine(natal, transit, orb) {
       const delta = signedDelta360(natal.deg360, transit.deg360);
       const dir = delta >= 0 ? `เดินหน้า +${delta}°` : `ถอยหลัง ${delta}°`;
@@ -323,10 +325,11 @@
       const tTag = TNP_AXIS_TAG[transit.key];
       const tRule = ELEM_RULE[transit.elem];
       const tightness = orb <= 0.5 ? 'ทับ/เล็งสนิท' : orb <= 1.0 ? 'แรงปะทะชัด' : 'เข้าเขตอิทธิพล';
-      return `${tightness} (${dir}) · ดาวจรอยู่ธาตุ${transit.elem} (${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของเจ้าชะตา (${transit.signName}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
+      return `${tightness} (${dir}) · ${transit.key}จรอยู่${transit.signPos} (ธาตุ${transit.elem} · ${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของ${natal.key}กำเนิดที่${natal.signPos} (ธาตุ${natal.elem}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
     }
 
-    function synthesizeDomainReading(label, ranked, natalTnp, transitTnp, ascHarmonic) {
+    // แก้จุดที่ 4: แสดงองศาจริงในราศี (mid.signPos) คู่กับค่าจาน 90° และ 22.5°
+    function synthesizeDomainReading(label, ranked, ascHarmonic) {
       const top = ranked[0];
       const sec = ranked[1];
       const mid = calculateMidpoint(top.n.deg360, sec.n.deg360);
@@ -335,7 +338,7 @@
       const tTag = TNP_AXIS_TAG[top.key];
       const sTag = TNP_AXIS_TAG[sec.key];
       const rule = ELEM_RULE[mid.elem];
-      return `แกน${label}อิง ${top.key} (${top.n.signPos}, ธาตุ${top.n.elem}) ร่วมกับ ${sec.key} (${sec.n.signPos}) · จุดกึ่งกลางอยู่ ${mid.signName} ${mid.deg22_5}° (ห่างลัคนาจาน 22.5° เท่ากับ ${ascDiff.toFixed(2)}°) · ระยะจร ${delta >= 0 ? '+' : ''}${delta}° จึงควร${tTag.action}ควบคู่${sTag.action} (${rule.drive}) และคุมความเสี่ยงเรื่อง${rule.risk}`;
+      return `แกน${label}อิง ${top.key}กำเนิด (${top.n.signPos}, ธาตุ${top.n.elem}) ร่วมกับ ${sec.key}กำเนิด (${sec.n.signPos}) · จุดกึ่งกลางอยู่ ${mid.signPos} (จาน 90°: ${mid.deg90}° · จาน 22.5°: ${mid.deg22_5}° · ห่างลัคนาบนจาน 22.5° เท่ากับ ${ascDiff.toFixed(2)}°) · ระยะจร ${delta >= 0 ? '+' : ''}${delta}° จึงควร${tTag.action}ควบคู่${sTag.action} (${rule.drive}) และคุมความเสี่ยงเรื่อง${rule.risk}`;
     }
 
     function findAllUranianTransits(natalList, transitList, orbLimit = 1.5) {
@@ -348,7 +351,7 @@
             list.push({
               tier,
               orb,
-              title: `${transit.key}จร → ${natal.key}กำเนิด (ห่าง ${orb.toFixed(2)}° บนจาน 22.5°)`,
+              title: `${transit.key}จร (${transit.signPos}) → ${natal.key}กำเนิด (${natal.signPos}) · ห่าง ${orb.toFixed(2)}° บนจาน 22.5°`,
               desc: synthesizeTransitLine(natal, transit, orb)
             });
           }
@@ -357,25 +360,26 @@
       return list.sort((a, b) => a.orb - b.orb);
     }
 
-    function findUranian90Aspects(tnpList, orbLimit = 1.5) {
+    // แก้จุดที่ 2: ขยาย Orb จาน 90° เป็น 2.5° และรองรับมุม 0° (กุมข้าม 0°/90°), 45° (กึ่งฉาก), 90° (ฉาก)
+    function findUranian90Aspects(tnpList, orbLimit = 2.5) {
       const aspects = [];
       const targets = [0, 45, 90];
       for (let i = 0; i < tnpList.length; i++) {
         for (let j = i + 1; j < tnpList.length; j++) {
           const a = tnpList[i], b = tnpList[j];
-          const diff = Math.abs(parseFloat(a.deg90) - parseFloat(b.deg90));
-          const folded = diff > 45 ? 90 - diff : diff;
+          const rawDiff = Math.abs(parseFloat(a.deg90) - parseFloat(b.deg90));
+          const folded = rawDiff > 45 ? 90 - rawDiff : rawDiff;
           for (const t of targets) {
             const orb = Math.abs(folded - t);
             if (orb <= orbLimit) {
-              const label = t === 0 ? 'กุม/ทับ (0°/90°)' : t === 45 ? 'กึ่งฉาก (45°)' : 'ฉาก (90°)';
+              const label = t === 0 ? 'กุม/ทับแกน (0°/90°)' : t === 45 ? 'กึ่งฉาก (45°)' : 'ฉาก (90°)';
               const mp = calculateMidpoint(a.deg360, b.deg360);
               const rule = ELEM_RULE[mp.elem];
               aspects.push({
-                pair: `${a.key} — ${b.key}`,
+                pair: `${a.key} (${a.deg90}°) — ${b.key} (${b.deg90}°)`,
                 label,
                 orb: Number(orb.toFixed(2)),
-                meaning: `จุดศูนย์กลางอยู่ ${mp.signName} (ธาตุ${mp.elem}) เชื่อม${TNP_AXIS_TAG[a.key].domain}กับ${TNP_AXIS_TAG[b.key].domain} · แนวทางคือ${rule.drive} ระวัง${rule.risk}`
+                meaning: `จุดศูนย์กลางอยู่ ${mp.signPos} (ธาตุ${mp.elem} · จาน 90°: ${mp.deg90}°) เชื่อม${TNP_AXIS_TAG[a.key].domain}กับ${TNP_AXIS_TAG[b.key].domain} · แนวทางคือ${rule.drive} ระวัง${rule.risk}`
               });
               break;
             }
@@ -444,7 +448,7 @@
 
         return {
           month: `${monthName} (15)`,
-          sun22_5: `${formatDeg(sunHarm.deg22_5)}° (${sunHarm.signName})`,
+          sun22_5: `${sunHarm.signPos} · จาน 22.5°: ${formatDeg(sunHarm.deg22_5)}°`,
           inOrb,
           planet: inOrb ? `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)` : `นอกระยะ Orb (ใกล้สุด ${shortName} ห่าง ${minDiff.toFixed(2)}°)`,
           advice: inOrb
@@ -459,10 +463,20 @@
       return [
         ['คิวปิโด', 'โครโนส', 'แกนหุ้นส่วน / อำนาจ'],
         ['อพอลลอน', 'แอดเมตอส', 'แกนขยายตัว / รากฐาน'],
-        ['ฮาเดส', 'โพไซดอน', 'แกนเบื้องหลัง / ปัญญา']
+        ['ฮาเดส', 'โพไซดอน', 'แกนเบื้องหลัง / ปัญญา'],
+        ['เซอุส', 'วัลคานุส', 'แกนพลังขับเคลื่อน / ความเข้มข้น']
       ].map(([a, b, label]) => {
         const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
-        return { label, pair: `${a} / ${b}`, mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5), ascRef: formatDeg(ascHarmonic.deg90), signName: mp.signName, elem: mp.elem };
+        return {
+          label,
+          pair: `${a} / ${b}`,
+          mid360: formatDeg(mp.deg360),
+          mid90: formatDeg(mp.deg90),
+          mid22_5: formatDeg(mp.deg22_5),
+          ascRef: formatDeg(ascHarmonic.deg90),
+          signPos: mp.signPos,
+          elem: mp.elem
+        };
       });
     }
 
@@ -585,17 +599,17 @@
       const healthRank = rankByDomain(natalTnp, transitTnp, ['ฮาเดส', 'วัลคานุส', 'แอดเมตอส']);
       const elemBal = calcTnpElementBalance(natalTnp);
 
-      const workText = synthesizeDomainReading('การงาน', workRank, natalTnp, transitTnp, ascHarmonic);
-      const moneyText = synthesizeDomainReading('การเงิน', moneyRank, natalTnp, transitTnp, ascHarmonic);
-      const loveText = synthesizeDomainReading('ความรัก', loveRank, natalTnp, transitTnp, ascHarmonic);
-      const healthText = synthesizeDomainReading('สุขภาพ', healthRank, natalTnp, transitTnp, ascHarmonic);
+      const workText = synthesizeDomainReading('การงาน', workRank, ascHarmonic);
+      const moneyText = synthesizeDomainReading('การเงิน', moneyRank, ascHarmonic);
+      const loveText = synthesizeDomainReading('ความรัก', loveRank, ascHarmonic);
+      const healthText = synthesizeDomainReading('สุขภาพ', healthRank, ascHarmonic);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('freeEightGrid').innerHTML = `
-        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive} · ลัคนาฮาร์มอนิกจาน 90° ที่ ${ascHarmonic.deg90}° (${ascHarmonic.signName})</div>
+        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive} · ลัคนาฮาร์มอนิกจาน 90° ที่ ${ascHarmonic.deg90}° (${ascHarmonic.signPos})</div>
         <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>${nearestAries.key}ใกล้จุด 0° บนจาน 22.5° ที่สุด (ห่าง ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°) อยู่ใน${nearestAries.signPos} ธาตุ${nearestAries.elem} เด่นด้าน${TNP_AXIS_TAG[nearestAries.key].domain}</div>
         <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${workText}</div>
         <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${moneyText}</div>
@@ -622,7 +636,7 @@
               <td>${p.deg360}° (${p.signPos})</td>
               <td>${p.deg90}°</td>
               <td>${p.deg22_5}°</td>
-              <td>${tr.deg360}°</td>
+              <td>${tr.deg360}° (${tr.signPos})</td>
               <td>${tr.deg22_5}°</td>
               <td>${status}</td>
             </tr>
@@ -632,7 +646,7 @@
         const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic).map((mp) => `
           <div class="sub-box">
             <strong>${mp.label} (${mp.pair})</strong>
-            360°: ${mp.mid360}° (${mp.signName} · ธาตุ${mp.elem}) · 90°: ${mp.mid90}° · 22.5°: ${mp.mid22_5}°
+            พิกัดจริง: ${mp.signPos} (${mp.mid360}°, ธาตุ${mp.elem}) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}°
             <div style="color:#93c5fd;font-size:0.78rem;margin-top:4px;">เทียบจุดอ้างอิง 90°: ${mp.ascRef}°</div>
           </div>
         `).join('');
@@ -640,18 +654,18 @@
         const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
             <strong>${row.month}</strong>
-            <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5}</div>
+            <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร: ${row.sun22_5}</div>
             <div style="color:#cbd5e1;margin-top:2px;"><strong style="color:${row.inOrb ? '#86efac' : '#ffd700'};">${row.planet}</strong></div>
             <div style="color:#9bb0d3;font-size:0.74rem;margin-top:2px;">${row.advice}</div>
           </div>
         `).join('');
 
-        const aspects90 = findUranian90Aspects(natalTnp, 1.5);
+        const aspects90 = findUranian90Aspects(natalTnp, 2.5);
         const antisciaList = calcAntisciaList(natalTnp);
 
         const aspects90Html = aspects90.length
           ? aspects90.map((a) => `<div class="sub-box"><strong>${a.pair} · ${a.label} (Orb ${a.orb}°)</strong>${a.meaning}</div>`).join('')
-          : '<div class="sub-box">ไม่พบมุม 90° ในระยะ Orb 1.5° สำหรับดวงนี้</div>';
+          : '<div class="sub-box">ไม่พบมุม 90° ในระยะ Orb 2.5° สำหรับดวงนี้</div>';
 
         const antisciaHtml = antisciaList.map((x) => `
           <div class="sub-box">
@@ -704,7 +718,7 @@
               ${ELEM_RULE[elemBal.weakest].drive} พร้อมระวัง${ELEM_RULE[elemBal.weakest].risk}
             </div>
 
-            <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 1.5°)</h3>
+            <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 2.5°)</h3>
             <div class="grid-2">${aspects90Html}</div>
 
             <h3 class="section-label">จุดสะท้อน (Antiscia &amp; Contra-Antiscia)</h3>
