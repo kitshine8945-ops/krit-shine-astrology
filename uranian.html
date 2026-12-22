@@ -54,13 +54,13 @@
       display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
       color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
     }
-    .container { max-width: 1160px; margin: 24px auto 60px; padding: 0 4%; }
+    .container { max-width: 1180px; margin: 24px auto 60px; padding: 0 4%; }
     .hero-box, .card {
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
       border: 1.5px solid rgba(234,179,8,0.5); border-radius: 20px; padding: 20px; margin-bottom: 18px;
     }
     .hero-box h1 { color: var(--gold-bright); font-size: clamp(1.22rem, 4.5vw, 1.65rem); margin-bottom: 6px; line-height: 1.35; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
     .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
@@ -73,7 +73,7 @@
       background: rgba(15,23,42,0.85); border: 1px dashed var(--border-soft);
       border-radius: 16px; padding: 26px; text-align: center; color: var(--text-muted); margin-bottom: 20px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
     .sub-box {
       background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
       border-radius: 14px; padding: 15px; font-size: 0.88rem;
@@ -88,17 +88,6 @@
       background: rgba(8,12,24,0.75); border: 1px solid rgba(255,215,0,0.35);
       border-radius: 10px; padding: 12px 14px; margin-top: 8px; font-size: 0.88rem;
     }
-    .tech-accordion {
-      margin-top: 18px; border: 1px solid rgba(245,196,105,0.35);
-      border-radius: 16px; background: rgba(8,12,24,0.65); overflow: hidden;
-    }
-    .tech-summary {
-      list-style: none; cursor: pointer; padding: 14px 18px;
-      color: var(--gold-bright); font-weight: 600; font-size: 0.95rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .tech-summary::-webkit-details-marker { display: none; }
-    .tech-body { padding: 0 18px 18px; }
     .table-wrap {
       width: 100%; border-radius: 14px;
       border: 1px solid rgba(245,196,105,0.28); margin-top: 10px; overflow: hidden;
@@ -116,14 +105,18 @@
       display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
       background: rgba(148,163,184,0.14); color: #cbd5e1;
     }
-    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; margin-top: 10px; }
-    .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.8rem; }
+    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+    .month-cell { border-radius: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.82rem; }
     .month-cell.peak { border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.09); }
     .month-cell.focus { border-color: rgba(148,163,184,0.35); background: rgba(15,23,42,0.65); }
-    .section-label { color: #ffd700; font-size: 1rem; margin: 18px 0 8px; }
+    .section-label { color: #ffd700; font-size: 1rem; margin: 20px 0 8px; }
     .pdpa {
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 768px) {
@@ -171,7 +164,7 @@
     @media print {
       .navbar, .mode-bar, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .sub-box, .vip-highlight, .month-cell, .table-wrap, .tech-accordion { break-inside: avoid; background: #fff !important; color: #111 !important; }
+      .card, .sub-box, .vip-highlight, .month-cell, .table-wrap { break-inside: avoid; background: #fff !important; color: #111 !important; }
     }
   </style>
 </head>
@@ -184,7 +177,7 @@
     <div class="nav-actions">
       <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
       <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
-      <button type="button" class="btn btn-ghost no-print" onclick="printReport()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / PDF</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / PDF</button>
       <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </header>
@@ -193,7 +186,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-atom"></i> ห้องวิเคราะห์โหราศาสตร์ยูเรเนียน (Uranian Astrology)</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        ถอดรหัสจังหวะชีวิตจาก 8 ดาวทิพย์ จุดสะท้อน และศูนย์รังสี พร้อมปุ่มพับเปิดดูข้อมูลเชิงเทคนิค
+        ถอดรหัสจังหวะชีวิตจาก 8 ดาวทิพย์ จุดสะท้อน ศูนย์รังสี และตารางเปรียบเทียบแบบครบทุกส่วน
       </p>
 
       <div class="form-grid no-print">
@@ -588,14 +581,6 @@
       return 11;
     }
 
-    function printReport() {
-      const details = document.querySelectorAll('.tech-accordion');
-      const prevStates = Array.from(details).map((el) => el.open);
-      details.forEach((el) => { el.open = true; });
-      window.print();
-      details.forEach((el, idx) => { el.open = prevStates[idx]; });
-    }
-
     function exitPage() {
       if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
       else window.location.href = 'index.html';
@@ -800,37 +785,29 @@
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE}</h3>
             <div class="month-grid">${monthsHtml}</div>
 
-            <details class="tech-accordion">
-              <summary class="tech-summary">
-                <span><i class="fa-solid fa-sliders"></i> ดูข้อมูลเชิงเทคนิค (ตาราง 8 ดาวทิพย์ · ศูนย์รังสี · จาน 90° · จุดสะท้อน)</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </summary>
-              <div class="tech-body">
-                <h3 class="section-label">ตาราง 8 ดาวทิพย์ (กำเนิด vs จร พ.ศ. ${tBE})</h3>
-                <div class="table-wrap">
-                  <table class="tnp-table">
-                    <thead>
-                      <tr>
-                        <th>ดาวทิพย์</th><th>กำเนิด 360°</th><th>จาน 90°</th><th>จาน 22.5°</th><th>จร 360°</th><th>จร 22.5°</th><th>Orb / สถานะ</th>
-                      </tr>
-                    </thead>
-                    <tbody>${tableRows}</tbody>
-                  </table>
-                </div>
+            <h3 class="section-label">ตาราง 8 ดาวทิพย์ (กำเนิด vs จร พ.ศ. ${tBE})</h3>
+            <div class="table-wrap">
+              <table class="tnp-table">
+                <thead>
+                  <tr>
+                    <th>ดาวทิพย์</th><th>กำเนิด 360°</th><th>จาน 90°</th><th>จาน 22.5°</th><th>จร 360°</th><th>จร 22.5°</th><th>Orb / สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
 
-                <h3 class="section-label">สมการศูนย์รังสี (Midpoints)</h3>
-                <div class="grid-2">${midpointsHtml}</div>
+            <h3 class="section-label">สมการศูนย์รังสี (Midpoints)</h3>
+            <div class="grid-2">${midpointsHtml}</div>
 
-                <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 2.5°)</h3>
-                <div class="grid-2">${aspects90Html}</div>
+            <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 2.5°)</h3>
+            <div class="grid-2">${aspects90Html}</div>
 
-                <h3 class="section-label">จุดสะท้อน (Antiscia &amp; Contra-Antiscia)</h3>
-                <div class="grid-2">${antisciaHtml}</div>
+            <h3 class="section-label">จุดสะท้อน (Antiscia &amp; Contra-Antiscia)</h3>
+            <div class="grid-2">${antisciaHtml}</div>
 
-                <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
-                <div class="grid-2">${allTransitsHtml}</div>
-              </div>
-            </details>
+            <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
+            <div class="grid-2">${allTransitsHtml}</div>
           </section>
         `;
       } else {
@@ -838,7 +815,7 @@
           <div class="vip-lock">
             <h3 style="color:#ffd700;margin-bottom:8px;"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับเต็ม &amp; จุดจร 22.5°</h3>
             <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
-              เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกไฮไลต์จุดจร 4 แกนหลัก ปฏิทิน 12 เดือน และข้อมูลเชิงเทคนิค
+              เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกไฮไลต์จุดจร 4 แกนหลัก ปฏิทิน 12 เดือน ตาราง 8 ดาวทิพย์ ศูนย์รังสี มุม 90° และจุดสะท้อน
             </p>
             <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
           </div>
