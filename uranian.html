@@ -276,18 +276,43 @@
     let isVip = false;
     let lastInput = null;
 
-    function modAngle(angle, period) {
-      const wrapped = angle % period;
-      return wrapped < 0 ? wrapped + period : wrapped;
+    function getHarmonics(deg360) {
+      const d360 = ((Number(deg360) % 360) + 360) % 360;
+      return {
+        deg360: Number(d360.toFixed(2)),
+        deg90: Number((d360 % 90).toFixed(2)),
+        deg22_5: Number((d360 % 22.5).toFixed(2))
+      };
+    }
+
+    function calculateMidpoint(degA, degB) {
+      const radA = (Number(degA) * Math.PI) / 180;
+      const radB = (Number(degB) * Math.PI) / 180;
+      const x = Math.cos(radA) + Math.cos(radB);
+      const y = Math.sin(radA) + Math.sin(radB);
+      const mid360 = (Math.atan2(y, x) * 180) / Math.PI;
+      return getHarmonics(mid360);
+    }
+
+    function getOrb22_5(posA, posB) {
+      const a = ((Number(posA) % 22.5) + 22.5) % 22.5;
+      const b = ((Number(posB) % 22.5) + 22.5) % 22.5;
+      let diff = Math.abs(a - b);
+      if (diff > 11.25) diff = 22.5 - diff;
+      return Number(diff.toFixed(2));
+    }
+
+    function getTransitMeaning(transitPlanet, natalPlanet, transitDesc, natalDesc) {
+      return `กระตุ้นเรื่อง${natalDesc} — ปีนี้พลังงานของ${transitPlanet} (${transitDesc}) ส่งผลโดยตรงต่อพื้นฐานด้าน${natalDesc}ของเจ้าชะตา`;
     }
 
     function formatDeg(angle) {
-      const rounded = Number(angle.toFixed(2));
+      const rounded = Number(Number(angle).toFixed(2));
       return (Object.is(rounded, -0) ? 0 : rounded).toFixed(2);
     }
 
     function formatSignDegMin(deg360) {
-      const normalized = modAngle(deg360, 360);
+      const normalized = getHarmonics(deg360).deg360;
       let signIdx = Math.floor(normalized / 30) % 12;
       const inSign = normalized - signIdx * 30;
       let d = Math.floor(inSign);
@@ -303,12 +328,6 @@
       return `${d}°${String(m).padStart(2, '0')}' ${ZODIAC_SHORT[signIdx]}`;
     }
 
-    function discDiff22_5(degA, degB) {
-      let diff = Math.abs(parseFloat(degA) - parseFloat(degB));
-      if (diff > 11.25) diff = 22.5 - diff;
-      return diff;
-    }
-
     function calculateTNP360(dateObj) {
       const parsedDate = dateObj instanceof Date ? dateObj : new Date(dateObj);
       if (Number.isNaN(parsedDate.getTime())) {
@@ -319,16 +338,14 @@
       const years = (parsedDate.getTime() - j2000UtcMs) / MS_PER_DAY / 365.25;
 
       return TRANSNEPTUNIANS.map((p) => {
-        const deg360 = modAngle(p.base + p.rate * years, 360);
-        const deg90 = modAngle(deg360, 90);
-        const deg22_5 = modAngle(deg360, 22.5);
+        const h = getHarmonics(p.base + p.rate * years);
         return {
           key: p.key,
           name: p.name,
-          deg360: formatDeg(deg360),
-          deg90: formatDeg(deg90),
-          deg22_5: formatDeg(deg22_5),
-          signPos: formatSignDegMin(deg360)
+          deg360: formatDeg(h.deg360),
+          deg90: formatDeg(h.deg90),
+          deg22_5: formatDeg(h.deg22_5),
+          signPos: formatSignDegMin(h.deg360)
         };
       });
     }
@@ -341,16 +358,16 @@
 
       natalResults.forEach((natal) => {
         transitResults.forEach((transit) => {
-          const diff = discDiff22_5(natal.deg22_5, transit.deg22_5);
+          const diff = getOrb22_5(natal.deg22_5, transit.deg22_5);
           if (diff <= orbLimit) {
             const transitShort = (transit.key || transit.name || '').split(' ')[0];
             const natalShort = (natal.key || natal.name || '').split(' ')[0];
-            const focusText = natalFocusKeywords[natalShort] || natalShort;
-            const transitText = uranianTNPMeanings[transitShort]?.transit || '';
+            const nFocus = natalFocusKeywords[natalShort] || natalShort;
+            const tMeta = uranianTNPMeanings[transitShort] || {};
             hits.push({
               diff,
               title: `${transitShort}จร สัมพันธ์ ${natalShort}กำเนิด (ระยะห่าง ${diff.toFixed(2)}° บนจาน 22.5°)`,
-              desc: `กระตุ้น${focusText} — ${transitText}`
+              desc: getTransitMeaning(transitShort, natalShort, tMeta.transit || '', nFocus)
             });
           }
         });
@@ -385,16 +402,15 @@
       return monthNames.map((monthName, monthIndex) => {
         const midMonthUTC = Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0);
         const d = (midMonthUTC - j2000) / 86400000;
-        const L = modAngle(280.460 + 0.9856474 * d, 360);
-        const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
-        const sunDeg360 = modAngle(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
-        const sunDeg22_5 = modAngle(sunDeg360, 22.5);
+        const L = getHarmonics(280.460 + 0.9856474 * d).deg360;
+        const g = getHarmonics(357.528 + 0.9856003 * d).deg360 * (Math.PI / 180);
+        const sunHarm = getHarmonics(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
 
         let closestTNP = tnpResults[0];
         let minDiff = 999;
 
         tnpResults.forEach((item) => {
-          const diff = discDiff22_5(item.deg22_5, sunDeg22_5);
+          const diff = getOrb22_5(item.deg22_5, sunHarm.deg22_5);
           if (diff < minDiff) {
             minDiff = diff;
             closestTNP = item;
@@ -406,7 +422,7 @@
 
         return {
           month: monthName,
-          sun22_5: `${formatDeg(sunDeg22_5)}°`,
+          sun22_5: `${formatDeg(sunHarm.deg22_5)}°`,
           inOrb,
           minDiff,
           planet: inOrb
@@ -419,10 +435,8 @@
       });
     }
 
-    function buildUranianMidpoints(natalTnp, hour, minute) {
+    function buildUranianMidpoints(natalTnp, ascHarmonic) {
       const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
-      const sunDeg = parseFloat(byKey['คิวปิโด'].deg360);
-      const ascDeg = modAngle(sunDeg + hour * 15 + minute * 0.25, 360);
 
       const pairs = [
         ['คิวปิโด', 'โครโนส', 'แกนหุ้นส่วน / อำนาจ'],
@@ -431,16 +445,14 @@
       ];
 
       return pairs.map(([a, b, label]) => {
-        const degA = parseFloat(byKey[a].deg360);
-        const degB = parseFloat(byKey[b].deg360);
-        const mid360 = modAngle((degA + degB) / 2, 360);
+        const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
         return {
           label,
           pair: `${a} / ${b}`,
-          mid360: formatDeg(mid360),
-          mid90: formatDeg(modAngle(mid360, 90)),
-          mid22_5: formatDeg(modAngle(mid360, 22.5)),
-          ascRef: formatDeg(modAngle(ascDeg, 90))
+          mid360: formatDeg(mp.deg360),
+          mid90: formatDeg(mp.deg90),
+          mid22_5: formatDeg(mp.deg22_5),
+          ascRef: formatDeg(ascHarmonic.deg90)
         };
       });
     }
@@ -571,13 +583,14 @@
       const transitTnp = calculateTNP360(transitUtc);
       const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
 
+      const sunIdx = getSolarSignIndex(d, m);
+      const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
+
       const nearestAries = [...natalTnp].sort((a, b) => {
-        const da = Math.min(parseFloat(a.deg22_5), 22.5 - parseFloat(a.deg22_5));
-        const db = Math.min(parseFloat(b.deg22_5), 22.5 - parseFloat(b.deg22_5));
+        const da = getOrb22_5(a.deg22_5, 0);
+        const db = getOrb22_5(b.deg22_5, 0);
         return da - db;
       })[0];
-
-      const sunIdx = getSolarSignIndex(d, m);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -602,7 +615,7 @@
           ? hits.map((hItem) => `<div class="hit-item"><strong>${hItem.title}</strong><div style="color:#cbd5e1;margin-top:3px;">${hItem.desc}</div></div>`).join('')
           : `<div class="hit-item" style="color:#cbd5e1;">ไม่พบคู่ทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้ — ใช้จังหวะเดินหน้าวางโครงสร้างระยะยาวจากตารางด้านล่างได้</div>`;
 
-        const midpoints = buildUranianMidpoints(natalTnp, h, min);
+        const midpoints = buildUranianMidpoints(natalTnp, ascHarmonic);
         const midpointsHtml = midpoints.map((mp) => `
           <div class="sub-box">
             <strong>${mp.label} (${mp.pair})</strong>
@@ -647,10 +660,10 @@
 
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
             <div class="grid-2">
-              <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส ${byKey['โครโนส'].deg90}° · เซอุส ${byKey['เซอุส'].deg22_5}°)</strong>${uranianTNPMeanings['โครโนส'].aspect} ${uranianTNPMeanings['เซอุส'].aspect}</div>
-              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (อพอลลอน ${byKey['อพอลลอน'].deg90}° · แอดเมตอส ${byKey['แอดเมตอส'].deg22_5}°)</strong>${uranianTNPMeanings['อพอลลอน'].aspect} ${uranianTNPMeanings['แอดเมตอส'].aspect}</div>
-              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด ${byKey['คิวปิโด'].deg90}° · โพไซดอน ${byKey['โพไซดอน'].deg22_5}°)</strong>${uranianTNPMeanings['คิวปิโด'].aspect} ${uranianTNPMeanings['โพไซดอน'].aspect}</div>
-              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส ${byKey['ฮาเดส'].deg90}° · วัลคานุส ${byKey['วัลคานุส'].deg22_5}°)</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
+              <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส ${byKey['โครโนส'].deg22_5}° · เซอุส ${byKey['เซอุส'].deg22_5}°)</strong>${uranianTNPMeanings['โครโนส'].aspect} ${uranianTNPMeanings['เซอุส'].aspect}</div>
+              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (อพอลลอน ${byKey['อพอลลอน'].deg22_5}° · แอดเมตอส ${byKey['แอดเมตอส'].deg22_5}°)</strong>${uranianTNPMeanings['อพอลลอน'].aspect} ${uranianTNPMeanings['แอดเมตอส'].aspect}</div>
+              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด ${byKey['คิวปิโด'].deg22_5}° · โพไซดอน ${byKey['โพไซดอน'].deg22_5}°)</strong>${uranianTNPMeanings['คิวปิโด'].aspect} ${uranianTNPMeanings['โพไซดอน'].aspect}</div>
+              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส ${byKey['ฮาเดส'].deg22_5}° · วัลคานุส ${byKey['วัลคานุส'].deg22_5}°)</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
             </div>
 
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
