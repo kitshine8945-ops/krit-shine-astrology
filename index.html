@@ -7100,12 +7100,21 @@ const FULL_TAROT_DECK = [
       }
     }
 
-    // --- 7. ฟังก์ชันยืนยันเปิดสิทธิ์ VIP ---
+// --- 7. ฟังก์ชันยืนยันเปิดสิทธิ์ VIP (ปรับปรุงดัก Error และตรวจสอบการบันทึกจริง) ---
     async function confirmVipPurchase() {
-      try {
-        AppState.isVipUser = true;
-        localStorage.setItem('ks_vip_active', 'true');
+      const confirmBtn = document.getElementById('btn-confirm-vip');
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.innerText = 'กำลังบันทึกข้อมูลเปิดสิทธิ์ VIP...';
+      }
 
+      try {
+        // 1. ตรวจสอบว่าล็อกอินหรือยัง
+        if (!currentUser || !_supabase) {
+          throw new Error('ไม่พบข้อมูลการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่อีกครั้งครับ');
+        }
+
+        // 2. คำนวณวันหมดอายุตามแพ็กเกจ
         const now = new Date();
         let daysToAdd = 7;
         if (AppState.currentChosenPlanName && AppState.currentChosenPlanName.includes('วัน')) {
@@ -7118,41 +7127,52 @@ const FULL_TAROT_DECK = [
         
         now.setDate(now.getDate() + daysToAdd);
         const expireISO = now.toISOString();
+
+        // 3. บันทึกลงตาราง profiles ก่อน และดักจับ Error
+        const { error: profileError } = await _supabase
+          .from('profiles')
+          .update({ is_vip: true, vip_expire_date: expireISO })
+          .eq('id', currentUser.id);
+
+        if (profileError) {
+          throw new Error('ไม่สามารถอัปเดตสถานะ VIP ในฐานข้อมูลได้: ' + profileError.message);
+        }
+
+        // 4. บันทึกรหัสสลิปลงตาราง used_slips กันใช้ซ้ำ และดักจับ Error
+        const slipsToInsert = [];
+        if (window.currentTransRef) {
+          slipsToInsert.push({
+            trans_ref: window.currentTransRef,
+            user_id: currentUser.id,
+            amount: window.currentSlipAmount || null
+          });
+        }
+        if (window.currentSlipRawQr && window.currentSlipRawQr !== window.currentTransRef) {
+          slipsToInsert.push({
+            trans_ref: window.currentSlipRawQr,
+            user_id: currentUser.id,
+            amount: window.currentSlipAmount || null
+          });
+        }
+
+        if (slipsToInsert.length > 0) {
+          const { error: slipError } = await _supabase
+            .from('used_slips')
+            .upsert(slipsToInsert, { onConflict: 'trans_ref' });
+
+          if (slipError) {
+            console.error('Warning: บันทึก used_slips ไม่สำเร็จ:', slipError);
+          }
+        }
+
+        // 5. เมื่อฐานข้อมูลบันทึกสำเร็จแล้ว ค่อยอัปเดตสถานะในหน้าเว็บและ LocalStorage
+        AppState.isVipUser = true;
+        localStorage.setItem('ks_vip_active', 'true');
         localStorage.setItem('ks_vip_expire', expireISO);
 
-        if (currentUser && _supabase) {
-          await _supabase
-            .from('profiles')
-            .update({ is_vip: true, vip_expire_date: expireISO })
-            .eq('id', currentUser.id);
-
-          if (currentProfile) {
-            currentProfile.is_vip = true;
-            currentProfile.vip_expire_date = expireISO;
-          }
-
-          // บันทึกทั้งรหัสอ้างอิงธนาคาร และรหัส Raw QR ลง used_slips กันซ้ำ
-          const slipsToInsert = [];
-          if (window.currentTransRef) {
-            slipsToInsert.push({
-              trans_ref: window.currentTransRef,
-              user_id: currentUser ? currentUser.id : null,
-              amount: window.currentSlipAmount || null
-            });
-          }
-          if (window.currentSlipRawQr && window.currentSlipRawQr !== window.currentTransRef) {
-            slipsToInsert.push({
-              trans_ref: window.currentSlipRawQr,
-              user_id: currentUser ? currentUser.id : null,
-              amount: window.currentSlipAmount || null
-            });
-          }
-
-          if (slipsToInsert.length > 0) {
-            await _supabase
-              .from('used_slips')
-              .upsert(slipsToInsert, { onConflict: 'trans_ref' });
-          }
+        if (currentProfile) {
+          currentProfile.is_vip = true;
+          currentProfile.vip_expire_date = expireISO;
         }
 
         updateVipBadgeState();
@@ -7160,15 +7180,27 @@ const FULL_TAROT_DECK = [
         
         closeModal('modal-member');
         window.location.reload();
+
       } catch (err) {
         console.error('Error confirming VIP:', err);
-        alert('เกิดข้อผิดพลาด: ' + err.message);
+        alert('❌ เกิดข้อผิดพลาด: ' + err.message + '\nกรุณาลองกดยืนยันอีกครั้ง หรือติดต่อแอดมินครับ');
+        
+        // คืนค่าปุ่มให้กดลองใหม่ได้
+        if (confirmBtn) {
+          confirmBtn.disabled = false;
+          confirmBtn.innerText = 'ยืนยันเปิดสิทธิ์ VIP ทันที';
+        }
       }
     }
 
+    // --- ตัวดักคลิกเฉพาะปุ่มหรือแท็บโหมด VIP (ไม่เผลอดักกล่องใหญ่) ---
     document.addEventListener('click', function(e) {
-      const target = e.target.closest('button, .tab, .btn, [onclick], div');
-      if (target && target.innerText && target.innerText.includes('(VIP)') && !target.innerText.includes('ฮาร์โมนิก')) {
+      // จำกัดให้จับเฉพาะปุ่ม (button) หรือแท็บสลับโหมด (.tier-btn, .tab) เท่านั้น ไม่จับ div ทั่วไป
+      const target = e.target.closest('button.tier-btn, button, .tab');
+      if (!target) return;
+
+      const btnText = (target.innerText || '').trim();
+      if (btnText.includes('(VIP)') && !btnText.includes('ฮาร์โมนิก')) {
         const isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
         if (!isVip) {
           e.preventDefault();
@@ -10757,8 +10789,8 @@ window.triggerKsVipCheckout = function() {
         
         setTimeout(function() {
             if (typeof selectVipPackage === 'function') {
-                var defaultCard = document.querySelector('.vip-plan-card.selected') || document.querySelector('[onclick*="299"]');
-                selectVipPackage(299, 'รายปี', defaultCard);
+                var defaultCard = document.querySelector('.vip-plan-card.selected') || document.querySelector('[onclick*="499"]');
+                selectVipPackage(499, 'รายปี', defaultCard);
             }
         }, 50);
     }
@@ -11276,10 +11308,10 @@ window.triggerKsVipCheckout = function() {
         mMember.style.setProperty('display', 'flex', 'important');
         mMember.style.setProperty('z-index', '2147483647', 'important');
         
-        // เลือกแพ็กเกจ 299 บาทพร้อมโหลด QR ให้ทันที
-        var plan299 = document.querySelector('.vip-plan-card[onclick*="299"]');
+        // เลือกแพ็กเกจ 499 บาทพร้อมโหลด QR ให้ทันที
+        var plan499 = document.querySelector('.vip-plan-card[onclick*="499"]');
         if (typeof selectVipPackage === 'function') {
-            selectVipPackage(299, 'รายปี', plan299);
+            selectVipPackage(499, 'รายปี', plan499);
         }
     } else {
         alert("กรุณาเปิดหน้าต่างชำระเงินสมาชิก VIP");
@@ -12112,7 +12144,7 @@ window.triggerKsVipCheckout = function() {
         return;
     }
     
-    // ถ้ายังไม่ได้เป็น VIP ให้เปิดหน้า QR Code ชำระเงิน
+ // ถ้ายังไม่ได้เป็น VIP ให้เปิดหน้า QR Code ชำระเงิน
     if (typeof window.closeAllKsPremModals === 'function') {
         window.closeAllKsPremModals();
     }
@@ -12126,12 +12158,11 @@ window.triggerKsVipCheckout = function() {
         
         setTimeout(function() {
             if (typeof selectVipPackage === 'function') {
-                var defaultCard = document.querySelector('.vip-plan-card.selected') || document.querySelector('[onclick*="299"]');
-                selectVipPackage(299, 'รายปี', defaultCard);
+                var defaultCard = document.querySelector('.vip-plan-card.selected') || document.querySelector('[onclick*="499"]');
+                selectVipPackage(499, 'รายปี', defaultCard);
             }
         }, 50);
     }
-};
 window.checkKsVipAndOpen = function() {
     // ดึงค่าเช็กจากตัวแปร isVip หรือฟังก์ชันเช็ก VIP ของระบบที่มีอยู่เดิม
     var vipActive = false;
