@@ -473,7 +473,7 @@
         const shortName = closestTNP.key;
         const inOrb = minDiff <= orbLimit;
         return {
-          month: monthName,
+          month: `${monthName} (15)`,
           sun22_5: `${formatDeg(sunHarm.deg22_5)}°`,
           inOrb,
           planet: inOrb ? `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)` : `นอกระยะ Orb (ใกล้สุด ${shortName} ห่าง ${minDiff.toFixed(2)}°)`,
