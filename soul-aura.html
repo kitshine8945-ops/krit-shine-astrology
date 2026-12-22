@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ถอดรหัสจิตวิญญาณ - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(192, 132, 252, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1f143b 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.7;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(192,132,252,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1040px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(24,18,46,0.92), rgba(8,12,26,0.96));
+      border: 1.5px solid rgba(192,132,252,0.5); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(192,132,252,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 16px rgba(255,215,0,0.35); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(192,132,252,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: #e9d5ff; display: block; margin-bottom: 6px; }
+    .aura-swatch {
+      display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+      margin-right: 6px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.5);
+    }
+    .vip-lock { text-align: center; padding: 24px; border: 1px dashed var(--border-soft); border-radius: 16px; }
+
+    @media (max-width: 768px) {
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .btn-exit-x { width: 32px; height: 32px; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .card h1 { font-size: 1.2rem !important; line-height: 1.35; }
+      .form-grid, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mode-bar .btn:last-child { grid-column: 1 / -1; justify-content: center; }
+      .sub-box { padding: 13px 12px; font-size: 0.86rem; line-height: 1.65; }
+    }
+
+    @media print { .navbar, .mode-bar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-atom"></i>
+      <span>Krit Shine Astrology · ถอดรหัสจิตวิญญาณ</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()" title="ออก"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 style="color:#e9d5ff; font-size:1.5rem;">ถอดรหัสจิตวิญญาณ · ธาตุกำเนิด &amp; ออร่าประจำตัว</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">วิเคราะห์ธาตุแท้ สีออร่า จุดรั่วไหลทางพลังงาน และวิธีปรับสมดุลจิตใจเฉพาะบุคคล</p>
+
+      <div class="form-grid no-print">
+        <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
+        <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
+        <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
+        <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">ธาตุ &amp; ออร่า (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> เจาะลึกจิตวิญญาณ (VIP)</button>
+        <button type="button" class="btn btn-gold" onclick="renderSoulAura()"><i class="fa-solid fa-sparkles"></i> ถอดรหัส</button>
+      </div>
+    </section>
+
+    <section id="freeCard" class="card" style="display:none;"></section>
+    <section id="vipCard" class="card" style="display:none;"></section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+    const SOUL_DB = {
+      1: { element: 'ธาตุไฟบริสุทธิ์', aura: 'ทองอร่าม (Solar Gold)', color: '#facc15', essence: 'พลังงานแห่งการจุดประกาย มีแรงขับเคลื่อนสูง กล้าคิดกล้าทำ และเป็นจุดรวมสายตาของคนรอบข้าง', drain: 'การแบกรับภาระแทนผู้อื่น การปะทะอารมณ์ และการทำงานต่อเนื่องจนขาดเวลาฟื้นฟู', vipGift: 'มีเซนส์ด้านการอ่านทิศทางอนาคตและนำทีมฝ่าวิกฤต', vipShadow: 'ความใจร้อนหรือความภาคภูมิใจที่ทำให้ไม่ยอมรับความช่วยเหลือ', vipStone: 'ซิทริน (Citrine) หรือไทเกอร์อาย (Tiger’s Eye)', vipRitual: 'รับแสงแดดอ่อนยามเช้า 10–15 นาที ฝึกหายใจเข้า-ออกลึก 6 รอบ แล้วตั้งเจตนาของวัน', vipSpace: 'จัดมุมทำงานให้โปร่ง โล่ง มีแสงสว่างเพียงพอ หลีกเลี่ยงของรกกองทับถม' },
+      2: { element: 'ธาตุน้ำละมุน', aura: 'เงินประกายมุก (Pearl Silver)', color: '#e2e8f0', essence: 'พลังงานแห่งการเยียวยา รับรู้อารมณ์ผู้อื่นได้ลึกซึ้ง และสร้างความสมดุลให้กลุ่มคน', drain: 'การซึมซับอารมณ์ลบจากคนรอบตัวและการเกรงใจจนเสียขอบเขต', vipGift: 'ความสามารถในการไกล่เกลี่ย สื่อสารอย่างนุ่มนวล และรักษาความสัมพันธ์', vipShadow: 'ความลังเลใจและแอบน้อยใจเมื่อไม่ได้รับการตอบแทน', vipStone: 'มุกน้ำจืด หรือมูนสโตน (Moonstone)', vipRitual: 'อาบน้ำอุ่นหรือล้างหน้าด้วยน้ำเย็นพร้อมตั้งสติปล่อยวางเรื่องที่ควบคุมไม่ได้', vipSpace: 'โทนสีขาว-ฟ้าอ่อน กลิ่นอโรมามินต์หรือยูคาลิปตัสช่วยลดความล้า' },
+      3: { element: 'ธาตุลมพลิ้วไหว', aura: 'ฟ้าครามสว่าง (Sky Cyan)', color: '#38bdf8', essence: 'พลังงานแห่งปัญญา การสื่อสาร และความคิดสร้างสรรค์ที่เชื่อมโยงสิ่งต่างๆ ได้ไว', drain: 'การคิดฟุ้งซ่านหลายเรื่องพร้อมกัน การนอนดึก และการสื่อสารที่คลาดเคลื่อน', vipGift: 'พรสวรรค์ด้านการเล่าเรื่อง การตลาด การสอน และการพลิกมุมมอง', vipShadow: 'ความเบื่อง่ายและการเปลี่ยนทิศทางกลางคันก่อนเก็บเกี่ยวผล', vipStone: 'อะความารีน (Aquamarine) หรือเทอร์ควอยซ์', vipRitual: 'จดบันทึกไอเดียที่ค้างอยู่ในหัวลงกระดาษก่อนเข้านอนอย่างน้อย 5 นาที', vipSpace: 'โต๊ะทำงานที่จัดหมวดหมู่ชัดเจน มีพื้นที่หายใจไม่แออัด' },
+      4: { element: 'ธาตุดินมั่นคง', aura: 'เขียวมรกต (Emerald Earth)', color: '#34d399', essence: 'พลังงานแห่งความอดทน ความรับผิดชอบ และการสร้างรากฐานที่ยั่งยืน', drain: 'ความตึงเครียดจากการคุมทุกอย่างเองและการยึดติดกับความสมบูรณ์แบบ', vipGift: 'ความน่าเชื่อถือ การวางระบบงาน และความสามารถในการทำให้แผนเป็นจริง', vipShadow: 'ความแข็งกระด้างทางอารมณ์และปิดกั้นโอกาสใหม่ที่ต่างจากเดิม', vipStone: 'หยกเขียว หรือกรีนอเวนเจอรีน', vipRitual: 'เดินเท้าเปล่าบนพื้นหญ้าหรือดินสั้นๆ เพื่อคืนสมดุลให้ร่างกาย', vipSpace: 'เพิ่มต้นไม้ใบเขียวขนาดเล็กและของใช้ที่ทำจากไม้ธรรมชาติ' },
+      5: { element: 'ธาตุลมผสมไฟ', aura: 'เทอร์ควอยซ์ประกายรุ้ง (Prism Teal)', color: '#2dd4bf', essence: 'พลังงานแห่งการเดินทาง การเรียนรู้ และความยืดหยุ่นต่อการเปลี่ยนแปลง', drain: 'การอยู่ในกรอบซ้ำๆ นานเกินไปและการใช้จ่ายตามอารมณ์ชั่ววูบ', vipGift: 'การปรับตัวเก่ง มองเห็นโอกาสข้ามพื้นที่ และสื่อสารกับคนต่างวัฒนธรรม', vipShadow: 'ความกระสับกระส่ายและขาดวินัยต่อเนื่องในระยะยาว', vipStone: 'อเมซอไนต์ หรือลาพิส ลาซูลี', vipRitual: 'เปลี่ยนเส้นทางเดินหรือจัดมุมมองใหม่สัปดาห์ละครั้งเพื่อกระตุ้นพลังบวก', vipSpace: 'เก็บของที่ไม่ได้ใช้มานานกว่า 1 ปีออกจากห้องเพื่อเปิดทางรับสิ่งใหม่' },
+      6: { element: 'ธาตุน้ำผสมดิน', aura: 'ชมพูพิ้งค์โกลด์ (Rose Quartz)', color: '#f472b6', essence: 'พลังงานแห่งความรัก ความงาม การดูแล และการสร้างบรรยากาศที่อบอุ่น', drain: 'การแบกรับความคาดหวังของคนในครอบครัวและการละเลยความต้องการของตัวเอง', vipGift: 'เสน่ห์ที่ทำให้คนไว้ใจ การดูแลลูกค้า และรสนิยมด้านคุณภาพ', vipShadow: 'การผูกคุณค่าของตัวเองไว้กับการยอมรับจากผู้อื่น', vipStone: 'โรสควอตซ์ หรือโรโดโครไซต์', vipRitual: 'ทำกิจกรรมผ่อนคลายให้ตัวเองโดยไม่มีเงื่อนไขอย่างน้อยสัปดาห์ละ 2 ครั้ง', vipSpace: 'จัดแสงวอร์มไลท์และดอกไม้/ของตกแต่งที่สบายตา' },
+      7: { element: 'ธาตุจิตวิญญาณ (อีเธอร์)', aura: 'ม่วงอเมทิสต์ (Royal Violet)', color: '#c084fc', essence: 'พลังงานแห่งการหยั่งรู้ สมาธิ และความเข้าใจความหมายเบื้องหลังเหตุการณ์', drain: 'การอยู่ในที่จอแจเป็นเวลานานและการเก็บตัวจนขาดแรงสนับสนุน', vipGift: 'ลางสังหรณ์แม่นยำ การวิเคราะห์เชิงลึก และงานที่ต้องใช้ความเชี่ยวชาญเฉพาะ', vipShadow: 'ความโดดเดี่ยวทางใจและการตัดสินคนเร็วเกินไป', vipStone: 'อเมทิสต์ หรือแลบราโดไรต์', vipRitual: 'นั่งสมาธิเงียบๆ 10 นาที หรือสวดมนต์สั้นๆ ก่อนนอนเพื่อล้างพลังงานค้าง', vipSpace: 'มุมสงบปราศจากเสียงแจ้งเตือนรบกวนในช่วงพักผ่อน' },
+      8: { element: 'ธาตุโลหะทรงพลัง', aura: 'อำพันทองคำ (Imperial Amber)', color: '#f59e0b', essence: 'พลังงานแห่งอำนาจ การบริหารจัดการ และการสร้างความมั่งคั่งระดับใหญ่', drain: 'ความเครียดจากความรับผิดชอบ การปะทะผลประโยชน์ และการนอนไม่หลับ', vipGift: 'ภาวะผู้นำเชิงกลยุทธ์ การเจรจาต่อรอง และการฟื้นตัวจากวิกฤต', vipShadow: 'การวัดคุณค่าทุกอย่างด้วยตัวเลขหรืออำนาจมากเกินไป', vipStone: 'ไพไรต์ หรือสโมคกี้อินควอตซ์', vipRitual: 'เคลียร์โต๊ะทำงานและแยกเอกสารการเงินให้เป็นระเบียบทุกวันศุกร์', vipSpace: 'คุมโทนเรียบหรู สะอาดตา และไม่วางของชำรุดใกล้จุดเก็บเงิน' },
+      9: { element: 'ธาตุแสงสว่างสากล', aura: 'ขาวบริสุทธิ์เหลือบทอง (Celestial White)', color: '#fef08a', essence: 'พลังงานแห่งการให้ การให้อภัย และบารมีที่ช่วยเปิดทางให้ผู้คน', drain: 'การรับเรื่องทุกข์ของคนทั้งโลกเข้ามาไว้ในใจและการปิดจบงานเก่าไม่ลง', vipGift: 'มุมมองภาพรวม บารมีผู้ใหญ่ และการดึงดูดกัลยาณมิตร', vipShadow: 'ความเหนื่อยล้าสะสมจากการเสียสละเกินกำลัง', vipStone: 'ควอตซ์ใส หรือเซเลไนต์', vipRitual: 'แผ่เมตตาให้ตนเองเป็นคนแรกก่อนส่งต่อความช่วยเหลือให้ผู้อื่น', vipSpace: 'เปิดม่านรับลมและแสงธรรมชาติให้ห้องถ่ายเทสม่ำเสมอ' }
+    };
+
+    let isVip = false;
+    let mode = 'free';
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+
+    function initForm() {
+      const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+    }
+
+    async function checkVip() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) mode = 'free';
+      updateModeUi();
+    }
+
+    function updateModeUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', mode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', mode === 'vip');
+    }
+
+    function setMode(nextMode) {
+      if (nextMode === 'vip' && !isVip) {
+        mode = 'free';
+        updateModeUi();
+        alert('โหมด VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      mode = nextMode;
+      updateModeUi();
+      const freeCard = document.getElementById('freeCard');
+      if (freeCard && freeCard.style.display === 'block') renderSoulAura();
+    }
+
+    function calcSoulKey(d, m, yBE) {
+      let sum = `${d}${m}${yBE}`.replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
+      while (sum > 9) sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      return sum || 1;
+    }
+
+    function renderSoulAura() {
+      const d = +document.getElementById('fDay').value;
+      const m = +document.getElementById('fMonth').value;
+      const yBE = +document.getElementById('fYearBE').value;
+      if (!d || !m || !yBE) {
+        alert('กรุณาเลือกวัน เดือน และปีเกิดให้ครบก่อนครับ');
+        return;
+      }
+
+      const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
+      const key = calcSoulKey(d, m, yBE);
+      const soul = SOUL_DB[key] || SOUL_DB[1];
+      const freeCard = document.getElementById('freeCard');
+      const vipCard = document.getElementById('vipCard');
+
+      freeCard.style.display = 'block';
+      freeCard.innerHTML = `
+        <h3 style="color:#e9d5ff;">ธาตุกำเนิดและสีออร่าประจำตัว (ฟรี)</h3>
+        <div class="grid-2">
+          <div class="sub-box"><strong>เจ้าชะตา &amp; รหัสจิตวิญญาณ (${key})</strong>${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE}<br><span style="color:#ffd700;">${soul.element}</span></div>
+          <div class="sub-box"><strong>สีออร่าหลัก</strong><span class="aura-swatch" style="background:${soul.color};"></span><strong>${soul.aura}</strong></div>
+          <div class="sub-box"><strong>แก่นแท้ของจิตวิญญาณ</strong>${soul.essence}</div>
+          <div class="sub-box"><strong>จุดที่ทำให้พลังรั่วไหล</strong>${soul.drain}</div>
+        </div>
+      `;
+
+      vipCard.style.display = 'block';
+      if (mode === 'vip' && isVip) {
+        vipCard.innerHTML = `
+          <h3 style="color:var(--gold-bright);"><i class="fa-solid fa-crown"></i> คัมภีร์ถอดรหัสจิตวิญญาณเชิงลึก (VIP)</h3>
+          <div class="grid-2">
+            <div class="sub-box"><strong>1. พรสวรรค์และญาณหยั่งรู้</strong>${soul.vipGift}</div>
+            <div class="sub-box"><strong>2. เงาในใจที่ต้องเท่าทัน</strong>${soul.vipShadow}</div>
+            <div class="sub-box"><strong>3. อัญมณี / หินหนุนพลัง</strong>${soul.vipStone}</div>
+            <div class="sub-box"><strong>4. พิธีรีเซ็ตพลังประจำวัน</strong>${soul.vipRitual}</div>
+            <div class="sub-box"><strong>5. การจัดพื้นที่หนุนดวง</strong>${soul.vipSpace}</div>
+            <div class="sub-box"><strong>6. บทสรุปการเดินสายญาณ</strong>รักษาความสงบของใจก่อนตัดสินใจใหญ่ และใช้ความอ่อนโยนเป็นเกราะป้องกัน</div>
+          </div>
+        `;
+      } else {
+        vipCard.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700; margin-bottom:6px;"><i class="fa-solid fa-crown"></i> โหมด VIP ถูกล็อก</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกพรสวรรค์ เงาในใจ และพิธีรีเซ็ตพลัง</p>
+            <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+    }
+
+    initForm();
+    checkVip();
+  </script>
+</body>
+</html>
