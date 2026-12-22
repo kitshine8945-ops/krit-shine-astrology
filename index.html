@@ -14554,7 +14554,7 @@ window.drawTarotCard = function() {
 function drawTarotCard() {
   window.drawTarotCard();
 }
- <script>
+<script>
 (function () {
   const ROUTES = {
     karmic: 'karmic.html',
@@ -14563,60 +14563,46 @@ function drawTarotCard() {
     wealth: 'wealth.html'
   };
 
-  function go(page) {
+  function saveBirthSnapshot() {
     try {
-      ['userName','birthDay','birthMonth','birthYearBE','birthHour24','birthMinute24'].forEach(id => {
+      ['userName', 'birthDay', 'birthMonth', 'birthYearBE', 'birthHour24', 'birthMinute24'].forEach((id) => {
         const el = document.getElementById(id);
         if (el && el.value !== '') localStorage.setItem('saved_' + id, el.value);
       });
     } catch (_) {}
+  }
+
+  function go(page) {
+    saveBirthSnapshot();
     window.location.href = page;
   }
 
-  // 1) ดัก openNewPremModal เฉพาะ 4 ตัวนี้
   const origOpen = window.openNewPremModal;
   window.openNewPremModal = function (key) {
-    if (ROUTES[key]) return go(ROUTES[key]);
+    if (ROUTES[key]) {
+      go(ROUTES[key]);
+      return;
+    }
     return typeof origOpen === 'function' ? origOpen.apply(this, arguments) : undefined;
   };
 
-  // 2) ล้าง/ซ่อนป๊อปอัปเก่าที่เด้งขึ้นมา (เช็กจากข้อความหัวข้อ)
-  function killLegacyKarmicPopup() {
-    document.querySelectorAll('div, section').forEach(el => {
-      if (el.id && el.id.startsWith('modal-')) return;
-      const txt = (el.textContent || '').trim();
-      const hasTitle = txt.includes('รหัสกรรม & วาสนาข้ามภพ') && txt.includes('ถอดรหัสชะตากรรม');
-      const isOverlay = el.offsetHeight > 120 && el.offsetWidth > 220 &&
-        (getComputedStyle(el).position === 'fixed' || el.closest('[style*="position: fixed"], [style*="position:fixed"]'));
-      if (hasTitle && isOverlay) {
-        const root = el.closest('[style*="position: fixed"], [style*="position:fixed"]') || el;
-        root.remove();
-      }
-    });
-  }
-
-  // 3) ดักคลิกการ์ด 4 เมนูตั้งแต่ต้นทาง
   document.addEventListener('click', function (e) {
-    const card = e.target.closest('.cat-item');
+    const card = e.target.closest('#category-bar .cat-item');
     if (!card) return;
-    const name = (card.querySelector('.cat-name')?.textContent || '').replace(/\s+/g, ' ').trim();
-    const map = {
-      'รหัสกรรมข้ามภพ': 'karmic.html',
-      'มหาพิชัยสงคราม': 'lifeturn.html',
-      'ถอดรหัสจิตวิญญาณ': 'soul.html',
-      'ขุมทรัพย์มหาเศรษฐี': 'wealth.html'
-    };
-    if (map[name]) {
+    const label = (card.querySelector('.cat-name')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const target =
+      label.includes('รหัสกรรมข้ามภพ') ? ROUTES.karmic :
+      label.includes('มหาพิชัยสงคราม') ? ROUTES.lifeturn :
+      label.includes('ถอดรหัสจิตวิญญาณ') ? ROUTES.soul :
+      label.includes('ขุมทรัพย์มหาเศรษฐี') ? ROUTES.wealth : null;
+
+    if (target) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      go(map[name]);
+      go(target);
     }
   }, true);
-
-  const obs = new MutationObserver(killLegacyKarmicPopup);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('DOMContentLoaded', killLegacyKarmicPopup);
-})(); 
-</script>   
+})();
+</script>  
 </body>
 </html>
