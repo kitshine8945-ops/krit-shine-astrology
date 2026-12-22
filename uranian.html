@@ -202,81 +202,26 @@
 
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const ZODIAC_SHORT = ['เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุลย์','พิจิก','ธนู','มังกร','กุมภ์','มีน'];
+    const ELEM_BY_SIGN = ['ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ'];
+    const MODE_BY_SIGN = ['คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล'];
 
-    const sunSignProfiles = [
-      { name: 'ราศีเมษ (Aries)', mode: 'คาร์ดินัล', elem: 'ไฟ', trait: 'เริ่มงานเร็ว ตัดสินใจไว และรับแรงปะทะหน้างานได้เก่ง' },
-      { name: 'ราศีพฤษภ (Taurus)', mode: 'ฟิกซ์', elem: 'ดิน', trait: 'รักษามาตรฐาน สะสมทุน และประคองความมั่นคงระยะยาวได้ดี' },
-      { name: 'ราศีเมถุน (Gemini)', mode: 'มิวเทเบิล', elem: 'ลม', trait: 'เชื่อมโยงข้อมูล ต่อรอง และปรับตัวตามสถานการณ์ได้เร็ว' },
-      { name: 'ราศีกรกฎ (Cancer)', mode: 'คาร์ดินัล', elem: 'น้ำ', trait: 'อ่านบรรยากาศ ดูแลคนรอบข้าง และปกป้องฐานครอบครัวได้ดี' },
-      { name: 'ราศีสิงห์ (Leo)', mode: 'ฟิกซ์', elem: 'ไฟ', trait: 'คุมทิศทาง สร้างความเชื่อมั่น และแบกรับบทบาทนำได้ชัด' },
-      { name: 'ราศีกันย์ (Virgo)', mode: 'มิวเทเบิล', elem: 'ดิน', trait: 'คัดกรองความเสี่ยง วางระบบงาน และแก้จุดรั่วไหลได้แม่น' },
-      { name: 'ราศีตุลย์ (Libra)', mode: 'คาร์ดินัล', elem: 'ลม', trait: 'ประสานผลประโยชน์ รักษาสมดุลสัญญา และอ่านใจคู่ค้าได้ดี' },
-      { name: 'ราศีพิจิก (Scorpio)', mode: 'ฟิกซ์', elem: 'น้ำ', trait: 'เจาะลึกความจริง พลิกวิกฤต และรักษาผลประโยชน์ในระยะยาว' },
-      { name: 'ราศีธนู (Sagittarius)', mode: 'มิวเทเบิล', elem: 'ไฟ', trait: 'ขยายวิสัยทัศน์ เรียนรู้ข้ามสาย และเปิดตลาดใหม่ได้ไว' },
-      { name: 'ราศีมังกร (Capricorn)', mode: 'คาร์ดินัล', elem: 'ดิน', trait: 'วางโครงสร้างระยะยาว รับผิดชอบสูง และไต่ระดับอำนาจได้มั่นคง' },
-      { name: 'ราศีกุมภ์ (Aquarius)', mode: 'ฟิกซ์', elem: 'ลม', trait: 'คิดนอกกรอบ ใช้ระบบเครือข่าย และมองเห็นความเปลี่ยนแปลงล่วงหน้า' },
-      { name: 'ราศีมีน (Pisces)', mode: 'มิวเทเบิล', elem: 'น้ำ', trait: 'จับสัญญาณละเอียด เชื่อมโยงงานศิลปะ/จิตวิทยา และปรับตัวลึก' }
-    ];
-
-    const natalFocusKeywords = {
-      'คิวปิโด': 'ความรัก ครอบครัว และหุ้นส่วนธุรกิจ',
-      'ฮาเดส': 'อดีต ปัญหาค้างคา และงานเบื้องหลัง',
-      'เซอุส': 'เป้าหมาย การเริ่มต้นใหม่ และภาวะผู้นำ',
-      'โครโนส': 'ตำแหน่งหน้าที่ อำนาจ และผู้ใหญ่',
-      'อพอลลอน': 'การขยายตัว เครือข่าย และการค้าทางไกล',
-      'แอดเมตอส': 'รากฐานชีวิต อสังหาริมทรัพย์ และความมั่นคง',
-      'วัลคานุส': 'พลังขับเคลื่อน อิทธิพล และภาระงานใหญ่',
-      'โพไซดอน': 'วิสัยทัศน์ ปัญญา และแนวคิดระยะยาว'
+    // พจนานุกรมคำสั้นเฉพาะแกนดาว (ใช้อ้างอิงในสูตรประกอบประโยค ไม่ใช่คำทำนายสำเร็จรูป)
+    const TNP_AXIS_TAG = {
+      'คิวปิโด':  { domain: 'ความสัมพันธ์และหุ้นส่วน', action: 'ผสานทีมและข้อตกลง' },
+      'ฮาเดส':    { domain: 'ปมค้างคาและงานเบื้องหลัง', action: 'สะสางและปิดความเสี่ยง' },
+      'เซอุส':    { domain: 'แรงขับเคลื่อนและอำนาจเริ่มงาน', action: 'เร่งเครื่องและตัดสินใจ' },
+      'โครโนส':  { domain: 'โครงสร้างตำแหน่งและผู้มีอำนาจ', action: 'ยกระดับมาตรฐานและยศศักดิ์' },
+      'อพอลลอน': { domain: 'การขยายตัวและเครือข่ายไกล', action: 'กระจายผลและเปิดตลาด' },
+      'แอดเมตอส': { domain: 'รากฐานและทรัพย์สินถาวร', action: 'ตรึงฐานและคัดกรองความทนทาน' },
+      'วัลคานุส': { domain: 'ความเข้มข้นและแรงปะทะจริง', action: 'รวมพลังปิดงานใหญ่' },
+      'โพไซดอน': { domain: 'วิสัยทัศน์และกรอบคิดลึก', action: 'วางนโยบายและกลั่นกรองแก่น' }
     };
 
-    const balanceAdviceByWeakElem = {
-      'ไฟ': 'ลดการเลื่อนแผนและเพิ่มกรอบเวลาลงมือทำจริง หลีกเลี่ยงการลังเลจนเสียจังหวะเปิดงาน',
-      'ดิน': 'จัดระเบียบเงินสำรอง สัญญา และทรัพย์สินที่จับต้องได้ให้เป็นลายลักษณ์อักษรก่อนขยายตัว',
-      'ลม': 'เปิดรับข้อมูลจากเครือข่ายและทบทวนมุมมองคู่ค้า ไม่ยึดติดกับวิธีเดิมเพียงทางเดียว',
-      'น้ำ': 'จัดเวลาพักฟื้นจิตใจ ลดแรงกดดันสะสม และตรวจสอบเงื่อนไขเบื้องหลังก่อนรับภาระเพิ่ม'
-    };
-
-    const uranianTNPMeanings = {
-      'คิวปิโด': {
-        natal: 'เด่นเรื่องความสัมพันธ์ ครอบครัว การสร้างทีม และงานศิลปะ มีเสน่ห์ดึงดูดผู้คนและมักประสบความสำเร็จจากการทำงานร่วมกับหุ้นส่วนหรือกลุ่มสังคม',
-        transit: 'ปีนี้เป็นจังหวะสำคัญด้านความรัก การแต่งงาน การขยายครอบครัว หรือการเซ็นสัญญาร่วมหุ้นทำธุรกิจใหม่ๆ กับคนใกล้ชิด',
-        aspect: 'การงานและการเงินมักเติบโตผ่านเครือข่ายคนรู้จัก หุ้นส่วน หรือธุรกิจที่เกี่ยวข้องกับความสวยงามและครอบครัว'
-      },
-      'ฮาเดส': {
-        natal: 'มีความสามารถในการเจาะลึกเบื้องหลัง งานวิจัย การแก้ปัญหาซับซ้อน หรืองานที่เกี่ยวกับของเก่า อสังหาริมทรัพย์ และการฟื้นฟูสิ่งต่างๆ',
-        transit: 'ปีนี้ควรระวังเรื่องเก่าหรือปัญหาค้างคาในอดีตย้อนกลับมาให้สะสาง เหมาะกับการเคลียร์หนี้สิน ตรวจสุขภาพเชิงลึก และปล่อยวางสิ่งที่ไม่จำเป็น',
-        aspect: 'ต้องระวังความลับ เรื่องคลุมเครือ หรือภาระที่มองไม่เห็น ควรตรวจสอบเอกสารสัญญาให้รอบคอบก่อนตัดสินใจ'
-      },
-      'เซอุส': {
-        natal: 'มีภาวะผู้นำสูง มีเป้าหมายชัดเจน เด็ดขาด และมีพลังในการผลักดันโปรเจกต์ให้เกิดขึ้นจริง เหมาะกับงานบริหาร เทคโนโลยี เครื่องจักร และการเริ่มต้นสิ่งใหม่',
-        transit: 'ปีนี้ไฟในการทำงานพุ่งสูง มีเกณฑ์ได้ริเริ่มโครงการใหญ่ เป็นผู้นำทีม หรือตัดสินใจเรื่องสำคัญด้วยความเด็ดขาดและรวดเร็ว',
-        aspect: 'พลังขับเคลื่อนและเป้าหมายที่ชัดเจนจะนำความสำเร็จมาให้ แต่ควรระวังความใจร้อนและการใช้อารมณ์กดดันคนรอบข้าง'
-      },
-      'โครโนส': {
-        natal: 'มีเกณฑ์ได้ตำแหน่งสูง อำนาจการตัดสินใจ หรือเกี่ยวข้องกับองค์กรขนาดใหญ่ หน่วยงานราชการ ผู้บริหารระดับสูง และงานที่ต้องการความเป็นมืออาชีพ',
-        transit: 'ปีนี้โดดเด่นเรื่องชื่อเสียง การเลื่อนขั้นเลื่อนตำแหน่ง การได้รับการยอมรับจากผู้ใหญ่ หรือมีเกณฑ์ติดต่อประสานงานกับผู้มีอำนาจ',
-        aspect: 'ความน่าเชื่อถือและมาตรฐานการทำงานระดับมืออาชีพคือจุดแข็งที่จะช่วยยกระดับฐานะและตำแหน่งหน้าที่ให้มั่นคง'
-      },
-      'อพอลลอน': {
-        natal: 'เด่นด้านการขยายตัว การค้าขายทางไกล สื่อออนไลน์ วิชาการ วิทยาศาสตร์ และการสร้างเครือข่ายที่กว้างขวาง มักมีโอกาสเติบโตแบบทวีคูณ',
-        transit: 'ปีนี้เป็นปีแห่งการขยายขอบเขตงาน การเรียนรู้ทักษะใหม่ การเดินทางไกล หรือการเปิดตลาดออนไลน์และต่างประเทศ',
-        aspect: 'โอกาสทางการเงินและชื่อเสียงเปิดกว้างจากการสื่อสาร การขยายสาขา หรือการต่อยอดความรู้สู่สาธารณะ'
-      },
-      'แอดเมตอส': {
-        natal: 'มีความอดทนสูง รากฐานมั่นคง เหมาะกับงานอสังหาริมทรัพย์ ที่ดิน การเกษตร การก่อสร้าง หรืองานที่ต้องใช้ความเชี่ยวชาญเฉพาะทางระยะยาว',
-        transit: 'ปีนี้เป็นจังหวะของการปักหลักสร้างรากฐาน ซื้อขายที่ดิน/อสังหาริมทรัพย์ หรืออาจเจอช่วงที่งานเดินช้าเพื่อทดสอบความอดทนและความรอบคอบ',
-        aspect: 'ความมั่นคงระยะยาวมาจากการสะสมทรัพย์สินที่จับต้องได้ การวางรากฐานให้แน่น และไม่เร่งรีบเกินจังหวะ'
-      },
-      'วัลคานุส': {
-        natal: 'มีพลังขับเคลื่อนภายในสูงมาก มีอิทธิพลต่อคนรอบข้าง กล้าลุยงานใหญ่ และสามารถพลิกสถานการณ์วิกฤตให้กลายเป็นโอกาสที่ยิ่งใหญ่ได้',
-        transit: 'ปีนี้พลังชีวิตและแรงผลักดันเข้มข้นเป็นพิเศษ เหมาะกับการทุ่มเทสร้างผลงานชิ้นโบแดง แต่ต้องระวังการโหมงานหนักจนร่างกายอ่อนล้า',
-        aspect: 'ความมุ่งมั่นที่เข้มข้นจะสร้างแรงกระเพื่อมและความสำเร็จที่โดดเด่น แต่ควรจัดสมดุลเวลาพักผ่อนไม่ให้ตึงเครียดเกินไป'
-      },
-      'โพไซดอน': {
-        natal: 'มีปัญญาเฉียบแหลม เข้าใจแก่นแท้ของเรื่องราว มีสัญชาตญาณด้านจิตวิญญาณ การสื่อสารแนวคิด ปรัชญา และงานที่สร้างแรงบันดาลใจให้ผู้คน',
-        transit: 'ปีนี้ความคิดและวิสัยทัศน์กระจ่างชัด เหมาะกับการวางกลยุทธ์ระยะยาว การศึกษาศาสตร์ชั้นสูง หรือการเผยแพร่แนวคิดสู่สังคม',
-        aspect: 'ความจริงใจ วิสัยทัศน์ที่มองการณ์ไกล และการสื่อสารที่เข้าถึงจิตใจผู้คน จะนำพาความสำเร็จและกัลยาณมิตรที่ดีมาให้'
-      }
+    const ELEM_RULE = {
+      'ไฟ':  { drive: 'เร่งความเร็วและเปิดประเด็น', risk: 'วู่วามและใช้แรงเกินงบ' },
+      'ดิน':  { drive: 'ตรึงฐานและเก็บผลลัพธ์', risk: 'ยืดเยื้อและเปลี่ยนช้า' },
+      'ลม':  { drive: 'เชื่อมข้อมูลและเจรจา', risk: 'ฟุ้งกระจายและขาดข้อสรุป' },
+      'น้ำ':  { drive: 'อ่านแรงกดดันและปรับตัว', risk: 'สะสมความเครียดในเงา' }
     };
 
     const TRANSNEPTUNIANS = [
@@ -301,10 +246,15 @@
 
     function getHarmonics(deg360) {
       const d360 = modAngle(deg360, 360);
+      const signIdx = Math.floor(d360 / 30) % 12;
       return {
         deg360: Number(d360.toFixed(2)),
         deg90: Number(modAngle(d360, 90).toFixed(2)),
-        deg22_5: Number(modAngle(d360, 22.5).toFixed(2))
+        deg22_5: Number(modAngle(d360, 22.5).toFixed(2)),
+        signIdx,
+        signName: ZODIAC_SHORT[signIdx],
+        elem: ELEM_BY_SIGN[signIdx],
+        mode: MODE_BY_SIGN[signIdx]
       };
     }
 
@@ -322,8 +272,9 @@
       return Number(Math.min(diff, 22.5 - diff).toFixed(2));
     }
 
-    function getTransitMeaning(transitPlanet, natalPlanet, transitDesc, natalFocus) {
-      return `กระตุ้น${natalFocus} — ปีนี้พลังงานของ${transitPlanet} (${transitDesc}) ส่งผลต่อ${natalFocus}`;
+    function signedDelta360(fromDeg, toDeg) {
+      const diff = ((modAngle(toDeg, 360) - modAngle(fromDeg, 360) + 540) % 360) - 180;
+      return Number(diff.toFixed(2));
     }
 
     function formatDeg(angle) {
@@ -332,9 +283,9 @@
     }
 
     function formatSignDegMin(deg360) {
-      const normalized = getHarmonics(deg360).deg360;
-      let signIdx = Math.floor(normalized / 30) % 12;
-      const inSign = normalized - signIdx * 30;
+      const h = getHarmonics(deg360);
+      let signIdx = h.signIdx;
+      const inSign = h.deg360 - signIdx * 30;
       let d = Math.floor(inSign);
       let m = Math.round((inSign - d) * 60);
       if (m >= 60) { m = 0; d += 1; }
@@ -356,27 +307,35 @@
           deg360: formatDeg(h.deg360),
           deg90: formatDeg(h.deg90),
           deg22_5: formatDeg(h.deg22_5),
+          signIdx: h.signIdx,
+          signName: h.signName,
+          elem: h.elem,
+          mode: h.mode,
           signPos: formatSignDegMin(h.deg360)
         };
       });
     }
 
-    function rankByDomain(natalList, transitList, candidates) {
-      return candidates
-        .map((key) => {
-          const n = natalList.find((x) => x.key === key);
-          const t = transitList.find((x) => x.key === key);
-          const orb = getOrb22_5(n.deg22_5, t.deg22_5);
-          const score = (22.5 - orb) + (parseFloat(n.deg90) / 90);
-          return { key, n, t, orb, score };
-        })
-        .sort((a, b) => b.score - a.score);
+    function synthesizeTransitLine(natal, transit, orb) {
+      const delta = signedDelta360(natal.deg360, transit.deg360);
+      const dir = delta >= 0 ? `เดินหน้า +${delta}°` : `ถอยหลัง ${delta}°`;
+      const nTag = TNP_AXIS_TAG[natal.key];
+      const tTag = TNP_AXIS_TAG[transit.key];
+      const tRule = ELEM_RULE[transit.elem];
+      const tightness = orb <= 0.5 ? 'ทับ/เล็งสนิท' : orb <= 1.0 ? 'แรงปะทะชัด' : 'เข้าเขตอิทธิพล';
+      return `${tightness} (${dir}) · ดาวจรอยู่ธาตุ${transit.elem} (${tRule.drive}) กระตุ้นฐาน${nTag.domain}ของเจ้าชะตา (${transit.signName}) ให้เน้น${tTag.action} โดยระวัง${tRule.risk}`;
     }
 
-    function describeShift(orb) {
-      if (orb <= 0.5) return 'มุมจรทับสนิทมาก (≤ 0.5°)';
-      if (orb <= 1.5) return `มุมจรเข้าเกณฑ์ (ห่าง ${orb.toFixed(2)}°)`;
-      return `อิงฐานกำเนิดเป็นหลัก (ห่างจร ${orb.toFixed(2)}°)`;
+    function synthesizeDomainReading(label, ranked, natalTnp, transitTnp, ascHarmonic) {
+      const top = ranked[0];
+      const sec = ranked[1];
+      const mid = calculateMidpoint(top.n.deg360, sec.n.deg360);
+      const ascDiff = getOrb22_5(mid.deg22_5, ascHarmonic.deg22_5);
+      const delta = signedDelta360(top.n.deg360, top.t.deg360);
+      const tTag = TNP_AXIS_TAG[top.key];
+      const sTag = TNP_AXIS_TAG[sec.key];
+      const rule = ELEM_RULE[mid.elem];
+      return `แกน${label}อิง ${top.key} (${top.n.signPos}, ธาตุ${top.n.elem}) ร่วมกับ ${sec.key} (${sec.n.signPos}) · จุดกึ่งกลางอยู่ ${mid.signName} ${mid.deg22_5}° (ห่างลัคนาจาน 22.5° เท่ากับ ${ascDiff.toFixed(2)}°) · ระยะจร ${delta >= 0 ? '+' : ''}${delta}° จึงควร${tTag.action}ควบคู่${sTag.action} (${rule.drive}) และคุมความเสี่ยงเรื่อง${rule.risk}`;
     }
 
     function findAllUranianTransits(natalList, transitList, orbLimit = 1.5) {
@@ -385,14 +344,12 @@
         transitList.forEach((transit) => {
           const orb = getOrb22_5(natal.deg22_5, transit.deg22_5);
           if (orb <= orbLimit) {
-            const tKey = (transit.key || transit.name || '').split(' ')[0];
-            const nKey = (natal.key || natal.name || '').split(' ')[0];
             const tier = orb <= 0.5 ? 'ทับสนิท' : orb <= 1.0 ? 'แรง' : 'ประชิด';
             list.push({
               tier,
               orb,
-              title: `${tKey}จร สัมพันธ์ ${nKey}กำเนิด (ห่าง ${orb.toFixed(2)}° บนจาน 22.5°)`,
-              desc: getTransitMeaning(tKey, nKey, uranianTNPMeanings[tKey]?.transit || '', natalFocusKeywords[nKey] || nKey)
+              title: `${transit.key}จร → ${natal.key}กำเนิด (ห่าง ${orb.toFixed(2)}° บนจาน 22.5°)`,
+              desc: synthesizeTransitLine(natal, transit, orb)
             });
           }
         });
@@ -412,11 +369,13 @@
             const orb = Math.abs(folded - t);
             if (orb <= orbLimit) {
               const label = t === 0 ? 'กุม/ทับ (0°/90°)' : t === 45 ? 'กึ่งฉาก (45°)' : 'ฉาก (90°)';
+              const mp = calculateMidpoint(a.deg360, b.deg360);
+              const rule = ELEM_RULE[mp.elem];
               aspects.push({
                 pair: `${a.key} — ${b.key}`,
                 label,
                 orb: Number(orb.toFixed(2)),
-                meaning: `${uranianTNPMeanings[a.key].aspect} ผสาน${natalFocusKeywords[b.key]}`
+                meaning: `จุดศูนย์กลางอยู่ ${mp.signName} (ธาตุ${mp.elem}) เชื่อม${TNP_AXIS_TAG[a.key].domain}กับ${TNP_AXIS_TAG[b.key].domain} · แนวทางคือ${rule.drive} ระวัง${rule.risk}`
               });
               break;
             }
@@ -437,22 +396,22 @@
           const d2 = Math.min(Math.abs(parseFloat(other.deg360) - contra), 360 - Math.abs(parseFloat(other.deg360) - contra));
           return Math.min(d1, d2) <= 2.0;
         });
+        const aHarm = getHarmonics(antiscia);
+        const tag = TNP_AXIS_TAG[p.key];
         return {
           key: p.key,
           antisciaPos: formatSignDegMin(antiscia),
           contraPos: formatSignDegMin(contra),
-          linkText: nearHit ? `เชื่อมโยงกับ ${nearHit.key} (≤ 2.0°)` : 'ไม่มีดาวทิพย์อื่นเชื่อมโยงในระยะ 2.0°'
+          linkText: nearHit
+            ? `สะท้อนแตะ ${nearHit.key} (ธาตุ${aHarm.elem}) · ดึง${TNP_AXIS_TAG[nearHit.key].domain}เข้าสู่${tag.domain}`
+            : `สะท้อนอยู่ธาตุ${aHarm.elem} · เงาของ${tag.domain}ทำงานแยกตัวในระยะ 2.0°`
         };
       });
     }
 
     function calcTnpElementBalance(tnpList) {
-      const elemMap = ['ไฟ','ดิน','ลม','น้ำ'];
       const counts = { ไฟ: 0, ดิน: 0, ลม: 0, น้ำ: 0 };
-      tnpList.forEach((p) => {
-        const signIdx = Math.floor(parseFloat(p.deg360) / 30) % 12;
-        counts[elemMap[signIdx % 4]] += 1;
-      });
+      tnpList.forEach((p) => { counts[p.elem] += 1; });
       const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
       return { counts, dominant: sorted[0][0], weakest: sorted[sorted.length - 1][0] };
     }
@@ -462,16 +421,6 @@
         'มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน',
         'กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'
       ];
-      const monthlyActionTheme = {
-        'คิวปิโด': 'เด่นเรื่องหุ้นส่วน ทีมงาน และความสัมพันธ์',
-        'ฮาเดส': 'เคลียร์งานค้าง ตรวจสอบเอกสาร และพักผ่อน',
-        'เซอุส': 'ลุยโปรเจกต์ใหม่ กล้าตัดสินใจและเป็นผู้นำ',
-        'โครโนส': 'ติดต่อผู้ใหญ่ ยกระดับผลงานและตำแหน่ง',
-        'อพอลลอน': 'ขยายเครือข่าย เปิดตลาดใหม่ และการสื่อสาร',
-        'แอดเมตอส': 'วางรากฐานระยะยาว อสังหาฯ และอดทนรอจังหวะ',
-        'วัลคานุส': 'ทุ่มเทสร้างผลงานใหญ่ ระวังโหมงานหนัก',
-        'โพไซดอน': 'วางกลยุทธ์ การเรียนรู้ และสร้างแรงบันดาลใจ'
-      };
       const orbLimit = 1.5;
       const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
 
@@ -490,12 +439,17 @@
 
         const shortName = closestTNP.key;
         const inOrb = minDiff <= orbLimit;
+        const tag = TNP_AXIS_TAG[shortName];
+        const sRule = ELEM_RULE[sunHarm.elem];
+
         return {
           month: `${monthName} (15)`,
-          sun22_5: `${formatDeg(sunHarm.deg22_5)}°`,
+          sun22_5: `${formatDeg(sunHarm.deg22_5)}° (${sunHarm.signName})`,
           inOrb,
           planet: inOrb ? `${shortName} (${closestTNP.deg22_5}° · ห่าง ${minDiff.toFixed(2)}°)` : `นอกระยะ Orb (ใกล้สุด ${shortName} ห่าง ${minDiff.toFixed(2)}°)`,
-          advice: inOrb ? monthlyActionTheme[shortName] : 'ไม่มีดาวทิพย์ทับระยะ 1.5° — เน้นเดินตามแผนงานและสมดุลชีวิต'
+          advice: inOrb
+            ? `อาทิตย์ธาตุ${sunHarm.elem}กระตุ้น${tag.domain} — ${tag.action}`
+            : `อาทิตย์ธาตุ${sunHarm.elem}เน้น${sRule.drive} ระวัง${sRule.risk}`
         };
       });
     }
@@ -508,7 +462,7 @@
         ['ฮาเดส', 'โพไซดอน', 'แกนเบื้องหลัง / ปัญญา']
       ].map(([a, b, label]) => {
         const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
-        return { label, pair: `${a} / ${b}`, mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5), ascRef: formatDeg(ascHarmonic.deg90) };
+        return { label, pair: `${a} / ${b}`, mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5), ascRef: formatDeg(ascHarmonic.deg90), signName: mp.signName, elem: mp.elem };
       });
     }
 
@@ -526,6 +480,18 @@
       if (md >= 1222 || md <= 119) return 9;
       if (md >= 120 && md <= 218) return 10;
       return 11;
+    }
+
+    function rankByDomain(natalList, transitList, candidates) {
+      return candidates
+        .map((key) => {
+          const n = natalList.find((x) => x.key === key);
+          const t = transitList.find((x) => x.key === key);
+          const orb = getOrb22_5(n.deg22_5, t.deg22_5);
+          const score = (22.5 - orb) + (parseFloat(n.deg90) / 90);
+          return { key, n, t, orb, score };
+        })
+        .sort((a, b) => b.score - a.score);
     }
 
     function exitPage() {
@@ -605,33 +571,38 @@
       const name = document.getElementById('uranName').value.trim() || 'เจ้าชะตา';
       const natalTnp = calculateTNP360(new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0)));
       const transitTnp = calculateTNP360(new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0)));
-      const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
       const sunIdx = getSolarSignIndex(d, m);
-      const sunProfile = sunSignProfiles[sunIdx];
+      const sunSign = ZODIAC_SHORT[sunIdx];
+      const sunElem = ELEM_BY_SIGN[sunIdx];
+      const sunMode = MODE_BY_SIGN[sunIdx];
+      const sunRule = ELEM_RULE[sunElem];
       const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
-      const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
 
+      const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
       const workRank = rankByDomain(natalTnp, transitTnp, ['โครโนส', 'เซอุส', 'วัลคานุส']);
       const moneyRank = rankByDomain(natalTnp, transitTnp, ['อพอลลอน', 'แอดเมตอส', 'คิวปิโด']);
       const loveRank = rankByDomain(natalTnp, transitTnp, ['คิวปิโด', 'โพไซดอน', 'โครโนส']);
       const healthRank = rankByDomain(natalTnp, transitTnp, ['ฮาเดส', 'วัลคานุส', 'แอดเมตอส']);
       const elemBal = calcTnpElementBalance(natalTnp);
 
-      const workTop = workRank[0], moneyTop = moneyRank[0], loveTop = loveRank[0], healthTop = healthRank[0];
+      const workText = synthesizeDomainReading('การงาน', workRank, natalTnp, transitTnp, ascHarmonic);
+      const moneyText = synthesizeDomainReading('การเงิน', moneyRank, natalTnp, transitTnp, ascHarmonic);
+      const loveText = synthesizeDomainReading('ความรัก', loveRank, natalTnp, transitTnp, ascHarmonic);
+      const healthText = synthesizeDomainReading('สุขภาพ', healthRank, natalTnp, transitTnp, ascHarmonic);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('freeEightGrid').innerHTML = `
-        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>${sunProfile.name} (${sunProfile.mode} · ธาตุ${sunProfile.elem}) — ${sunProfile.trait}</div>
-        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น (${nearestAries.key} · จาน 22.5°: ${nearestAries.deg22_5}°)</strong>${uranianTNPMeanings[nearestAries.key].natal}</div>
-        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม (นำโดย ${workTop.key} · ${describeShift(workTop.orb)})</strong>${uranianTNPMeanings[workTop.key].aspect}</div>
-        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน (นำโดย ${moneyTop.key} · ${describeShift(moneyTop.orb)})</strong>${uranianTNPMeanings[moneyTop.key].aspect}</div>
-        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน (นำโดย ${loveTop.key} · ${describeShift(loveTop.orb)})</strong>${uranianTNPMeanings[loveTop.key].natal}</div>
-        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต (นำโดย ${healthTop.key} · ${describeShift(healthTop.orb)})</strong>${uranianTNPMeanings[healthTop.key].aspect}</div>
-        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต (ฐานธาตุอ่อน: ${elemBal.weakest})</strong>${balanceAdviceByWeakElem[elemBal.weakest]}</div>
-        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ยึดแกน ${workTop.key} (${workTop.n.deg90}°) และ ${moneyTop.key} (${moneyTop.n.deg90}°) เป็นหลัก — ${uranianTNPMeanings[loveTop.key].aspect}</div>
+        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive} · ลัคนาฮาร์มอนิกจาน 90° ที่ ${ascHarmonic.deg90}° (${ascHarmonic.signName})</div>
+        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>${nearestAries.key}ใกล้จุด 0° บนจาน 22.5° ที่สุด (ห่าง ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°) อยู่ใน${nearestAries.signPos} ธาตุ${nearestAries.elem} เด่นด้าน${TNP_AXIS_TAG[nearestAries.key].domain}</div>
+        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${workText}</div>
+        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${moneyText}</div>
+        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน</strong>${loveText}</div>
+        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต</strong>${healthText}</div>
+        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>ธาตุที่อ่อนสุดใน 8 ดาวคือ ${elemBal.weakest} (${elemBal.counts[elemBal.weakest]}/8) — ${ELEM_RULE[elemBal.weakest].risk}</div>
+        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ฐานเด่นคือ ${elemBal.dominant} (${elemBal.counts[elemBal.dominant]}/8) — ${ELEM_RULE[elemBal.weakest].drive} พร้อมรักษาขอบเขต${TNP_AXIS_TAG[workRank[0].key].domain}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -661,7 +632,7 @@
         const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic).map((mp) => `
           <div class="sub-box">
             <strong>${mp.label} (${mp.pair})</strong>
-            360°: ${mp.mid360}° · 90°: ${mp.mid90}° · 22.5°: ${mp.mid22_5}°
+            360°: ${mp.mid360}° (${mp.signName} · ธาตุ${mp.elem}) · 90°: ${mp.mid90}° · 22.5°: ${mp.mid22_5}°
             <div style="color:#93c5fd;font-size:0.78rem;margin-top:4px;">เทียบจุดอ้างอิง 90°: ${mp.ascRef}°</div>
           </div>
         `).join('');
@@ -669,7 +640,7 @@
         const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
             <strong>${row.month}</strong>
-            <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5} (จาน 22.5°)</div>
+            <div style="color:#93c5fd;font-size:0.75rem;">อาทิตย์จร ~${row.sun22_5}</div>
             <div style="color:#cbd5e1;margin-top:2px;"><strong style="color:${row.inOrb ? '#86efac' : '#ffd700'};">${row.planet}</strong></div>
             <div style="color:#9bb0d3;font-size:0.74rem;margin-top:2px;">${row.advice}</div>
           </div>
@@ -718,10 +689,10 @@
 
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
             <div class="grid-2">
-              <div class="sub-box"><strong>การงาน &amp; อำนาจ (${workTop.key} ${workTop.n.deg22_5}° · ${describeShift(workTop.orb)})</strong>${uranianTNPMeanings[workTop.key].aspect} ${uranianTNPMeanings['โครโนส'].transit}</div>
-              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (${moneyTop.key} ${moneyTop.n.deg22_5}° · ${describeShift(moneyTop.orb)})</strong>${uranianTNPMeanings[moneyTop.key].aspect} ${uranianTNPMeanings['อพอลลอน'].transit}</div>
-              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (${loveTop.key} ${loveTop.n.deg22_5}° · ${describeShift(loveTop.orb)})</strong>${uranianTNPMeanings[loveTop.key].aspect} ${uranianTNPMeanings['คิวปิโด'].transit}</div>
-              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (${healthTop.key} ${healthTop.n.deg22_5}° · ${describeShift(healthTop.orb)})</strong>${uranianTNPMeanings[healthTop.key].aspect} ${uranianTNPMeanings['ฮาเดส'].transit}</div>
+              <div class="sub-box"><strong>การงาน &amp; อำนาจ</strong>${workText}</div>
+              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว</strong>${moneyText}</div>
+              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน</strong>${loveText}</div>
+              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด</strong>${healthText}</div>
             </div>
 
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
@@ -730,7 +701,7 @@
             <h3 class="section-label">สมดุล 4 ธาตุของ 8 ดาวทิพย์ (เด่น: ${elemBal.dominant} · อ่อน: ${elemBal.weakest})</h3>
             <div class="sub-box">
               ไฟ ${elemBal.counts['ไฟ']} · ดิน ${elemBal.counts['ดิน']} · ลม ${elemBal.counts['ลม']} · น้ำ ${elemBal.counts['น้ำ']} —
-              ${balanceAdviceByWeakElem[elemBal.weakest]}
+              ${ELEM_RULE[elemBal.weakest].drive} พร้อมระวัง${ELEM_RULE[elemBal.weakest].risk}
             </div>
 
             <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 1.5°)</h3>
