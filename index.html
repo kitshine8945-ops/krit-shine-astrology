@@ -14554,6 +14554,70 @@ window.drawTarotCard = function() {
 function drawTarotCard() {
   window.drawTarotCard();
 }
+ <script>
+(function () {
+  const ROUTES = {
+    karmic: 'karmic.html',
+    lifeturn: 'lifeturn.html',
+    soul: 'soul.html',
+    wealth: 'wealth.html'
+  };
+
+  function go(page) {
+    try {
+      ['userName','birthDay','birthMonth','birthYearBE','birthHour24','birthMinute24'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== '') localStorage.setItem('saved_' + id, el.value);
+      });
+    } catch (_) {}
+    window.location.href = page;
+  }
+
+  // 1) ดัก openNewPremModal เฉพาะ 4 ตัวนี้
+  const origOpen = window.openNewPremModal;
+  window.openNewPremModal = function (key) {
+    if (ROUTES[key]) return go(ROUTES[key]);
+    return typeof origOpen === 'function' ? origOpen.apply(this, arguments) : undefined;
+  };
+
+  // 2) ล้าง/ซ่อนป๊อปอัปเก่าที่เด้งขึ้นมา (เช็กจากข้อความหัวข้อ)
+  function killLegacyKarmicPopup() {
+    document.querySelectorAll('div, section').forEach(el => {
+      if (el.id && el.id.startsWith('modal-')) return;
+      const txt = (el.textContent || '').trim();
+      const hasTitle = txt.includes('รหัสกรรม & วาสนาข้ามภพ') && txt.includes('ถอดรหัสชะตากรรม');
+      const isOverlay = el.offsetHeight > 120 && el.offsetWidth > 220 &&
+        (getComputedStyle(el).position === 'fixed' || el.closest('[style*="position: fixed"], [style*="position:fixed"]'));
+      if (hasTitle && isOverlay) {
+        const root = el.closest('[style*="position: fixed"], [style*="position:fixed"]') || el;
+        root.remove();
+      }
+    });
+  }
+
+  // 3) ดักคลิกการ์ด 4 เมนูตั้งแต่ต้นทาง
+  document.addEventListener('click', function (e) {
+    const card = e.target.closest('.cat-item');
+    if (!card) return;
+    const name = (card.querySelector('.cat-name')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const map = {
+      'รหัสกรรมข้ามภพ': 'karmic.html',
+      'มหาพิชัยสงคราม': 'lifeturn.html',
+      'ถอดรหัสจิตวิญญาณ': 'soul.html',
+      'ขุมทรัพย์มหาเศรษฐี': 'wealth.html'
+    };
+    if (map[name]) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      go(map[name]);
+    }
+  }, true);
+
+  const obs = new MutationObserver(killLegacyKarmicPopup);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('DOMContentLoaded', killLegacyKarmicPopup);
+})();
+</script>    
 </script>   
 </body>
 </html>
