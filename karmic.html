@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รหัสกรรมข้ามภพ - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #101b38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.7;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1040px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid rgba(234,179,8,0.5); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(234,179,8,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 16px rgba(255,215,0,0.35); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .vip-lock { text-align: center; padding: 24px; border: 1px dashed var(--border-soft); border-radius: 16px; }
+    @media print { .navbar, .mode-bar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-scroll"></i>
+      <span>Krit Shine Astrology · รหัสกรรมข้ามภพ</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()" title="ออก"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.5rem;">ถอดรหัสกรรมข้ามภพ &amp; วาสนาตั้งต้น</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">ดึงวันเกิดจากหน้าหลักอัตโนมัติ (หากมี) หรือเลือกใหม่เพื่อคำนวณเฉพาะหน้า</p>
+
+      <div class="form-grid no-print">
+        <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
+        <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
+        <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
+        <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">รหัสกรรมพื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> ถอดรหัสกรรม &amp; บทสวด (VIP)</button>
+        <button type="button" class="btn btn-gold" onclick="renderFeature()"><i class="fa-solid fa-wand-magic-sparkles"></i> วิเคราะห์</button>
+      </div>
+    </section>
+
+    <section id="freeCard" class="card" style="display:none;"></section>
+    <section id="vipCard" class="card" style="display:none;"></section>
+  </main>
+
+  <script>
+    const FEATURE_CONFIG = {
+      key: 'karmic',
+      freeTitle: 'ปมกรรมตั้งต้นและบททดสอบชีวิต (ฟรี)',
+      vipTitle: 'เจาะลึกพันธะกรรมข้ามภพ & บทสวดแก้เคล็ดเฉพาะตัว (VIP)',
+      vipLockDesc: 'เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกบทสวดตัดวิบากและรหัสกรรมเชิงลึกครบ 6 ด้าน'
+    };
+
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+    const KARMIC_DB = {
+      1: {
+        title: 'รหัสฐาน 1 · จิตวิญญาณแห่งผู้นำและผู้บุกเบิก',
+        pastLife: 'ในอดีตชาติเคยเป็นผู้นำทัพ ผู้ปกครอง หรือคนที่เป็นเสาหลักดูแลผู้คนจำนวนมาก ทำให้ติดนิสัยพึ่งพาตัวเองสูง ไม่ชอบขอความช่วยเหลือใคร และมักตัดสินใจทุกอย่างด้วยตัวเอง',
+        strength: 'มีพลังใจเข้มแข็ง กล้าคิดกล้าทำ ไม่ยอมแพ้อะไรง่ายๆ มีสัญชาตญาณการเอาตัวรอดและเริ่มต้นสิ่งใหม่ได้เก่งกว่าคนทั่วไป',
+        lesson: "บทเรียนในชาตินี้คือ 'การลดอัตตาและเรียนรู้ที่จะไว้ใจผู้อื่น' อย่าแบกโลกไว้คนเดียว และระวังคำพูดที่ตรงเกินไปจนทำร้ายความรู้สึกคนใกล้ชิด",
+        vipLove: 'ความรักมักมีบททดสอบเรื่องความเป็นตัวของตัวเองสูง คู่ครองหรือคนในครอบครัวมักต้องยอมตามใจคุณ หรือไม่ก็ปะทะความคิดกันบ่อย ต้องฝึกเป็นผู้ฟังให้มากขึ้น',
+        vipMoney: 'การเงินสร้างได้ด้วยลำแข้งและความสามารถเฉพาะตัว ยิ่งทำธุรกิจส่วนตัวหรือเป็นหัวหน้างานยิ่งรุ่ง แต่ห้ามค้ำประกันหรือให้ใครยืมเงินก้อนใหญ่เด็ดขาด',
+        vipKarma: 'เจ้ากรรมนายเวรมักมาในรูปแบบของบริวารหรือคนใกล้ตัวที่เข้ามาพึ่งพาแล้วสร้างภาระให้ ควรช่วยเหลือคนตามกำลังและรู้จักปฏิเสธอย่างมีสติ',
+        vipMerit: 'ทำบุญถวายแสงสว่าง (หลอดไฟ, เทียนพรรษา, เติมน้ำมันตะเกียง) หรือร่วมสร้างหลังคาโบสถ์/วิหาร เพื่อเสริมบารมีและเปิดทางสว่างให้ชีวิต',
+        vipChant: "สวดบท 'อิติปิโส ภะคะวา...' (พุทธคุณ 9 จบ) และตั้งจิตอธิษฐานขออโหสิกรรมต่อผู้ที่เคยล่วงเกินด้วยกาย วาจา ใจ ทั้งที่ตั้งใจและไม่ตั้งใจ",
+        vipAdvice: 'กำหนดขอบเขตงานกับคนรอบตัวให้ชัด แบ่งเวลาพักผ่อนไม่ให้ตึงเกินไป และใช้ความเด็ดขาดไปกับการตัดสินใจเชิงกลยุทธ์มากกว่าการหักล้างในบ้าน'
+      },
+      2: {
+        title: 'รหัสฐาน 2 · จิตวิญญาณแห่งผู้เยียวยาและความผูกพัน',
+        pastLife: 'เคยเกิดเป็นผู้ดูแล ผู้ประสานงาน หรือคนในครอบครัวใหญ่ที่มีความผูกพันทางใจลึกซึ้ง ทำให้จิตวิญญาณมีความละเอียดอ่อน แคร์ความรู้สึกคนรอบข้างมากเป็นพิเศษ',
+        strength: 'มีเสน่ห์เมตตามหานิยม อ่านใจคนเก่ง เข้าใจความรู้สึกผู้อื่นได้ดีเยี่ยม และมีความสามารถในการเจรจาไกล่เกลี่ยให้คนคืนดีกัน',
+        lesson: "บทเรียนในชาตินี้คือ 'การรักและเห็นคุณค่าของตัวเองก่อน' อย่าตามใจคนอื่นจนตัวเองเป็นทุกข์ และฝึกตัดสินใจให้เด็ดขาดไม่ลังเล",
+        vipLove: 'มีกรรมผูกพันด้านความรักสูง มักเจอคนรักที่มีบุคลิกตรงข้ามหรือต้องคอยดูแลเอาใจใส่อีกฝ่ายมากกว่า หากรู้จักวางอุเบกขาและไม่คาดหวังเกินไป ความรักจะอบอุ่นมั่นคง',
+        vipMoney: 'โชคลาภและการเงินมักมาจากงานบริการ งานเจรจา ค้าขาย หรือมีผู้หญิง/ผู้ใหญ่คอยอุปถัมภ์ แต่เก็บเงินไม่ค่อยอยู่เพราะใจอ่อนชอบช่วยเหลือคนอื่น',
+        vipKarma: 'ระวังวิบากกรรมจากความลังเลและการรับปากใครไว้แล้วทำไม่ได้ตามสัญญา รวมถึงความเครียดสะสมที่ส่งผลต่อระบบทางเดินอาหารและนอนไม่หลับ',
+        vipMerit: 'ทำบุญเกี่ยวกับน้ำดื่มสะอาด ปล่อยปลาหน้าเขียง หรือบริจาคเงินช่วยเหลือโรงพยาบาลสงฆ์และมูลนิธิเด็ก/สตรี เพื่อปรับสมดุลธาตุน้ำในดวงชะตา',
+        vipChant: "สวดบท 'เมตตัญจะ สัพพะโลกัสมิง...' (กรณียเมตตสูตร) ก่อนนอน เพื่อแผ่เมตตาให้จิตใจสงบและดึงดูดกัลยาณมิตรที่ดีเข้ามา",
+        vipAdvice: 'ตั้งเกณฑ์การให้และรับให้ชัดเจน หัดพูดคำว่า "ขอคิดดูก่อน" แทนการตอบรับทันที และดูแลสุขภาพลำไส้/การนอนให้เป็นเวลา'
+      },
+      3: {
+        title: 'รหัสฐาน 3 · จิตวิญญาณแห่งนักสื่อสารและผู้สร้างสีสัน',
+        pastLife: 'เคยเป็นนักปราชญ์ ศิลปิน นักเดินทาง หรือผู้ถ่ายทอดความรู้ ทำให้ติดนิสัยรักอิสระ ชอบเรียนรู้สิ่งใหม่ตลอดเวลา และไม่ชอบถูกบังคับให้อยู่ในกรอบเดิมๆ',
+        strength: 'สมองไว ไหวพริบดีเยี่ยม พูดจาน่าฟังและสร้างแรงบันดาลใจให้คนอื่นเก่ง มีพรสวรรค์ด้านศิลปะ คอนเทนต์ การขาย และการแก้ปัญหาเฉพาะหน้า',
+        lesson: "บทเรียนในชาตินี้คือ 'การโฟกัสให้จบทีละเรื่องและคุมวาจา' ระวังการพูดเร็วกว่าคิดหรือรับปากหลายอย่างพร้อมกันจนเหนื่อยล้า",
+        vipLove: 'ความรักต้องการพื้นที่ส่วนตัวและการสื่อสารที่เข้าใจกัน มักดึงดูดคนที่มีเสน่ห์และคุยสนุก แต่ต้องระวังเรื่องความใจร้อนและอารมณ์ขึ้นลงที่ทำให้ทะเลาะกันเรื่องเล็กน้อย',
+        vipMoney: 'หาเงินได้หลายช่องทางจากไอเดียและคำพูด ยิ่งขยับตัวยิ่งมีรายได้ แต่มีเกณฑ์ใช้จ่ายตามอารมณ์สูง ควรแบ่งเงินเก็บอัตโนมัติทันทีที่รายรับเข้า',
+        vipKarma: 'วิบากกรรมด้านคำพูดและการสัญญา ควรหลีกเลี่ยงการนินทา การพูดประชดประชัน หรือการรับปากส่งๆ เพราะคำพูดของคุณมีพลังสะท้อนกลับไวมาก',
+        vipMerit: 'ทำบุญถวายหนังสือธรรมะ สื่อการเรียนการสอน หรือร่วมบุญสร้างปัญญาแก่เด็กด้อยโอกาส เพื่อเสริมสิริมงคลด้านวาจาและชื่อเสียง',
+        vipChant: "สวดบท 'ปิโย เทวะมะนุสสานัง...' (คาถาเมตตามหานิยม 9 จบ) ทุกเช้าก่อนออกจากบ้าน เพื่อให้คำพูดเป็นเงินเป็นทองและมีคนเมตตา",
+        vipAdvice: 'จดบันทึกข้อตกลงสำคัญเป็นลายลักษณ์อักษร จำกัดจำนวนโปรเจกต์ที่เปิดพร้อมกัน และเว้นจังหวะหายใจก่อนตอบโต้ในบทสนทนาที่ตึงเครียด'
+      },
+      4: {
+        title: 'รหัสฐาน 4 · จิตวิญญาณแห่งนักวางรากฐานและความซื่อสัตย์',
+        pastLife: 'เคยเป็นผู้รักษาสมบัติ ผู้พิพากษา หรือช่างฝีมือผู้ซื่อสัตย์ ทำให้จิตวิญญาณยึดมั่นในความถูกต้อง กฎระเบียบ และความมั่นคงปลอดภัยในชีวิตสูงมาก',
+        strength: 'มีความรับผิดชอบสูง ขยันอดทน ทำงานละเอียดรอบคอบ พูดคำไหนคำนั้น เป็นคนที่คนรอบข้างไว้วางใจให้ดูแลเรื่องสำคัญเสมอ',
+        lesson: "บทเรียนในชาตินี้คือ 'การยืดหยุ่นและปล่อยวาง' อย่าเข้มงวดกับตัวเองและคนรอบข้างจนตึงเครียดเกินไป เปิดใจยอมรับการเปลี่ยนแปลงใหม่ๆ บ้าง",
+        vipLove: 'รักใครรักจริงและมองหาความมั่นคงระยะยาว ไม่ชอบความรักที่ฉาบฉวย แต่อาจแสดงออกไม่เก่งจนดูแข็งทื่อ ควรเติมความโรแมนติกและคำพูดหวานๆ ให้คนรักบ้าง',
+        vipMoney: 'ฐานะการเงินเติบโตแบบขั้นบันได ยิ่งอายุมากขึ้นยิ่งมั่นคง มักมีโชคด้านอสังหาริมทรัพย์ ที่ดิน บ้าน หรือธุรกิจที่มีระบบชัดเจน',
+        vipKarma: 'มักต้องแบกรับภาระแทนคนในครอบครัวหรือต้องคอยตามแก้ปัญหาให้คนอื่นอยู่เสมอ ต้องรู้จักแบ่งขอบเขตความรับผิดชอบให้พอดี',
+        vipMerit: 'ทำบุญสร้างฐานพระพุทธรูป ถวายกระเบื้องมุงหลังคาโบสถ์ หรือบริจาคอิฐ หิน ปูน ทราย เพื่อเสริมความมั่นคงของหลักทรัพย์และที่อยู่อาศัย',
+        vipChant: "สวดบท 'ชินบัญชร' (ฉบับย่อหรือฉบับเต็ม) เป็นประจำ เพื่อเสริมเกราะคุ้มครองดวงชะตาและปัดเป่าอุปสรรคติดขัด",
+        vipAdvice: 'แยกบัญชีการเงินของงานและส่วนตัวให้ขาด เปิดรับเครื่องมือใหม่ที่ช่วยลดเวลาทำงานซ้ำ และอนุญาตให้ตัวเองพักผ่อนโดยไม่รู้สึกผิด'
+      },
+      5: {
+        title: 'รหัสฐาน 5 · จิตวิญญาณแห่งนักผจญภัยและผู้แสวงหาความจริง',
+        pastLife: 'เคยเป็นนักสำรวจ พ่อค้าต่างแดน หรือผู้แสวงหาสัจธรรมที่ไม่ยึดติดถิ่นที่อยู่ ทำให้จิตวิญญาณรักอิสระ ชอบความท้าทาย และเรียนรู้จากประสบการณ์จริง',
+        strength: 'ปรับตัวเก่งมากในทุกสถานการณ์ กล้าเปลี่ยนแปลง กล้าเริ่มต้นใหม่ มีมุมมองกว้างไกล และแก้ปัญหาวิกฤตได้เฉียบขาด',
+        lesson: "บทเรียนในชาตินี้คือ 'ความสม่ำเสมอและการมีวินัย' เมื่อเจอสิ่งที่ใช่แล้วต้องอดทนทำให้ถึงที่สุด อย่าเบื่อง่ายหรือเปลี่ยนเป้าหมายกลางคัน",
+        vipLove: 'ความรักมีสีสันและไม่จำเจ มักได้คู่ครองที่มาจากต่างถิ่น ต่างสายงาน หรือมีไลฟ์สไตล์อิสระเหมือนกัน ต้องรักษาความซื่อสัตย์และไม่ปล่อยให้อารมณ์ชั่ววูบทำลายความสัมพันธ์',
+        vipMoney: 'เงินหมุนเวียนคล่องตัวมาก มีโอกาสได้เงินจากงานต่างประเทศ ออนไลน์ การเดินทาง หรือธุรกิจที่ทันสมัย แต่ต้องระวังการลงทุนเสี่ยงสูงแบบไม่ศึกษาข้อมูล',
+        vipKarma: 'วิบากกรรมจากการละเลยหน้าที่หรือทิ้งงานกลางคันในอดีต ทำให้ช่วงต้นชีวิตมักต้องโยกย้ายเปลี่ยนแปลงบ่อย กว่าจะลงตัวต้องผ่านบททดสอบหลายครั้ง',
+        vipMerit: 'ทำบุญไถ่ชีวิตโคกระบือ ปล่อยนกปล่อยปลา หรือบริจาคค่าเดินทาง/ยานพาหนะให้พระภิกษุอาพาธ เพื่อเปิดทางให้ชีวิตและการเดินทางราบรื่น',
+        vipChant: "สวดบท 'พาหุงมหากาฯ' (ชัยมงคลคาถา) เพื่อเอาชนะอุปสรรคและการเปลี่ยนแปลงต่างๆ ให้กลายเป็นความสำเร็จ",
+        vipAdvice: 'ตั้งกติกา "ครบ 90 วันค่อยประเมินผล" ก่อนเปลี่ยนสายงานหรือย้ายที่อยู่ และกันเงินทุนสำรองฉุกเฉินก่อนรับความเสี่ยงใหม่'
+      },
+      6: {
+        title: 'รหัสฐาน 6 · จิตวิญญาณแห่งความรักและความรับผิดชอบต่อครอบครัว',
+        pastLife: 'เคยเป็นหัวหน้าครอบครัว ผู้ดูแลบ้านเมือง หรือผู้เสียสละเพื่อส่วนรวม ทำให้จิตวิญญาณมีความรักความเมตตาสูง ชอบดูแลปกป้องคนที่รัก',
+        strength: 'มีเสน่ห์อบอุ่น รักความสวยงามและศิลปะ มีความรับผิดชอบต่อครอบครัวและคนรอบข้างสูงมาก ใครอยู่ใกล้ก็รู้สึกสบายใจและปลอดภัย',
+        lesson: "บทเรียนในชาตินี้คือ 'การไม่เข้าไปก้าวก่ายหรือแบกรับกรรมแทนคนอื่น' ปล่อยให้คนในครอบครัวได้เรียนรู้บทเรียนชีวิตของเขาเองบ้าง",
+        vipLove: 'ความรักและครอบครัวคือหัวใจสำคัญของชีวิต มีเกณฑ์ได้คู่ครองที่ดีและสร้างครอบครัวที่อบอุ่น แต่อย่าคาดหวังความสมบูรณ์แบบจนกดดันตัวเองและคนรัก',
+        vipMoney: 'มีเสน่ห์ดึงดูดทรัพย์ หาเงินเก่งจากงานด้านความงาม อาหาร ของแต่งบ้าน ศิลปะ หรือธุรกิจครอบครัว ยิ่งดูแลบ้านให้สะอาดน่าอยู่ยิ่งเรียกทรัพย์',
+        vipKarma: "มักเป็น 'เดอะแบก' ของครอบครัวหรือกลุ่มเพื่อน มีเรื่องให้ต้องเสียสละเงินทองและเวลาเพื่อช่วยเหลือคนใกล้ชิดอยู่ตลอด",
+        vipMerit: 'ทำบุญถวายภัตตาหาร เครื่องนุ่งห่ม หรือร่วมบริจาคเครื่องมือแพทย์และยารักษาโรค เพื่อเสริมบารมีด้านความสุขกายสบายใจ',
+        vipChant: "สวดบท 'โพชฌังคปริตร' และแผ่เมตตาให้บิดามารดา ครูบาอาจารย์ และเทวดาประจำตัว เพื่อเสริมสิริมงคลในครอบครัว",
+        vipAdvice: 'แยกความรักความห่วงใยออกจากการแก้ปัญหาแทนคนอื่น ฝึกปล่อยวางเมื่อคนใกล้ตัวเลือกทางที่ต่างจากคุณ และจัดสรรเวลาดูแลตัวเองอย่างสม่ำเสมอ'
+      },
+      7: {
+        title: 'รหัสฐาน 7 · จิตวิญญาณแห่งนักปราชญ์และผู้เข้าถึงสัจธรรม',
+        pastLife: 'เคยเป็นนักบวช ฤๅษี นักวิทยาศาสตร์ หรือผู้บำเพ็ญเพียรในที่สงบ ทำให้จิตวิญญาณมีความลึกซึ้ง ชอบคิดวิเคราะห์หาความจริง และมีลางสังหรณ์แม่นยำ',
+        strength: 'ปัญญาเฉียบแหลม มองเห็นเบื้องหลังของสิ่งต่างๆ ได้ทะลุปรุโปร่ง มีเซนส์แรง และมีความเชี่ยวชาญเฉพาะทางระดับสูง',
+        lesson: "บทเรียนในชาตินี้คือ 'การเปิดใจสื่อสารกับผู้คนและไม่เก็บตัวจนเกินไป' นำความรู้และภูมิปัญญาที่มีออกมาแบ่งปันสร้างประโยชน์ให้สังคม",
+        vipLove: 'โลกส่วนตัวสูง ทำให้คนอื่นเข้าถึงใจได้ยาก คู่ครองที่เหมาะสมต้องเป็นคนที่มีวุฒิภาวะ เข้าใจพื้นที่ส่วนตัว และคุยกันด้วยเหตุผลมากกว่าอารมณ์',
+        vipMoney: 'รายได้มักมาจากความเชี่ยวชาญเฉพาะด้าน งานวิจัย ที่ปรึกษา เทคโนโลยี หรือศาสตร์ลี้ลับ มีสิ่งศักดิ์สิทธิ์คอยคุ้มครองให้แคล้วคลาดยามคับขัน',
+        vipKarma: 'มักเจอความรู้สึกโดดเดี่ยวแม้จะอยู่ท่ามกลางผู้คน และมีสัมผัสไวต่อพลังงานรอบข้าง ทำให้เหนื่อยง่ายเวลาอยู่ในที่คนพลุกพล่าน',
+        vipMerit: 'ทำบุญสร้างสถานปฏิบัติธรรม ถวายหนังสือสวดมนต์ หรือนั่งสมาธิภาวนาเป็นประจำ เพื่อยกระดับจิตวิญญาณและเสริมพลังคุ้มครอง',
+        vipChant: "สวดบท 'ธัมมจักกัปปวัตตนสูตร' หรือ 'พระคาถามหาจักรพรรดิ' (หลวงปู่ดู่) เพื่อปรับภพภูมิและเชื่อมบารมีครูบาอาจารย์",
+        vipAdvice: 'สรุปความคิดลงเป็นเอกสารหรือบทความให้คนเข้าใจง่ายขึ้น นัดเจอคนที่ไว้ใจได้เป็นระยะเพื่อไม่ให้ตัดขาดจากสังคม และกราวด์ดิ้งร่างกายหลังทำงานหนัก'
+      },
+      8: {
+        title: 'รหัสฐาน 8 · จิตวิญญาณแห่งผู้บริหารกรรมและอำนาจวาสนา',
+        pastLife: 'เคยเป็นผู้ถืออำนาจทางเศรษฐกิจ ขุนนาง หรือผู้บริหารจัดการทรัพย์สินขนาดใหญ่ ทำให้จิตวิญญาณมีพลังขับเคลื่อนสูง กล้าคิดการใหญ่ และมองเห็นโอกาสทางธุรกิจเสมอ',
+        strength: 'ใจถึง พึ่งได้ บริหารจัดการเก่งมาก เมื่อตั้งเป้าหมายแล้วจะทุ่มเทจนสำเร็จระดับแถวหน้า และฟื้นตัวจากวิกฤตได้ไวกว่าคนอื่น',
+        lesson: "บทเรียนในชาตินี้คือ 'การใช้เงินและอำนาจอย่างมีคุณธรรม' รู้จักแบ่งปันคืนสู่สังคมและไม่ยึดติดกับวัตถุจนลืมความสุขทางใจ",
+        vipLove: 'ความรักมักเกี่ยวข้องกับความมั่นคงและสถานะทางสังคม มักได้คู่ครองที่เก่ง มีความสามารถ หรือเป็นหุ้นส่วนชีวิตที่ช่วยกันสร้างฐานะให้ร่ำรวย',
+        vipMoney: 'ดวงการเงินระดับมหาเศรษฐี มีเกณฑ์จับเงินก้อนใหญ่หรือสร้างธุรกิจที่เติบโตสูง แต่บททดสอบคือรายจ่ายก้อนใหญ่และคดีความ/สัญญาที่ต้องตรวจสอบให้รัดกุม',
+        vipKarma: 'กฎแห่งกรรมทำงานกับคนรหัสฐาน 8 รวดเร็วและชัดเจนมาก ทำดีได้ดีทวีคูณ แต่หากเอาเปรียบใครผลสะท้อนจะกลับมาไวเช่นกัน',
+        vipMerit: 'ทำบุญกับคนยากไร้ บริจาคโลงศพ ช่วยเหลือผู้ประสบภัย หรือร่วมสร้างสาธารณประโยชน์ขนาดใหญ่ เพื่อสร้างบารมีรองรับทรัพย์ใหญ่',
+        vipChant: "สวดบท 'คาถาเงินล้าน' (หลวงพ่อฤๅษีลิงดำ 9 จบ) ทุกวัน เพื่อเปิดทางทรัพย์และเสริมความคล่องตัวทางการเงิน",
+        vipAdvice: 'ตรวจทานสัญญาและภาษีให้โปร่งใสเสมอ ไม่ใช้ทางลัดในธุรกรรมสำคัญ และแบ่งสัดส่วนกำไรกลับคืนสู่สังคมหรือผู้ร่วมงานอย่างเป็นธรรม'
+      },
+      9: {
+        title: 'รหัสฐาน 9 · จิตวิญญาณแห่งผู้ให้และผู้มีบารมีสิ่งศักดิ์สิทธิ์คุ้มครอง',
+        pastLife: 'เคยเป็นผู้บำเพ็ญบารมี ผู้สอนธรรมะ หรือผู้ช่วยเหลือผู้คนในวงกว้าง ทำให้จิตวิญญาณมีความเมตตาสูง มองเห็นภาพรวมของชีวิต และมีสิ่งศักดิ์สิทธิ์คอยเกื้อหนุน',
+        strength: 'มีบารมีในตัวเอง ผู้คนให้ความเคารพยำเกรง มีเซนส์แม่นยำ ใจกว้าง ชอบช่วยเหลือผู้อื่น และมักแคล้วคลาดจากอันตรายได้อย่างปาฏิหาริย์',
+        lesson: "บทเรียนในชาตินี้คือ 'การปล่อยวางอดีตและไม่แบกความทุกข์ของคนทั้งโลก' ช่วยเหลือคนอื่นเท่าที่ช่วยได้โดยไม่ทำให้ตัวเองเดือดร้อน",
+        vipLove: 'ความรักตั้งอยู่บนพื้นฐานของความเมตตาและการให้อภัย มักได้เจอคู่บุญที่เคยเกื้อกูลกันมาแต่อดีตชาติ หรือได้คู่ที่สนับสนุนงานบุญและเป้าหมายชีวิต',
+        vipMoney: 'เงินทองมักมาจากการให้และการสร้างประโยชน์ให้ผู้คน ยิ่งทำบุญและแบ่งปันโอกาส โชคลาภและเงินทองจะไหลเข้ามาจากทิศทางที่คาดไม่ถึง',
+        vipKarma: 'เป็นดวงที่ต้องคอยช่วยเหลือผู้คนรอบข้างอยู่เสมอ หากละเลยการสวดมนต์หรือทำบุญ จิตใจจะรู้สึกหงุดหงิดฟุ้งซ่านง่ายกว่าคนทั่วไป',
+        vipMerit: 'ทำบุญทำนุบำรุงพระพุทธศาสนา สร้างพระพุทธรูป ปล่อยสัตว์ใหญ่ หรือบริจาคทุนการศึกษา เพื่อต่อยอดบารมีเดิมให้สว่างไสว',
+        vipChant: "สวดบท 'ยอดพระกัณฑ์ไตรปิฎก' หรือ 'คาถาบูชาพระแก้วมรกต' เพื่อเสริมบารมีสิ่งศักดิ์สิทธิ์คุ้มครองทั้งครอบครัว",
+        vipAdvice: 'ปิดรอบเรื่องเก่าให้จบก่อนเริ่มรอบใหม่ กำหนดงบสายบุญแยกต่างหากจากเงินทุนหมุนเวียน และใช้บารมีช่วยเปิดทางให้คนรุ่นหลัง'
+      },
+      11: {
+        title: 'รหัสฐาน 11 (Master Number) · จิตวิญญาณแห่งผู้หยั่งรู้และแสงสว่างทางปัญญา',
+        pastLife: 'เป็นดวงจิตวิญญาณขั้นสูงที่เคยผ่านการฝึกฝนทางจิตและปัญญามาหลายภพชาติ กลับมาเกิดเพื่อเป็นแสงสว่างและสร้างแรงบันดาลใจให้ผู้คนในยุคนี้',
+        strength: 'มีสัญชาตญาณและลางสังหรณ์แม่นยำระดับสูงมาก ความคิดสร้างสรรค์ล้ำสมัย เข้าใจจิตใจคนลึกซึ้ง และมีพลังดึงดูดผู้คนโดยไม่ต้องพยายาม',
+        lesson: "บทเรียนในชาตินี้คือ 'การรักษาสมดุลระหว่างโลกอุดมคติกับโลกความจริง' อย่าคิดมากจนเครียดเกินไป และลงมือทำสิ่งที่คิดให้เป็นรูปธรรม",
+        vipLove: 'ความรักต้องการความเข้าใจระดับจิตวิญญาณ ไม่ใช่แค่รูปลักษณ์ภายนอก เมื่อเจอคู่ที่ศีลเสมอกันจะส่งเสริมกันให้เติบโตทั้งทางโลกและทางธรรม',
+        vipMoney: 'รายได้โดดเด่นจากงานที่ใช้ความคิดสร้างสรรค์ การให้คำปรึกษา สื่อออนไลน์ เทคโนโลยี หรือศาสตร์การพยากรณ์และการเยียวยา',
+        vipKarma: 'ระบบประสาทและความคิดทำงานหนักตลอดเวลา มักรับรู้พลังงานลบจากคนรอบข้างได้ง่าย ต้องหมั่นล้างพลังงานลบและพักผ่อนให้เพียงพอ',
+        vipMerit: 'ทำบุญเกี่ยวกับแสงสว่าง สื่อธรรมะ การสอนหนังสือ และการนั่งสมาธิแผ่เมตตา เพื่อรักษาความใสสะอาดของพลังงานจิต',
+        vipChant: "สวดบท 'อิติปิโส ภะคะวา...' เกินอายุ 1 จบ เป็นประจำ เพื่อเสริมพลังจิตให้มั่นคงและแคล้วคลาดจากพลังงานลบ",
+        vipAdvice: 'แปลงไอเดียที่ผุดขึ้นมาเป็นเช็กลิสต์ย่อยทันที ลดการเสพข่าวหรือดราม่าที่บั่นทอนจิตใจ และจัดตารางพักสมองแบบออฟไลน์ทุกวัน'
+      },
+      22: {
+        title: 'รหัสฐาน 22 (Master Builder) · จิตวิญญาณแห่งผู้สร้างสรรค์โครงการใหญ่',
+        pastLife: 'เคยเป็นผู้นำการสร้างอาณาจักร สถาปนิกผู้ยิ่งใหญ่ หรือผู้วางระบบสังคมระดับประเทศ กลับมาเกิดพร้อมศักยภาพในการเปลี่ยนความฝันใหญ่ให้เป็นความจริง',
+        strength: 'มองเห็นภาพใหญ่และวางแผนรายละเอียดได้พร้อมกัน มีพลังความอดทนสูงมาก สามารถสร้างผลงานหรือธุรกิจที่ยั่งยืนและส่งผลต่อผู้คนจำนวนมาก',
+        lesson: "บทเรียนในชาตินี้คือ 'ความใจเย็นและการแบ่งงานให้ทีม' อย่ากดดันตัวเองให้สมบูรณ์แบบทุกวินาที และค่อยๆ สร้างความสำเร็จทีละขั้น",
+        vipLove: 'ทุ่มเทให้กับการสร้างอนาคตและความมั่นคงอย่างหนัก คู่ครองที่เหมาะสมต้องเป็นคนที่มีวิสัยทัศน์ เข้าใจเป้าหมายใหญ่ และคอยเป็นกำลังใจอยู่เคียงข้าง',
+        vipMoney: 'มีศักยภาพในการสร้างความมั่งคั่งระดับสูงสุดจากธุรกิจ อสังหาริมทรัพย์ โครงการขนาดใหญ่ หรือการบริหารองค์กร ยิ่งทำประโยชน์ให้คนหมู่มากยิ่งร่ำรวย',
+        vipKarma: 'มักเจอความท้าทายและบททดสอบที่ใหญ่กว่าคนทั่วไปเสมอ เพราะดวงถูกออกแบบมาให้รับผิดชอบงานใหญ่ แต่ทุกครั้งที่ผ่านไปได้จะยกระดับชีวิตขึ้นอย่างก้าวกระโดด',
+        vipMerit: 'ร่วมบุญสร้างโรงพยาบาล โรงเรียน สะพาน หรือสาธารณกุศลถาวรวัตถุ เพื่อเสริมบารมีนักสร้างให้สำเร็จราบรื่นไร้อุปสรรค',
+        vipChant: "สวดบท 'มงคลจักรวาลใหญ่' หรือ 'พระคาถาเงินล้าน' เพื่อดึงดูดพันธมิตรที่ดีและพลังสนับสนุนจากทุกทิศทาง",
+        vipAdvice: 'สร้างทีมและระบบที่ทำงานแทนคุณได้ในบางส่วน ยอมรับความคืบหน้าทีละเฟสแทนการรอสมบูรณ์แบบ และรักษาสมดุลสุขภาพหัวใจกับความดัน'
+      }
+    };
+
+    let isVip = false;
+    let mode = 'free';
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+
+    function initForm() {
+      const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+
+      const savedD = localStorage.getItem('saved_birthDay');
+      const savedM = localStorage.getItem('saved_birthMonth');
+      const savedY = localStorage.getItem('saved_birthBE');
+      if (savedD) dSel.value = savedD;
+      if (savedM) mSel.value = savedM;
+      if (savedY) ySel.value = savedY;
+    }
+
+    async function checkVip() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) mode = 'free';
+      updateModeUi();
+    }
+
+    function updateModeUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', mode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', mode === 'vip');
+    }
+
+    function setMode(nextMode) {
+      if (nextMode === 'vip' && !isVip) {
+        mode = 'free';
+        updateModeUi();
+        renderFeature();
+        alert('ฟีเจอร์ VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      mode = nextMode;
+      updateModeUi();
+      renderFeature();
+    }
+
+    function calcLifeNumber(d, m, yBE) {
+      const digits = `${d}${m}${yBE}`.replace(/\D/g, '').split('').map(Number);
+      let sum = digits.reduce((a, b) => a + b, 0);
+      while (sum > 9 && sum !== 11 && sum !== 22) {
+        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return sum || 1;
+    }
+
+    function renderFeature() {
+      const d = +document.getElementById('fDay').value;
+      const m = +document.getElementById('fMonth').value;
+      const yBE = +document.getElementById('fYearBE').value;
+      if (!d || !m || !yBE) return;
+
+      const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
+      const code = calcLifeNumber(d, m, yBE);
+      const data = KARMIC_DB[code] || KARMIC_DB[1];
+      const freeCard = document.getElementById('freeCard');
+      const vipCard = document.getElementById('vipCard');
+
+      freeCard.style.display = 'block';
+      freeCard.innerHTML = `
+        <h3 style="color:var(--gold-bright);">${FEATURE_CONFIG.freeTitle}</h3>
+        <div class="grid-2">
+          <div class="sub-box">
+            <strong><i class="fa-solid fa-id-card"></i> รหัสฐานวาสนาตั้งต้น (${code})</strong>
+            เจ้าชะตา: <strong>${name}</strong> · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE}<br>
+            <span style="color:#ffd700;">${data.title}</span>
+          </div>
+          <div class="sub-box">
+            <strong><i class="fa-solid fa-hourglass-half"></i> ปมกรรมที่ติดตัวมา</strong>
+            ${data.pastLife}
+          </div>
+          <div class="sub-box">
+            <strong><i class="fa-solid fa-sparkles"></i> จุดแข็งจากอดีตชาติ</strong>
+            ${data.strength}
+          </div>
+          <div class="sub-box">
+            <strong><i class="fa-solid fa-compass-drafting"></i> บททดสอบสำคัญในชาตินี้</strong>
+            ${data.lesson}
+          </div>
+        </div>
+      `;
+
+      vipCard.style.display = 'block';
+      if (mode === 'vip' && isVip) {
+        vipCard.innerHTML = `
+          <h3 style="color:var(--gold-bright);"><i class="fa-solid fa-crown"></i> ${FEATURE_CONFIG.vipTitle}</h3>
+          <div class="grid-2">
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-heart"></i> พันธะกรรมด้านความรักและครอบครัว</strong>
+              ${data.vipLove}
+            </div>
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-coins"></i> กรรมด้านการเงินและการงาน</strong>
+              ${data.vipMoney}
+            </div>
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-shield-halved"></i> เจ้ากรรมนายเวรที่ต้องระวัง</strong>
+              ${data.vipKarma}
+            </div>
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-hands-praying"></i> เคล็ดลับการทำบุญพลิกชะตา (รหัส ${code})</strong>
+              ${data.vipMerit}
+            </div>
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-om"></i> คาถา / บทสวดตัดวิบากเฉพาะรหัสฐาน</strong>
+              ${data.vipChant}
+            </div>
+            <div class="sub-box">
+              <strong><i class="fa-solid fa-route"></i> คำแนะนำการใช้ชีวิตให้พ้นวิบาก</strong>
+              ${data.vipAdvice}
+            </div>
+          </div>
+        `;
+      } else {
+        vipCard.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700; margin-bottom:6px;"><i class="fa-solid fa-crown"></i> โหมด VIP ถูกล็อก</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">${FEATURE_CONFIG.vipLockDesc}</p>
+            <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+    }
+
+    initForm();
+    checkVip().then(() => {
+      if (document.getElementById('fDay').value) renderFeature();
+    });
+  </script>
+</body>
+</html>
