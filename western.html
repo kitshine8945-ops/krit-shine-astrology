@@ -586,7 +586,23 @@
       return out.slice(0, 8);
     }
 
-    function formatAspectCopy(a) {
+   function formatAspectCopy(a) {
+      const isSunSaturn =
+        (a.a === 'Sun' && a.b === 'Saturn') ||
+        (a.a === 'Saturn' && a.b === 'Sun');
+
+      if (isSunSaturn) {
+        if (a.angle === 60 || a.angle === 120) {
+          return 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากขึ้นฐานะและความน่าเชื่อถือยิ่งมั่นคง';
+        }
+        if (a.angle === 90 || a.angle === 180) {
+          return 'บททดสอบความอดทนและวินัย ต้องพิสูจน์ตัวเองผ่านงานหนักและความรับผิดชอบสูง ยิ่งผ่านอุปสรรคยิ่งแกร่งและมั่นคง';
+        }
+        if (a.angle === 0) {
+          return 'มีความจริงจังและรับผิดชอบต่อเป้าหมายชีวิตสูงมาก พึ่งพาตัวเองได้เต็มร้อย แต่ควรระวังความเครียดสะสมจากการกดดันตัวเอง';
+        }
+      }
+
       const key = ASPECT_PAIR_NOTES[a.pair] ? a.pair : `${a.b} — ${a.a}`;
       if (ASPECT_PAIR_NOTES[key]) return ASPECT_PAIR_NOTES[key];
       const base = ASPECT_TYPE_NOTES[a.angle] || 'มุมสัมพันธ์ส่งเสริมการเรียนรู้และปรับสมดุลชีวิต';
