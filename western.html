@@ -79,7 +79,15 @@
       background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
       border-radius: 14px; padding: 15px; font-size: 0.88rem;
     }
+    .sub-box.active-house {
+      border-color: rgba(255, 215, 0, 0.7);
+      background: linear-gradient(160deg, rgba(245,196,105,0.12), rgba(15,23,42,0.75));
+    }
     .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; font-size: 0.94rem; }
+    .badge-active {
+      display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; color: #0b0f19; background: #ffd700; vertical-align: middle;
+    }
     .table-wrap {
       width: 100%; overflow-x: auto; border-radius: 14px;
       border: 1px solid rgba(245,196,105,0.28); margin-top: 10px;
@@ -90,7 +98,7 @@
     }
     table.west-table th { color: var(--gold-bright); background: rgba(15,23,42,0.95); }
     .section-label { color: #ffd700; font-size: 1rem; margin: 18px 0 8px; }
-    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; margin-top: 10px; }
+    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
     .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.8rem; }
     .pdpa {
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
@@ -170,6 +178,7 @@
       <section class="card">
         <h3 id="summaryTitle" style="color: var(--gold-bright); margin-bottom: 14px;"></h3>
         <div class="big3-grid" id="big3Grid"></div>
+        <div class="sub-box" id="big3SynthesisBox" style="margin-bottom: 12px;"></div>
         <div class="grid-2" id="freeSummaryGrid"></div>
       </section>
       <section id="vipSection"></section>
@@ -197,6 +206,216 @@
       '7th · คู่ครอง & หุ้นส่วน', '8th · การเปลี่ยนแปลง & ทรัพยากรร่วม', '9th · การศึกษา & ต่างประเทศ',
       '10th · อาชีพ & ชื่อเสียง (MC)', '11th · มิตรภาพ & เป้าหมาย', '12th · เบื้องหลัง & การพักฟื้น'
     ];
+
+    const WESTERN_TEMPLATES = {
+      sun: {
+        0: 'แก่นตัวตนชัด กล้าเปิดเกมและลงมือทำก่อนใคร ชอบความท้าทายที่วัดผลได้ไว',
+        1: 'หนักแน่น รักความมั่นคง และให้คุณค่ากับสิ่งที่จับต้องได้จริง ตัดสินใจเรื่องสำคัญอย่างรอบคอบ',
+        2: 'สมองไว ชอบเชื่อมข้อมูลและสื่อสาร มีมุมมองยืดหยุ่น ปรับตัวตามสถานการณ์เก่ง',
+        3: 'ใส่ใจความรู้สึกและบริบทแวดล้อม มีสัญชาตญาณปกป้องคนใกล้ตัวและฐานที่มั่น',
+        4: 'มีศักดิ์ศรี ภาวะผู้นำ และพลังดึงดูดความสนใจ โดดเด่นเมื่อได้แสดงผลงานเป็นของตัวเอง',
+        5: 'ละเอียด รอบคอบ และเก่งการวางระบบ เห็นจุดรั่วไหลของงานได้ไวกว่าคนทั่วไป',
+        6: 'ถนัดการประนีประนอม สร้างสมดุล และอ่านเกมความสัมพันธ์ระหว่างบุคคลได้เฉียบคม',
+        7: 'ลึกซึ้ง เด็ดเดี่ยว และรับมือแรงกดดันสูงได้ดี เปลี่ยนวิกฤตให้เป็นจุดเปลี่ยนได้',
+        8: 'มองการณ์ไกล ชอบขยายขอบเขตความรู้ ประสบการณ์ และโอกาสใหม่ๆ แบบไม่ตีกรอบ',
+        9: 'มีวินัย รับผิดชอบสูง และมองเป้าหมายระยะยาว สร้างฐานะด้วยความเพียรต่อเนื่อง',
+        10: 'คิดนอกกรอบ มีเอกลักษณ์เฉพาะตัว และมองเห็นแนวโน้มอนาคตก่อนกระแสหลัก',
+        11: 'อ่อนไหวต่อบรรยากาศและจินตนาการสูง มีพลังเชื่อมโยงผู้คนและงานศิลปะได้ดี'
+      },
+      moon: {
+        0: 'อารมณ์ขึ้นลงไวแต่หายเร็ว ต้องการพื้นที่ระบายพลังและทางออกที่ชัดเจน',
+        1: 'ลึกๆ แล้วสมองตื่นตัวและคิดวิเคราะห์ตลอดเวลา ต้องการความสบายใจและจังหวะที่แน่นอน',
+        2: 'ต้องการการพูดคุย แลกเปลี่ยนไอเดีย และความแปลกใหม่เพื่อชาร์จพลังใจ',
+        3: 'ผูกพันกับบ้าน ครอบครัว และความทรงจำ ต้องการความปลอดภัยทางอารมณ์สูง',
+        4: 'ต้องการการยอมรับ คำชื่นชม และพื้นที่ให้ภาคภูมิใจในสิ่งที่ทุ่มเท',
+        5: 'จัดการความกังวลด้วยการจัดระเบียบงานและรายละเอียดเล็กๆ น้อยๆ',
+        6: 'สบายใจเมื่อบรรยากาศรอบตัวสงบ เป็นธรรม และไม่เกิดการปะทะยืดเยื้อ',
+        7: 'เก็บความรู้สึกเก่ง ผูกพันลึก และหวงแหนความเป็นส่วนตัวของโลกภายใน',
+        8: 'ต้องการอิสระทางความคิด การเดินทาง หรือเป้าหมายใหญ่เพื่อไม่ให้ใจเฉา',
+        9: 'คุมอารมณ์ด้วยเหตุผลและหน้าที่ มักแบกความคาดหวังไว้เงียบๆ คนเดียว',
+        10: 'ต้องการความสัมพันธ์แบบเพื่อนคู่คิดที่ไม่บีบคั้นหรือตีกรอบจนเกินไป',
+        11: 'ซึมซับอารมณ์คนรอบข้างได้ง่าย ต้องกันเวลาอยู่เงียบๆ เพื่อฟื้นฟูพลัง'
+      },
+      rising: {
+        0: 'ภายนอกดูคล่องแคล่ว ตรงไปตรงมา และพร้อมชนกับโจทย์ใหม่ได้ทันที',
+        1: 'ภายนอกดูมีเอกลักษณ์ เข้าถึงได้ง่ายแต่มีความคิดเป็นตัวของตัวเองสูง มักดึงดูดผู้คนด้วยมุมมองที่แปลกใหม่',
+        2: 'ดูเป็นมิตร ช่างสังเกต และเปิดบทสนทนาเก่งในวงสังคมแรกพบ',
+        3: 'ให้ภาพลักษณ์อบอุ่น ระมัดระวังตัว และอ่านท่าทีคนรอบข้างได้ไว',
+        4: 'ดูสง่างาม มีออร่าผู้นำ และเป็นที่จดจำได้ง่ายในที่ประชุมหรือเวทีสาธารณะ',
+        5: 'ดูสุภาพ เรียบร้อย และน่าเชื่อถือในมุมการทำงานที่เป็นมืออาชีพ',
+        6: 'มีเสน่ห์ทางวาจา กิริยานุ่มนวล และสร้างบรรยากาศความร่วมมือได้ดี',
+        7: 'ดูนิ่ง สุขุม มีแรงดึงดูดลึกลับ และไม่เปิดไพ่ทั้งหมดให้ใครเห็นง่าย',
+        8: 'ดูเปิดเผย ตรงไปตรงมา และมีพลังชวนคนอื่นร่วมเดินทางหรือร่วมอุดมการณ์',
+        9: 'ดูจริงจัง มีวุฒิภาวะ และสร้างความมั่นใจเรื่องความรับผิดชอบตั้งแต่แรกเห็น',
+        10: 'ดูล้ำสมัย แตกต่างจากค่าเฉลี่ย และมักถูกมองเป็นคนคิดนอกกรอบ',
+        11: 'ดูนุ่มนวล ชวนผ่อนคลาย และเปิดรับผู้คนด้วยความเข้าใจโดยไม่ตัดสินเร็ว'
+      },
+      saturnCareer: {
+        0: 'ต้องสร้างความกล้าควบคู่ความรับผิดชอบ อย่าเปิดศึกหลายด้านพร้อมกัน',
+        1: 'เด่นด้านการสะสมทุน อสังหาฯ และงานที่วัดผลด้วยความทนทานระยะยาว',
+        2: 'ต้องฝึกสรุปประเด็นและรักษาคำพูดให้คมชัด งานสื่อสาร/ข้อมูลจะโตมาก',
+        3: 'ฐานงานมั่นคงเมื่อผูกกับครอบครัว ที่อยู่อาศัย หรือระบบดูแลคน',
+        4: 'ต้องแบกความรับผิดชอบระดับหัวหน้า ยิ่งรับผิดชอบจริงยิ่งได้เครดิต',
+        5: 'ต้องอาศัยความเชี่ยวชาญเฉพาะทางและการวางระบบที่ชัดเจน โดดเด่นในงานวิเคราะห์และบริหารทรัพยากร',
+        6: 'ความสำเร็จมาจากการรักษาสัญญา กฎเกณฑ์ และความสมดุลในสัญญาหุ้นส่วน',
+        7: 'ถนัดงานปรับโครงสร้าง แก้หนี้ ปิดความเสี่ยง และงานเบื้องหลังที่ต้องใช้ความอดทน',
+        8: 'ต้องวางกรอบกฎหมาย มาตรฐาน หรือแผนระยะยาวให้ชัดก่อนขยายตลาด',
+        9: 'อยู่ในเรือนถนัดของดาวเสาร์ วางรากฐานองค์กรและตำแหน่งได้แข็งแกร่งที่สุด',
+        10: 'ต้องสร้างมาตรฐานใหม่ให้ระบบทีม เครือข่าย หรือเทคโนโลยีใช้งานได้จริง',
+        11: 'เหมาะกับงานวางแผนเงียบๆ งานต่างประเทศ หรือการปิดจุดอ่อนเชิงระบบ'
+      },
+      venusCareer: {
+        0: 'ดึงดูดลูกค้าด้วยความเร็ว ความสดใหม่ และแคมเปญที่กล้าแตกต่าง',
+        1: 'มีรสนิยมและมูลค่าสินค้าชัดเจน เหมาะกับงานสร้างแบรนด์และคุณภาพ',
+        2: 'ต่อยอดรายได้จากการเจรจา คอนเทนต์ การขาย และการเชื่อมเครือข่าย',
+        3: 'สร้างฐานลูกค้าประจำจากความใส่ใจ ความคุ้นเคย และบริการที่อบอุ่น',
+        4: 'ขายภาพลักษณ์ ความโดดเด่น และงานสร้างสรรค์ที่ต้องใช้พื้นที่โชว์ของ',
+        5: 'สร้างความไว้วางใจด้วยความประณีต ตรงเวลา และมาตรฐานตรวจสอบได้',
+        6: 'เด่นเป็นพิเศษด้านดีล การออกแบบ พันธมิตร และงานประสานผลประโยชน์',
+        7: 'มีแรงดึงดูดเฉพาะกลุ่ม เหมาะกับสินค้าพรีเมียม การให้คำปรึกษา หรือดีลลับ',
+        8: 'ขยายฐานได้ไกลผ่านการเล่าเรื่อง วัฒนธรรม การศึกษา หรือตลาดข้ามถิ่น',
+        9: 'ใช้ชื่อเสียง ความน่าเชื่อถือ และความสม่ำเสมอเป็นแต้มต่อทางธุรกิจ',
+        10: 'โดดเด่นในชุมชนเฉพาะทาง นวัตกรรม และโมเดลรายได้ที่แหวกแนว',
+        11: 'สร้างคุณค่าจากอารมณ์ความรู้สึก งานศิลปะ สื่อ และประสบการณ์ที่น่าจดจำ'
+      },
+      marsDrive: {
+        0: 'บุกไว ตัดสินใจเด็ดขาด ลุยงานฉุกเฉินได้ดีแต่ต้องคุมงบไม่ให้บาน',
+        1: 'เดินหน้าช้าแต่ไม่ถอย เมื่อล็อกเป้าแล้วดันจนจบและเก็บผลลัพธ์ได้',
+        2: 'ใช้พลังไปกับการโต้แย้ง ต่อรอง และวิ่งปิดงานหลายจุดพร้อมกัน',
+        3: 'สู้เพื่อคนในครอบครัวและพื้นที่ของตัวเองเป็นหลัก ระวังอารมณ์สะสม',
+        4: 'มีไฟสูงเมื่อต้องนำทีมหรือปกป้องเกียรติ ระวังอีโก้ขวางการประนีประนอม',
+        5: 'ลงมือแก้ปัญหาหน้างานอย่างเป็นขั้นเป็นตอน เก่งงานปรับปรุงคุณภาพ',
+        6: 'ขับเคลื่อนผ่านการเจรจาและคู่สัญญา ระวังความลังเลก่อนลงมือจริง',
+        7: 'พลังแฝงสูงมาก อึดและพลิกเกมเก่ง แต่ต้องระวังการเอาคืนยืดเยื้อ',
+        8: 'ลุยเต็มที่เมื่อเห็นเป้าหมายใหญ่ ชอบเคลื่อนไหวและขยายพื้นที่ใหม่',
+        9: 'มีความทรหดสูง ทำงานหนักเพื่อไต่ระดับตำแหน่งและทรัพย์สินได้ยาว',
+        10: 'ชอบรื้อระบบเก่าและทดลองวิธีใหม่ ระวังคนรอบข้างตามจังหวะไม่ทัน',
+        11: 'ทำงานแบบคลื่นใต้น้ำ ใช้สัญชาตญาณนำ ระวังหมดแรงเงียบโดยไม่รู้ตัว'
+      },
+      jupiterExpansion: {
+        0: 'ได้แรงหนุนจากการเปิดโปรเจกต์ใหม่และผู้นำที่มีวิสัยทัศน์',
+        1: 'ขยายฐานการเงิน ทรัพย์สิน และความมั่นคงทางกายภาพได้ดี',
+        2: 'ได้โอกาสจากเครือข่าย สื่อ การเรียนต่อ และการเจรจาทางไกล',
+        3: 'ผู้ใหญ่ ครอบครัว หรือที่อยู่อาศัยช่วยเปิดทางและหนุนหลัง',
+        4: 'โชคเด่นด้านความคิดสร้างสรรค์ ผลงานเปิดตัว และคนรุ่นใหม่ช่วยผลัก',
+        5: 'เติบโตจากความเชี่ยวชาญ ระบบงานที่ดี และบริการที่แก้ปัญหาได้จริง',
+        6: 'ได้ลาภจากหุ้นส่วน คู่ค้า สัญญาที่เป็นธรรม และการประสานงาน',
+        7: 'ได้ผลประโยชน์จากดีลซับซ้อน การฟื้นฟูกิจการ หรือทรัพย์สินร่วม',
+        8: 'อยู่ในเรือนถนัดของพฤหัสฯ เด่นด้านวิชาการ กฎหมาย ต่างประเทศ และบารมี',
+        9: 'ผู้ใหญ่ผลักดันตำแหน่ง ชื่อเสียง และความก้าวหน้าในสายอาชีพ',
+        10: 'รับผลตอบแทนจากชุมชน กลุ่มลูกค้าวงกว้าง และโปรเจกต์ต่อยอด',
+        11: 'มีเกราะคุ้มครองในงานเบื้องหลัง การพักฟื้น และการแก้ปมเก่า'
+      },
+      house7Partner: {
+        0: 'ดึงดูดคู่หรือหุ้นส่วนที่กล้าตัดสินใจ ตรงไปตรงมา และชอบความชัดเจน',
+        1: 'เน้นคู่หรือพาร์ทเนอร์ที่มั่นคง มีวินัยการเงิน และช่วยสร้างฐานะ',
+        2: 'ความสัมพันธ์โตจากการคุยกันรู้เรื่อง มีมุมมองร่วม และเดินทางด้วยกัน',
+        3: 'มองหาความอบอุ่น ความเป็นครอบครัว และการดูแลกันในชีวิตประจำวัน',
+        4: 'ชอบความสัมพันธ์ที่มีชีวิตชีวา ให้เกียรติกัน และช่วยเสริมภาพลักษณ์',
+        5: 'เน้นการช่วยกันแก้ปัญหาและรักษามาตรฐานงาน มากกว่าคำหวานลมๆ แล้งๆ',
+        6: 'ให้ความสำคัญกับความยุติธรรม การรับฟัง และการแบ่งบทบาทที่เท่าเทียม',
+        7: 'ความสัมพันธ์เข้มข้น ลึกซึ้ง และต้องอาศัยความไว้ใจสูงมาก',
+        8: 'ชอบคู่คิดที่เปิดโลกทัศน์ ชวนกันเรียนรู้ และเคารพอิสระของกันและกัน',
+        9: 'มองหาคนที่จริงจังกับอนาคต มีเป้าหมายชีวิต และร่วมสร้างชื่อเสียงได้',
+        10: 'ความสัมพันธ์แบบเพื่อนคู่คิด เปิดรับมุมมองใหม่ๆ และไม่ผูกมัดเกินไป',
+        11: 'ความสัมพันธ์ต้องมีพื้นที่ส่วนตัว ความเข้าใจลึก และเมตตาต่อกัน'
+      },
+      vip2569: {
+        jupiterNote: 'ดาวพฤหัสบดีจร (เข้าสู่ราศีกรกฎ ช่วงครึ่งปีหลัง 2569): เป็นจังหวะแห่งการขยายโอกาส การได้รับการสนับสนุนจากครอบครัวหรือผู้ใหญ่ รวมถึงการเริ่มต้นโปรเจกต์ใหม่ที่สร้างความมั่นคงทางใจและทรัพย์สิน',
+        saturnNote: 'ดาวเสาร์จร (ราศีเมษ): เป็นบททดสอบด้านการริเริ่มสิ่งใหม่ด้วยตัวเอง ต้องอาศัยวินัย ความอดทน และการบริหารเวลาอย่างรัดกุมเพื่อวางรากฐานระยะยาว',
+        personalGroup: 'กลุ่มดาวส่วนตัว (Sun, Moon, Mercury, Venus, Mars) ปี 2569: ใช้จังหวะการตัดสินใจและเจรจาให้สอดคล้องกับธาตุประจำวัน คุมงบรายจ่ายระยะสั้น และเลือกเปิดดีลช่วงที่แรงปะทะต่ำ'
+      },
+      aspects: {
+        0: { name: 'Conjunction (0°)', strength: 'รวมพลังเข้มข้นและชัดเจนที่สุดในดวง', caution: 'ระวังสุดโต่งหรือมองไม่เห็นจุดบอดของอีกฝ่าย' },
+        60: { name: 'Sextile (60°)', strength: 'เปิดโอกาสและทักษะเสริมเมื่อลงมือขยับ', caution: 'หากไม่ลงมือทำ โอกาสมักผ่านไปเฉยๆ' },
+        90: { name: 'Square (90°)', strength: 'เป็นพลังขับเคลื่อนให้ไม่หยุดนิ่ง ชอบความท้าทายและคิดการใหญ่', caution: 'ระวังการตัดสินใจที่เร็วเกินไปหรือการทุ่มเทเกินกำลัง' },
+        120: { name: 'Trine (120°)', strength: 'ไหลลื่น เป็นธรรมชาติ และมีแต้มต่อในระยะยาว', caution: 'ระวังประมาทหรือใช้พรสวรรค์เดิมจนไม่อัปเกรดระบบ' },
+        180: { name: 'Opposition (180°)', strength: 'มองเห็นสองด้านของสถานการณ์และเติบโตจากบททดสอบ', caution: 'ระวังดึงเช็งกับคนรอบข้างจนเสียจังหวะตกลง' }
+      },
+      transitSunHouse: {
+        0: 'ช่วงทบทวนตัวตนและเปิดรอบปีใหม่ของชีวิต เหมาะตั้งเข็มทิศหลัก',
+        1: 'โฟกัสกระแสเงินสด การตั้งราคา และจัดระเบียบทรัพย์สิน',
+        2: 'เร่งการสื่อสาร ประชุม ปิดการขาย และเดินทางระยะสั้น',
+        3: 'ดูแลบ้าน ครอบครัว ความเป็นอยู่ และงานปรับฐานภายใน',
+        4: 'ปล่อยผลงานใหม่ สร้างสรรค์ และเติมพลังความสุขส่วนตัว',
+        5: 'เก็บรายละเอียดงาน แก้บัค ตรวจสุขภาพ และรักษาวินัย',
+        6: 'เจรจาหุ้นส่วน ทบทวนสัญญา และปรับสมดุลความสัมพันธ์',
+        7: 'จัดการภาระร่วม ปรับโครงสร้างหนี้ หรือปิดเรื่องค้างคา',
+        8: 'ขยายมุมมอง เรียนรู้เพิ่ม ประสานงานไกล หรือขอคำปรึกษาผู้ใหญ่',
+        9: 'จังหวะทองของการเปิดตัวผลงาน เจรจาเลื่อนตำแหน่ง หรือขยายฐานลูกค้า',
+        10: 'เก็บเกี่ยวผลลัพธ์ เชื่อมเครือข่าย และต่อยอดเป้าหมายระยะยาว',
+        11: 'ช่วงทบทวนแผนงาน เคลียร์งานค้าง และพักผ่อนชาร์จพลัง เพื่อเตรียมพร้อมรับรอบปีใหม่ของชีวิต'
+      }
+    };
+
+    function buildWesternPredictionPack({ natal, transitYearBE = 2569 }) {
+      const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
+      const ascIdx = byKey.ASC.signIdx;
+      const mcIdx = (ascIdx + 9) % 12;
+      const h7Idx = (ascIdx + 6) % 12;
+
+      const planetsInHouse = Array.from({ length: 12 }, () => []);
+      natal.forEach((p) => {
+        if (p.key !== 'ASC') {
+          const hIdx = (p.signIdx - ascIdx + 12) % 12;
+          planetsInHouse[hIdx].push(p.name);
+        }
+      });
+
+      const big3Synthesis =
+        `<strong>ภาพรวม Big 3 Synthesis:</strong> ` +
+        `Sun (${SIGNS_TH[byKey.Sun.signIdx]}) ${WESTERN_TEMPLATES.sun[byKey.Sun.signIdx]} · ` +
+        `Moon (${SIGNS_TH[byKey.Moon.signIdx]}) ${WESTERN_TEMPLATES.moon[byKey.Moon.signIdx]} · ` +
+        `Rising (${SIGNS_TH[ascIdx]}) ${WESTERN_TEMPLATES.rising[ascIdx]}`;
+
+      const careerText =
+        `อิง MC ราศี${SIGNS_TH[mcIdx]} · Saturn (${SIGNS_TH[byKey.Saturn.signIdx]}): ${WESTERN_TEMPLATES.saturnCareer[byKey.Saturn.signIdx]} · ` +
+        `Venus (${SIGNS_TH[byKey.Venus.signIdx]}): ${WESTERN_TEMPLATES.venusCareer[byKey.Venus.signIdx]}`;
+
+      const driveText =
+        `Mars (${SIGNS_TH[byKey.Mars.signIdx]}): ${WESTERN_TEMPLATES.marsDrive[byKey.Mars.signIdx]} · ` +
+        `Jupiter (${SIGNS_TH[byKey.Jupiter.signIdx]}): ${WESTERN_TEMPLATES.jupiterExpansion[byKey.Jupiter.signIdx]} · ` +
+        `เรือนที่ 7 (${SIGNS_TH[h7Idx]}): ${WESTERN_TEMPLATES.house7Partner[h7Idx]}`;
+
+      const housesDetailed = HOUSE_TOPICS.map((topic, idx) => {
+        const signIdx = (ascIdx + idx) % 12;
+        const occupants = planetsInHouse[idx];
+        return {
+          houseIndex: idx + 1,
+          topic,
+          signName: SIGNS_TH[signIdx],
+          signEn: SIGNS_EN[signIdx],
+          active: occupants.length > 0,
+          occupants,
+          text: occupants.length > 0
+            ? `มี ${occupants.join(', ')} สถิต — เรือนเด่นที่ส่งผลชัด ควรใช้พลังดาวให้ตรงจุดและคุมความเสี่ยง`
+            : `ไม่มีดาวกำเนิดสถิต — อ่านตามจังหวะดาวจรและราศีเจ้าเรือน`
+        };
+      });
+
+      const transitYearNotes = transitYearBE === 2569
+        ? [WESTERN_TEMPLATES.vip2569.personalGroup, WESTERN_TEMPLATES.vip2569.jupiterNote, WESTERN_TEMPLATES.vip2569.saturnNote]
+        : [WESTERN_TEMPLATES.vip2569.personalGroup, `ปีจร พ.ศ. ${transitYearBE}: เทียบตำแหน่งดาวจรกับเรือนกำเนิดเพื่อดูจุดเร่งและจุดชะลอ`];
+
+      return {
+        free: { big3Synthesis, careerText, driveText },
+        vip: {
+          transitYearNotes,
+          housesDetailed,
+          mapAspect: (angle, pair) => {
+            const meta = WESTERN_TEMPLATES.aspects[angle];
+            return meta
+              ? `${pair} (${meta.name}) — จุดแข็ง: ${meta.strength} | ข้อควรระวัง: ${meta.caution}`
+              : `${pair} — มุมสัมพันธ์รอง`;
+          },
+          mapTransitMonth: (monthName, sunDeg) => {
+            const sunSignIdx = Math.floor((Number(sunDeg) % 360 + 360) % 360 / 30) % 12;
+            const hIdx = (sunSignIdx - ascIdx + 12) % 12;
+            return `${monthName} · เรือนจรที่ ${hIdx + 1} (${SIGNS_TH[sunSignIdx]}) — ${WESTERN_TEMPLATES.transitSunHouse[hIdx]}`;
+          }
+        }
+      };
+    }
 
     let currentMode = 'free';
     let isVip = false;
@@ -355,7 +574,7 @@
           for (const m of major) {
             const delta = Math.abs(diff - m.angle);
             if (delta <= m.orb) {
-              out.push({ pair: `${a.key} — ${b.key}`, aspect: m.label, orb: delta.toFixed(1) });
+              out.push({ pair: `${a.key} — ${b.key}`, angle: m.angle, aspect: m.label, orb: delta.toFixed(1) });
               break;
             }
           }
@@ -444,20 +663,23 @@
       const natal = calcWesternPlanets(natalDate);
       const transit = calcWesternPlanets(transitDate);
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
+      const pack = buildWesternPredictionPack({ natal, transitYearBE: tBE });
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('big3Grid').innerHTML = `
-        <div class="sub-box"><strong>Sun Sign (ตัวตนจริง)</strong>${formatSignDeg(byKey.Sun.deg)} · ธาตุ${byKey.Sun.elem}</div>
-        <div class="sub-box"><strong>Moon Sign (อารมณ์ภายใน)</strong>${formatSignDeg(byKey.Moon.deg)} · ธาตุ${byKey.Moon.elem}</div>
-        <div class="sub-box"><strong>Rising / ASC (บุคลิกทางสังคม · คงที่)</strong>${formatSignDeg(byKey.ASC.deg)} · ธาตุ${byKey.ASC.elem}</div>
+        <div class="sub-box"><strong>Sun Sign (แก่นตัวตน)</strong>${formatSignDeg(byKey.Sun.deg)} · ธาตุ${byKey.Sun.elem}<div style="margin-top:6px;color:#cbd5e1;">${WESTERN_TEMPLATES.sun[byKey.Sun.signIdx]}</div></div>
+        <div class="sub-box"><strong>Moon Sign (โลกภายใน &amp; อารมณ์)</strong>${formatSignDeg(byKey.Moon.deg)} · ธาตุ${byKey.Moon.elem}<div style="margin-top:6px;color:#cbd5e1;">${WESTERN_TEMPLATES.moon[byKey.Moon.signIdx]}</div></div>
+        <div class="sub-box"><strong>Rising / ASC (ภาพลักษณ์ · คงที่)</strong>${formatSignDeg(byKey.ASC.deg)} · ธาตุ${byKey.ASC.elem}<div style="margin-top:6px;color:#cbd5e1;">${WESTERN_TEMPLATES.rising[byKey.ASC.signIdx]}</div></div>
       `;
 
+      document.getElementById('big3SynthesisBox').innerHTML = pack.free.big3Synthesis;
+
       document.getElementById('freeSummaryGrid').innerHTML = `
-        <div class="sub-box"><strong>แกนการงาน &amp; บทบาท</strong>เทียบตำแหน่งดาวศุกร์ (${SIGNS_TH[byKey.Venus.signIdx]}) และดาวเสาร์ (${SIGNS_TH[byKey.Saturn.signIdx]}) เพื่อดูจังหวะสร้างความมั่นคง</div>
-        <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>เทียบดาวอังคาร (${SIGNS_TH[byKey.Mars.signIdx]}) และดาวพฤหัสฯ (${SIGNS_TH[byKey.Jupiter.signIdx]}) สำหรับการขยายตัว</div>
+        <div class="sub-box"><strong>แกนการงาน &amp; บทบาททางสังคม</strong>${pack.free.careerText}</div>
+        <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>${pack.free.driveText}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -477,23 +699,39 @@
           `;
         }).join('');
 
+        const notesHtml = pack.vip.transitYearNotes
+          .map((n) => `<div class="sub-box">${n}</div>`)
+          .join('');
+
         const aspectsHtml = findMajorAspects(natal).map((a) => `
-          <div class="sub-box"><strong>${a.pair}</strong>${a.aspect} · Orb ${a.orb}°</div>
+          <div class="sub-box"><strong>${a.pair} · Orb ${a.orb}°</strong>${pack.vip.mapAspect(a.angle, a.pair)}</div>
         `).join('');
 
-        const housesHtml = HOUSE_TOPICS.map((topic, idx) => {
-          const signIdx = (byKey.ASC.signIdx + idx) % 12;
-          return `<div class="sub-box"><strong>${topic}</strong>ราศีประจำเรือน: ${SIGNS_TH[signIdx]} (${SIGNS_EN[signIdx]})</div>`;
-        }).join('');
+        const housesHtml = pack.vip.housesDetailed.map((hItem) => `
+          <div class="sub-box ${hItem.active ? 'active-house' : ''}">
+            <strong>เรือนที่ ${hItem.houseIndex} · ${hItem.signName} (${hItem.signEn})${hItem.active ? '<span class="badge-active">เรือนเด่น</span>' : ''}</strong>
+            <div style="color:#cbd5e1;font-size:0.82rem;margin-bottom:4px;">${hItem.topic}</div>
+            <div>${hItem.text}</div>
+          </div>
+        `).join('');
 
         const monthsHtml = MONTHS_TH.map((mName, idx) => {
           const mDate = new Date(Date.UTC(tBE - 543, idx, 15, 12, 0, 0));
           const sunDeg = calcWesternPlanets(mDate)[0].deg;
-          return `<div class="month-cell"><strong>${mName} (วันที่ 15)</strong><div style="color:#93c5fd;margin-top:3px;">Sun Transit: ${formatSignDeg(sunDeg)}</div></div>`;
+          return `
+            <div class="month-cell">
+              <strong>${mName} (วันที่ 15)</strong>
+              <div style="color:#93c5fd;margin-top:3px;">Sun Transit: ${formatSignDeg(sunDeg)}</div>
+              <div style="color:#cbd5e1;margin-top:4px;">${pack.vip.mapTransitMonth(mName, sunDeg)}</div>
+            </div>
+          `;
         }).join('');
 
         vipSec.innerHTML = `
           <section class="card" style="border-color:rgba(255,215,0,0.65);">
+            <h3 class="section-label">เจาะลึกกลุ่มดาวจรปี พ.ศ. ${tBE}</h3>
+            <div class="grid-2">${notesHtml}</div>
+
             <h3 class="section-label">ตารางตำแหน่งดาวหลัก (กำเนิด vs จร พ.ศ. ${tBE})</h3>
             <div class="table-wrap">
               <table class="west-table">
