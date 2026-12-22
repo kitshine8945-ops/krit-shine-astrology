@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>มหาพิชัยสงคราม - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #101b38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.7;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .vip-pill {
+      display: none; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      color: #1a0f00; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .container { max-width: 1040px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid rgba(56,189,248,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 16px rgba(255,215,0,0.35); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .season-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .vip-lock { text-align: center; padding: 24px; border: 1px dashed var(--border-soft); border-radius: 16px; }
+    @media print { .navbar, .mode-bar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Krit Shine Astrology · มหาพิชัยสงคราม</span>
+    </a>
+    <div class="nav-actions">
+      <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()" title="ออก"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 style="color:#7dd3fc; font-size:1.5rem;">มหาพิชัยสงคราม · จังหวะพลิกชีวิต 12 ฤดูกาล</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">ประเมินจังหวะรุก-รับ แม่ทัพประจำตัว และช่วงเวลาเปิดเกมเฉพาะรอบปี</p>
+
+      <div class="form-grid no-print">
+        <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
+        <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
+        <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
+        <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
+        <div class="field"><label>ปีจรที่ตรวจ (พ.ศ.)</label><select id="fTargetYearBE" class="control"></select></div>
+      </div>
+
+      <div class="mode-bar no-print">
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">จังหวะรุก-รับ (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> 12 ฤดูกาล &amp; กลศึก (VIP)</button>
+        <button type="button" class="btn btn-gold" onclick="renderWarCycle()"><i class="fa-solid fa-chess-knight"></i> วางกลศึก</button>
+      </div>
+    </section>
+
+    <section id="freeCard" class="card" style="display:none;"></section>
+    <section id="vipCard" class="card" style="display:none;"></section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+    const WAR_PROFILES = {
+      1: {
+        commander: 'ทัพหน้าบุกทะลวง (รหัส 1)',
+        stance: 'รุกเร็ว ปิดดีลไว',
+        core: 'รอบปีนี้เหมาะกับการเปิดหน้างานใหม่ นำเสนอไอเดีย และสร้างผลงานที่วัดผลได้ชัด แต่ห้ามเปิดศึกสองด้านพร้อมกัน',
+        risk: 'ระวังการตัดสินใจหักดิบเกินไปจนเสียแนวร่วมหรือคู่ค้าสำคัญ',
+        vipMove: 'เลือกเป้าหมายหลักเพียง 1–2 เรื่องต่อไตรมาส ใช้ความชัดเจนของตัวเลขและผลงานเป็นเกราะป้องกัน',
+        vipAlliance: 'จับมือกับคนสายวางระบบหรือการเงินที่ช่วยเบรกจังหวะใจร้อนได้',
+        vipAmbush: 'ระวังสัญญาปากเปล่า ค่าใช้จ่ายแฝงจากบริวาร และความขัดแย้งในที่ประชุม',
+        vipFortress: 'จัดระเบียบกระแสเงินสดสำรองขั้นต่ำ 3–6 เดือนก่อนขยายสาขาหรือยิงแอดหนัก',
+        vipTiming: 'เดือนที่เด่นด้านการรุกคือช่วงต้นรอบและกลางรอบ ส่วนช่วงปลายรอบให้เน้นเก็บเกี่ยวและปิดบัญชี',
+        vipOrder: 'รุกเมื่อข้อมูลครบ ตั้งรับเมื่ออารมณ์นำ และอย่าแลกความน่าเชื่อถือกับผลกำไรระยะสั้น'
+      },
+      2: {
+        commander: 'ทัพหนุนประสานชัย (รหัส 2)',
+        stance: 'ตั้งรับเชิงรุก · เจรจาเป็นต่อ',
+        core: 'ชัยชนะของรอบปีนี้ไม่ได้มาจากการชนตรงๆ แต่มาจากการเชื่อมคน อ่านเกม และจัดจังหวะพันธมิตรให้ลงตัว',
+        risk: 'ระวังความลังเลจนปล่อยโอกาสหลุดมือ หรือรับภาระคนอื่นจนเสียสมดุล',
+        vipMove: 'ใช้การเจรจา ข้อตกลงแบ่งผลประโยชน์ และงานบริการเฉพาะทางเป็นตัวเร่งยอด',
+        vipAlliance: 'ผู้ใหญ่สายอุปถัมภ์และทีมงานที่ไว้ใจได้คือกำลังหลักสำคัญ',
+        vipAmbush: 'ระวังการเกรงใจจนยอมลดราคาหรือยอมเสียสิทธิ์ในสัญญา',
+        vipFortress: 'ล็อกเงื่อนไขรับเงินล่วงหน้าและแยกเอกสารการเงินให้ชัดเจน',
+        vipTiming: 'เหมาะกับการสร้างฐานลูกค้าประจำและซ่อมแซมความสัมพันธ์ช่วงครึ่งปีแรก',
+        vipOrder: 'นิ่งให้พอ รอจังหวะที่คู่แข่งเผยจุดอ่อน แล้วค่อยปิดเกมอย่างนุ่มนวล'
+      },
+      3: {
+        commander: 'ทัพข่าวกรองและพลิกเกม (รหัส 3)',
+        stance: 'เคลื่อนที่ไว · ปรับทัพตลอด',
+        core: 'ความได้เปรียบอยู่ที่ข้อมูล ความเร็วในการสื่อสาร และการทดลองตลาดแบบสั้นๆ เพื่อหาโมเดลที่ทำเงินจริง',
+        risk: 'ระวังเปลี่ยนแผนถี่เกินไปจนไม่เกิดความต่อเนื่อง หรือคำพูดก่อศัตรูโดยไม่ตั้งใจ',
+        vipMove: 'เน้นเปิดตัวคอนเทนต์ โครงการนำร่อง และช่องทางขายหลายจุดพร้อมกัน',
+        vipAlliance: 'คู่คิดสายเทคนิคหรือคนทำกราฟิก/ระบบจะช่วยปิดจุดอ่อนเรื่องความต่อเนื่อง',
+        vipAmbush: 'ระวังการรับปากงานซ้อน ไฟล์ตกหล่น และดราม่าบนสื่อสารธารณะ',
+        vipFortress: 'บันทึก SOP และเช็กลิสต์ส่งมอบงานให้รัดกุมก่อนรับงานใหญ่',
+        vipTiming: 'จังหวะทองอยู่ช่วงที่ต้องเดินทาง ประชุม หรือเปิดตัวแคมเปญใหม่',
+        vipOrder: 'พูดให้น้อยลง ฟังให้มากขึ้น และปิดจ็อบทีละชิ้นให้จบจริง'
+      },
+      4: {
+        commander: 'ทัพป้อมปราการเหล็ก (รหัส 4)',
+        stance: 'ตั้งรับแน่น · ชนะด้วยระบบ',
+        core: 'รอบปีนี้เหมาะกับการวางโครงสร้าง คุมต้นทุน ปรับฐานทีม และสร้างความได้เปรียบระยะยาวที่คู่แข่งเลียนแบบยาก',
+        risk: 'ระวังยึดติดกับวิธีเดิมช้าเกินไปจนพลาดโอกาสตลาดใหม่',
+        vipMove: 'ลงทุนกับเครื่องมือถาวร ฐานข้อมูลลูกค้า และสัญญาที่ผูกพันระยะยาว',
+        vipAlliance: 'หาผู้ช่วยด้านการตลาดหรือการสื่อสารมาเสริมภาพลักษณ์ให้เข้าถึงง่ายขึ้น',
+        vipAmbush: 'ระวังความตึงเครียดสะสม ปัญหาเอกสารย้อนหลัง และงานซ่อมบำรุง',
+        vipFortress: 'สำรองอะไหล่ งบซ่อม และเงินสดหมุนเวียนแยกออกจากบัญชีลงทุน',
+        vipTiming: 'เด่นช่วงวางระบบและสะสางงานค้าง แล้วค่อยเร่งขยายช่วงปลายรอบ',
+        vipOrder: 'ตรวจความถูกต้องก่อนลงนามทุกครั้ง และอย่าแบกงานที่ควรมอบหมาย'
+      },
+      5: {
+        commander: 'ทัพม้าเร็วข้ามแดน (รหัส 5)',
+        stance: 'รุกนอกพื้นที่ · เปลี่ยนสนาม',
+        core: 'โอกาสใหญ่ของรอบปีนี้อยู่ไกลกว่าจุดเดิม ไม่ว่าจะเป็นตลาดใหม่ กลุ่มลูกค้าใหม่ หรือการยกระดับทักษะ',
+        risk: 'ระวังความเบื่อง่าย การย้ายฐานโดยไม่พร้อม และการลงทุนตามกระแส',
+        vipMove: 'ขยายตลาดข้ามเขต/ออนไลน์ ทดลองผลิตภัณฑ์ใหม่ และเปิดรับพันธมิตรต่างถิ่น',
+        vipAlliance: 'ร่วมงานกับคนที่เชี่ยวชาญพื้นที่หรือกฎหมายท้องถิ่นนั้นๆ',
+        vipAmbush: 'ระวังค่าเดินทางบานปลาย ใบอนุญาต และความเสี่ยงจากความประมาท',
+        vipFortress: 'กันเงินทุนสำรองห้ามแตะก่อนครบกรอบเวลาทดลองงาน',
+        vipTiming: 'เหมาะกับการเดินทางเจรจาและปรับโมเดลธุรกิจช่วงกลางรอบปี',
+        vipOrder: 'ย้ายสนามได้แต่อย่าทิ้งวินัยการเงินและหลักฐานสำคัญ'
+      },
+      6: {
+        commander: 'ทัพเสบียงและขวัญกำลังใจ (รหัส 6)',
+        stance: 'รักษาฐาน · สร้างมูลค่าเพิ่ม',
+        core: 'ชัยชนะมาจากความน่าเชื่อถือ คุณภาพสินค้า/บริการ และความผูกพันกับคนรอบข้างที่พร้อมหนุนหลัง',
+        risk: 'ระวังใช้จ่ายเพื่อภาพลักษณ์หรือคนใกล้ตัวเกินกำลัง',
+        vipMove: 'ยกระดับแพ็กเกจสินค้า งานดูแลลูกค้า และธุรกิจที่เกี่ยวกับบ้าน/ความงาม/อาหาร',
+        vipAlliance: 'คนในครอบครัวหรือทีมงานเก่าที่รู้ใจช่วยพยุงจังหวะสำคัญได้',
+        vipAmbush: 'ระวังการให้เครดิตยืดเยื้อและอารมณ์อ่อนไหวกระทบการตัดสินใจ',
+        vipFortress: 'ตั้งเพดานงบช่วยเหลือและงบรับรองให้ชัดเจนตั้งแต่ต้นเดือน',
+        vipTiming: 'โดดเด่นช่วงสร้างยอดซ้ำและขยายฐานลูกค้าเก่า',
+        vipOrder: 'ดูแลคนของเราก่อน แล้วค่อยขยายแนวรบออกไป'
+      },
+      7: {
+        commander: 'ทัพเสนาธิการซุ่มดูเชิง (รหัส 7)',
+        stance: 'รอจังหวะ · วิเคราะห์แม่น',
+        core: 'เป็นปีที่ควรใช้สติและข้อมูลลึกในการเดินหมาก ไม่จำเป็นต้องออกหน้าทุกศึก แต่เมื่อขยับต้องหวังผลเด็ดขาด',
+        risk: 'ระวังเก็บตัวนานเกินไปจนขาดแรงหนุน หรือคิดวนจนเสียจังหวะ',
+        vipMove: 'โฟกัสงานที่ปรึกษา งานวิเคราะห์ ระบบหลังบ้าน และการคัดกรองความเสี่ยง',
+        vipAlliance: 'ผู้เชี่ยวชาญเฉพาะทางและที่ปรึกษาที่มีประสบการณ์ตรง',
+        vipAmbush: 'ระวังความขัดแย้งแฝง การถูกดึงเข้าไปพัวพันเรื่องไม่เป็นเรื่อง และความล้าทางใจ',
+        vipFortress: 'ปิดจุดรั่วข้อมูล รักษาความลับทางธุรกิจ และพักฟื้นร่างกายให้ครบ',
+        vipTiming: 'เหมาะกับการวางแผนลับและสะสางปัญหาเรื้อรังก่อนเปิดเกมใหญ่',
+        vipOrder: 'เลือกเฉพาะศึกที่คุ้มค่ากับพลังชีวิตจริงๆ'
+      },
+      8: {
+        commander: 'ทัพใหญ่คุมเศรษฐกิจ (รหัส 8)',
+        stance: 'รุกเชิงอำนาจ · บริหารพอร์ต',
+        core: 'รอบปีนี้เป็นเวทีของอำนาจการต่อรองและการบริหารทรัพยากรก้อนใหญ่ ยิ่งโปร่งใสและมีวินัยยิ่งเก็บเกี่ยวได้มาก',
+        risk: 'ระวังการปะทะทางผลประโยชน์ คดีความ หรือขยายใหญ่เกินสายป่าน',
+        vipMove: 'เจรจาสัญญาระดับมูลค่าสูง ปรับโครงสร้างรายได้ และขยายช่องทางหลัก',
+        vipAlliance: 'พันธมิตรที่มีทุนและธรรมาภิบาลสอดคล้องกัน',
+        vipAmbush: 'ระวังภาษีย้อนหลัง เงื่อนไขค่าปรับ และการค้ำประกัน',
+        vipFortress: 'กระจายความเสี่ยงสินทรัพย์และตรวจทานเอกสารทุกหน้าก่อนเซ็น',
+        vipTiming: 'ช่วงเก็บเกี่ยวและปิดดีลใหญ่เด่นเป็นพิเศษเมื่อวางแผนไว้ล่วงหน้า',
+        vipOrder: 'คุมเกมด้วยกติกาที่ชัดเจน อย่าใช้ทางลัดที่ทิ้งรอยรั่ว'
+      },
+      9: {
+        commander: 'ทัพธงชัยรวมพลัง (รหัส 9)',
+        stance: 'ปิดจบ · ยกระดับบารมี',
+        core: 'เป็นจังหวะปิดฉากภาระเก่า ปลดล็อกเรื่องค้างคา และวางมาตรฐานใหม่ที่สูงขึ้นทั้งงานและชีวิต',
+        risk: 'ระวังแบกรับปัญหาแทนคนอื่นจนหมดแรง หรือดึงเรื่องเก่ากลับมาบั่นทอน',
+        vipMove: 'สรุปโครงการ ส่งมอบงานใหญ่ สร้างแบรนด์ระยะยาว และส่งต่อหน้าที่ให้ทีม',
+        vipAlliance: 'กัลยาณมิตร ผู้ใหญ่ และเครือข่ายที่มีชื่อเสียงช่วยเปิดประตู',
+        vipAmbush: 'ระวังความประมาทหลังความสำเร็จและค่าใช้จ่ายก้อนใหญ่โดยไม่ตั้งงบ',
+        vipFortress: 'แยกงบกุศล/ช่วยเหลือออกจากเงินทุนหลักให้เด็ดขาด',
+        vipTiming: 'เหมาะกับการเคลียร์ของเก่าและวางรากฐานรอบใหม่ของชีวิต',
+        vipOrder: 'จบให้สวย วางให้เป็น แล้วค่อยเปิดบทใหม่'
+      }
+    };
+
+    const SEASON_TEMPLATES = [
+      'เปิดทัพ: ทดสอบตลาดและจัดลำดับความสำคัญ',
+      'สะสมเสบียง: คุมต้นทุนและเก็บข้อมูลลูกค้า',
+      'เดินทัพไว: เร่งสื่อสาร ปิดการขายระยะสั้น',
+      'ตรึงกำลัง: รักษาคุณภาพงานและเช็กสัญญา',
+      'ขยายแนวรบ: ต่อยอดช่องทางที่ทำกำไรจริง',
+      'ระวังแนวหลัง: ตรวจระบบบัญชีและสุขภาพทีม',
+      'เจรจาใหญ่: ประสานพันธมิตรและผู้ใหญ่',
+      'รับแรงปะทะ: ลดอารมณ์ ใช้ตัวเลขและเหตุผล',
+      'พลิกเกม: ปรับกลยุทธ์จากข้อมูลจริง',
+      'เก็บเกี่ยว: เร่งปิดยอดและทวงหนี้ค้าง',
+      'ทบทวนชัย: สรุปผลและลดภาระที่ไม่จำเป็น',
+      'เตรียมรับศึกใหม่: วางงบรอบปีถัดไป'
+    ];
+
+    let isVip = false;
+    let mode = 'free';
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+
+    function initForm() {
+      const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE'), tSel = document.getElementById('fTargetYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+      for (let y = 2575; y >= 2568; y--) tSel.add(new Option(`พ.ศ. ${y}`, y));
+      tSel.value = '2569';
+    }
+
+    async function checkVip() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      isVip = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) mode = 'free';
+      updateModeUi();
+    }
+
+    function updateModeUi() {
+      document.getElementById('vipBadge').style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btnFree').classList.toggle('active', mode === 'free');
+      document.getElementById('btnVip').classList.toggle('active', mode === 'vip');
+    }
+
+    function setMode(nextMode) {
+      if (nextMode === 'vip' && !isVip) {
+        mode = 'free';
+        updateModeUi();
+        alert('โหมด VIP สงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      mode = nextMode;
+      updateModeUi();
+      const freeCard = document.getElementById('freeCard');
+      if (freeCard && freeCard.style.display === 'block') renderWarCycle();
+    }
+
+    function calcCycleKey(d, m, yBE, tBE) {
+      const digits = `${d}${m}${yBE}${tBE}`.replace(/\D/g, '').split('').map(Number);
+      let sum = digits.reduce((a, b) => a + b, 0);
+      while (sum > 9) sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      return sum || 1;
+    }
+
+    function renderWarCycle() {
+      const d = +document.getElementById('fDay').value;
+      const m = +document.getElementById('fMonth').value;
+      const yBE = +document.getElementById('fYearBE').value;
+      const tBE = +document.getElementById('fTargetYearBE').value || 2569;
+      if (!d || !m || !yBE) {
+        alert('กรุณาเลือกวัน เดือน และปีเกิดให้ครบก่อนครับ');
+        return;
+      }
+
+      const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
+      const key = calcCycleKey(d, m, yBE, tBE);
+      const prof = WAR_PROFILES[key] || WAR_PROFILES[1];
+      const freeCard = document.getElementById('freeCard');
+      const vipCard = document.getElementById('vipCard');
+
+      freeCard.style.display = 'block';
+      freeCard.innerHTML = `
+        <h3 style="color:#7dd3fc;">ประเมินจังหวะรุก-รับ ประจำปี พ.ศ. ${tBE} (ฟรี)</h3>
+        <div class="grid-2">
+          <div class="sub-box"><strong>เจ้าชะตา &amp; ตำแหน่งทัพ</strong>${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE}<br><span style="color:#ffd700;">${prof.commander}</span></div>
+          <div class="sub-box"><strong>กลยุทธ์หลักประจำรอบ</strong>รูปแบบ: <strong>${prof.stance}</strong><br>${prof.core}</div>
+          <div class="sub-box"><strong>จุดอับที่ต้องระวัง</strong>${prof.risk}</div>
+          <div class="sub-box"><strong>คำสั่งสั้นก่อนเดินหมาก</strong>โฟกัสงานที่สร้างกระแสเงินสดจริงก่อนขยายแนวรบใหม่</div>
+        </div>
+      `;
+
+      vipCard.style.display = 'block';
+      if (mode === 'vip' && isVip) {
+        const seasonsHtml = SEASON_TEMPLATES.map((txt, idx) => {
+          const shiftIdx = (idx + key - 1) % SEASON_TEMPLATES.length;
+          return `<div class="sub-box"><strong>ฤดูกาลที่ ${idx + 1} · ${MONTHS_TH[idx]}</strong>${SEASON_TEMPLATES[shiftIdx]}</div>`;
+        }).join('');
+
+        vipCard.innerHTML = `
+          <h3 style="color:var(--gold-bright);"><i class="fa-solid fa-crown"></i> มหาพิชัยสงคราม 12 ฤดูกาล &amp; กลศึก (VIP)</h3>
+          <div class="grid-2">
+            <div class="sub-box"><strong>1. แผนรุกหลักประจำปี</strong>${prof.vipMove}</div>
+            <div class="sub-box"><strong>2. การผูกมิตรและแนวร่วม</strong>${prof.vipAlliance}</div>
+            <div class="sub-box"><strong>3. จุดซุ่มโจมตี / สัญญา</strong>${prof.vipAmbush}</div>
+            <div class="sub-box"><strong>4. การตั้งค่ายและกันทุน</strong>${prof.vipFortress}</div>
+            <div class="sub-box"><strong>5. จังหวะเวลาได้เปรียบ</strong>${prof.vipTiming}</div>
+            <div class="sub-box"><strong>6. คติประจำทัพ</strong>${prof.vipOrder}</div>
+          </div>
+          <h4 style="color:#7dd3fc; margin-top:18px;">ตาราง 12 ฤดูกาล (พ.ศ. ${tBE})</h4>
+          <div class="season-grid">${seasonsHtml}</div>
+        `;
+      } else {
+        vipCard.innerHTML = `
+          <div class="vip-lock">
+            <h3 style="color:#ffd700; margin-bottom:6px;"><i class="fa-solid fa-crown"></i> โหมด VIP ถูกล็อก</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกกลศึก 6 ด้านและตาราง 12 ฤดูกาล</p>
+            <a class="btn btn-gold" href="index.html#modal-member"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+    }
+
+    initForm();
+    checkVip();
+  </script>
+</body>
+</html>
