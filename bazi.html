@@ -20,6 +20,7 @@
       --text-muted: #9bb0d3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       background: radial-gradient(circle at top, #101b38 0%, var(--bg-midnight) 65%);
       color: #f8fafc;
@@ -33,7 +34,7 @@
       padding: 12px 4%; background: rgba(4, 7, 18, 0.95);
       border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--gold-bright); text-decoration: none; font-weight: 700; min-width: 0; }
     .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn {
       border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
@@ -49,7 +50,7 @@
     .container { max-width: 1180px; margin: 28px auto 60px; padding: 0 4%; }
     .hero-box {
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
-      border: 1.5px solid rgba(234,179,8,0.55); border-radius: 20px; padding: 24px; margin-bottom: 22px;
+      border: 1.5px solid rgba(234,179,8,0.55); border-radius: 20px; padding: 24px; margin-bottom: 22px; min-width: 0;
     }
     .hero-box h1 { color: var(--gold-bright); font-size: 1.65rem; margin-bottom: 6px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
@@ -67,47 +68,55 @@
     }
     .clash-banner {
       border-radius: 16px; padding: 18px 20px; margin-bottom: 20px;
-      border: 1.5px solid rgba(245,196,105,0.45); background: rgba(15,23,42,0.94);
+      border: 1.5px solid rgba(245,196,105,0.45); background: rgba(15,23,42,0.94); min-width: 0; scroll-margin-top: 96px;
     }
     .clash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .clash-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; }
-    .badge-clash { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-clash { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
     .badge-direct { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
     .badge-co { background: rgba(250,204,21,0.2); color: #fde047; border: 1px solid rgba(250,204,21,0.5); }
     .badge-safe { background: rgba(74,222,128,0.18); color: #86efac; border: 1px solid rgba(74,222,128,0.45); }
-    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
-    @media (max-width: 768px) { .pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    @media (max-width: 768px) { .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .pillar-card {
       background: rgba(13,20,38,0.94); border: 1px solid var(--border-soft);
-      border-radius: 16px; padding: 16px; text-align: center;
+      border-radius: 16px; padding: 16px; text-align: center; min-width: 0;
     }
     .pillar-role { font-size: 0.8rem; color: var(--text-muted); }
     .pillar-god { font-size: 0.78rem; color: #81c784; margin: 4px 0; font-weight: 600; }
     .pillar-char { font-size: 2rem; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
     .pillar-th { font-size: 0.9rem; color: #fff; margin-top: 4px; }
-    .pillar-hidden { font-size: 0.76rem; color: #cbd5e1; margin-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); padding-top: 8px; }
+    .pillar-hidden { font-size: 0.76rem; color: #cbd5e1; margin-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); padding-top: 8px; overflow-wrap: anywhere; }
     .panel-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-bottom: 20px; }
     @media (max-width: 900px) { .panel-grid { grid-template-columns: 1fr; } }
     .card {
       background: rgba(12,19,36,0.94); border: 1px solid var(--border-soft);
-      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+      border-radius: 16px; padding: 20px; margin-bottom: 18px; min-width: 0; scroll-margin-top: 96px;
     }
     .card h3 { color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 12px; }
     .free-reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .free-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 14px; font-size: 0.88rem; }
+    .free-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 14px; font-size: 0.88rem; min-width: 0; }
     .free-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; font-size: 0.93rem; }
     .vip-highlight {
       background: linear-gradient(135deg, rgba(245,196,105,0.16), rgba(56,189,248,0.08));
       border: 1.5px solid rgba(255,215,0,0.65); border-radius: 14px; padding: 16px; margin-bottom: 16px;
     }
     .luck-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; }
-    .luck-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 10px; text-align: center; }
+    .luck-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(245,196,105,0.22); border-radius: 12px; padding: 10px; text-align: center; min-width: 0; }
     .luck-item.current-luck { border-color: #ffd700; background: rgba(255,215,0,0.12); box-shadow: 0 0 14px rgba(255,215,0,0.22); }
     .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
-    .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); font-size: 0.8rem; }
+    .month-cell { border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); font-size: 0.8rem; min-width: 0; }
     .month-cell.good { border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.08); }
     .month-cell.warn { border-color: rgba(248,113,113,0.55); background: rgba(239,68,68,0.09); }
     .month-cell.fuyin { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.09); }
+    .table-scroll {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 12px; border: 1px solid rgba(245, 196, 105, 0.2); margin-bottom: 16px;
+    }
+    .table-scroll table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.84rem; }
+    .table-scroll th, .table-scroll td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; vertical-align: top; }
+    .table-scroll td.wrap-col { white-space: normal; min-width: 190px; }
+    #elemSummary { margin-top: 12px; font-size: 0.83rem; color: #dbeafe; overflow-wrap: anywhere; }
     .vip-lock {
       background: rgba(234,179,8,0.08); border: 1.5px dashed var(--gold-main);
       border-radius: 16px; padding: 24px; text-align: center;
@@ -116,10 +125,41 @@
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
     }
+    @media (max-width: 600px) {
+      .navbar { padding: 10px 3.5%; gap: 8px; }
+      .brand { font-size: 0.92rem; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+      .container { margin: 16px auto 44px; padding: 0 3.5%; }
+      .hero-box { padding: 16px; border-radius: 16px; }
+      .hero-box h1 { font-size: 1.25rem; line-height: 1.35; }
+      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mode-bar .btn { width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px 8px; }
+      .clash-banner { padding: 14px; }
+      .clash-grid { grid-template-columns: 1fr; gap: 8px; }
+      .pillars-grid { gap: 8px; }
+      .pillar-card { padding: 12px 8px; border-radius: 12px; }
+      .pillar-char { font-size: 1.55rem; }
+      .pillar-th { font-size: 0.78rem; }
+      .free-reading-grid { grid-template-columns: 1fr; gap: 10px; }
+      .free-box { padding: 12px; font-size: 0.84rem; }
+      .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .month-cell { padding: 8px 9px; font-size: 0.75rem; }
+      .luck-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .badge-clash { font-size: 0.72rem; }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .luck-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @page { margin: 12mm; }
     @media print {
       .navbar, .mode-bar, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
+      .table-scroll { overflow: visible; border: none; }
+      .table-scroll table { min-width: 0; }
       .card, .pillar-card, .clash-banner, .free-box, .luck-item, .month-cell, .vip-highlight {
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
       }
@@ -208,7 +248,7 @@
         <div class="card">
           <h3><i class="fa-solid fa-chart-pie"></i> สมดุล 5 ธาตุ (ไม้ · ไฟ · ดิน · ทอง · น้ำ)</h3>
           <canvas id="elemChart" height="190"></canvas>
-          <p id="elemSummary" style="margin-top: 12px; font-size: 0.88rem; color: #dbeafe;"></p>
+          <p id="elemSummary"></p>
         </div>
         <div class="card">
           <h3><i class="fa-solid fa-compass-drafting"></i> ภาพรวมดิถี & การปะทะกิ่งดิน</h3>
@@ -840,10 +880,10 @@
           const rel = evaluateClash(yearBranchIdx, bI);
           return `
             <tr>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">พ.ศ. ${yBE}</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffd700;font-weight:700;">${STEMS[sI].ch}${BRANCHES[bI].ch} (${BRANCHES[bI].th})</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">${getTenGod(dayStemIdx, sI)}</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);"><span class="badge-clash ${rel.cls}">${rel.level}</span></td>
+              <td>พ.ศ. ${yBE}</td>
+              <td style="color:#ffd700;font-weight:700;">${STEMS[sI].ch}${BRANCHES[bI].ch} (${BRANCHES[bI].th})</td>
+              <td>${getTenGod(dayStemIdx, sI)}</td>
+              <td><span class="badge-clash ${rel.cls}">${rel.level}</span></td>
             </tr>
           `;
         }).join('');
@@ -853,10 +893,10 @@
           const hiddenNames = br.hidden.map(h => `${STEMS[h].ch} (${getTenGod(dayStemIdx, h).split(' ')[0]})`).join(', ');
           return `
             <tr>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">${p.label}</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">${p.isDay ? 'ดิถี (日主)' : getTenGod(dayStemIdx, p.s)}</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffd700;">${st.th} / ${br.th}</td>
-              <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">${hiddenNames}</td>
+              <td>${p.label}</td>
+              <td>${p.isDay ? 'ดิถี (日主)' : getTenGod(dayStemIdx, p.s)}</td>
+              <td style="color:#ffd700;">${st.th} / ${br.th}</td>
+              <td class="wrap-col">${hiddenNames}</td>
             </tr>
           `;
         }).join('');
@@ -890,9 +930,9 @@
             </div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">1. ตารางสิบเทพและกิ่งแฝงทั้ง 4 เสา</h4>
-            <div style="overflow-x:auto;margin-bottom:16px;">
-              <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
-                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th style="padding:8px;">เสาหลัก</th><th style="padding:8px;">สิบเทพ</th><th style="padding:8px;">ราศี/ธาตุ</th><th style="padding:8px;">กิ่งแฝง & บทบาท</th></tr></thead>
+            <div class="table-scroll">
+              <table>
+                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>เสาหลัก</th><th>สิบเทพ</th><th>ราศี/ธาตุ</th><th>กิ่งแฝง & บทบาท</th></tr></thead>
                 <tbody>${pillarMatrixRows}</tbody>
               </table>
             </div>
@@ -910,9 +950,9 @@
             <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี & เกณฑ์ชง/ชงร่วม (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
-            <div style="overflow-x:auto;margin-bottom:16px;">
-              <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
-                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th style="padding:8px;">ปีจร</th><th style="padding:8px;">เสาปีจร</th><th style="padding:8px;">สิบเทพจร</th><th style="padding:8px;">สถานะชง</th></tr></thead>
+            <div class="table-scroll">
+              <table>
+                <thead><tr style="color:#9bb0d3;text-align:left;border-bottom:1px solid rgba(245,196,105,0.35);"><th>ปีจร</th><th>เสาปีจร</th><th>สิบเทพจร</th><th>สถานะชง</th></tr></thead>
                 <tbody>${yearlyRows}</tbody>
               </table>
             </div>
