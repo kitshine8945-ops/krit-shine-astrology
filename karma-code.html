@@ -57,13 +57,30 @@
     }
     .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 16px rgba(255,215,0,0.35); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-box {
       background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
-      border-radius: 14px; padding: 16px; font-size: 0.9rem;
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
     }
     .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
     .vip-lock { text-align: center; padding: 24px; border: 1px dashed var(--border-soft); border-radius: 16px; }
+
+    @media (max-width: 768px) {
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .btn-exit-x { width: 32px; height: 32px; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .card h1 { font-size: 1.2rem !important; line-height: 1.35; }
+      .form-grid, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mode-bar .btn:last-child { grid-column: 1 / -1; justify-content: center; }
+      .sub-box { padding: 13px 12px; font-size: 0.86rem; line-height: 1.65; }
+    }
+
     @media print { .navbar, .mode-bar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
   </style>
 </head>
