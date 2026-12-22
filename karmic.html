@@ -84,7 +84,7 @@
   <main class="container">
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.5rem;">ถอดรหัสกรรมข้ามภพ &amp; วาสนาตั้งต้น</h1>
-      <p style="color:var(--text-muted); font-size:0.88rem;">ดึงวันเกิดจากหน้าหลักอัตโนมัติ (หากมี) หรือเลือกใหม่เพื่อคำนวณเฉพาะหน้า</p>
+      <p style="color:var(--text-muted); font-size:0.88rem;">เลือกวันเดือนปีเกิดเพื่อคำนวณรหัสกรรมข้ามภพเฉพาะหน้า</p>
 
       <div class="form-grid no-print">
         <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
@@ -267,12 +267,9 @@
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
 
-      const savedD = localStorage.getItem('saved_birthDay');
-      const savedM = localStorage.getItem('saved_birthMonth');
-      const savedY = localStorage.getItem('saved_birthBE');
-      if (savedD) dSel.value = savedD;
-      if (savedM) mSel.value = savedM;
-      if (savedY) ySel.value = savedY;
+      dSel.value = '';
+      mSel.value = '';
+      ySel.value = '';
     }
 
     async function checkVip() {
