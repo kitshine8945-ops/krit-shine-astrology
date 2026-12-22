@@ -107,6 +107,104 @@
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
     }
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px 3.5%;
+        gap: 8px;
+      }
+      .brand {
+        font-size: 0.88rem;
+        line-height: 1.25;
+        flex: 1 1 100%;
+      }
+      .nav-actions {
+        width: 100%;
+        gap: 6px;
+      }
+      .nav-actions .btn {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+        border-radius: 8px;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .btn-exit-x {
+        width: 30px;
+        height: 30px;
+        font-size: 0.88rem;
+      }
+      .container {
+        margin: 14px auto 40px;
+        padding: 0 3.5%;
+      }
+      .hero-box, .card {
+        padding: 15px 13px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+      .hero-box h1 {
+        font-size: 1.22rem;
+        line-height: 1.35;
+      }
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .form-grid .field:first-child,
+      .form-grid .field:nth-child(5) {
+        grid-column: 1 / -1;
+      }
+      .control {
+        padding: 8px 9px;
+        font-size: 0.86rem;
+      }
+      .mode-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .mode-bar .btn {
+        font-size: 0.78rem;
+        padding: 8px 8px;
+        justify-content: center;
+        text-align: center;
+      }
+      .big3-grid,
+      .grid-2,
+      .month-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      .sub-box,
+      .month-cell {
+        padding: 12px 11px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        line-height: 1.62;
+      }
+      .sub-box strong {
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+      .badge-active {
+        font-size: 0.68rem;
+        padding: 1px 7px;
+        margin-left: 4px;
+      }
+      .house-planet-row {
+        font-size: 0.81rem;
+        padding-left: 8px;
+      }
+      .tech-note {
+        font-size: 0.7rem;
+        text-align: left;
+      }
+      .section-label {
+        font-size: 0.96rem;
+        margin: 14px 0 6px;
+      }
+    }
     @media print {
       .navbar, .mode-bar, .no-print, #techTableCollapse { display: none !important; }
       body { background: #fff; color: #111; }
@@ -586,7 +684,7 @@
       return out.slice(0, 8);
     }
 
-   function formatAspectCopy(a) {
+    function formatAspectCopy(a) {
       const isSunSaturn =
         (a.a === 'Sun' && a.b === 'Saturn') ||
         (a.a === 'Saturn' && a.b === 'Sun');
