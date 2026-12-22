@@ -203,19 +203,19 @@
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const ZODIAC_SHORT = ['เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุลย์','พิจิก','ธนู','มังกร','กุมภ์','มีน'];
 
-    const sunSignUranian = [
-      'ราศีเมษ (Aries) — มีพลังแห่งการเริ่มต้น กล้าคิดกล้าทำ ตรงไปตรงมา และพร้อมบุกเบิกเส้นทางใหม่เสมอ',
-      'ราศีพฤษภ (Taurus) — หนักแน่น มั่นคง รักความสวยงามและความปลอดภัยทางการเงิน สร้างรากฐานเก่ง',
-      'ราศีเมถุน (Gemini) — ฉลาดหลักแหลม สื่อสารคล่องแคล่ว ปรับตัวไว และชอบเชื่อมโยงข้อมูลและผู้คน',
-      'ราศีกรกฎ (Cancer) — อบอุ่น ใส่ใจความรู้สึกคนรอบข้าง รักครอบครัว และมีสัญชาตญาณปกป้องสูง',
-      'ราศีสิงห์ (Leo) — สง่างาม มีความเป็นผู้นำสูง กล้าแสดงออก ใจกว้าง และสร้างแรงบันดาลใจให้ทีมได้ดี',
-      'ราศีกันย์ (Virgo) — ละเอียดรอบคอบ ช่างวิเคราะห์ รักความเป็นระบบ และมุ่งมั่นพัฒนาคุณภาพงานเสมอ',
-      'ราศีตุลย์ (Libra) — รักความยุติธรรม มีศิลปะในการเจรจา ให้ความสำคัญกับความสัมพันธ์และภาพลักษณ์',
-      'ราศีพิจิก (Scorpio) — ลึกซึ้ง มุ่งมั่นเด็ดเดี่ยว อ่านสถานการณ์ขาด และมีพลังฟื้นฟูตัวเองจากวิกฤตได้ดี',
-      'ราศีธนู (Sagittarius) — มองการณ์ไกล รักอิสระ ชอบเรียนรู้ศาสตร์ใหม่ๆ และมีวิสัยทัศน์กว้างขวาง',
-      'ราศีมังกร (Capricorn) — รับผิดชอบสูง อดทนเป็นเลิศ วางแผนระยะยาวเก่ง และมุ่งสู่ความสำเร็จอย่างมั่นคง',
-      'ราศีกุมภ์ (Aquarius) — มีความคิดสร้างสรรค์ล้ำสมัย รักอิสระทางความคิด และชอบทำงานเพื่อเครือข่ายสังคม',
-      'ราศีมีน (Pisces) — อ่อนโยน มีจินตนาการสูง เข้าอกเข้าใจผู้อื่นเก่ง และมีสัมผัสพิเศษที่เฉียบคม'
+    const sunSignProfiles = [
+      { name: 'ราศีเมษ (Aries)', mode: 'คาร์ดินัล', elem: 'ไฟ', trait: 'เริ่มงานเร็ว ตัดสินใจไว และรับแรงปะทะหน้างานได้เก่ง' },
+      { name: 'ราศีพฤษภ (Taurus)', mode: 'ฟิกซ์', elem: 'ดิน', trait: 'รักษามาตรฐาน สะสมทุน และประคองความมั่นคงระยะยาวได้ดี' },
+      { name: 'ราศีเมถุน (Gemini)', mode: 'มิวเทเบิล', elem: 'ลม', trait: 'เชื่อมโยงข้อมูล ต่อรอง และปรับตัวตามสถานการณ์ได้เร็ว' },
+      { name: 'ราศีกรกฎ (Cancer)', mode: 'คาร์ดินัล', elem: 'น้ำ', trait: 'อ่านบรรยากาศ ดูแลคนรอบข้าง และปกป้องฐานครอบครัวได้ดี' },
+      { name: 'ราศีสิงห์ (Leo)', mode: 'ฟิกซ์', elem: 'ไฟ', trait: 'คุมทิศทาง สร้างความเชื่อมั่น และแบกรับบทบาทนำได้ชัด' },
+      { name: 'ราศีกันย์ (Virgo)', mode: 'มิวเทเบิล', elem: 'ดิน', trait: 'คัดกรองความเสี่ยง วางระบบงาน และแก้จุดรั่วไหลได้แม่น' },
+      { name: 'ราศีตุลย์ (Libra)', mode: 'คาร์ดินัล', elem: 'ลม', trait: 'ประสานผลประโยชน์ รักษาสมดุลสัญญา และอ่านใจคู่ค้าได้ดี' },
+      { name: 'ราศีพิจิก (Scorpio)', mode: 'ฟิกซ์', elem: 'น้ำ', trait: 'เจาะลึกความจริง พลิกวิกฤต และรักษาผลประโยชน์ในระยะยาว' },
+      { name: 'ราศีธนู (Sagittarius)', mode: 'มิวเทเบิล', elem: 'ไฟ', trait: 'ขยายวิสัยทัศน์ เรียนรู้ข้ามสาย และเปิดตลาดใหม่ได้ไว' },
+      { name: 'ราศีมังกร (Capricorn)', mode: 'คาร์ดินัล', elem: 'ดิน', trait: 'วางโครงสร้างระยะยาว รับผิดชอบสูง และไต่ระดับอำนาจได้มั่นคง' },
+      { name: 'ราศีกุมภ์ (Aquarius)', mode: 'ฟิกซ์', elem: 'ลม', trait: 'คิดนอกกรอบ ใช้ระบบเครือข่าย และมองเห็นความเปลี่ยนแปลงล่วงหน้า' },
+      { name: 'ราศีมีน (Pisces)', mode: 'มิวเทเบิล', elem: 'น้ำ', trait: 'จับสัญญาณละเอียด เชื่อมโยงงานศิลปะ/จิตวิทยา และปรับตัวลึก' }
     ];
 
     const natalFocusKeywords = {
@@ -359,6 +359,24 @@
           signPos: formatSignDegMin(h.deg360)
         };
       });
+    }
+
+    function rankByDomain(natalList, transitList, candidates) {
+      return candidates
+        .map((key) => {
+          const n = natalList.find((x) => x.key === key);
+          const t = transitList.find((x) => x.key === key);
+          const orb = getOrb22_5(n.deg22_5, t.deg22_5);
+          const score = (22.5 - orb) + (parseFloat(n.deg90) / 90);
+          return { key, n, t, orb, score };
+        })
+        .sort((a, b) => b.score - a.score);
+    }
+
+    function describeShift(orb) {
+      if (orb <= 0.5) return 'มุมจรทับสนิทมาก (≤ 0.5°)';
+      if (orb <= 1.5) return `มุมจรเข้าเกณฑ์ (ห่าง ${orb.toFixed(2)}°)`;
+      return `อิงฐานกำเนิดเป็นหลัก (ห่างจร ${orb.toFixed(2)}°)`;
     }
 
     function findAllUranianTransits(natalList, transitList, orbLimit = 1.5) {
@@ -589,22 +607,31 @@
       const transitTnp = calculateTNP360(new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0)));
       const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
       const sunIdx = getSolarSignIndex(d, m);
+      const sunProfile = sunSignProfiles[sunIdx];
       const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
       const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
+
+      const workRank = rankByDomain(natalTnp, transitTnp, ['โครโนส', 'เซอุส', 'วัลคานุส']);
+      const moneyRank = rankByDomain(natalTnp, transitTnp, ['อพอลลอน', 'แอดเมตอส', 'คิวปิโด']);
+      const loveRank = rankByDomain(natalTnp, transitTnp, ['คิวปิโด', 'โพไซดอน', 'โครโนส']);
+      const healthRank = rankByDomain(natalTnp, transitTnp, ['ฮาเดส', 'วัลคานุส', 'แอดเมตอส']);
+      const elemBal = calcTnpElementBalance(natalTnp);
+
+      const workTop = workRank[0], moneyTop = moneyRank[0], loveTop = loveRank[0], healthTop = healthRank[0];
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('freeEightGrid').innerHTML = `
-        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>${sunSignUranian[sunIdx]}</div>
-        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น (ใกล้ 0° จาน 22.5°: ${nearestAries.key} ${nearestAries.deg22_5}°)</strong>${uranianTNPMeanings[nearestAries.key].natal}</div>
-        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${uranianTNPMeanings['โครโนส'].aspect} ${uranianTNPMeanings['เซอุส'].natal}</div>
-        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${uranianTNPMeanings['อพอลลอน'].aspect} ${uranianTNPMeanings['แอดเมตอส'].natal}</div>
-        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน</strong>${uranianTNPMeanings['คิวปิโด'].natal}</div>
-        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
-        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>${uranianTNPMeanings['ฮาเดส'].transit}</div>
-        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>${uranianTNPMeanings['โพไซดอน'].aspect}</div>
+        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>${sunProfile.name} (${sunProfile.mode} · ธาตุ${sunProfile.elem}) — ${sunProfile.trait}</div>
+        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น (${nearestAries.key} · จาน 22.5°: ${nearestAries.deg22_5}°)</strong>${uranianTNPMeanings[nearestAries.key].natal}</div>
+        <div class="sub-box"><strong>3. การงานและบทบาททางสังคม (นำโดย ${workTop.key} · ${describeShift(workTop.orb)})</strong>${uranianTNPMeanings[workTop.key].aspect}</div>
+        <div class="sub-box"><strong>4. การเงินและทรัพย์สิน (นำโดย ${moneyTop.key} · ${describeShift(moneyTop.orb)})</strong>${uranianTNPMeanings[moneyTop.key].aspect}</div>
+        <div class="sub-box"><strong>5. ความรักและหุ้นส่วน (นำโดย ${loveTop.key} · ${describeShift(loveTop.orb)})</strong>${uranianTNPMeanings[loveTop.key].natal}</div>
+        <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต (นำโดย ${healthTop.key} · ${describeShift(healthTop.orb)})</strong>${uranianTNPMeanings[healthTop.key].aspect}</div>
+        <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต (ฐานธาตุอ่อน: ${elemBal.weakest})</strong>${balanceAdviceByWeakElem[elemBal.weakest]}</div>
+        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ยึดแกน ${workTop.key} (${workTop.n.deg90}°) และ ${moneyTop.key} (${moneyTop.n.deg90}°) เป็นหลัก — ${uranianTNPMeanings[loveTop.key].aspect}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -650,7 +677,6 @@
 
         const aspects90 = findUranian90Aspects(natalTnp, 1.5);
         const antisciaList = calcAntisciaList(natalTnp);
-        const elemBal = calcTnpElementBalance(natalTnp);
 
         const aspects90Html = aspects90.length
           ? aspects90.map((a) => `<div class="sub-box"><strong>${a.pair} · ${a.label} (Orb ${a.orb}°)</strong>${a.meaning}</div>`).join('')
@@ -692,10 +718,10 @@
 
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
             <div class="grid-2">
-              <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส ${byKey['โครโนส'].deg22_5}° · เซอุส ${byKey['เซอุส'].deg22_5}°)</strong>${uranianTNPMeanings['โครโนส'].aspect} ${uranianTNPMeanings['เซอุส'].aspect}</div>
-              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (อพอลลอน ${byKey['อพอลลอน'].deg22_5}° · แอดเมตอส ${byKey['แอดเมตอส'].deg22_5}°)</strong>${uranianTNPMeanings['อพอลลอน'].aspect} ${uranianTNPMeanings['แอดเมตอส'].aspect}</div>
-              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด ${byKey['คิวปิโด'].deg22_5}° · โพไซดอน ${byKey['โพไซดอน'].deg22_5}°)</strong>${uranianTNPMeanings['คิวปิโด'].aspect} ${uranianTNPMeanings['โพไซดอน'].aspect}</div>
-              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส ${byKey['ฮาเดส'].deg22_5}° · วัลคานุส ${byKey['วัลคานุส'].deg22_5}°)</strong>${uranianTNPMeanings['ฮาเดส'].aspect} ${uranianTNPMeanings['วัลคานุส'].aspect}</div>
+              <div class="sub-box"><strong>การงาน &amp; อำนาจ (${workTop.key} ${workTop.n.deg22_5}° · ${describeShift(workTop.orb)})</strong>${uranianTNPMeanings[workTop.key].aspect} ${uranianTNPMeanings['โครโนส'].transit}</div>
+              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (${moneyTop.key} ${moneyTop.n.deg22_5}° · ${describeShift(moneyTop.orb)})</strong>${uranianTNPMeanings[moneyTop.key].aspect} ${uranianTNPMeanings['อพอลลอน'].transit}</div>
+              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (${loveTop.key} ${loveTop.n.deg22_5}° · ${describeShift(loveTop.orb)})</strong>${uranianTNPMeanings[loveTop.key].aspect} ${uranianTNPMeanings['คิวปิโด'].transit}</div>
+              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (${healthTop.key} ${healthTop.n.deg22_5}° · ${describeShift(healthTop.orb)})</strong>${uranianTNPMeanings[healthTop.key].aspect} ${uranianTNPMeanings['ฮาเดส'].transit}</div>
             </div>
 
             <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE} (Orb ≤ 1.5° บนจาน 22.5°)</h3>
