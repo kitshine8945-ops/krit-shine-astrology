@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <style>
     :root {
       --bg-midnight: #040816;
@@ -120,7 +121,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-compass"></i> ห้องวิเคราะห์โหราศาสตร์สากล (Western Natal Chart)</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        คำนวณ Big 3 (Sun / Moon / Ascendant), ตำแหน่งดาวหลัก, มุมสัมพันธ์หลัก (Aspects) และ 12 เรือนชะตา (Whole Sign / Transit)
+        พิกัดอ้างอิงกรุงเทพฯ (13.7563° N, 100.5018° E · UTC+7) · ลัคนากำเนิดคงที่ (Static ASC) · Whole Sign Houses &amp; Major Aspects
       </p>
 
       <div class="form-grid no-print">
@@ -175,7 +176,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> การคำนวณใช้แบบจำลองลองจิจูดสุริยวิถีสากล (Tropical) เพื่อใช้วิเคราะห์แนวโน้มเบื้องต้น ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> คำนวณระบบ Tropical Zodiac อิง UTC+7 และใช้ <code>astronomy-engine</code> หากพร้อมใช้งาน (พร้อมสมการ Kepler สำรอง) ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -184,6 +185,8 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
     const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+    const BKK_LAT = 13.7563;
+    const BKK_LON = 100.5018;
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const SIGNS_EN = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
     const SIGNS_TH = ['เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุลย์','พิจิก','ธนู','มังกร','กุมภ์','มีน'];
@@ -211,36 +214,125 @@
       return `${inSign.toFixed(1)}° ${SIGNS_TH[idx]} (${SIGNS_EN[idx]})`;
     }
 
-    function getSolarLonTropical(dateObj) {
-      const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
-      const days = (dateObj.getTime() - j2000) / 86400000;
-      const L = mod360(280.460 + 0.9856474 * days);
-      const g = mod360(357.528 + 0.9856003 * days) * (Math.PI / 180);
-      return mod360(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+    function jdUtc(dateObj) {
+      return dateObj.getTime() / 86400000 + 2440587.5;
     }
 
-    function calcWesternPlanets(dateObj, hour, minute) {
-      const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
-      const days = (dateObj.getTime() - j2000) / 86400000;
-      const sun = getSolarLonTropical(dateObj);
-      const moon = mod360(218.316 + 13.176396 * days);
-      const mercury = mod360(sun + 18 * Math.sin((days * 0.07) % (Math.PI * 2)));
-      const venus = mod360(sun + 36 * Math.cos((days * 0.03) % (Math.PI * 2)));
-      const mars = mod360(293.74 + 0.524039 * days);
-      const jupiter = mod360(34.35 + 0.083091 * days);
-      const saturn = mod360(50.07 + 0.033460 * days);
-      const asc = mod360(sun + ((hour + minute / 60 - 6) * 15));
+    function calcAscendantTropical(dateObj, latDeg, lonDeg) {
+      if (window.Astronomy && typeof window.Astronomy.SiderealTime === 'function') {
+        const t = window.Astronomy.MakeTime(dateObj);
+        const gmstHours = window.Astronomy.SiderealTime(t);
+        const lstRad = ((gmstHours * 15 + lonDeg) % 360) * Math.PI / 180;
+        const epsRad = (23.4392911 - 0.0130042 * (t.tt / 36525)) * Math.PI / 180;
+        const latRad = latDeg * Math.PI / 180;
+        const ascRad = Math.atan2(
+          Math.cos(lstRad),
+          -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad))
+        );
+        return mod360(ascRad * 180 / Math.PI);
+      }
+      const jd = jdUtc(dateObj);
+      const T = (jd - 2451545.0) / 36525.0;
+      const jd0 = Math.floor(jd - 0.5) + 0.5;
+      const T0 = (jd0 - 2451545.0) / 36525.0;
+      const utHours = (jd - jd0) * 24;
+      const gmst = mod360(100.46061837 + 36000.770053608 * T0 + 0.000387933 * T0 * T0 + 15.04106864 * utHours);
+      const lstRad = mod360(gmst + lonDeg) * Math.PI / 180;
+      const epsRad = (23.4392911 - 0.0130042 * T) * Math.PI / 180;
+      const latRad = latDeg * Math.PI / 180;
+      return mod360(Math.atan2(
+        Math.cos(lstRad),
+        -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad))
+      ) * 180 / Math.PI);
+    }
 
-      return [
-        { key: 'Sun', name: 'อาทิตย์ (Sun)', deg: sun },
-        { key: 'Moon', name: 'จันทร์ (Moon)', deg: moon },
-        { key: 'Mercury', name: 'พุธ (Mercury)', deg: mercury },
-        { key: 'Venus', name: 'ศุกร์ (Venus)', deg: venus },
-        { key: 'Mars', name: 'อังคาร (Mars)', deg: mars },
-        { key: 'Jupiter', name: 'พฤหัสฯ (Jupiter)', deg: jupiter },
-        { key: 'Saturn', name: 'เสาร์ (Saturn)', deg: saturn },
+    function keplerGeocentricLon(body, T, sunLonRad, sunR) {
+      const a = body.a0 + body.da * T;
+      const e = body.e0 + body.de * T;
+      const I = (body.I0 + body.dI * T) * Math.PI / 180;
+      const L = mod360(body.L0 + body.dL * T);
+      const w = mod360(body.w0 + body.dw * T);
+      const N = mod360(body.N0 + body.dN * T);
+      const M = mod360(L - w) * Math.PI / 180;
+      let E = M;
+      for (let i = 0; i < 8; i++) {
+        E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      }
+      const xv = a * (Math.cos(E) - e);
+      const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+      const v = Math.atan2(yv, xv);
+      const r = Math.hypot(xv, yv);
+      const arg = v + (w - N) * Math.PI / 180;
+      const Nr = N * Math.PI / 180;
+      const xh = r * (Math.cos(Nr) * Math.cos(arg) - Math.sin(Nr) * Math.sin(arg) * Math.cos(I));
+      const yh = r * (Math.sin(Nr) * Math.cos(arg) + Math.cos(Nr) * Math.sin(arg) * Math.cos(I));
+      const xe = sunR * Math.cos(sunLonRad);
+      const ye = sunR * Math.sin(sunLonRad);
+      return mod360(Math.atan2(yh + ye, xh + xe) * 180 / Math.PI);
+    }
+
+    function calcWesternPlanets(dateObj) {
+      if (window.Astronomy && typeof window.Astronomy.EclipticLongitude === 'function') {
+        const t = window.Astronomy.MakeTime(dateObj);
+        const bodies = [
+          { key: 'Sun', name: 'อาทิตย์ (Sun)', body: window.Astronomy.Body.Sun },
+          { key: 'Moon', name: 'จันทร์ (Moon)', body: window.Astronomy.Body.Moon },
+          { key: 'Mercury', name: 'พุธ (Mercury)', body: window.Astronomy.Body.Mercury },
+          { key: 'Venus', name: 'ศุกร์ (Venus)', body: window.Astronomy.Body.Venus },
+          { key: 'Mars', name: 'อังคาร (Mars)', body: window.Astronomy.Body.Mars },
+          { key: 'Jupiter', name: 'พฤหัสฯ (Jupiter)', body: window.Astronomy.Body.Jupiter },
+          { key: 'Saturn', name: 'เสาร์ (Saturn)', body: window.Astronomy.Body.Saturn }
+        ];
+        const asc = calcAscendantTropical(dateObj, BKK_LAT, BKK_LON);
+        const list = bodies.map((b) => {
+          const deg = mod360(window.Astronomy.EclipticLongitude(b.body, t));
+          const signIdx = Math.floor(deg / 30) % 12;
+          return { key: b.key, name: b.name, deg: Number(deg.toFixed(2)), signIdx, elem: ELEMS_TH[signIdx] };
+        });
+        const ascIdx = Math.floor(asc / 30) % 12;
+        list.push({ key: 'ASC', name: 'ลัคนา (Ascendant)', deg: Number(asc.toFixed(2)), signIdx: ascIdx, elem: ELEMS_TH[ascIdx] });
+        return list;
+      }
+
+      const jd = jdUtc(dateObj);
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0s = mod360(280.46646 + 36000.76983 * T);
+      const Ms = mod360(357.52911 + 35999.05029 * T) * Math.PI / 180;
+      const es = 0.016708634 - 0.000042037 * T;
+      const Cs = (1.914602 - 0.004817 * T) * Math.sin(Ms) + (0.019993 - 0.000101 * T) * Math.sin(2 * Ms);
+      const sunDeg = mod360(L0s + Cs);
+      const sunR = 1.000001018 * (1 - es * es) / (1 + es * Math.cos(Ms + Cs * Math.PI / 180));
+
+      const Lm = mod360(218.3164477 + 481267.88123421 * T);
+      const Mm = mod360(134.9633964 + 477198.8675055 * T) * Math.PI / 180;
+      const Dm = mod360(297.8501921 + 445267.1114034 * T) * Math.PI / 180;
+      const Fm = mod360(93.2720950 + 483202.0175233 * T) * Math.PI / 180;
+      const moonDeg = mod360(
+        Lm + 6.288774 * Math.sin(Mm) + 1.274027 * Math.sin(2 * Dm - Mm) +
+        0.658314 * Math.sin(2 * Dm) + 0.213618 * Math.sin(2 * Mm) -
+        0.185116 * Math.sin(Ms) - 0.114332 * Math.sin(2 * Fm)
+      );
+
+      const elems = {
+        Mercury: { a0: 0.387098, e0: 0.205630, I0: 7.0049, L0: 252.25084, w0: 77.45645, N0: 48.33089, da: 0, de: 2.52e-5, dI: -0.006, dL: 149472.674866, dw: 0.158, dN: -0.125 },
+        Venus:   { a0: 0.723330, e0: 0.006773, I0: 3.3946, L0: 181.97973, w0: 131.56370, N0: 76.67984, da: 0, de: -4.9e-5, dI: -0.0008, dL: 58517.815602, dw: 0.005, dN: -0.278 },
+        Mars:    { a0: 1.523679, e0: 0.093405, I0: 1.8497, L0: -4.55343, w0: 336.06023, N0: 49.55809, da: 0, de: 9.2e-5, dI: -0.0006, dL: 19140.299342, dw: 0.444, dN: -0.294 },
+        Jupiter: { a0: 5.202603, e0: 0.048498, I0: 1.3033, L0: 34.35148, w0: 14.33120, N0: 100.46440, da: 2.8e-5, de: 1.63e-4, dI: -0.002, dL: 3034.905660, dw: 0.213, dN: 0.205 },
+        Saturn:  { a0: 9.554909, e0: 0.055546, I0: 2.4889, L0: 50.07744, w0: 93.05723, N0: 113.66550, da: -3e-6, de: -3.46e-4, dI: 0.0026, dL: 1222.113848, dw: -0.419, dN: -0.289 }
+      };
+
+      const asc = calcAscendantTropical(dateObj, BKK_LAT, BKK_LON);
+      const raw = [
+        { key: 'Sun', name: 'อาทิตย์ (Sun)', deg: sunDeg },
+        { key: 'Moon', name: 'จันทร์ (Moon)', deg: moonDeg },
+        { key: 'Mercury', name: 'พุธ (Mercury)', deg: keplerGeocentricLon(elems.Mercury, T, sunDeg * Math.PI / 180, sunR) },
+        { key: 'Venus', name: 'ศุกร์ (Venus)', deg: keplerGeocentricLon(elems.Venus, T, sunDeg * Math.PI / 180, sunR) },
+        { key: 'Mars', name: 'อังคาร (Mars)', deg: keplerGeocentricLon(elems.Mars, T, sunDeg * Math.PI / 180, sunR) },
+        { key: 'Jupiter', name: 'พฤหัสฯ (Jupiter)', deg: keplerGeocentricLon(elems.Jupiter, T, sunDeg * Math.PI / 180, sunR) },
+        { key: 'Saturn', name: 'เสาร์ (Saturn)', deg: keplerGeocentricLon(elems.Saturn, T, sunDeg * Math.PI / 180, sunR) },
         { key: 'ASC', name: 'ลัคนา (Ascendant)', deg: asc }
-      ].map((p) => {
+      ];
+      return raw.map((p) => {
         const signIdx = Math.floor(mod360(p.deg) / 30) % 12;
         return { ...p, deg: Number(mod360(p.deg).toFixed(2)), signIdx, elem: ELEMS_TH[signIdx] };
       });
@@ -349,8 +441,8 @@
       const name = document.getElementById('westName').value.trim() || 'เจ้าชะตา';
       const natalDate = new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0));
       const transitDate = new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0));
-      const natal = calcWesternPlanets(natalDate, h, min);
-      const transit = calcWesternPlanets(transitDate, h, min);
+      const natal = calcWesternPlanets(natalDate);
+      const transit = calcWesternPlanets(transitDate);
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
 
       document.getElementById('emptyNotice').style.display = 'none';
@@ -360,7 +452,7 @@
       document.getElementById('big3Grid').innerHTML = `
         <div class="sub-box"><strong>Sun Sign (ตัวตนจริง)</strong>${formatSignDeg(byKey.Sun.deg)} · ธาตุ${byKey.Sun.elem}</div>
         <div class="sub-box"><strong>Moon Sign (อารมณ์ภายใน)</strong>${formatSignDeg(byKey.Moon.deg)} · ธาตุ${byKey.Moon.elem}</div>
-        <div class="sub-box"><strong>Rising / ASC (บุคลิกทางสังคม)</strong>${formatSignDeg(byKey.ASC.deg)} · ธาตุ${byKey.ASC.elem}</div>
+        <div class="sub-box"><strong>Rising / ASC (บุคลิกทางสังคม · คงที่)</strong>${formatSignDeg(byKey.ASC.deg)} · ธาตุ${byKey.ASC.elem}</div>
       `;
 
       document.getElementById('freeSummaryGrid').innerHTML = `
@@ -370,14 +462,20 @@
 
       const vipSec = document.getElementById('vipSection');
       if (currentMode === 'vip' && isVip) {
-        const rowsHtml = natal.map((p, i) => `
-          <tr>
-            <td><strong style="color:#ffd700;">${p.name}</strong></td>
-            <td>${formatSignDeg(p.deg)}</td>
-            <td>ธาตุ${p.elem}</td>
-            <td>${formatSignDeg(transit[i].deg)}</td>
-          </tr>
-        `).join('');
+        const rowsHtml = natal.map((p, i) => {
+          const isAsc = p.key === 'ASC';
+          const transitCell = isAsc
+            ? `${formatSignDeg(p.deg)} <span style="color:#94a3b8;font-size:0.76rem;">(คงที่ตามดวงกำเนิด)</span>`
+            : formatSignDeg(transit[i].deg);
+          return `
+            <tr>
+              <td><strong style="color:#ffd700;">${p.name}</strong></td>
+              <td>${formatSignDeg(p.deg)}</td>
+              <td>ธาตุ${p.elem}</td>
+              <td>${transitCell}</td>
+            </tr>
+          `;
+        }).join('');
 
         const aspectsHtml = findMajorAspects(natal).map((a) => `
           <div class="sub-box"><strong>${a.pair}</strong>${a.aspect} · Orb ${a.orb}°</div>
@@ -390,8 +488,8 @@
 
         const monthsHtml = MONTHS_TH.map((mName, idx) => {
           const mDate = new Date(Date.UTC(tBE - 543, idx, 15, 12, 0, 0));
-          const sunDeg = getSolarLonTropical(mDate);
-          return `<div class="month-cell"><strong>${mName}</strong><div style="color:#93c5fd;margin-top:3px;">Sun Transit: ${formatSignDeg(sunDeg)}</div></div>`;
+          const sunDeg = calcWesternPlanets(mDate)[0].deg;
+          return `<div class="month-cell"><strong>${mName} (วันที่ 15)</strong><div style="color:#93c5fd;margin-top:3px;">Sun Transit: ${formatSignDeg(sunDeg)}</div></div>`;
         }).join('');
 
         vipSec.innerHTML = `
