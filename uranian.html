@@ -100,11 +100,9 @@
       <i class="fa-solid fa-atom"></i>
       <span>Krit Shine Astrology · ยูเรเนียน (Uranian)</span>
     </a>
-    <div class="nav-actions">
+   <div class="nav-actions">
       <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
       <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
-      <a class="btn btn-ghost" href="bazi.html"><i class="fa-solid fa-yin-yang"></i> ปาจื่อ</a>
-      <a class="btn btn-ghost" href="saju.html"><i class="fa-solid fa-compass"></i> ซาจู</a>
       <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / PDF</button>
       <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -168,7 +166,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณอิงฮาร์มอนิก/จุดสะท้อนเบื้องต้นเพื่อประกอบการวิเคราะห์ดวงชะตา ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณ 8 ดาวทิพย์ใช้สูตรอ้างอิงเชิงเส้นจาก J2000.0 เพื่อประกอบการวิเคราะห์เบื้องต้น ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -179,19 +177,53 @@
 
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const TRANSNEPTUNIANS = [
-      { name: 'คิวปิโด (Cupido)', theme: 'ครอบครัว หุ้นส่วน ศิลปะ กลุ่มสังคม' },
-      { name: 'ฮาเดส (Hades)', theme: 'อดีต ปมค้างคา ความลับ การฟื้นฟู' },
-      { name: 'เซอุส (Zeus)', theme: 'ภาวะผู้นำ เป้าหมาย แรงขับเคลื่อน เครื่องจักร' },
-      { name: 'โครโนส (Kronos)', theme: 'อำนาจ รัฐบาล ตำแหน่งสูง ความเป็นมืออาชีพ' },
-      { name: 'อพอลลอน (Apollon)', theme: 'การขยายตัว สื่อ วิทยาศาสตร์ เครือข่ายกว้าง' },
-      { name: 'แอดเมตอส (Admetos)', theme: 'รากฐานลึก อสังหาฯ ความอดทน ข้อจำกัด' },
-      { name: 'วัลคานุส (Vulkanus)', theme: 'พลังสูงสุด อิทธิพลเด่น ความเข้มข้น' },
-      { name: 'โพไซดอน (Poseidon)', theme: 'ปัญญา จิตวิญญาณ ความจริง การสื่อสารชั้นสูง' }
+      { name: 'คิวปิโด (Cupido)', base: 263.48, rate: 1.3714, theme: 'ครอบครัว หุ้นส่วน ศิลปะ กลุ่มสังคม' },
+      { name: 'ฮาเดส (Hades)', base: 113.18, rate: 0.9982, theme: 'อดีต ปมค้างคา ความลับ การฟื้นฟู' },
+      { name: 'เซอุส (Zeus)', base: 175.45, rate: 0.7895, theme: 'ภาวะผู้นำ เป้าหมาย แรงขับเคลื่อน เครื่องจักร' },
+      { name: 'โครโนส (Kronos)', base: 93.36, rate: 0.6909, theme: 'อำนาจ รัฐบาล ตำแหน่งสูง ความเป็นมืออาชีพ' },
+      { name: 'อพอลลอน (Apollon)', base: 215.27, rate: 0.6250, theme: 'การขยายตัว สื่อ วิทยาศาสตร์ เครือข่ายกว้าง' },
+      { name: 'แอดเมตอส (Admetos)', base: 56.83, rate: 0.5835, theme: 'รากฐานลึก อสังหาฯ ความอดทน ข้อจำกัด' },
+      { name: 'วัลคานุส (Vulkanus)', base: 109.12, rate: 0.5430, theme: 'พลังสูงสุด อิทธิพลเด่น ความเข้มข้น' },
+      { name: 'โพไซดอน (Poseidon)', base: 213.68, rate: 0.4865, theme: 'ปัญญา จิตวิญญาณ ความจริง การสื่อสารชั้นสูง' }
     ];
 
     let currentMode = 'free';
     let isVip = false;
     let lastInput = null;
+
+    function modAngle(angle, period) {
+      const wrapped = angle % period;
+      return wrapped < 0 ? wrapped + period : wrapped;
+    }
+
+    function formatDeg(angle) {
+      const rounded = Number(angle.toFixed(2));
+      return (Object.is(rounded, -0) ? 0 : rounded).toFixed(2);
+    }
+
+    function calculateTNP360(dateObj) {
+      const parsedDate = dateObj instanceof Date ? dateObj : new Date(dateObj);
+      if (Number.isNaN(parsedDate.getTime())) {
+        throw new Error('Invalid dateObj passed to calculateTNP360');
+      }
+
+      const MS_PER_DAY = 86400000;
+      const j2000UtcMs = Date.UTC(2000, 0, 1, 12, 0, 0);
+      const years = (parsedDate.getTime() - j2000UtcMs) / MS_PER_DAY / 365.25;
+
+      return TRANSNEPTUNIANS.map((p) => {
+        const deg360 = modAngle(p.base + p.rate * years, 360);
+        const deg90 = modAngle(deg360, 90);
+        const deg22_5 = modAngle(deg360, 22.5);
+        return {
+          name: p.name,
+          theme: p.theme,
+          deg360: formatDeg(deg360),
+          deg90: formatDeg(deg90),
+          deg22_5: formatDeg(deg22_5)
+        };
+      });
+    }
 
     function exitPage() {
       if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
@@ -296,10 +328,15 @@
       }
 
       const name = document.getElementById('uranName').value.trim() || 'เจ้าชะตา';
-      const seed = (yBE * 13 + m * 37 + d * 19 + h * 7 + min) % 360;
-      const sunDeg = (seed * 1.03) % 30;
-      const ascDeg = ((seed + h * 15 + min * 0.25) % 30);
-      const midDeg = ((sunDeg + ascDeg) / 2) % 30;
+      const birthUtc = new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0));
+      const transitUtc = new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0));
+
+      const natalTnp = calculateTNP360(birthUtc);
+      const transitTnp = calculateTNP360(transitUtc);
+
+      const sunDeg = Number(natalTnp[0].deg360);
+      const ascDeg = modAngle(sunDeg + h * 15 + min * 0.25, 360);
+      const midDeg = modAngle((sunDeg + ascDeg) / 2, 90);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -308,25 +345,25 @@
 
       document.getElementById('freeMidpointsGrid').innerHTML = `
         <div class="sub-box">
-          <strong>แกนอาทิตย์ / พฤหัสบดี (เกียรติยศ &amp; ลาภผล)</strong>
-          พิกัดฮาร์มอนิก ${sunDeg.toFixed(1)}° — สะท้อนจังหวะเปิดโอกาส การยอมรับ และการขยายขอบเขตงาน
+          <strong>แกนคิวปิโด / ฮาร์มอนิกกำเนิด</strong>
+          360°: ${natalTnp[0].deg360}° · 90°: ${natalTnp[0].deg90}° · 22.5°: ${natalTnp[0].deg22_5}° — สะท้อนจังหวะเปิดโอกาส การยอมรับ และความสัมพันธ์
         </div>
         <div class="sub-box">
-          <strong>แกนเมอริเดียน / อพอลลอน (ศูนย์รังสี ${midDeg.toFixed(1)}°)</strong>
-          ลัคนาฮาร์มอนิก ${ascDeg.toFixed(1)}° — สะท้อนพลังการสื่อสาร การต่อยอดผลงาน และเครือข่าย
+          <strong>ศูนย์รังสี 90° &amp; ลัคนาฮาร์มอนิก</strong>
+          Midpoint: ${formatDeg(midDeg)}° · Asc Harmonic: ${formatDeg(ascDeg)}° — สะท้อนพลังการสื่อสาร การต่อยอดผลงาน และเครือข่าย
         </div>
       `;
 
       const vipSec = document.getElementById('vipSection');
       if (currentMode === 'vip' && isVip) {
-        const cards = TRANSNEPTUNIANS.map((p, idx) => {
-          const deg = ((seed + idx * 45 + (tBE - yBE) * 3.2) % 360).toFixed(1);
-          const axis = (deg % 22.5).toFixed(1);
+        const cards = natalTnp.map((p, idx) => {
+          const tr = transitTnp[idx];
           return `
             <div class="planet-card">
               <strong style="color:#ffd700;">${p.name}</strong>
-              <div class="planet-deg">360°: ${deg}° · 22.5°: ${axis}°</div>
-              <div style="font-size:0.82rem;color:#cbd5e1;">${p.theme}</div>
+              <div class="planet-deg">กำเนิด: ${p.deg360}° · 90°: ${p.deg90}° · 22.5°: ${p.deg22_5}°</div>
+              <div style="font-size:0.8rem;color:#93c5fd;">จร พ.ศ. ${tBE}: ${tr.deg360}° (22.5°: ${tr.deg22_5}°)</div>
+              <div style="font-size:0.82rem;color:#cbd5e1;margin-top:4px;">${p.theme}</div>
             </div>
           `;
         }).join('');
