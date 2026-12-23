@@ -595,10 +595,10 @@
 </div>
 
 <script>
-    let bDay = parseInt(localStorage.getItem('saved_birthDay'), 10) || null;
-    let bMonth = parseInt(localStorage.getItem('saved_birthMonth'), 10) || null;
-    let bYearBE = parseInt(localStorage.getItem('saved_birthBE'), 10) || null;
-    let userName = localStorage.getItem('saved_userName') || '';
+    let bDay = null;
+    let bMonth = null;
+    let bYearBE = null;
+    let userName = '';
 
     const thMonthsGlobal = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 
@@ -614,7 +614,7 @@
             const opt = document.createElement('option');
             opt.value = d;
             opt.text = d;
-            if (bDay && d === bDay) opt.selected = true;
+            
             dSel.appendChild(opt);
         }
 
@@ -623,7 +623,7 @@
             const opt = document.createElement('option');
             opt.value = idx + 1;
             opt.text = name;
-            if (bMonth && idx + 1 === bMonth) opt.selected = true;
+            
             mSel.appendChild(opt);
         });
 
@@ -632,21 +632,21 @@
             const opt = document.createElement('option');
             opt.value = y;
             opt.text = 'พ.ศ. ' + y;
-            if (bYearBE && y === bYearBE) opt.selected = true;
+            
             ySel.appendChild(opt);
         }
 
-        if (nInp && localStorage.getItem('saved_userName')) {
-            nInp.value = localStorage.getItem('saved_userName');
-        }
+
     }
 
     function recomputeLifeGraphData() {
         if (!bDay || !bMonth || !bYearBE) {
             const dispName = document.getElementById('dispUserName');
             const dispDob = document.getElementById('dispUserDob');
-            if (dispName) dispName.innerText = userName || '-';
+            const selectElem = document.getElementById('ageSelect');
+            if (dispName) dispName.innerText = '-';
             if (dispDob) dispDob.innerText = 'กรุณาเลือกวัน / เดือน / ปีเกิด ด้านบนแล้วกด "คำนวณกราฟ"';
+            if (selectElem) selectElem.innerHTML = '<option value="">-- รอข้อมูลวันเกิด --</option>';
             const predTitle = document.getElementById('predTitle');
             const predDesc = document.getElementById('predDesc');
             const poemContainer = document.getElementById('poemContent');
