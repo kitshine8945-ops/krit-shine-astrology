@@ -53,7 +53,6 @@
     .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .control-sm { padding: 8px 6px; font-size: 0.82rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-box {
       background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
       border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
@@ -64,7 +63,6 @@
       background: rgba(245,196,105,0.12); border: 1px solid rgba(245,196,105,0.35);
       color: var(--gold-bright); border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600;
     }
-    .stage-active { border-color: #ffd700 !important; box-shadow: 0 0 18px rgba(255,215,0,0.22); }
     @media (max-width: 768px) {
       .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
       .brand { width: 100%; font-size: 0.9rem; }
@@ -72,10 +70,10 @@
       .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
       .container { margin: 14px auto 40px; padding: 0 3.5%; }
       .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
-      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .form-grid, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
     }
     @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
-</style>
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -88,14 +86,14 @@
   </header>
   <main class="container">
     <section class="card">
-      <h1 style="color:var(--gold-bright); font-size:1.45rem;">ดูดวงชะตารายวันตามวันกำเนิด (ฉบับขยายฟรี)</h1>
-      <p style="color:var(--text-muted); font-size:0.88rem;">ผูกวันเกิดเข้ากับกระแสวันจรประจำวันที่เลือก เจาะงาน เงิน รัก สุขภาพ และเลขเด่นไม่ซ้ำ (ไม่มีลัคนา)</p>
+      <h1 style="color:var(--gold-bright); font-size:1.45rem;">ดูดวงชะตารายวันตามวันเกิด &amp; ราศี (ฉบับขยายฟรี)</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">ใช้สูตรใหม่ผูกวันเกิด + ราศีเกิด + วันที่พยากรณ์ (ไม่สุ่ม และไม่ใช้ลัคนา)</p>
       <div class="form-grid no-print">
         <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
         <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
         <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
         <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
-        <div class="field"><label>เวลาเกิด (ชม./นาที)</label><div class="time-pair"><select id="fHour" class="control control-sm"></select><select id="fMinute" class="control control-sm"></select></div></div>
+        <div class="field"><label>เวลาเกิด (00:00 ได้เลย)</label><div class="time-pair"><select id="fHour" class="control control-sm"></select><select id="fMinute" class="control control-sm"></select></div></div>
         <div class="field"><label>วันที่พยากรณ์ (วันจร)</label><input id="fTargetDate" class="control" type="date"></div>
       </div>
       <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderDaily()"><i class="fa-solid fa-sparkles"></i> วิเคราะห์ดวงรายวัน</button></div>
@@ -104,15 +102,58 @@
   </main>
   <script>
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const ZODIAC_NAMES = ['ราศีเมษ','ราศีพฤษภ','ราศีเมถุน','ราศีกรกฎ','ราศีสิงห์','ราศีกันย์','ราศีตุลย์','ราศีพิจิก','ราศีธนู','ราศีมังกร','ราศีกุมภ์','ราศีมีน'];
     const DAY_LORDS = [
-      { id: 0, name: 'วันอาทิตย์', num: '๑', planet: 'พระอาทิตย์', color: 'แดงทับทิม / ทอง', dir: 'ทิศตะวันออกเฉียงเหนือ', pray: 'คาถาพระอาทิตย์ (6 จบ): อะ วิช สุ นุส สา นุส ติ ถวายน้ำสะอาด แสงสว่าง หรือเติมน้ำมันตะเกียง' },
-      { id: 1, name: 'วันจันทร์', num: '๒', planet: 'พระจันทร์', color: 'ขาวไข่มุก / เงิน', dir: 'ทิศตะวันออก', pray: 'คาถาพระจันทร์ (15 จบ): อิ ระ ชา คะ ตะ ระ สา ทำบุญค่าน้ำดื่ม ยารักษาโรค หรือช่วยเหลือสตรีและเด็ก' },
-      { id: 2, name: 'วันอังคาร', num: '๓', planet: 'พระอังคาร', color: 'ชมพู / แดงกุหลาบ', dir: 'ทิศอาคเนย์', pray: 'คาถาพระอังคาร (8 จบ): ติ หัง จะ โต โร ถิ นัง บริจาคโลหิต เครื่องมือแพทย์ หรือไถ่ชีวิตสัตว์' },
-      { id: 3, name: 'วันพุธ (กลางวัน)', num: '๔', planet: 'พระพุธ', color: 'เขียวมรกต / ฟ้าอ่อน', dir: 'ทิศใต้', pray: 'คาถาพระพุธ (17 จบ): ปิ สัม ระ โล ปุ สัต พุท ทำบุญหนังสือ การศึกษา หรือสังฆทานเครื่องเขียน' },
-      { id: 4, name: 'วันพฤหัสบดี', num: '๕', planet: 'พระพฤหัสบดี', color: 'เหลืองทอง / ส้มอำพัน', dir: 'ทิศตะวันตก', pray: 'คาถาพระพฤหัสบดี (19 จบ): ภะ สัม สัม วิ สะ เท ภะ ถวายผ้าไตร หนังสือธรรมะ หรือช่วยเหลือสถานศึกษา' },
-      { id: 5, name: 'วันศุกร์', num: '๖', planet: 'พระศุกร์', color: 'ฟ้าคราม / ชมพูพาสเทล', dir: 'ทิศเหนือ', pray: 'คาถาพระศุกร์ (21 จบ): วา โธ โน อะ มะ มะ วา ถวายของหอม ดอกไม้สด หรือช่วยเหลือผู้ยากไร้' },
-      { id: 6, name: 'วันเสาร์', num: '๗', planet: 'พระเสาร์', color: 'ม่วงเข้ม / เทาเงิน', dir: 'ทิศหรดี', pray: 'คาถาพระเสาร์ (10 จบ): โส มา ณะ กะ ริ ถา โธ ทำบุญถาวรวัตถุ กระเบื้องหลังคา หรือดูแลผู้สูงอายุ' },
-      { id: 7, name: 'วันพุธ (กลางคืน)', num: '๘', planet: 'พระราหู', color: 'ดำขลับ / น้ำตาลเข้ม', dir: 'ทิศพายัพ', pray: 'คาถาพระราหู (12 จบ): กิน นุ สัน ตะ ระ มา โน วะ รา หุ สุ ริ ยัง ปะ มุญ จะ สิ ถวายของดำหรือทำบุญแสงสว่าง' }
+      { id: 0, name: 'วันอาทิตย์', num: '๑', planet: 'พระอาทิตย์', color: 'แดงทับทิม / ทอง', dir: 'ทิศตะวันออกเฉียงเหนือ', pray: 'คาถาพระอาทิตย์ (6 จบ): อะ วิช สุ นุส สา นุส ติ' },
+      { id: 1, name: 'วันจันทร์', num: '๒', planet: 'พระจันทร์', color: 'ขาวไข่มุก / เงิน', dir: 'ทิศตะวันออก', pray: 'คาถาพระจันทร์ (15 จบ): อิ ระ ชา คะ ตะ ระ สา' },
+      { id: 2, name: 'วันอังคาร', num: '๓', planet: 'พระอังคาร', color: 'ชมพู / แดงกุหลาบ', dir: 'ทิศอาคเนย์', pray: 'คาถาพระอังคาร (8 จบ): ติ หัง จะ โต โร ถิ นัง' },
+      { id: 3, name: 'วันพุธ (กลางวัน)', num: '๔', planet: 'พระพุธ', color: 'เขียวมรกต / ฟ้าอ่อน', dir: 'ทิศใต้', pray: 'คาถาพระพุธ (17 จบ): ปิ สัม ระ โล ปุ สัต พุท' },
+      { id: 4, name: 'วันพฤหัสบดี', num: '๕', planet: 'พระพฤหัสบดี', color: 'เหลืองทอง / ส้มอำพัน', dir: 'ทิศตะวันตก', pray: 'คาถาพระพฤหัสบดี (19 จบ): ภะ สัม สัม วิ สะ เท ภะ' },
+      { id: 5, name: 'วันศุกร์', num: '๖', planet: 'พระศุกร์', color: 'ฟ้าคราม / ชมพูพาสเทล', dir: 'ทิศเหนือ', pray: 'คาถาพระศุกร์ (21 จบ): วา โธ โน อะ มะ มะ วา' },
+      { id: 6, name: 'วันเสาร์', num: '๗', planet: 'พระเสาร์', color: 'ม่วงเข้ม / เทาเงิน', dir: 'ทิศหรดี', pray: 'คาถาพระเสาร์ (10 จบ): โส มา ณะ กะ ริ ถา โธ' },
+      { id: 7, name: 'วันพุธ (กลางคืน)', num: '๘', planet: 'พระราหู', color: 'ดำขลับ / น้ำตาลเข้ม', dir: 'ทิศพายัพ', pray: 'คาถาพระราหู (12 จบ): กิน นุ สัน ตะ ระ มา โน วะ รา หุ' }
+    ];
+    const DAILY_SETS = [
+      {
+        label: 'จังหวะบุกเบิก & ตัดสินใจเด็ดขาด',
+        overview: 'กระแสวันจรขับเคลื่อนพื้นดวงให้เร่งปิดงานสำคัญ เหมาะกับการสะสางงานค้างหรือเปิดดีลใหม่',
+        work: 'งานที่ต้องอาศัยความรวดเร็วและการตัดสินใจเฉพาะหน้าจะสำเร็จดี ระวังการสื่อสารที่ตรงเกินไป',
+        money: 'มีรายจ่ายเกี่ยวกับการเดินทางหรืออุปกรณ์ทำงาน แต่มีรายรับพิเศษจากความขยันเข้ามาชดเชย',
+        love: 'คนมีคู่ระวังอารมณ์ร้อนใส่กัน ส่วนคนโสดมีเกณฑ์เจอคนถูกใจจากการทำงานหรือการเดินทาง',
+        health: 'ระวังอาการปวดศีรษะ สายตาล้า และความร้อนในร่างกาย ควรดื่มน้ำสะอาดมากๆ'
+      },
+      {
+        label: 'จังหวะเสน่ห์ & กระแสโชคลาภหมุนเวียน',
+        overview: 'บรรยากาศวันจรเอื้อต่อการเจรจาและสร้างความไว้วางใจ ได้รับความร่วมมือจากคนรอบข้างดี',
+        work: 'งานด้านบริการ การขาย ศิลปะ และการประสานงานโดดเด่น ผู้ใหญ่หรือลูกค้าให้ความเมตตา',
+        money: 'การเงินคล่องตัว มีเกณฑ์ได้ลาภปากหรือยอดขายพิเศษ แต่ควรคุมงบของสวยงามหรือตามใจตนเอง',
+        love: 'ความสัมพันธ์ราบรื่น คนมีคู่เข้าใจกันมากขึ้น คนโสดมีเสน่ห์ดึงดูดใจ มีคนเข้ามาพูดคุย',
+        health: 'ระวังระบบย่อยอาหารและการพักผ่อนไม่เพียงพอ ควรเลือกทานอาหารย่อยง่ายและเข้านอนตรงเวลา'
+      },
+      {
+        label: 'จังหวะปัญญา & วางแผนรอบคอบ',
+        overview: 'กระแสวันจรเตือนให้ใช้ความรอบคอบและสติปัญญา ไม่ควรเร่งรีบตัดสินใจเรื่องใหญ่ในทันที',
+        work: 'งานเอกสาร วางแผนระยะยาว หรือการปรึกษาผู้เชี่ยวชาญให้ผลลัพธ์ดี หลีกเลี่ยงการรับปากแทนผู้อื่น',
+        money: 'เน้นเก็บออมและวางแผนจัดการหนี้สิน ไม่เหมาะกับการเสี่ยงโชคหรือให้ใครหยิบยืมเงิน',
+        love: 'ความรักเน้นความเข้าใจและเหตุผล คนโสดยังไม่รีบร้อน โฟกัสที่ความมั่นคงของตนเอง',
+        health: 'ระวังอาการปวดเมื่อยกล้ามเนื้อ คอ บ่า ไหล่ ควรยืดเหยียดร่างกายและผ่อนคลายก่อนนอน'
+      },
+      {
+        label: 'จังหวะขยายเครือข่าย & ข่าวดีทางไกล',
+        overview: 'กระแสวันจรเปิดรับมุมมองใหม่ การติดต่อประสานงานต่างถิ่นหรือช่องทางออนไลน์ส่งผลดี',
+        work: 'งานสื่อสาร การตลาด คอนเทนต์ หรือการเจรจาข้ามสายงานได้รับการตอบรับดี ควรสรุปข้อตกลงเป็นลายลักษณ์อักษร',
+        money: 'มีจังหวะเก็บตกยอดค้างหรือได้ผลตอบแทนจากงานเสริม แต่ควรคุมงบเดินทางและเข้าสังคม',
+        love: 'สื่อสารกันตรงไปตรงมาลดความเข้าใจผิดได้ดี หากมีเรื่องค้างคาให้คุยกันอย่างใจเย็น',
+        health: 'ระวังภูมิแพ้อากาศหรืออาการอ่อนล้าจากการเดินทาง ควรจิบน้ำอุ่นและดูแลทางเดินหายใจ'
+      },
+      {
+        label: 'จังหวะผู้ใหญ่หนุน & เสริมฐานความมั่นคง',
+        overview: 'กระแสวันจรหนุนเกณฑ์ผู้ใหญ่เมตตาและโอกาสขยับขยายรากฐาน เหมาะกับการขอคำปรึกษา',
+        work: 'งานบริหาร งานวิชาการ หรือโครงการที่ต้องอาศัยความน่าเชื่อถือเดินหน้าได้มั่นคง',
+        money: 'รายรับสมดุลและมีเกณฑ์ได้คำแนะนำเรื่องการต่อยอดทุน หลีกเลี่ยงการค้ำประกัน',
+        love: 'บรรยากาศอบอุ่นและเป็นที่พึ่งพิงให้กันได้ดี เหมาะกับการทำบุญร่วมกันหรือวางแผนครอบครัว',
+        health: 'สุขภาพโดยรวมแข็งแรงดี ระวังเพียงอาการตึงช่วงเอวและข้อเข่าจากการนั่งนาน'
+      }
     ];
     function exitPage() {
       if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
@@ -126,77 +167,43 @@
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
       if (includeTime) {
         const hSel = document.getElementById('fHour'), minSel = document.getElementById('fMinute');
-        hSel.add(new Option('ชม.', ''));
-        for (let h = 0; h < 24; h++) hSel.add(new Option(String(h).padStart(2,'0') + ' น.', h));
-        minSel.add(new Option('นาที', ''));
-        for (let mn = 0; mn < 60; mn++) minSel.add(new Option(String(mn).padStart(2,'0') + ' น.', mn));
+        hSel.add(new Option('00 น.', 0));
+        for (let h = 1; h < 24; h++) hSel.add(new Option(String(h).padStart(2,'0') + ' น.', h));
+        minSel.add(new Option('00 น.', 0));
+        for (let mn = 1; mn < 60; mn++) minSel.add(new Option(String(mn).padStart(2,'0') + ' น.', mn));
       }
     }
     function getBirthDayLord(d, m, yBE, h) {
       const yCE = yBE > 2400 ? yBE - 543 : yBE;
-      const dt = new Date(yCE, m - 1, d);
-      if (Number.isFinite(h) && h < 6) {
-        dt.setDate(dt.getDate() - 1);
-      }
-      const dow = dt.getDay();
-      if (dow === 3 && Number.isFinite(h) && (h >= 18 || h < 6)) {
-        return DAY_LORDS[7];
+      // ใช้ UTC เที่ยงวันเพื่อไม่ให้ timezone เลื่อนวันเกิด (เช่น 30 เม.ย. 2522 = วันจันทร์)
+      const dt = new Date(Date.UTC(yCE, m - 1, d, 12, 0, 0));
+      const dow = dt.getUTCDay();
+      if (dow === 3 && Number.isFinite(h) && h >= 18) {
+        return DAY_LORDS[7]; // พุธกลางคืน
       }
       return DAY_LORDS[dow];
     }
+    function calcSunZodiacIndex(d, m) {
+      const starts = [
+        {m:4,d:13},{m:5,d:14},{m:6,d:14},{m:7,d:16},{m:8,d:16},{m:9,d:16},
+        {m:10,d:17},{m:11,d:16},{m:12,d:15},{m:1,d:14},{m:2,d:13},{m:3,d:14}
+      ];
+      for (let i = 0; i < 12; i++) {
+        if (m === starts[i].m) return d >= starts[i].d ? i : (i + 11) % 12;
+      }
+      return 0;
+    }
     function daySerial(dateObj) {
-      const utcDay = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const utcDay = Date.UTC(dateObj.getUTCFullYear(), dateObj.getUTCMonth(), dateObj.getUTCDate());
       return Math.floor(utcDay / 86400000);
     }
-    const DAILY_SETS = [
-      {
-        label: 'จังหวะบุกเบิก & ตัดสินใจเด็ดขาด',
-        overview: 'กระแสวันจรปะทะพื้นดวงให้ต้องเร่งปิดงานสำคัญ พลังความกล้าตัดสินใจเด่นชัด เหมาะกับการสะสางงานค้างหรือเปิดดีลใหม่',
-        work: 'งานที่ต้องอาศัยความรวดเร็วและการตัดสินใจเฉพาะหน้าจะสำเร็จดี ระวังการสื่อสารที่ตรงเกินไปอาจทำให้เพื่อนร่วมงานเข้าใจผิด',
-        money: 'มีรายจ่ายเกี่ยวกับการเดินทางหรืออุปกรณ์ทำงาน แต่จะมีรายรับพิเศษจากความขยันเข้ามาชดเชย',
-        love: 'คนมีคู่ระวังเรื่องอารมณ์ร้อนใส่กัน ส่วนคนโสดมีเกณฑ์เจอคนถูกใจจากการทำงานหรือการเดินทาง',
-        health: 'ระวังอาการปวดศีรษะ สายตาล้า และความร้อนในร่างกาย แนะนำให้ดื่มน้ำสะอาดมากๆ และพักสายตาเป็นระยะ'
-      },
-      {
-        label: 'จังหวะเสน่ห์ & กระแสโชคลาภหมุนเวียน',
-        overview: 'บรรยากาศวันจรเอื้อต่อการเจรจาและสร้างความไว้วางใจ ได้รับความร่วมมือจากคนรอบข้างเป็นอย่างดี เหมาะกับการประนีประนอม',
-        work: 'งานด้านบริการ การขาย ศิลปะ และการประสานงานโดดเด่นเป็นพิเศษ ผู้ใหญ่หรือลูกค้าให้ความเมตตา',
-        money: 'การเงินคล่องตัว มีเกณฑ์ได้ลาภปากหรือยอดขายพิเศษ แต่ให้ระวังการใช้จ่ายไปกับของสวยงามหรือตามใจตนเอง',
-        love: 'ความสัมพันธ์ราบรื่น คนมีคู่เข้าใจกันมากขึ้น คนโสดมีเสน่ห์ดึงดูดใจ มีคนเข้ามาพูดคุยทำความรู้จัก',
-        health: 'ระวังเรื่องระบบย่อยอาหารและการพักผ่อนไม่เพียงพอ ควรเลือกทานอาหารย่อยง่ายและเข้านอนให้ตรงเวลา'
-      },
-      {
-        label: 'จังหวะปัญญา & วางแผนรอบคอบ',
-        overview: 'กระแสวันจรเตือนให้ใช้ความรอบคอบและสติปัญญาในการแก้ปัญหา ไม่ควรเร่งรีบตัดสินใจเรื่องใหญ่ในทันที',
-        work: 'งานเอกสาร วางแผนระยะยาว หรือการปรึกษาผู้เชี่ยวชาญจะให้ผลลัพธ์ที่ดีเยี่ยม หลีกเลี่ยงการรับปากแทนผู้อื่น',
-        money: 'เน้นการเก็บออมและวางแผนจัดการหนี้สิน ไม่เหมาะกับการเสี่ยงโชคหรือให้ใครหยิบยืมเงินในวันนี้',
-        love: 'ความรักเน้นความเข้าใจและเหตุผลมากกว่าความหวือหวา คนโสดยังไม่รีบร้อน โฟกัสที่ความมั่นคงของตนเองเป็นหลัก',
-        health: 'ระวังอาการปวดเมื่อยกล้ามเนื้อ คอ บ่า ไหล่ แนะนำให้ยืดเหยียดร่างกายและทำสมาธิก่อนนอน'
-      },
-      {
-        label: 'จังหวะขยายเครือข่าย & ข่าวดีทางไกล',
-        overview: 'กระแสวันจรเปิดรับมุมมองและข้อมูลใหม่ๆ การติดต่อประสานงานต่างถิ่นหรือช่องทางออนไลน์ส่งผลดีเกินคาด',
-        work: 'งานสื่อสาร การตลาด คอนเทนต์ หรือการเจรจาข้ามสายงานได้รับการตอบรับดี ควรสรุปข้อตกลงเป็นลายลักษณ์อักษร',
-        money: 'มีจังหวะเก็บตกยอดค้างหรือได้ผลตอบแทนจากงานเสริม แต่ควรคุมงบค่าเดินทางและค่าเข้าสังคมให้พอดี',
-        love: 'สื่อสารกันตรงไปตรงมาลดความเข้าใจผิดได้ดี หากมีเรื่องค้างคาใจให้คุยกันด้วยเหตุผลอย่างใจเย็น',
-        health: 'ระวังภูมิแพ้อากาศหรืออาการอ่อนล้าจากการเดินทาง ควรจิบน้ำอุ่นและดูแลระบบทางเดินหายใจ'
-      },
-      {
-        label: 'จังหวะผู้ใหญ่หนุน & เสริมฐานความมั่นคง',
-        overview: 'กระแสวันจรหนุนเกณฑ์ผู้ใหญ่เมตตาและโอกาสขยับขยายรากฐาน เหมาะกับการขอคำปรึกษาหรือวางโครงสร้างงานระยะยาว',
-        work: 'งานบริหาร งานวิชาการ หรือโครงการที่ต้องอาศัยความน่าเชื่อถือเดินหน้าได้มั่นคง ผู้ใหญ่พร้อมเปิดทางสนับสนุน',
-        money: 'รายรับสมดุลและมีเกณฑ์ได้คำแนะนำที่ดีเรื่องการต่อยอดทุน หลีกเลี่ยงการค้ำประกันหรือลงทุนตามกระแส',
-        love: 'บรรยากาศอบอุ่นและเป็นที่พึ่งพิงให้กันได้ดี เหมาะกับการทำบุญร่วมกันหรือวางแผนอนาคตครอบครัว',
-        health: 'สุขภาพโดยรวมแข็งแรงดี ระวังเพียงอาการตึงช่วงเอวและข้อเข่าจากการนั่งทำงานนาน'
-      }
-    ];
-    function buildUniqueLuckyDigits(birthId, transitId, serial) {
-      const d1 = ((birthId * 3 + transitId + (serial % 9)) % 9) + 1;
+    function buildUniqueLuckyDigits(birthId, transitId, zodiacIdx, serial) {
+      const d1 = ((birthId * 3 + transitId + zodiacIdx + (serial % 9)) % 9) + 1;
       const used = new Set([d1]);
       let d2 = ((birthId + transitId * 2 + Math.floor(serial / 2)) % 9) + 1;
       while (used.has(d2)) d2 = (d2 % 9) + 1;
       used.add(d2);
-      let d3 = ((birthId * 5 + transitId * 3 + Math.floor(serial / 5)) % 9) + 1;
+      let d3 = ((zodiacIdx + transitId * 3 + Math.floor(serial / 5)) % 9) + 1;
       while (used.has(d3)) d3 = (d3 % 9) + 1;
       return [d1, d2, d3];
     }
@@ -210,25 +217,29 @@
       const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value;
       if (!d || !m || !yBE) { alert('กรุณาเลือกวัน เดือน และปีเกิดก่อนครับ'); return; }
       const hVal = document.getElementById('fHour').value;
-      const h = hVal === '' ? 12 : +hVal;
+      const h = hVal === '' ? 0 : +hVal;
       const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
       const tVal = document.getElementById('fTargetDate').value;
-      const tDate = tVal ? new Date(tVal + 'T12:00:00') : new Date();
+      const tParts = tVal ? tVal.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth()+1, new Date().getDate()];
+      const tDate = new Date(Date.UTC(tParts[0], tParts[1] - 1, tParts[2], 12, 0, 0));
 
       const birthLord = getBirthDayLord(d, m, yBE, h);
-      const transitLord = DAY_LORDS[tDate.getDay()];
+      const zodiacIdx = calcSunZodiacIndex(d, m);
+      const zodiacName = ZODIAC_NAMES[zodiacIdx];
+      const transitLord = DAY_LORDS[tDate.getUTCDay()];
       const serial = daySerial(tDate);
-      const seed = birthLord.id * 31 + transitLord.id * 7 + serial;
+      const seed = birthLord.id * 31 + transitLord.id * 7 + zodiacIdx * 11 + serial;
 
       const pack = DAILY_SETS[seed % DAILY_SETS.length];
-      const luckyNums = buildUniqueLuckyDigits(birthLord.id, transitLord.id, serial);
-      const thDate = tDate.getDate() + ' ' + MONTHS_TH[tDate.getMonth()] + ' พ.ศ. ' + (tDate.getFullYear() + 543);
+      const luckyNums = buildUniqueLuckyDigits(birthLord.id, transitLord.id, zodiacIdx, serial);
+      const thDate = tDate.getUTCDate() + ' ' + MONTHS_TH[tDate.getUTCMonth()] + ' พ.ศ. ' + (tDate.getUTCFullYear() + 543);
       const card = document.getElementById('resultCard');
       card.style.display = 'block';
       card.innerHTML =
-        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · เกิด' + birthLord.name + ' (พยากรณ์วันที่ ' + thDate + ' · ' + transitLord.name + ')</h2>' +
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · เกิด' + birthLord.name + ' (' + zodiacName + ') · พยากรณ์วันที่ ' + thDate + ' (' + transitLord.name + ')</h2>' +
         '<div class="pill-row">' +
           '<span class="pill">วันเกิด: ' + birthLord.name + '</span>' +
+          '<span class="pill">ราศีเกิด: ' + zodiacName + '</span>' +
           '<span class="pill">ดาวประจำวันเกิด: ' + birthLord.planet + ' (' + birthLord.num + ')</span>' +
           '<span class="pill">วันจร: ' + transitLord.name + '</span>' +
           '<span class="pill">ชุดพยากรณ์: ' + pack.label + '</span>' +
@@ -237,7 +248,7 @@
           '<span class="pill">เลขเด่น: ' + luckyNums.join(' - ') + '</span>' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div class="sub-box"><strong>ภาพรวมดวงวันนี้ (เกิด' + birthLord.name + ' ปะทะวันจร' + transitLord.name + ')</strong>' + pack.overview + '</div>' +
+          '<div class="sub-box"><strong>ภาพรวมดวงวันนี้ (เกิด' + birthLord.name + ' · ' + zodiacName + ' · วันจร' + transitLord.name + ')</strong>' + pack.overview + '</div>' +
           '<div class="sub-box"><strong>การงาน &amp; การเจรจา</strong>' + pack.work + '</div>' +
           '<div class="sub-box"><strong>การเงิน &amp; โชคลาภ</strong>' + pack.money + '</div>' +
           '<div class="sub-box"><strong>ความรัก &amp; ความสัมพันธ์</strong>' + pack.love + '</div>' +
