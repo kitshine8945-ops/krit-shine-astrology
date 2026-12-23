@@ -328,13 +328,34 @@
       27:"จุดอ่อนคือรับภาระหนักเกินกำลังตัวคนเดียวจนกดดันตัวเองสูง"
     };
 
+    const HOUSE_POWER_FLAVOR = {
+      atta: ["จุดยืนตัวตน", "การคุมเกม", "ความชัดเจนของเป้าหมาย", "แรงขับภายใน"],
+      hina: ["จุดรั่วไหล", "บททดสอบอารมณ์", "ภาระแฝง", "การคุมจังหวะพลาด"],
+      dhana: ["กระแสเงินสด", "การต่อรองรายได้", "การเก็บออม", "มูลค่าผลตอบแทน"],
+      pita: ["แรงหนุนผู้ใหญ่", "โครงสร้างงาน", "กติกาและสัญญา", "เกียรติยศหน้าที่"],
+      mata: ["รากฐานครอบครัว", "ความมั่นคงในบ้าน", "การดูแลคนใกล้ชิด", "ความคุ้นเคย"],
+      bhoga: ["ทรัพย์สินจับต้องได้", "ความสุขสบาย", "ผลผลิตระยะยาว", "การขยายฐาน"],
+      maj: ["ความสัมพันธ์หุ้นส่วน", "การประนีประนอม", "จังหวะร่วมมือ", "ความสมดุลชีวิตคู่"]
+    };
+
+    function getHousePowerText(houseKey, num, seedOffset) {
+      const n = Number(num) || 1;
+      const base = POWER_MEANING_1_TO_27[n] || ("กำลังเลข " + n);
+      const weak = POWER_WEAKNESS_1_TO_27[n] || "";
+      const flavors = HOUSE_POWER_FLAVOR[houseKey] || ["จังหวะชะตา"];
+      const f = flavors[Math.abs((n + (seedOffset || 0))) % flavors.length];
+      return base + " · มิติ" + f + " · " + weak;
+    }
+
     function getDynamicNote(seed, tag) {
       const notes = [
         "จังหวะนี้เน้นการวางแผนอย่างมีสติและตรวจสอบรายละเอียดให้ครบ",
         "พลังงานเอื้อต่อการเริ่มต้นใหม่ แต่ควรเผื่อทางสำรองเสมอ",
         "เน้นความสม่ำเสมอและการสื่อสารที่ตรงไปตรงมาจะลดแรงเสียดทาน",
         "เป็นช่วงที่ต้องชั่งน้ำหนักระหว่างโอกาสกับต้นทุนแฝงให้ชัดเจน",
-        "ควรจัดลำดับความสำคัญของงานและงบประมาณไม่ให้กระจัดกระจาย"
+        "ควรจัดลำดับความสำคัญของงานและงบประมาณไม่ให้กระจัดกระจาย",
+        "เหมาะกับการสรุปเงื่อนไขเป็นลายลักษณ์อักษรก่อนลงมือทำ",
+        "ลดการตัดสินใจจากอารมณ์ชั่วครู่แล้วผลลัพธ์จะนิ่งขึ้น"
       ];
       const idx = Math.abs(Number(seed) || 0) % notes.length;
       return notes[idx] + " (" + tag + ")";
@@ -399,6 +420,11 @@
       }
     };
 
+    function getTransitHouseCode(num) {
+      const n = Number(num) || 1;
+      return ((n - 1) % 7) + 1;
+    }
+
     function buildDailyTransitBox(d, ageYang, tD, tM, tY, row1, row4, row9) {
       const gregTransit = new Date(tY - 543, tM - 1, tD, 12, 0, 0);
       const dayOfWeek = gregTransit.getDay();
@@ -426,20 +452,31 @@
 
       const transitHouseIndex = (ageYang - 1) % 7;
       const activeVipNum = row9[transitHouseIndex];
+      const houseNames = ["อัตตะ","หินะ","ธนัง","ปิตา","มาตา","โภคา","มัชฌิมา"];
+      const activeHouseName = houseNames[transitHouseIndex] || "อัตตะ";
+      const houseRuleByIndex = [
+        "จุดยืนตัวตนและอำนาจตัดสินใจของเจ้าชะตาเป็นตัวชี้ขาดรอบปีนี้",
+        "จุดรั่วไหล อุปสรรค และภาระที่ต้องปิดรอยรั่วก่อนขยายตัว",
+        "กระแสเงินสด การต่อรองรายได้ และฐานทุนหมุนเวียนเป็นหัวใจหลัก",
+        "เกียรติยศ กติกา ข้อตกลง และแรงหนุนจากผู้ใหญ่หรือผู้มีอำนาจ",
+        "รากฐานครอบครัว ที่อยู่อาศัย และความมั่นคงภายในบ้านมีผลต่อชะตา",
+        "ทรัพย์สินจับต้องได้ ผลผลิตสะสม และความสุขสบายเป็นตัวขับเคลื่อน",
+        "ความสัมพันธ์ หุ้นส่วน การประนีประนอม และจังหวะร่วมมือกำหนดผลลัพธ์"
+      ];
 
       return ''
         + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);">'
         + '<strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร:</strong>'
-        + '<p style="margin-top:4px; color:#fff;">เรือนฐานที่ ' + (transitHouseIndex + 1) + ' · ฐาน ๙ ได้เลข ' + activeVipNum + ' — ' + getPowerMeaning(activeVipNum) + '</p>'
+        + '<p style="margin-top:4px; color:#fff;">เรือน' + activeHouseName + ' (ฐานที่ ' + (transitHouseIndex + 1) + ') · ฐาน ๙ ได้เลข ' + activeVipNum + ' — ' + getPowerMeaning(activeVipNum) + ' · ' + (houseRuleByIndex[transitHouseIndex] || '') + '</p>'
         + '</div>'
         + '<div class="desc-block" style="border:1px solid rgba(245,196,105,0.55); background:rgba(15,23,42,0.85);">'
-        + '<strong style="color:#ffe49e;">🔮 เจาะลึกพลังงานวันจร (วิเคราะห์ตามวันในสัปดาห์ที่เลือก)</strong>'
-        + '<div style="margin-top:6px; color:#ffd700; font-weight:600;">' + info.label + '</div>'
+        + '<strong style="color:#ffe49e;">🔮 เจาะลึกพลังงานวันจร (อิงเรือน' + activeHouseName + ' &amp; วันในสัปดาห์ที่เลือก)</strong>'
+        + '<div style="margin-top:6px; color:#ffd700; font-weight:600;">' + info.label + ' · วันที่ ' + tD + '/' + tM + '/' + tY + '</div>'
         + '<ul style="margin:6px 0 0 18px; line-height:1.75; color:#e2e8f0;">'
-        + '<li><strong>ภาพรวมพลังงานประจำวัน:</strong> ' + info.overview + '</li>'
-        + '<li><strong>การงานและการเจรจา:</strong> ' + info.work + '</li>'
-        + '<li><strong>การเงินและโชคลาภ:</strong> ' + info.money + '</li>'
-        + '<li><strong>ข้อควรระวังประจำวัน:</strong> ' + info.caution + '</li>'
+        + '<li><strong>ภาพรวมพลังงานประจำวัน:</strong> ' + info.overview + ' (เมื่อผสานเรือน' + activeHouseName + ' เลข ' + activeVipNum + ': ' + getPowerMeaning(activeVipNum) + ')</li>'
+        + '<li><strong>การงานและการเจรจา:</strong> ' + info.work + ' · อิงเรือนปิตา ' + row9[3] + ' และโภคา ' + row9[5] + '</li>'
+        + '<li><strong>การเงินและโชคลาภ:</strong> ' + info.money + ' · อิงเรือนธนัง ' + row9[2] + ' (' + getPowerWeakness(row9[2]) + ')</li>'
+        + '<li><strong>ข้อควรระวังประจำวัน:</strong> ' + info.caution + ' · คุมเรือนหินะ ' + row9[1] + ' (' + getPowerWeakness(row9[1]) + ')</li>'
         + '</ul>'
         + clashBanner
         + '</div>';
@@ -509,8 +546,8 @@
       if (!vipActive) {
         analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)';
         analysisBody.innerHTML = ''
-          + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || getPowerMeaning(row4[0])) + ') · วันเกิด ' + bD + '/' + bM + '/' + bY + '</p></div>'
-          + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + ((FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ' · ' + getDynamicNote(bD * 3 + bM * 7 + row4[2], 'พื้นดวง')) + ')</p></div>'
+          + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || getPowerMeaning(row4[0])) + ')</p></div>'
+          + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + (FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong><p style="margin-top:4px;">ปิตา ' + row1[3] + ' (' + FREE_BASE1_MEANING[row1[3]] + ') · มาตา ' + row1[4] + ' (' + FREE_BASE1_MEANING[row1[4]] + ') · โภคา ' + row1[5] + ' (' + FREE_BASE1_MEANING[row1[5]] + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#ffb74d;">• ฐานหินะ & มัชฌิมา:</strong>'
           + '<p style="margin-top:4px;">หินะ ' + row1[1] + ' (รวม ' + row4[1] + '): ' + (FREE_HINA_MEANING[row1[1]] || '') + ' (' + (FREE_BASE4_MEANING[row4[1]] || 'กำลังรวม ' + row4[1]) + ')</p>'
@@ -520,6 +557,8 @@
 
       const transitHouseIndex = (ageYang - 1) % 7;
       const activeVipNum = row9[transitHouseIndex];
+      const houseNames = ["อัตตะ","หินะ","ธนัง","ปิตา","มาตา","โภคา","มัชฌิมา"];
+      const activeHouseName = houseNames[transitHouseIndex] || "อัตตะ";
       const extPack = buildNum7DetailedAnalysis({
         d, ageYang, tD, tM, tY,
         row1, row2, row3, row4, row5, row6, row7, row8, row9
@@ -528,17 +567,17 @@
       analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ' + ageYang + ' ปี (วันจร: ' + tD + '/' + tM + '/' + tY + ')';
       analysisBody.innerHTML = buildDailyTransitBox(d, ageYang, tD, tM, tY, row1, row4, row9)
         + '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[0]) + ' · ' + getPowerWeakness(row9[0]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[2]) + ' · ' + getPowerWeakness(row9[2]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getPowerMeaning(row9[3]) + ' / มาตา: ' + getPowerMeaning(row9[4]) + ' · ' + getDynamicNote(tD + tM * 5 + row9[3], 'จร ' + tD + '/' + tM + '/' + tY) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getPowerMeaning(row9[5]) + ' / มัชฌิมา: ' + getPowerMeaning(row9[6]) + ' · ' + getDynamicNote(tY + tD * 2 + row9[6], 'อายุย่าง ' + ageYang) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getHousePowerText('atta', row9[0], 0) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getHousePowerText('dhana', row9[2], 0) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getHousePowerText('pita', row9[3], 0) + ' / มาตา: ' + getHousePowerText('mata', row9[4], 0) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getHousePowerText('bhoga', row9[5], 0) + ' / มัชฌิมา: ' + getHousePowerText('maj', row9[6], 0) + '</p></div>'
         + '</div>'
-        + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret):</strong><p style="margin-top:4px; color:#fff;">' + getPowerWeakness(activeVipNum) + ' แนะนำทำบุญค่าน้ำไฟ แสงสว่าง หรือช่วยเหลือผู้คนตามกำลังศรัทธา</p></div>'
+        + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret):</strong><p style="margin-top:4px; color:#fff;">' + getPowerWeakness(activeVipNum) + ' (เรือนจร ' + activeHouseName + ' เลข ' + activeVipNum + ')</p></div>'
         + extPack.bodyHtml;
     }
 
     function buildNum7DetailedAnalysis(ctx) {
-      const { d, ageYang, tD, tM, tY, row1, row4, row9 } = ctx;
+      const { d, ageYang, tM, tY, row1, row4, row9 } = ctx;
       const houseCols = ["อัตตะ","หินะ","ธนัง","ปิตา","มาตา","โภคา","มัชฌิมา"];
       const allRows = [row1, ctx.row2, ctx.row3, row4, ctx.row5, ctx.row6, ctx.row7, ctx.row8, row9];
       const dayNamesThai = { 1:"วันอาทิตย์", 2:"วันจันทร์", 3:"วันอังคาร", 4:"วันพุธ", 5:"วันพฤหัสบดี", 6:"วันศุกร์", 7:"วันเสาร์" };
@@ -553,122 +592,48 @@
       const sri = taksaOrder[((dayStartTaksaIdx[d] || 0) + 3 + shift) % 8];
       const kalakini = taksaOrder[((dayStartTaksaIdx[d] || 0) + 7 + shift) % 8];
 
-      const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
-      const bKey = (Number(AppState.birthBE) || 0) * 131 + (Number(AppState.birthMonth) || 0) * 17 + (Number(AppState.birthDay) || 0);
-      const tKey = (Number(tY) || 0) * 97 + (Number(tM) || 0) * 29 + (Number(tD) || 0);
+      const pCode = getTransitHouseCode(row9[3]);
+      const bhCode = getTransitHouseCode(row9[5]);
+      const dhCode = getTransitHouseCode(row9[2]);
+      const mCode = getTransitHouseCode(row9[4]);
+      const majCode = getTransitHouseCode(row9[6]);
+      const hCode = getTransitHouseCode(row9[1]);
 
-      // ผูกค่าตัวเลขเฉพาะเรือน/จรให้เปลี่ยนตามจริง (ไม่มีการวน % แบบซ้ำกันข้ามวัน)
-      const workCode = mod27(row9[3] + row9[5] + (tKey % 9) + (bKey % 7));
-      const moneyCode = mod27(row9[2] + ageYang + (tKey % 11) + (bKey % 5));
-      const loveCode = mod27(row9[6] + row9[4] + (tD % 7) + (bKey % 6));
-      const healthCode = mod27(row9[1] + d + (tM % 5) + (bKey % 8));
-      const guideCode = mod27(sri.num + kalakini.num + (tY % 9) + (bKey % 4));
-
-      const workOverviewPool = [
-        "เป็นรอบที่ต้องขยับบทบาทหรือรับผิดชอบโปรเจกต์สำคัญที่ต้องใช้การเจรจาและแก้ปัญหาเฉพาะหน้าสูง ผู้ใหญ่เห็นศักยภาพชัดเจน",
-        "จังหวะงานเน้นการวางระบบและจัดระเบียบทีมให้รัดกุม ลดแรงปะทะแล้วผลงานจะพุ่งแบบมีหลักฐาน",
-        "แรงผลักดันด้านการงานมาเร็ว เหมาะกับการเร่งปิดงานค้างและเปิดตลาดใหม่ที่มีการแข่งขันสูง",
-        "โดดเด่นด้านการประสานงานข้ามสายงาน มีโอกาสได้ข้อเสนอที่ท้าทายและสร้างเครดิตระยะยาว"
-      ];
-      const workEmpPool = [
-        "มีจังหวะปรับตำแหน่ง ย้ายสายงานไปจุดที่ก้าวหน้าขึ้น หรือคุมงานเบื้องหลังที่สร้างชื่อ",
-        "ได้พิสูจน์ฝีมือจากงานที่คนอื่นไม่อยากแตะ ระวังงานแทรกท้ายรอบแต่ได้เครดิตเต็ม",
-        "เน้นความแม่นยำด้านเอกสารและสัญญา ก่อนรับปากขยายขอบเขตงานเพิ่ม",
-        "มีโอกาสรับคำปรึกษาหรือแรงหนุนจากหัวหน้างานสายวิชาการ/ผู้เชี่ยวชาญ"
-      ];
-      const workBizPool = [
-        "เหมาะเปิดช่องทางทำเงินใหม่ ปิดดีล ทำสัญญา และต่อยอดงานสื่อสาร เทคโนโลยี หรือการค้า",
-        "เน้นรักษาลูกค้าเดิมและปรับโมเดลรายได้ให้ยั่งยืน ก่อนขยายสาขาใหญ่",
-        "เด่นงานเจรจา คอนเทนต์ และดีลระยะสั้นที่หมุนเงินไว",
-        "เหมาะกับการรีแบรนด์ ปรับราคาแพ็กเกจ หรือสร้างระบบสมาชิก/ฐานลูกค้าประจำ"
-      ];
-
-      const moneyFlowPool = [
-        "กระแสเงินสดคล่องขึ้น มีช่องทางรับรายได้ทั้งงานหลักและงานเสริมจากการเจรจา",
-        "รายรับเข้ามาเป็นรอบๆ ต้องกันเงินสำรองและแยกบัญชีตั้งแต่ต้นงวดเพื่อไม่ให้ปะปนกับค่าใช้จ่ายจร",
-        "เหมาะกับการต่อยอดทุนเดิมและลดรูรั่ว มากกว่าการไล่ตามกระแสระยะสั้นที่ผันผวน",
-        "มีแรงหนุนจากการปิดยอดค้างหรือรับค่าตอบแทนตามผลงานที่สะสมไว้"
-      ];
-      const moneyLuckPool = [
-        "มีเกณฑ์ผู้ใหญ่อุปถัมภ์การเงิน หรือลาภจากการเดินทางและเลขเกี่ยวกับที่อยู่/ยานพาหนะ",
-        "โชคลาภมักเกิดจากงานบริการ ข้อตกลงที่ชัดเจน หรือผลตอบแทนค้างจ่าย",
-        "มีโอกาสรับทรัพย์จากคำแนะนำของคนคุ้นเคยหรือลูกค้าเก่า",
-        "เด่นลาภเล็กๆ จากการเจรจาตรงไปตรงมาและการตรงต่อเวลา"
-      ];
-      const moneyWarnPool = [
-        "ระวังรายจ่ายจุกจิกจากความใจอ่อน ช่วยคนอื่นเกินกำลัง หรือซื้อของตามอารมณ์ในเรือนหินะ",
-        "เลี่ยงการค้ำประกันหรือให้กู้ยืม รวมถึงค่าซ่อมแซมที่เกิดจากความประมาท",
-        "คุมงบของสวยงามและค่าเข้าสังคมในช่วงที่อารมณ์แกว่ง",
-        "ระวังค่าธรรมเนียมแฝงและภาษี/ภาระผูกพันที่ลืมคำนวณล่วงหน้า"
-      ];
-
-      const loveSinglePool = [
-        "มีเกณฑ์เจอคนถูกใจจากการทำงาน การประสานงาน หรือผู้ใหญ่แนะนำ เป็นคนมีเหตุผลและหนุนงาน",
-        "เสน่ห์มาจากความนิ่งและตัวตนที่ชัดเจน ควรดูความสม่ำเสมอระยะยาวก่อนเปิดใจเต็มตัว",
-        "มีโอกาสสานสัมพันธ์จากแวดวงเรียนรู้หรือการเดินทาง แต่ระวังคุยหลายทางพร้อมกัน",
-        "เปิดใจรับคนใหม่ได้ง่ายขึ้น แต่ให้ดูความรับผิดชอบและวินัยทางการเงินเป็นหลัก"
-      ];
-      const loveCouplePool = [
-        "ต้องสื่อสารตรงไปตรงมา ลดการเก็บเรื่องเล็กมาคิดมาก หากวางแผนธุรกิจหรืออนาคตร่วมกันจะไปได้ดี",
-        "เน้นแบ่งเวลาพักผ่อนร่วมกัน ลดการตัดสินแทนกันเรื่องเงินและภาระงาน",
-        "จังหวะนี้เหมาะกับการปรับจูนเป้าหมายชีวิตคู่และทบทวนสัญญาใจ",
-        "ช่วยกันลดแรงกดดันจากงานนอกบ้าน แล้วความสัมพันธ์จะมั่นคงขึ้น"
-      ];
-      const loveFamilyPool = [
-        "ครอบครัวหนุนหลัง แต่มีเรื่องให้ช่วยจัดการหรือดูแลสุขภาพคนในบ้านตามจังหวะ",
-        "บรรยากาศในบ้านสงบขึ้นเมื่อตกลงกติกาและขอบเขตกันชัดเจน",
-        "ผู้ใหญ่ในบ้านต้องการคำปรึกษาหรือการดูแลเอาใจใส่มากขึ้น",
-        "เหมาะกับการปรับพื้นที่อยู่อาศัยให้น่าอยู่และลดความตึงเครียดร่วมกัน"
-      ];
-
-      const healthFocusPool = [
-        "ระวังอ่อนล้าสะสมจากการคิดเยอะ พักผ่อนไม่พอ ระบบทางเดินหายใจ ภูมิแพ้ และตึงบ่า ไหล่ หลัง",
-        "ระวังอาการปวดหัวจากสายตา/หน้าจอ กรดไหลย้อน และความดันแกว่งช่วงเร่งงาน",
-        "ระวังอุบัติเหตุเล็กน้อยจากการเร่งรีบ รอยฟกช้ำ และอาการนอนหลับไม่สนิท",
-        "ระวังอาการล้าสะสมจากความเครียดและการกลั้นน้ำ/อาหารไม่เป็นเวลา"
-      ];
-      const healthTipPool = [
-        "จัดตารางนอนให้เป็นเวลา ลดความเครียดสะสม ขยับร่างกายเบาๆ และอยู่ใกล้ธรรมชาติเพื่อปรับสมดุล",
-        "ดื่มน้ำให้พอ พักสายตาทุกชั่วโมง และเลี่ยงอาหารรสจัดช่วงค่ำ",
-        "เผื่อเวลาเดินทางและผ่อนคลายกล้ามเนื้อก่อนนอน",
-        "แบ่งช่วงพักสั้นๆ ระหว่างวัน และตรวจเช็กการหายใจ/การยืดเหยียด"
-      ];
-
-      const colorPool = [
-        "เน้นสีเขียว (เจรจา โชคลาภ ราบรื่น) และสีขาว/ครีม (ผู้ใหญ่เมตตา สติปัญญา)",
-        "เน้นสีฟ้า/น้ำเงินอ่อน (ลดแรงปะทะ เพิ่มสมาธิ) และสีเหลืองนวล (เสริมความมั่นใจ)",
-        "เน้นสีเอิร์ธโทน/น้ำตาลทอง (ตั้งหลักการเงิน) และสีเขียวมรกต (เปิดทางเจรจา)",
-        "เน้นสีเทาเงิน/ขาวมุก (ความชัดเจน รอบคอบ) และสีส้มอ่อน (กระตุ้นพลังริเริ่ม)"
-      ];
-      const meritPool = [
-        "ทำบุญแสงสว่าง (เติมน้ำมันตะเกียง ถวายหลอดไฟ ค่าไฟวัด) และทานด้านการศึกษา แก้เคล็ดหินะ",
-        "ปล่อยปลาหน้าเขียง บริจาคค่าน้ำดื่ม หรือสนับสนุนทุนการศึกษา",
-        "ถวายสังฆทานยา ปิดทองพระ หรือช่วยเหลือผู้สูงอายุ/ผู้ป่วย",
-        "บริจาคหนังสือ/สื่อการเรียนรู้ และสวดมนต์แผ่เมตตาให้เจ้ากรรมนายเวร"
-      ];
-
-      const wV = {
-        overview: workOverviewPool[workCode % workOverviewPool.length],
-        emp: workEmpPool[(workCode + 1) % workEmpPool.length],
-        biz: workBizPool[(workCode + 2) % workBizPool.length]
+      const workByHouse = {
+        1: "เน้นบทบาทผู้นำและการตัดสินใจเด็ดขาดในเรือนปิตา/โภคา",
+        2: "เน้นการประสานงาน ดูแลลูกค้า และสร้างความไว้วางใจ",
+        3: "เน้นความเร็ว การแข่งขัน และปิดงานที่ค้างคาให้จบ",
+        4: "เน้นเอกสาร สัญญา การเจรจา และข้อมูลตัวเลข",
+        5: "เน้นคำปรึกษาผู้ใหญ่ วิชาการ และการวางแผนระยะยาว",
+        6: "เน้นงานบริการ ความประณีต และบริหารต้นทุนให้คุ้มค่า",
+        7: "เน้นวินัย โครงสร้างงาน และความรับผิดชอบที่ตรวจสอบได้"
       };
-      const mV = {
-        flow: moneyFlowPool[moneyCode % moneyFlowPool.length],
-        luck: moneyLuckPool[(moneyCode + 1) % moneyLuckPool.length],
-        warn: moneyWarnPool[(moneyCode + 2) % moneyWarnPool.length]
+      const moneyByHouse = {
+        1: "เงินมาจากการคุมทิศทางและเปิดเกมเอง",
+        2: "เงินหมุนดีจากงานบริการและแรงหนุนคนรอบข้าง",
+        3: "เงินเข้าไวจากงานเร่งด่วน แต่ต้องคุมรายจ่ายฉับพลัน",
+        4: "เงินเด่นจากการเจรจา ค้าขาย และข้อตกลงชัดเจน",
+        5: "เงินเติบโตจากความรู้ ความเชี่ยวชาญ และผู้ใหญ่เกื้อหนุน",
+        6: "เงินมาจากทรัพย์สิน/งานเฉพาะทาง ระวังฟุ่มเฟือย",
+        7: "เงินมั่นคงจากการออม ทรัพย์สินถาวร และลดหนี้"
       };
-      const lV = {
-        single: loveSinglePool[loveCode % loveSinglePool.length],
-        couple: loveCouplePool[(loveCode + 1) % loveCouplePool.length],
-        family: loveFamilyPool[(loveCode + 2) % loveFamilyPool.length]
+      const loveByHouse = {
+        1: "ความสัมพันธ์ต้องการความชัดเจนและให้เกียรติกัน",
+        2: "ความรักเน้นความอบอุ่น การรับฟัง และไม่กดดันกัน",
+        3: "ระวังคำพูดแรงหรือปะทะกันเรื่องเวลาไม่ตรงกัน",
+        4: "คุยกันด้วยเหตุผลและสัญญาใจจะช่วยประคองได้ดี",
+        5: "ผู้ใหญ่หรือค่านิยมร่วมกันมีผลต่อความมั่นคงของคู่",
+        6: "ดูแลเรื่องบ้านและสุขภาพคู่ครองช่วยลดแรงเสียดทาน",
+        7: "ยึดความสม่ำเสมอและแบ่งภาระกันให้สมดุล"
       };
-      const hV = {
-        focus: healthFocusPool[healthCode % healthFocusPool.length],
-        tip: healthTipPool[(healthCode + 1) % healthTipPool.length]
-      };
-      const gV = {
-        color: colorPool[guideCode % colorPool.length],
-        merit: meritPool[(guideCode + 1) % meritPool.length]
+      const healthByNum = {
+        1: "ระวังความร้อนในตัว ปวดศีรษะ และความดัน",
+        2: "ระวังน้ำในหู พักผ่อนไม่พอ และอารมณ์แกว่ง",
+        3: "ระวังกล้ามเนื้ออักเสบ ของมีคม และอุบัติเหตุเล็กน้อย",
+        4: "ระวังระบบประสาท ความเครียดจากการคิดมาก และสายตา",
+        5: "ระวังระบบย่อยอาหารและการนั่งทำงานนานเกินไป",
+        6: "ระวังภูมิแพ้ ทางเดินหายใจ และน้ำหนักขึ้น",
+        7: "ระวังกระดูก ข้อต่อ หลัง และอาการล้าสะสม"
       };
 
       const occ = {};
@@ -682,29 +647,28 @@
       const sec3Items = collisions.map(([num, list]) => '<li><strong>เลข ' + num + ' ชนกัน ' + list.length + ' จุด</strong> (' + list.join(', ') + ') — ' + getPowerMeaning(Number(num)) + '</li>').join('');
 
       const monthNames = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-      const goodIdx1 = (tM + 2 + (d % 2)) % 12;
-      const goodIdx2 = (tM + 10 + (ageYang % 2)) % 12;
+      const goodIdx1 = (tM + 2) % 12;
+      const goodIdx2 = (tM + 10) % 12;
       const goodSet = new Set([goodIdx1, goodIdx2]);
       const warnCandidates = [(tM + 5) % 12, (tM + 8) % 12, (tM + 11) % 12].filter(idx => !goodSet.has(idx));
-      const goodM1 = monthNames[goodIdx1];
-      const goodM2 = monthNames[goodIdx2];
+      const goodM1 = monthNames[goodIdx1], goodM2 = monthNames[goodIdx2];
       const warnM1 = monthNames[warnCandidates[0] ?? ((tM + 5) % 12)];
       const warnM2 = monthNames[warnCandidates[1] ?? ((tM + 8) % 12)];
       const watchExpenseMonth = monthNames[(tM + 11) % 12];
 
       const sec0 = '<div class="desc-block"><strong style="color:#ffd700;">0. เรือนมาตา (ช่องที่ 5):</strong> ฐาน 1=' + row1[4] + ' · ฐาน 4=' + row4[4] + ' · ฐาน 9=' + row9[4] + ' (' + getPowerMeaning(row9[4]) + ')</div>';
       const sec1 = '<div class="desc-block"><strong style="color:#ff8a80;">1. เรือนหินะ (เลข ' + row9[1] + '):</strong> ' + getPowerWeakness(row9[1]) + '</div>';
-      const sec2 = '<div class="desc-block"><strong style="color:#81c784;">2. มัชฌิมา (เลข ' + row9[6] + '):</strong> ' + getPowerMeaning(row9[6]) + ' · ควรคุยกันให้ชัดเรื่องคู่ครองและหุ้นส่วน</div>';
+      const sec2 = '<div class="desc-block"><strong style="color:#81c784;">2. มัชฌิมา (เลข ' + row9[6] + '):</strong> ' + getPowerMeaning(row9[6]) + ' · ' + (loveByHouse[majCode] || '') + '</div>';
       const sec3 = '<div class="desc-block"><strong style="color:#64b5f6;">3. เลขชนกันในตาราง:</strong><ul style="margin:6px 0 0 18px;">' + (sec3Items || '<li>ไม่พบเลขชนกันตั้งแต่ 3 จุดขึ้นไป</li>') + '</ul></div>';
       const sec4 = '<div class="desc-block"><strong style="color:#ffd54f;">4. ทักษาจรประจำปี (' + (dayNamesThai[d] || 'วันเกิด') + ' อายุย่าง ' + ageYang + '):</strong> ศรีจร ' + sri.planet + ' (' + sri.num + '·' + sri.dir + ') · กาลกิณีจร ' + kalakini.planet + ' (' + kalakini.num + '·' + kalakini.dir + ')</div>';
       const sec5 = '<div class="desc-block"><strong style="color:#ffb74d;">5. จุดชี้ขาด (ทักษาจรชนเรือน):</strong> ศรีจร (' + sri.planet + ' · ' + sri.dir + ') หนุนการเจรจาและโอกาส ส่วนกาลกิณีจร (' + kalakini.planet + ' · ' + kalakini.dir + ') เตือนเรื่องค่าใช้จ่ายตามอารมณ์และจังหวะปะทะ</div>';
       const sec6 = '<div class="desc-block"><strong style="color:#c39bd3;">6. เดือนเด่น - เดือนระวัง (' + monthNames[tM - 1] + ' พ.ศ. ' + tY + '):</strong> เด่น ' + goodM1 + ', ' + goodM2 + ' · ระวัง ' + warnM1 + ', ' + warnM2 + ' (หมายเหตุ: เดือน' + watchExpenseMonth + ' เด่นเรื่องงาน/การปิดรอบ แต่ให้คุมรายจ่ายแยกต่างหาก)</div>';
 
-      const deepWork = '<div class="desc-block"><strong style="color:#64b5f6;">💼 เจาะลึกการงานและธุรกิจ (ปิตา ' + row9[3] + ' &amp; โภคา ' + row9[5] + ' · รหัส ' + workCode + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ภาพรวมการทำงาน:</strong> ' + wV.overview + '</li><li><strong>คนทำงานประจำ:</strong> ' + wV.emp + '</li><li><strong>เจ้าของธุรกิจ / อาชีพอิสระ:</strong> ' + wV.biz + '</li></ul></div>';
-      const deepMoney = '<div class="desc-block"><strong style="color:#ffd54f;">💰 เจาะลึกการเงินและโชคลาภ (ธนัง ' + row9[2] + ' &amp; มหาโชค VIP · รหัส ' + moneyCode + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>กระแสเงินสด:</strong> ' + mV.flow + '</li><li><strong>เกณฑ์โชคลาภ:</strong> ' + mV.luck + '</li><li><strong>ข้อควรระวังทางการเงิน:</strong> ' + mV.warn + '</li></ul></div>';
-      const deepLove = '<div class="desc-block"><strong style="color:#f48fb1;">❤️ เจาะลึกความรักและครอบครัว (มัชฌิมา ' + row9[6] + ' &amp; มาตา ' + row9[4] + ' · รหัส ' + loveCode + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>คนโสด:</strong> ' + lV.single + '</li><li><strong>คนมีคู่:</strong> ' + lV.couple + '</li><li><strong>ครอบครัวและบริวาร:</strong> ' + lV.family + '</li></ul></div>';
-      const deepHealth = '<div class="desc-block"><strong style="color:#ff8a80;">🩺 สุขภาพและพลังงานชีวิต (หินะ ' + row9[1] + ' &amp; กาลกิณีจร · รหัส ' + healthCode + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>จุดที่ต้องดูแลเป็นพิเศษ:</strong> ' + hV.focus + '</li><li><strong>คำแนะนำการดูแลตัวเอง:</strong> ' + hV.tip + '</li></ul></div>';
-      const deepGuide = '<div class="desc-block"><strong style="color:#81c784;">🧭 ไกด์ไลน์เสริมพลังดวงประจำปี (ทักษาจร &amp; มงคลหนุนดวง · รหัส ' + guideCode + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ทิศมงคลหนุนโชค:</strong> การเดินทางหรือจัดโต๊ะทำงานหันไปทาง ' + sri.dir + ' (' + sri.planet + ' ศรีจร)</li><li><strong>สีมงคลเสริมบารมี:</strong> ' + gV.color + '</li><li><strong>แนวทางการทำบุญเสริมชะตา:</strong> ' + gV.merit + '</li></ul></div>';
+      const deepWork = '<div class="desc-block"><strong style="color:#64b5f6;">💼 เจาะลึกการงานและธุรกิจ (ปิตา ' + row9[3] + ' &amp; โภคา ' + row9[5] + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ภาพรวมการทำงาน:</strong> ' + (workByHouse[pCode] || '') + '</li><li><strong>คนทำงานประจำ:</strong> ' + getPowerMeaning(row9[3]) + '</li><li><strong>เจ้าของธุรกิจ / อาชีพอิสระ:</strong> ' + (workByHouse[bhCode] || '') + '</li></ul></div>';
+      const deepMoney = '<div class="desc-block"><strong style="color:#ffd54f;">💰 เจาะลึกการเงินและโชคลาภ (ธนัง ' + row9[2] + ' &amp; มหาโชค VIP)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>กระแสเงินสด:</strong> ' + (moneyByHouse[dhCode] || '') + '</li><li><strong>เกณฑ์โชคลาภ:</strong> ' + getPowerMeaning(row9[2]) + '</li><li><strong>ข้อควรระวังทางการเงิน:</strong> ' + getPowerWeakness(row9[1]) + '</li></ul></div>';
+      const deepLove = '<div class="desc-block"><strong style="color:#f48fb1;">❤️ เจาะลึกความรักและครอบครัว (มัชฌิมา ' + row9[6] + ' &amp; มาตา ' + row9[4] + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>คนโสด:</strong> ' + (loveByHouse[majCode] || '') + '</li><li><strong>คนมีคู่:</strong> ' + getPowerMeaning(row9[6]) + '</li><li><strong>ครอบครัวและบริวาร:</strong> ' + (loveByHouse[mCode] || '') + '</li></ul></div>';
+      const deepHealth = '<div class="desc-block"><strong style="color:#ff8a80;">🩺 สุขภาพและพลังงานชีวิต (หินะ ' + row9[1] + ' &amp; กาลกิณีจร)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>จุดที่ต้องดูแลเป็นพิเศษ:</strong> ' + (healthByNum[hCode] || '') + '</li><li><strong>คำแนะนำการดูแลตัวเอง:</strong> ' + getPowerWeakness(row9[1]) + '</li></ul></div>';
+      const deepGuide = '<div class="desc-block"><strong style="color:#81c784;">🧭 ไกด์ไลน์เสริมพลังดวงประจำปี (ทักษาจร &amp; มงคลหนุนดวง)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ทิศมงคลหนุนโชค:</strong> การเดินทางหรือจัดโต๊ะทำงานหันไปทาง ' + sri.dir + ' (' + sri.planet + ' ศรีจร)</li><li><strong>สีมงคลเสริมบารมี:</strong> อิงกำลัง ' + sri.planet + ' (เลข ' + sri.num + ') และเลี่ยงจุดปะทะของ ' + kalakini.planet + ' (' + kalakini.dir + ')</li><li><strong>แนวทางการทำบุญเสริมชะตา:</strong> แก้เคล็ดเรือนหินะ (' + row9[1] + ') ด้วยแสงสว่าง ค่าน้ำไฟ และทานความรู้ตามกำลัง</li></ul></div>';
 
       const actionPlan = '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.06);"><strong style="color:#ffd700;">Action Plan 4 ข้อ (พ.ศ. ' + tY + ')</strong><ol style="margin:6px 0 0 18px;"><li><strong>ต้องทำ:</strong> ต่อยอดพลังศรีจร (' + sri.planet + ' · ' + sri.dir + ') ในเดือน' + goodM1 + ' และ' + goodM2 + '</li><li><strong>ห้ามทำ:</strong> คุมเรือนหินะ (' + row9[1] + ') และระวังกาลกิณีจร (' + kalakini.planet + ') ในเดือน' + warnM1 + '</li><li><strong>ความสัมพันธ์:</strong> สื่อสารให้ชัดตามมัชฌิมา (' + row9[6] + ')</li><li><strong>เสริมดวง:</strong> ทำบุญค่าน้ำไฟ แสงสว่าง และรักษาสมดุลงบประมาณ</li></ol></div>';
 
