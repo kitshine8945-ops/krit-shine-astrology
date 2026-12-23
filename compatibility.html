@@ -44,6 +44,13 @@
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
       border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
+    .party-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    .party-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.28);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .party-box h3 { color: var(--gold-bright); font-size: 1rem; margin-bottom: 2px; }
+    .dob-3 { display: grid; grid-template-columns: 0.85fr 1.25fr 1.15fr; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
@@ -79,7 +86,7 @@
       .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
       .container { margin: 14px auto 40px; padding: 0 3.5%; }
       .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
-      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .party-grid, .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
     }
     @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
 </style>
@@ -97,7 +104,7 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">วิเคราะห์ดวงสมพงษ์คู่ & หุ้นส่วน (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">แยกหน้าเพื่อเพิ่มคลังคำทำนายคู่ธาตุ เกณฑ์ภพ จุดแข็ง-จุดอ่อน และกติกาทองทั้งสายรักและสายธุรกิจ</p>
-      <div class="switcher no-print"><button type="button" id="btnLove" class="btn btn-gold mode-btn active" onclick="setCompMode('love')"><i class="fa-solid fa-heart"></i> สมพงษ์เนื้อคู่ &amp; ความรัก</button><button type="button" id="btnBiz" class="btn btn-ghost mode-btn" onclick="setCompMode('biz')"><i class="fa-solid fa-briefcase"></i> สมพงษ์หุ้นส่วน &amp; คู่ค้าธุรกิจ</button></div><div class="form-grid no-print"><div class="field"><label>ชื่อฝ่ายที่ 1</label><input id="n1" class="control" type="text" placeholder="ชื่อท่าน"></div><div class="field"><label>ราศีฝ่ายที่ 1</label><select id="z1" class="control"></select></div><div class="field"><label>วันเกิดฝ่ายที่ 1</label><select id="bDay1" class="control"></select></div><div class="field"><label>เดือนเกิดฝ่ายที่ 1</label><select id="bMonth1" class="control"></select></div><div class="field"><label>ปีเกิดฝ่ายที่ 1 (พ.ศ.)</label><select id="bYear1" class="control"></select></div><div class="field"><label>วันเกิดฝ่ายที่ 2</label><select id="bDay2" class="control"></select></div><div class="field"><label>เดือนเกิดฝ่ายที่ 2</label><select id="bMonth2" class="control"></select></div><div class="field"><label>ปีเกิดฝ่ายที่ 2 (พ.ศ.)</label><select id="bYear2" class="control"></select></div><div class="field"><label>ชื่อฝ่ายที่ 2</label><input id="n2" class="control" type="text" placeholder="ชื่อคู่ครอง / หุ้นส่วน"></div><div class="field"><label>ราศีฝ่ายที่ 2</label><select id="z2" class="control"></select></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderCompatibility()"><i class="fa-solid fa-calculator"></i> ตรวจสอบดวงสมพงษ์</button></div>
+      <div class="switcher no-print"><button type="button" id="btnLove" class="btn btn-gold mode-btn active" onclick="setCompMode('love')"><i class="fa-solid fa-heart"></i> สมพงษ์เนื้อคู่ &amp; ความรัก</button><button type="button" id="btnBiz" class="btn btn-ghost mode-btn" onclick="setCompMode('biz')"><i class="fa-solid fa-briefcase"></i> สมพงษ์หุ้นส่วน &amp; คู่ค้าธุรกิจ</button></div><div class="party-grid no-print"><div class="party-box"><h3>ฝ่ายที่ 1 (เจ้าชะตา)</h3><div class="field"><label>ชื่อฝ่ายที่ 1</label><input id="n1" class="control" type="text" placeholder="ชื่อท่าน"></div><div class="field"><label>วัน / เดือน / ปีเกิด (พ.ศ.)</label><div class="dob-3"><select id="bDay1" class="control"></select><select id="bMonth1" class="control"></select><select id="bYear1" class="control"></select></div></div><div class="field"><label>ราศีฝ่ายที่ 1 (ขึ้นอัตโนมัติจากวันเกิด · ปรับเองได้)</label><select id="z1" class="control"></select></div></div><div class="party-box"><h3>ฝ่ายที่ 2 (คู่ครอง / หุ้นส่วน)</h3><div class="field"><label>ชื่อฝ่ายที่ 2</label><input id="n2" class="control" type="text" placeholder="ชื่อคู่ครอง / หุ้นส่วน"></div><div class="field"><label>วัน / เดือน / ปีเกิด (พ.ศ.)</label><div class="dob-3"><select id="bDay2" class="control"></select><select id="bMonth2" class="control"></select><select id="bYear2" class="control"></select></div></div><div class="field"><label>ราศีฝ่ายที่ 2 (ขึ้นอัตโนมัติจากวันเกิด · ปรับเองได้)</label><select id="z2" class="control"></select></div></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderCompatibility()"><i class="fa-solid fa-calculator"></i> ตรวจสอบดวงสมพงษ์</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
   </main>
@@ -187,6 +194,35 @@
       fillPartyBirth('1');
       fillPartyBirth('2');
       // ไม่ดึงราศีตั้งต้นจาก localStorage เพื่อไม่ให้ฟิกเป็นราศีกุมภ์
+      const ZODIAC_STARTS = [
+        { m: 4, d: 13 }, { m: 5, d: 14 }, { m: 6, d: 14 }, { m: 7, d: 16 },
+        { m: 8, d: 16 }, { m: 9, d: 16 }, { m: 10, d: 17 }, { m: 11, d: 16 },
+        { m: 12, d: 15 }, { m: 1, d: 14 }, { m: 2, d: 13 }, { m: 3, d: 14 }
+      ];
+      function calcZodiacFromDob(dVal, mVal) {
+        const d = parseInt(dVal, 10), m = parseInt(mVal, 10);
+        if (!d || !m) return null;
+        for (let i = 0; i < 12; i++) {
+          if (m === ZODIAC_STARTS[i].m) {
+            return d >= ZODIAC_STARTS[i].d ? i : (i + 11) % 12;
+          }
+        }
+        return null;
+      }
+      function syncPartyZodiac(partyNum) {
+        const d = document.getElementById('bDay' + partyNum).value;
+        const m = document.getElementById('bMonth' + partyNum).value;
+        const zIdx = calcZodiacFromDob(d, m);
+        if (zIdx !== null) {
+          document.getElementById('z' + partyNum).value = String(zIdx);
+        }
+      }
+      ['1', '2'].forEach(p => {
+        ['bDay' + p, 'bMonth' + p, 'bYear' + p].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('change', () => syncPartyZodiac(p));
+        });
+      });
       ['n1', 'n2', 'z1', 'z2', 'bDay1', 'bMonth1', 'bYear1', 'bDay2', 'bMonth2', 'bYear2'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', () => {
