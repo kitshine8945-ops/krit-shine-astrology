@@ -595,10 +595,10 @@
 </div>
 
 <script>
-    let bDay = parseInt(localStorage.getItem('saved_birthDay'), 10) || 30;
-    let bMonth = parseInt(localStorage.getItem('saved_birthMonth'), 10) || 4;
-    let bYearBE = parseInt(localStorage.getItem('saved_birthBE'), 10) || 2522;
-    let userName = localStorage.getItem('saved_userName') || 'เจ้าชะตา';
+    let bDay = parseInt(localStorage.getItem('saved_birthDay'), 10) || null;
+    let bMonth = parseInt(localStorage.getItem('saved_birthMonth'), 10) || null;
+    let bYearBE = parseInt(localStorage.getItem('saved_birthBE'), 10) || null;
+    let userName = localStorage.getItem('saved_userName') || '';
 
     const thMonthsGlobal = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 
@@ -609,30 +609,30 @@
         const nInp = document.getElementById('inlineUserName');
         if (!dSel || !mSel || !ySel) return;
 
-        dSel.innerHTML = '';
+        dSel.innerHTML = '<option value="">-- วัน --</option>';
         for (let d = 1; d <= 31; d++) {
             const opt = document.createElement('option');
             opt.value = d;
             opt.text = d;
-            if (d === bDay) opt.selected = true;
+            if (bDay && d === bDay) opt.selected = true;
             dSel.appendChild(opt);
         }
 
-        mSel.innerHTML = '';
+        mSel.innerHTML = '<option value="">-- เดือน --</option>';
         thMonthsGlobal.forEach((name, idx) => {
             const opt = document.createElement('option');
             opt.value = idx + 1;
             opt.text = name;
-            if (idx + 1 === bMonth) opt.selected = true;
+            if (bMonth && idx + 1 === bMonth) opt.selected = true;
             mSel.appendChild(opt);
         });
 
-        ySel.innerHTML = '';
+        ySel.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
         for (let y = 2569; y >= 2470; y--) {
             const opt = document.createElement('option');
             opt.value = y;
             opt.text = 'พ.ศ. ' + y;
-            if (y === bYearBE) opt.selected = true;
+            if (bYearBE && y === bYearBE) opt.selected = true;
             ySel.appendChild(opt);
         }
 
@@ -642,6 +642,19 @@
     }
 
     function recomputeLifeGraphData() {
+        if (!bDay || !bMonth || !bYearBE) {
+            const dispName = document.getElementById('dispUserName');
+            const dispDob = document.getElementById('dispUserDob');
+            if (dispName) dispName.innerText = userName || '-';
+            if (dispDob) dispDob.innerText = 'กรุณาเลือกวัน / เดือน / ปีเกิด ด้านบนแล้วกด "คำนวณกราฟ"';
+            const predTitle = document.getElementById('predTitle');
+            const predDesc = document.getElementById('predDesc');
+            const poemContainer = document.getElementById('poemContent');
+            if (predTitle) predTitle.innerText = 'รอข้อมูลวันเกิด';
+            if (predDesc) predDesc.innerText = 'กรุณาเลือกวันเดือนปีเกิดเพื่อคำนวณกราฟชีวิต 12 เรือนภพ';
+            if (poemContainer) poemContainer.innerHTML = '';
+            return;
+        }
         let birthDate = new Date(bYearBE - 543, bMonth - 1, bDay);
         let dayOfWeek = birthDate.getDay();
         let startDayOfWeek = dayOfWeek + 1;
@@ -1244,7 +1257,7 @@
         });
     }
 
-    let chosenVipPrice = 499;
+   let chosenVipPrice = 499;
 let chosenVipName = 'รายปี';
 function openMemberModal() {
     alert('กรุณาสมัครสมาชิก VIP ที่หน้าหลักของเว็บไซต์ครับ');
