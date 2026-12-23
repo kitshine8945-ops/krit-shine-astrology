@@ -1,486 +1,64 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>เลข 7 ตัว 4/9 ฐาน | Krit Shine Astrology</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg-midnight: #040816;
-      --gold-main: #f5c469;
-      --gold-bright: #ffe49e;
-      --border-soft: rgba(245, 196, 105, 0.35);
-      --text-white: #f8fafc;
-      --text-muted: #9bb0d3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 20px; font-family: 'Prompt', sans-serif;
-      background: var(--bg-midnight); color: var(--text-white);
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .top-nav {
-      width: 100%; max-width: 960px; display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px; margin-bottom: 18px; border-radius: 12px;
-      background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border-soft);
-    }
-    .back-btn { color: var(--gold-bright); text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
-    .panel { width: 100%; max-width: 960px; background: rgba(15, 23, 42, 0.96); border: 1.5px solid var(--border-soft); border-radius: 16px; padding: 22px; }
-    .birth-bar { display: grid; grid-template-columns: 1.4fr 0.8fr 1.1fr 1fr auto; gap: 8px; margin-bottom: 16px; align-items: end; }
-    .birth-bar label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 4px; }
-    .form-control { width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; }
-    .btn-calc { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .tier-switcher { display: flex; gap: 8px; background: rgba(8, 14, 28, 0.85); padding: 6px; border-radius: 12px; border: 1px solid var(--border-soft); margin-bottom: 14px; }
-    .tier-btn { flex: 1; background: transparent; color: var(--text-muted); border: none; border-radius: 8px; padding: 9px 12px; font-weight: 600; cursor: pointer; }
-    .tier-btn.active { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0b0f19; }
-    .dynamic-user-badge { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.84rem; color: var(--gold-bright); }
-    .fortune-table th, .fortune-table td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .fortune-table th { color: var(--gold-bright); }
-    .desc-block { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; margin-bottom: 8px; }
-    @media (max-width: 820px) { .birth-bar { grid-template-columns: 1fr 1fr; } }
-  </style>
-</head>
-<body>
-  <header class="top-nav">
-    <a href="index.html" class="back-btn"><i class="fa-solid fa-chevron-left"></i> หน้าหลัก</a>
-    <strong style="color: var(--gold-bright);">เลข 7 ตัว 4/9 ฐาน</strong>
-    <span id="vipBadge" style="display:none; background:linear-gradient(135deg,#ffd700,#ff8c00); color:#1a0f00; font-size:0.76rem; font-weight:700; padding:4px 10px; border-radius:999px;"><i class="fa-solid fa-crown"></i> VIP</span>
-  </header>
+จัดให้ครับ ในภาพตอนนี้กล่อง "ดวงจรรายปี & วันจร" แสดงแค่หัวข้อรวมกับเรือนฐานที่ 6 เท่านั้น ยังไม่มีคำทำนายเจาะลึกของ "วันจร" แยกออกมาจริงๆ
+นี่คือชุดคลังคำทำนายสำหรับส่วน "🔮 เจาะลึกพลังงานวันจร (วิเคราะห์ตามวันในสัปดาห์ที่เลือก)" เพื่อให้ระบบดึงไปแสดงอัตโนมัติทุกครั้งที่สมาชิกเปลี่ยนวันที่ (วันอาทิตย์ – วันเสาร์) ครับ
 
-  <div class="panel">
-    <div class="birth-bar">
-      <div><label>ชื่อเจ้าชะตา</label><input id="userName" class="form-control" placeholder="ไม่บังคับ"></div>
-      <div><label>วัน</label><select id="birthDay" class="form-control"></select></div>
-      <div><label>เดือน</label><select id="birthMonth" class="form-control"></select></div>
-      <div><label>ปี พ.ศ.</label><select id="birthYearBE" class="form-control"></select></div>
-      <button type="button" class="btn-calc" onclick="runNum7Standalone()">คำนวณ</button>
-    </div>
+คลังคำทำนายวันจร 7 วัน (พร้อมนำไปใส่ในโค้ด)
 
-    <div class="profile-astro-badge dynamic-user-badge"></div>
-    <div class="tier-switcher">
-      <button type="button" class="tier-btn active" id="btn-num7-free" onclick="switchNum7Mode('free')">เลข 7 ตัว 4 ฐาน (ฟรี)</button>
-      <button type="button" class="tier-btn" id="btn-num7-vip" onclick="switchNum7Mode('vip')"><i class="fa-solid fa-crown"></i> เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)</button>
-    </div>
-    <h3 style="color:var(--gold-bright); text-align:center; margin-bottom:12px;"><i class="fa-solid fa-table-cells"></i> พยากรณ์ศาสตร์เลข 7 ตัว (คลังทำนายจัดเต็ม)</h3>
-    <div id="vipTransitBar" style="display:none; background:rgba(255,215,0,0.07); border:1px solid rgba(245,196,105,0.45); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:end;">
-        <div style="flex:1; min-width:85px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">วันจร</label><select id="transitDay" class="form-control" onchange="calcNum7Base()"></select></div>
-        <div style="flex:1.2; min-width:115px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">เดือนจร</label><select id="transitMonth" class="form-control" onchange="calcNum7Base()"></select></div>
-        <div style="flex:1; min-width:105px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">ปีจร (พ.ศ.)</label><select id="transitYearBE" class="form-control" onchange="calcNum7Base()"></select></div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-calc" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('today')">วันนี้</button>
-          <button type="button" class="tier-btn active" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('next1')">ปีหน้า 2570</button>
-          <button type="button" class="tier-btn active" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('next2')">อีก 2 ปี 2571</button>
-        </div>
-      </div>
-    </div>
-    <div id="num7TableWrapper" style="overflow-x:auto;"></div>
-    <div id="num7AnalysisBox" style="margin-top:14px; background:rgba(14,20,38,0.95); padding:18px; border-radius:12px; border:1px solid var(--border-soft);">
-      <h4 id="num7AnalysisTitle" style="color:#ffd700; margin-bottom:8px;"></h4>
-      <div id="num7AnalysisBody" style="font-size:0.88rem; color:#cfd8dc; line-height:1.85;"></div>
-    </div>
-  </div>
+สามารถผูกคำทำนายนี้ตามค่า getDay() (0 = อาทิตย์ ถึง 6 = เสาร์) ของ วันจร ที่สมาชิกเลือกได้เลยครับ:
 
-  <script>
-    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
-    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+☀️ วันจรตรงกับ "วันอาทิตย์" (กำลังดาว ๑ - พลังแห่งเกียรติยศและการริเริ่ม)
 
-    const MONTH_NAMES = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-    const AppState = { isVipUser: false, currentNum7Mode: 'free', userName: '', birthDay: null, birthMonth: null, birthBE: null, birthHour: null, birthMinute: null };
-    let isVip = false;
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งความโดดเด่นและการเป็นผู้นำ พลังงานส่งเสริมให้กล้าตัดสินใจและริเริ่มโปรเจกต์ใหม่ๆ
+• การงานและการเจรจา: เหมาะกับการนำเสนองานต่อผู้ใหญ่ การเปิดตัวสินค้า หรือการวางแผนโครงสร้างงานระยะยาว จะได้รับความไว้วางใจ
+• การเงินและโชคลาภ: มีโอกาสได้เงินก้อนหรือผลตอบแทนจากความสามารถเฉพาะตัว แต่ให้ระวังรายจ่ายเพื่อภาพลักษณ์หรือการเข้าสังคม
+• ข้อควรระวังประจำวัน: ระวังความใจร้อน เชื่อมั่นในตัวเองสูงเกินไปจนมองข้ามรายละเอียดเล็กน้อย หรือมีปากเสียงกับคนที่มีอีโก้สูง
 
-    function initSelectors() {
-      const dEl = document.getElementById('birthDay');
-      const mEl = document.getElementById('birthMonth');
-      const yEl = document.getElementById('birthYearBE');
-      const tdEl = document.getElementById('transitDay');
-      const tmEl = document.getElementById('transitMonth');
-      const tyEl = document.getElementById('transitYearBE');
+🌙 วันจรตรงกับ "วันจันทร์" (กำลังดาว ๒ - พลังแห่งเสน่ห์และการประสานงาน)
 
-      dEl.innerHTML = '<option value="">-- วัน --</option>';
-      tdEl.innerHTML = '';
-      for (let d = 1; d <= 31; d++) {
-        dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
-        tdEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
-      }
-      mEl.innerHTML = '<option value="">-- เดือน --</option>';
-      tmEl.innerHTML = '';
-      MONTH_NAMES.forEach((n, i) => {
-        mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
-        tmEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
-      });
-      yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
-      tyEl.innerHTML = '';
-      for (let y = 2575; y >= 2470; y--) {
-        if (y <= 2569) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
-        if (y >= 2565) tyEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
-      }
-      setTransitPreset('today');
-    }
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งความนุ่มนวลและเมตตามหานิยม บรรยากาศรอบตัวเอื้อต่อการขอความร่วมมือและสร้างมิตรภาพ
+• การงานและการเจรจา: งานที่ต้องใช้การเจรจาต่อรอง งานบริการ การประสานงาน หรือติดต่อกับผู้หญิงจะราบรื่นเป็นพิเศษ มีคนคอยช่วยเหลือเกื้อกูล
+• การเงินและโชคลาภ: การเงินหมุนเวียนคล่องตัว มีเกณฑ์ได้ลาภปาก หรือได้เงินจากงานเสริมและค่าคอมมิชชัน
+• ข้อควรระวังประจำวัน: ระวังความลังเลตัดสินใจไม่เด็ดขาด อารมณ์อ่อนไหวง่าย หรือรับปากช่วยเหลือคนอื่นมากเกินกำลังตัวเอง
 
-    function setTransitPreset(preset) {
-      const now = new Date();
-      const d = now.getDate();
-      const m = now.getMonth() + 1;
-      let yBE = now.getFullYear() + 543;
-      if (preset === 'next1') yBE = 2570;
-      if (preset === 'next2') yBE = 2571;
-      document.getElementById('transitDay').value = String(d);
-      document.getElementById('transitMonth').value = String(m);
-      document.getElementById('transitYearBE').value = String(yBE);
-      calcNum7Base();
-    }
+🔥 วันจรตรงกับ "วันอังคาร" (กำลังดาว ๓ - พลังแห่งความขยันและการลุยงาน)
 
-    function updateVipUi() {
-      const badge = document.getElementById('vipBadge');
-      if (badge) badge.style.display = isVip ? 'inline-flex' : 'none';
-      document.getElementById('btn-num7-free').classList.toggle('active', AppState.currentNum7Mode === 'free');
-      document.getElementById('btn-num7-vip').classList.toggle('active', AppState.currentNum7Mode === 'vip');
-    }
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งการลงมือทำและพลังงานที่ตื่นตัวสูง เหมาะกับการสะสางงานค้างหรือลุยงานที่ต้องใช้ความรวดเร็ว
+• การงานและการเจรจา: งานที่ต้องแข่งขัน แก้ปัญหาเฉพาะหน้า หรือใช้แรงกายแรงใจจะเห็นผลลัพธ์ไว ปิดจ็อบได้รวดเร็วทันใจ
+• การเงินและโชคลาภ: หาเงินได้จากความขยันและโอกาสที่เข้ามาแบบกะทันหัน แต่เงินเข้าไวก็ออกไวเช่นกัน
+• ข้อควรระวังประจำวัน: ระวังความใจเร็ววู่วาม คำพูดที่ตรงและแรงเกินไป รวมถึงอุบัติเหตุเล็กน้อยจากการเร่งรีบ
 
-    async function checkVipAndSession() {
-      let active = false;
-      if (_supabase && location.protocol !== 'file:') {
-        try {
-          const { data: { session } } = await _supabase.auth.getSession();
-          if (session && session.user) {
-            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
-            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
-            const valid = !(prof && prof.vip_expire_date) || new Date(prof.vip_expire_date).getTime() > Date.now();
-            active = Boolean(flag && valid);
-          }
-        } catch (e) { active = false; }
-      }
-      if (!active && localStorage.getItem('ks_vip_active') === 'true') {
-        const exp = localStorage.getItem('ks_vip_expire');
-        if (!exp || new Date(exp).getTime() > Date.now()) active = true;
-      }
-      isVip = active;
-      AppState.isVipUser = active;
-      if (!isVip) AppState.currentNum7Mode = 'free';
-      updateVipUi();
-    }
+🌿 วันจรตรงกับ "วันพุธ" (กำลังดาว ๔ - พลังแห่งสติปัญญาและการค้าขาย)
 
-    function renderVipLockCard() {
-      document.getElementById('num7TableWrapper').innerHTML = '';
-      document.getElementById('num7AnalysisTitle').textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
-      document.getElementById('num7AnalysisBody').innerHTML = '<div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);"><div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div><h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4><p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p><a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a></div>';
-    }
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งการสื่อสาร ข้อมูลข่าวสาร และไหวพริบปฏิภาณ สมองปลอดโปร่งเหมาะกับการคิดวิเคราะห์
+• การงานและการเจรจา: โดดเด่นมากเรื่องการค้าขาย การปิดดีลธุรกิจ การทำสัญญา เอกสาร การตลาดออนไลน์ และการติดต่อสื่อสารทุกช่องทาง
+• การเงินและโชคลาภ: มีช่องทางทำเงินใหม่ๆ เข้ามาจากการเจรจาและการแลกเปลี่ยนข้อมูล มีเกณฑ์ได้ข่าวดีเรื่องเงิน
+• ข้อควรระวังประจำวัน: ระวังการเปลี่ยนแผนกะทันหัน การรับข้อมูลมากเกินไปจนฟุ้งซ่าน หรือความคลาดเคลื่อนเรื่องเอกสารตัวเลข
 
-    function switchNum7Mode(mode) {
-      if (mode === 'vip' && !isVip) {
-        AppState.currentNum7Mode = 'free';
-        updateVipUi();
-        renderVipLockCard();
-        alert('รายงาน VIP ฉบับเต็มสงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
-        window.location.href = 'index.html#modal-member';
-        return;
-      }
-      AppState.currentNum7Mode = mode;
-      updateVipUi();
-      calcNum7Base();
-    }
+📚 วันจรตรงกับ "วันพฤหัสบดี" (กำลังดาว ๕ - พลังแห่งปัญญาและผู้ใหญ่อุปถัมภ์)
 
-    function runNum7Standalone() {
-      const rawName = (document.getElementById('userName').value || '').trim();
-      const dVal = parseInt(document.getElementById('birthDay').value, 10);
-      const mVal = parseInt(document.getElementById('birthMonth').value, 10);
-      const yVal = parseInt(document.getElementById('birthYearBE').value, 10);
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งความมั่นคง สติปัญญา และความเป็นสิริมงคล เหมาะกับการตัดสินใจเรื่องสำคัญของชีวิต
+• การงานและการเจรจา: ผู้ใหญ่ เจ้านาย หรือผู้เชี่ยวชาญจะให้การสนับสนุนและชี้แนะแนวทางที่ดี เหมาะกับการวางแผนระยะยาว การเรียนต่อ หรือการทำสัญญาใหญ่
+• การเงินและโชคลาภ: การเงินมีความมั่นคง วางแผนจัดสรรได้ดี มีเกณฑ์ได้รับผลตอบแทนที่คุ้มค่าและยุติธรรม
+• ข้อควรระวังประจำวัน: ระวังการคิดวิเคราะห์นานเกินไปจนเสียจังหวะโอกาส หรือยึดติดกับหลักการจนขาดความยืดหยุ่น
 
-      if (!dVal || !mVal || !yVal) {
-        document.querySelectorAll('.dynamic-user-badge').forEach(b => { b.textContent = 'กรุณาเลือก วัน / เดือน / ปีเกิด แล้วกด "คำนวณ"'; });
-        document.getElementById('num7TableWrapper').innerHTML = '';
-        document.getElementById('num7AnalysisTitle').textContent = '';
-        document.getElementById('num7AnalysisBody').innerHTML = '';
-        return;
-      }
+💎 วันจรตรงกับ "วันศุกร์" (กำลังดาว ๖ - พลังแห่งความสุขและทรัพย์สิน)
 
-      AppState.userName = rawName || '-';
-      AppState.birthDay = dVal; AppState.birthMonth = mVal; AppState.birthBE = yVal;
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งความรื่นรมย์ เสน่ห์ และความคิดสร้างสรรค์ บรรยากาศผ่อนคลายและดึงดูดสิ่งดีๆ เข้ามา
+• การงานและการเจรจา: งานด้านศิลปะ ความสวยงาม แฟชั่น อาหาร บันเทิง หรือการสร้างคอนเทนต์จะโดดเด่นเป็นพิเศษ สร้างความประทับใจให้ลูกค้าได้ง่าย
+• การเงินและโชคลาภ: มีเกณฑ์ได้โชคลาภด้านการเงิน ของขวัญ หรือปิดการขายได้ง่ายขึ้น การเงินสะพัดดี
+• ข้อควรระวังประจำวัน: ระวังการใช้จ่ายตามอารมณ์ ซื้อของฟุ่มเฟือยเพื่อความสุขชั่วคราว หรือตามใจตัวเองจนเสียแผนที่วางไว้
 
-      document.querySelectorAll('.dynamic-user-badge').forEach(b => {
-        b.textContent = 'เจ้าชะตา: ' + AppState.userName + ' · วันเกิด: ' + AppState.birthDay + ' ' + MONTH_NAMES[AppState.birthMonth - 1] + ' พ.ศ. ' + AppState.birthBE;
-      });
-      calcNum7Base();
-    }
+⛰️ วันจรตรงกับ "วันเสาร์" (กำลังดาว ๗ - พลังแห่งความอดทนและรากฐานมั่นคง)
 
-    const FREE_BASE1_MEANING = {
-      1: "เด่นเรื่องความเป็นผู้นำ ความกล้าเริ่มต้น และตัวตนที่ชัดเจน ชอบวางทิศทางเองและไม่ชอบถูกบังคับ",
-      2: "เด่นเรื่องความอ่อนโยน การประนีประนอม เสน่ห์เมตตา และความร่วมมือเกื้อกูลกับคนรอบข้าง",
-      3: "เด่นเรื่องความขยันขันแข็ง การลงมือทำจริง ความกล้าลุย และความมุ่งมั่นฟันฝ่าอุปสรรค",
-      4: "เด่นเรื่องสติปัญญา ไหวพริบ การเจรจาค้าขาย การสื่อสาร และการวางแผนข้อมูล",
-      5: "เด่นเรื่องคุณธรรม สติปัญญาผู้ใหญ่ หลักการที่มั่นคง และความน่าเชื่อถือในสายงาน",
-      6: "เด่นเรื่องความมั่งคั่ง เสน่ห์ การเงิน ทรัพย์สิน และความรื่นรมย์ในชีวิต",
-      7: "เด่นเรื่องความอดทน ความหนักแน่น ภาระรับผิดชอบ และการวางรากฐานระยะยาว"
-    };
+• ภาพรวมพลังงานประจำวัน: เป็นวันแห่งความหนักแน่น ความรับผิดชอบ และการจัดการเรื่องใหญ่ที่ต้องใช้ความอดทนสูง
+• การงานและการเจรจา: เหมาะกับการจัดการงานโครงสร้าง อสังหาริมทรัพย์ งานที่ต้องใช้ความละเอียดรอบคอบสูง หรือสะสางปัญหาเรื้อรังให้จบสิ้น
+• การเงินและโชคลาภ: มีเกณฑ์ได้รับเงินก้อนใหญ่จากความอดทนระยะยาว หรือเกี่ยวข้องกับที่ดิน บ้าน และทรัพย์สินชิ้นใหญ่
+• ข้อควรระวังประจำวัน: ระวังความเครียดสะสม การแบกรับภาระแทนคนอื่นมากเกินไป และอาการปวดเมื่อยกล้ามเนื้อหรือพักผ่อนไม่เพียงพอ
 
-    const FREE_HINA_MEANING = {
-        1: "ระวังความใจร้อน เชื่อมั่นในตัวเองสูงเกินไป จนมองข้ามคำแนะนำของคนรอบข้าง",
-        2: "ระวังความอ่อนไหวง่าย ลังเลตัดสินใจไม่เด็ดขาด และมักเก็บเรื่องเล็กน้อยมาคิดมาก",
-        3: "ระวังอารมณ์ฉุนเฉียว ความใจเร็ว วู่วาม และปัญหาความขัดแย้งหรืออุบัติเหตุเล็กๆ น้อยๆ",
-        4: "ระวังคำพูดที่ตรงเกินไป การสื่อสารคลาดเคลื่อน หรือเปลี่ยนใจเปลี่ยนแผนบ่อยจนขาดความต่อเนื่อง",
-        5: "ระวังการคิดวิเคราะห์มากเกินไปจนลงมือทำช้า หรือยึดติดกับหลักการจนเครียดสะสม",
-        6: "ระวังการใช้จ่ายตามอารมณ์ ความรักสวยรักงาม หลงใหลความสะดวกสบายจนเก็บเงินไม่อยู่",
-        7: "ระวังความเครียดสะสม แบกรับภาระแทนคนอื่นมากเกินไป และความวิตกกังวลระยะยาว"
-      };
-      const FREE_MAJ_MEANING = {
-        1: "เป็นคนรักเกียรติ มีความเป็นผู้นำ กล้าคิดกล้าทำ และชอบพึ่งพาความสามารถของตัวเองเป็นหลัก",
-        2: "เป็นคนอัธยาศัยดี อ่อนโยน ปรับตัวเก่ง เข้ากับผู้คนได้ง่าย และมีเสน่ห์เมตตามหานิยม",
-        3: "เป็นคนขยัน กระตือรือร้น กล้าลุยกล้าตัดสินใจ มีพลังในการต่อสู้และฝ่าฟันอุปสรรคสูง",
-        4: "เป็นคนฉลาดไหวพริบดี ช่างเจรจา เรียนรู้ไว ทันคน และสามารถเอาตัวรอดได้ในทุกสถานการณ์",
-        5: "เป็นคนมีเหตุผล รักความยุติธรรม ใฝ่เรียนรู้ มีคุณธรรม และเป็นที่ปรึกษาที่ดีให้กับคนรอบข้าง",
-        6: "เป็นคนรักความสวยงาม มีรสนิยม หาเงินเก่ง มองโลกในแง่ดี และให้ความสำคัญกับความสุขในชีวิต",
-        7: "เป็นคนอดทนสูง หนักแน่น รับผิดชอบดีเยี่ยม รอบคอบ และวางแผนสร้างรากฐานชีวิตอย่างมั่นคง"
-      };
-      const FREE_BASE4_MEANING = {
-        3:"กำลังรวม 3 เด่นเรื่องความกล้าลงมือทำและพลังขับเคลื่อน",
-        4:"กำลังรวม 4 เด่นเรื่องการเจรจา การวางแผน และไหวพริบ",
-        5:"กำลังรวม 5 เด่นเรื่องความรู้ความสามารถและผู้ใหญ่เมตตา",
-        6:"กำลังรวม 6 เด่นเรื่องโภคทรัพย์ การเงิน และเสน่ห์ดึงดูด",
-        7:"กำลังรวม 7 เด่นเรื่องความอดทนและภาระความรับผิดชอบ",
-        8:"กำลังรวม 8 เด่นเรื่องความกล้าได้กล้าเสียและการแข่งขัน",
-        9:"กำลังรวม 9 เด่นเรื่องสิ่งศักดิ์สิทธิ์คุ้มครองและก้าวหน้า",
-        10:"กำลังรวม 10 เด่นเรื่องความมั่นคงของทรัพย์สินและความเพียร",
-        11:"กำลังรวม 11 เด่นเรื่องโชคลาภและการอุปถัมภ์จากคนรอบข้าง",
-        12:"กำลังรวม 12 ระวังความพลิกผันและการเปลี่ยนแปลงกะทันหัน",
-        13:"กำลังรวม 13 ฝ่าฟันอุปสรรคแล้วจะประสบความสำเร็จอย่างยิ่งใหญ่",
-        14:"กำลังรวม 14 เด่นเรื่องสติปัญญาชั้นสูงและการบริหารจัดการ",
-        15:"กำลังรวม 15 เด่นเรื่องเสน่ห์เมตตาและการเงินหมุนเวียนคล่อง",
-        16:"กำลังรวม 16 เด่นเรื่องความเป็นสิริมงคลและความสำเร็จรอบด้าน",
-        17:"กำลังรวม 17 เด่นเรื่องการเจรจาค้าขายและผลตอบแทนธุรกิจ",
-        18:"กำลังรวม 18 เด่นเรื่องการสร้างตัวจากจุดเริ่มต้นและผลลัพธ์ใหญ่",
-        19:"กำลังรวม 19 เด่นเรื่องบารมีผู้ใหญ่และความก้าวหน้าอย่างสง่างาม",
-        20:"กำลังรวม 20 เด่นเรื่องความรับผิดชอบงานใหญ่และระยะยาว",
-        21:"กำลังรวม 21 เด่นเรื่องความอุดมสมบูรณ์และโภคทรัพย์มั่นคง"
-      };
+💡 ทริคเสริมให้คำทำนาย "วันจร" แม่นยำขึ้นอีก 1 ขั้นในโค้ด
 
-    const POWER_MEANING_1_TO_27 = {
-      1:"กำลังฐาน 1 เด่นเรื่องเกียรติยศ ชื่อเสียง ความเป็นผู้นำ และการเริ่มต้นสิ่งใหม่ด้วยตนเอง",
-      2:"กำลังฐาน 2 เด่นเรื่องเสน่ห์ เมตตามหานิยม การประสานงาน และการได้รับการดูแลช่วยเหลือ",
-      3:"กำลังฐาน 3 เด่นเรื่องความขยันขันแข็ง กล้าตัดสินใจ ลงมือทำจริง และฟันฝ่าอุปสรรคได้สำเร็จ",
-      4:"กำลังฐาน 4 เด่นเรื่องสติปัญญา ไหวพริบ การเจรจาค้าขาย การสื่อสาร และข้อมูลข่าวสาร",
-      5:"กำลังฐาน 5 เด่นเรื่องคุณธรรม หลักการที่มั่นคง ความรู้ และความน่าเชื่อถือ",
-      6:"กำลังฐาน 6 เด่นเรื่องอำนาจบารมี ความสำเร็จอันรวดเร็ว และการเป็นที่ยอมรับในวงกว้าง",
-      7:"กำลังฐาน 7 เด่นเรื่องความอดทน ความหนักแน่น ภาระรับผิดชอบ และการสร้างรากฐานระยะยาว",
-      8:"กำลังฐาน 8 เด่นเรื่องความกล้าได้กล้าเสีย พลังขับเคลื่อนสูง และการแข่งขันที่ชนะคู่แข่ง",
-      9:"กำลังฐาน 9 เด่นเรื่องสิ่งศักดิ์สิทธิ์คุ้มครอง สัญชาตญาณแม่นยำ และความก้าวหน้าทันสมัย",
-      10:"กำลังฐาน 10 เด่นเรื่องความมั่นคงปึกแผ่น ทรัพย์สินถาวร และความสำเร็จที่มาจากความเพียร",
-      11:"กำลังฐาน 11 เด่นเรื่องโชคลาภโดยไม่ต้องเหนื่อยยากมาก มีผู้ใหญ่และคนรอบข้างคอยอุปถัมภ์",
-      12:"กำลังฐาน 12 เด่นเรื่องไหวพริบพลิกแพลง งานเบื้องหลัง เทคโนโลยี และช่องทางรายได้พิเศษ",
-      13:"กำลังฐาน 13 เด่นเรื่องความเข้มแข็งเด็ดเดี่ยว พลิกสถานการณ์ร้ายให้กลายเป็นดีและมีชัยชนะ",
-      14:"กำลังฐาน 14 เด่นเรื่องสติปัญญาชั้นสูง การบริหารจัดการใหญ่ และการวางแผนที่เฉียบคม",
-      15:"กำลังฐาน 15 เด่นเรื่องความอ่อนโยนมีเสน่ห์ การเงินหมุนเวียนคล่องตัว และมิตรภาพที่ดี",
-      16:"กำลังฐาน 16 เด่นเรื่องความเป็นสิริมงคลสูงสุด ความเจริญรุ่งเรือง และความสำเร็จรอบด้าน",
-      17:"กำลังฐาน 17 เด่นเรื่องการเจรจาธุรกิจ การค้าขายคล่องตัว และการทำสัญญาที่ให้ผลกำไรดี",
-      18:"กำลังฐาน 18 เด่นเรื่องการบุกเบิกสร้างตัวจากศูนย์ ฝ่าฟันแล้วได้ผลตอบแทนยิ่งใหญ่เกินคาด",
-      19:"กำลังฐาน 19 เด่นเรื่องบารมีผู้ใหญ่เมตตา สติปัญญาแตกฉาน และความเจริญก้าวหน้าอย่างสง่างาม",
-      20:"กำลังฐาน 20 เด่นเรื่องความรับผิดชอบโครงการใหญ่ อสังหาริมทรัพย์ และความสำเร็จระยะยาว",
-      21:"กำลังฐาน 21 เด่นเรื่องโภคทรัพย์ ความอุดมสมบูรณ์ เสน่ห์ดึงดูดเงินทอง และความสุขสมหวัง",
-      22:"กำลังฐาน 22 เด่นเรื่องความนิยมชมชอบ การสนับสนุนจากมวลชน และความสำเร็จจากเสน่ห์เมตตา",
-      23:"กำลังฐาน 23 เด่นเรื่องความกระตือรือร้น ความสามารถโดดเด่น และโอกาสก้าวหน้าจากผลงานจริง",
-      24:"กำลังฐาน 24 เด่นเรื่องกัลยาณมิตร การเจรจาพารวย และความสำเร็จราบรื่นไร้การขัดขวาง",
-      25:"กำลังฐาน 25 เด่นเรื่องการลงมือทำอย่างมีหลักการ ผู้ใหญ่หนุนหลัง และผลสำเร็จที่จับต้องได้",
-      26:"กำลังฐาน 26 เด่นเรื่องอำนาจวาสนาคู่กับทรัพย์สิน มีเกณฑ์ขยับฐานะและสร้างความมั่งคั่ง",
-      27:"กำลังฐาน 27 เด่นเรื่องการแบกรับภารกิจสำคัญระดับสูงที่นำมาซึ่งเกียรติยศและความสำเร็จยิ่งใหญ่"
-    };
-
-    const POWER_WEAKNESS_1_TO_27 = {
-      1:"จุดอ่อนคือร้อนใจง่าย หรือถือทิฐิสูงเกินไปจนรับฟังคนอื่นน้อย",
-      2:"จุดอ่อนคือลังเลง่าย อ่อนไหวตามอารมณ์คนรอบข้าง หรือเกรงใจจนเสียเปรียบ",
-      3:"จุดอ่อนคือหุนหันพลันแล่น ปะทะง่าย หรือเร่งรีบจนพลาดรายละเอียด",
-      4:"จุดอ่อนคือคิดมาก พูดเยอะ หรือเปลี่ยนแผนบ่อยจนขาดความนิ่ง",
-      5:"จุดอ่อนคือยึดหลักการหรือตำราแข็งเกินไป จนปรับตัวช้าในสถานการณ์จริง",
-      6:"จุดอ่อนคือใช้จ่ายตามอารมณ์ หลงใหลความสะดวกสบาย หรือประมาทเรื่องเงิน",
-      7:"จุดอ่อนคือแบกภาระไว้คนเดียว เก็บกด หรือเครียดสะสมจากความรับผิดชอบ",
-      8:"จุดอ่อนคือเสี่ยงเกินตัว ดื้อรั้น หรือเปิดศึกโดยไม่จำเป็น",
-      9:"จุดอ่อนคือจับจด ไม่นิ่งกับสิ่งใดสิ่งหนึ่ง หรือคาดหวังกับลางสังหรณ์มากเกินไป",
-      10:"จุดอ่อนคือยึดติดกับความมั่นคงเดิม จนปิดโอกาสใหม่ๆ ที่เข้ามา",
-      11:"จุดอ่อนคือพึ่งโชคหรือคนอื่นมากเกินไป จนขาดวินัยสร้างฐานด้วยตนเอง",
-      12:"จุดอ่อนคือซับซ้อนเกินจำเป็น คลุมเครือ หรือเปิดเผยแผนการยาก",
-      13:"จุดอ่อนคือหักโหม เผชิญหน้าตรงๆ แรงเกินไปจนตึงเครียด",
-      14:"จุดอ่อนคือวางแผนซ้อนแผนจนซับซ้อน หรือคาดหวังผลสมบูรณ์แบบสูงเกินไป",
-      15:"จุดอ่อนคือใจอ่อน หวั่นไหวกับคำชมหรือความสัมพันธ์ได้ง่าย",
-      16:"จุดอ่อนคือชะล่าใจคิดว่าทุกอย่างจะราบรื่นเองโดยไม่เผื่อทางหนีทีไล่",
-      17:"จุดอ่อนคือเจรจาต่อรองยืดเยื้อ หรือรับปากหลายทางพร้อมกัน",
-      18:"จุดอ่อนคือเหนื่อยสายตัวแทบขาดในช่วงบุกเบิก และพักผ่อนไม่เพียงพอ",
-      19:"จุดอ่อนคือพึ่งบารมีผู้ใหญ่หรือชื่อเสียงเดิมมากจนละเลยการลงมือทำใหม่",
-      20:"จุดอ่อนคือแบกงานใหญ่หลายชั้นจนล้า หรือผัดวันประกันพรุ่งในเรื่องยิบย่อย",
-      21:"จุดอ่อนคือใช้จ่ายฟุ่มเฟือยตามกำลังทรัพย์ หรือหลงแสงสีความสบาย",
-      22:"จุดอ่อนคือแคร์สายตาคนอื่นมากเกินไปจนเสียความเป็นตัวของตัวเอง",
-      23:"จุดอ่อนคือเร่งทำหลายอย่างพร้อมกันจนพลังกระจายและเหนื่อยง่าย",
-      24:"จุดอ่อนคือไว้ใจคนง่ายเกินไป หรือปล่อยปละละเลยข้อตกลงที่เป็นลายลักษณ์อักษร",
-      25:"จุดอ่อนคือจู้จี้จุกจิกกับรายละเอียดเล็กน้อยจนเสียภาพรวม",
-      26:"จุดอ่อนคือยึดติดกับตัวเลข ผลตอบแทน หรือสถานะทางวัตถุมากเกินไป",
-      27:"จุดอ่อนคือรับภาระหนักเกินกำลังตัวคนเดียวจนกดดันตัวเองสูง"
-    };
-
-    function getPowerMeaning(num) {
-      return POWER_MEANING_1_TO_27[num] || ('กำลังเลข ' + num + ' ส่งผลตามจังหวะกำลังเฉพาะของฐานชะตา');
-    }
-    function getPowerWeakness(num) {
-      return POWER_WEAKNESS_1_TO_27[num] || ('จุดอ่อนของกำลังเลข ' + num + ' คือความไม่สมดุลของพลังในเรือนชะตา');
-    }
-
-    function calcNum7Base() {
-      const bD = parseInt(document.getElementById('birthDay').value, 10);
-      const bM = parseInt(document.getElementById('birthMonth').value, 10);
-      const bY = parseInt(document.getElementById('birthYearBE').value, 10);
-      if (!bD || !bM || !bY) return;
-
-      const wantsVip = (AppState.currentNum7Mode === 'vip');
-      if (wantsVip && !isVip) { renderVipLockCard(); return; }
-      const vipActive = wantsVip && isVip;
-
-      const vipTransitBar = document.getElementById('vipTransitBar');
-      if (vipTransitBar) vipTransitBar.style.display = vipActive ? 'block' : 'none';
-
-      const now = new Date();
-      const tD = parseInt(document.getElementById('transitDay')?.value, 10) || now.getDate();
-      const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || (now.getMonth() + 1);
-      const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (now.getFullYear() + 543);
-      const ageYang = Math.max(1, (tY - bY) - ((tM < bM || (tM === bM && tD < bD)) ? 1 : 0) + 1);
-
-      const eff = new Date(bY - 543, bM - 1, bD, 12, 0, 0);
-      const d = eff.getDay() + 1;
-
-      const a = Math.floor((14 - (eff.getMonth() + 1)) / 12);
-      const yAdj = eff.getFullYear() + 4800 - a;
-      const mAdj = (eff.getMonth() + 1) + 12 * a - 3;
-      const jd = eff.getDate() + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
-      const thaiLunarMonth = ((Math.floor((jd - 2443841) / 29.53058867) % 12) + 12) % 12 + 1;
-      const m = ({ 1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:1,9:2,10:3,11:4,12:5 })[thaiLunarMonth] || 1;
-
-      const thaiZodiacYearBE = ((bM < 4) || (bM === 4 && bD <= 13)) ? (bY - 1) : bY;
-      const y = [1,2,3,4,5,6,7,1,2,3,4,5][((thaiZodiacYearBE - 2515) % 12 + 12) % 12];
-
-      const row1 = [], row2 = [], row3 = [], row4 = [], row5 = [], row6 = [], row7 = [], row8 = [], row9 = [];
-      const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
-      for (let i = 0; i < 7; i++) {
-        const v1 = ((d + i - 1) % 7) + 1, v2 = ((m + i - 1) % 7) + 1, v3 = ((y + i - 1) % 7) + 1, v4 = v1 + v2 + v3;
-        row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
-        if (vipActive) {
-          const v5 = mod27(v1 + v4), v6 = mod27(v2 + v4), v7 = mod27(v3 + v4), v8 = mod27(v5 + v6 + v7), v9 = mod27(v4 + v8);
-          row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
-        }
-      }
-
-      let html = '<table class="fortune-table" style="width:100%; border-collapse:collapse; text-align:center;"><thead><tr><th>เรือน/ฐาน</th><th>อัตตะ</th><th>หินะ</th><th>ธนัง</th><th>ปิตา</th><th>มาตา</th><th>โภคา</th><th>มัชฌิมา</th></tr></thead><tbody>';
-      html += '<tr><td>ฐาน ๑ (วันเกิด)</td>' + row1.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-      html += '<tr><td>ฐาน ๒ (เดือนเกิด)</td>' + row2.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-      html += '<tr><td>ฐาน ๓ (ปีเกิด)</td>' + row3.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-      html += '<tr style="font-weight:700; color:#ffd700;"><td>ฐาน ๔ (กำลังรวม)</td>' + row4.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-      if (vipActive) {
-        html += '<tr style="color:#64b5f6;"><td>ฐาน ๕ (อินทภาส)</td>' + row5.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-        html += '<tr style="color:#81c784;"><td>ฐาน ๖ (บาทจันทร์)</td>' + row6.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-        html += '<tr style="color:#f48fb1;"><td>ฐาน ๗ (จักขุญาณ)</td>' + row7.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-        html += '<tr style="color:#ffb74d;"><td>ฐาน ๘ (กำลังเทวา)</td>' + row8.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-        html += '<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>' + row9.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-      }
-      html += '</tbody></table>';
-      document.getElementById('num7TableWrapper').innerHTML = html;
-
-      const analysisTitle = document.getElementById('num7AnalysisTitle');
-      const analysisBody = document.getElementById('num7AnalysisBody');
-
-      if (!vipActive) {
-        analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)';
-        analysisBody.innerHTML = ''
-          + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || 'กำลังรวม ' + row4[0]) + ')</p></div>'
-          + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + (FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ')</p></div>'
-          + '<div class="desc-block"><strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong><p style="margin-top:4px;">ปิตา ' + row1[3] + ' (' + FREE_BASE1_MEANING[row1[3]] + ') · มาตา ' + row1[4] + ' (' + FREE_BASE1_MEANING[row1[4]] + ') · โภคา ' + row1[5] + ' (' + FREE_BASE1_MEANING[row1[5]] + ')</p></div>'
-          + '<div class="desc-block"><strong style="color:#ffb74d;">• ฐานหินะ & มัชฌิมา:</strong>'
-          + '<p style="margin-top:4px;">หินะ ' + row1[1] + ' (รวม ' + row4[1] + '): ' + (FREE_HINA_MEANING[row1[1]] || '') + ' (' + (FREE_BASE4_MEANING[row4[1]] || 'กำลังรวม ' + row4[1]) + ')</p>'
-          + '<p style="margin-top:4px;">มัชฌิมา ' + row1[6] + ' (รวม ' + row4[6] + '): ' + (FREE_MAJ_MEANING[row1[6]] || '') + ' (' + (FREE_BASE4_MEANING[row4[6]] || 'กำลังรวม ' + row4[6]) + ')</p></div>';
-        return;
-      }
-
-      const transitHouseIndex = (ageYang - 1) % 7;
-      const activeVipNum = row9[transitHouseIndex];
-      const extPack = buildNum7DetailedAnalysis({
-        d, ageYang, tD, tM, tY,
-        row1, row2, row3, row4, row5, row6, row7, row8, row9
-      });
-
-      analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ' + ageYang + ' ปี (วันจร: ' + tD + '/' + tM + '/' + tY + ')';
-      analysisBody.innerHTML = ''
-        + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร:</strong><p style="margin-top:4px; color:#fff;">เรือนฐานที่ ' + (transitHouseIndex + 1) + ' · ฐาน ๙ ได้เลข ' + activeVipNum + ' — ' + getPowerMeaning(activeVipNum) + '</p></div>'
-        + '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[0]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[2]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getPowerMeaning(row9[3]) + ' / มาตา: ' + getPowerMeaning(row9[4]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getPowerMeaning(row9[5]) + ' / มัชฌิมา: ' + getPowerMeaning(row9[6]) + '</p></div>'
-        + '</div>'
-        + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret):</strong><p style="margin-top:4px; color:#fff;">' + getPowerWeakness(activeVipNum) + ' แนะนำทำบุญค่าน้ำไฟ แสงสว่าง หรือช่วยเหลือผู้คนตามกำลังศรัทธา</p></div>'
-        + extPack.bodyHtml;
-    }
-
-    function buildNum7DetailedAnalysis(ctx) {
-      const { d, ageYang, tM, tY, row1, row4, row9 } = ctx;
-      const houseCols = ["อัตตะ","หินะ","ธนัง","ปิตา","มาตา","โภคา","มัชฌิมา"];
-      const allRows = [row1, ctx.row2, ctx.row3, row4, ctx.row5, ctx.row6, ctx.row7, ctx.row8, row9];
-      const dayNamesThai = { 1:"วันอาทิตย์", 2:"วันจันทร์", 3:"วันอังคาร", 4:"วันพุธ", 5:"วันพฤหัสบดี", 6:"วันศุกร์", 7:"วันเสาร์" };
-      const taksaOrder = [
-        { planet:"พระอาทิตย์", num:1, dir:"ทิศตะวันออกเฉียงเหนือ" }, { planet:"พระจันทร์", num:2, dir:"ทิศตะวันออก" },
-        { planet:"พระอังคาร", num:3, dir:"ทิศตะวันออกเฉียงใต้" }, { planet:"พระพุธ", num:4, dir:"ทิศใต้" },
-        { planet:"พระเสาร์", num:7, dir:"ทิศตะวันตกเฉียงใต้" }, { planet:"พระพฤหัสบดี", num:5, dir:"ทิศตะวันตก" },
-        { planet:"พระราหู", num:8, dir:"ทิศตะวันตกเฉียงเหนือ" }, { planet:"พระศุกร์", num:6, dir:"ทิศเหนือ" }
-      ];
-      const dayStartTaksaIdx = { 1:0, 2:1, 3:2, 4:3, 5:5, 6:7, 7:4 };
-      const shift = (ageYang - 1) % 8;
-      const sri = taksaOrder[((dayStartTaksaIdx[d] || 0) + 3 + shift) % 8];
-      const kalakini = taksaOrder[((dayStartTaksaIdx[d] || 0) + 7 + shift) % 8];
-
-      const occ = {};
-      allRows.forEach((r, rIdx) => {
-        r.forEach((val, cIdx) => {
-          if (!occ[val]) occ[val] = [];
-          occ[val].push(houseCols[cIdx] + ' ฐาน ' + (rIdx + 1));
-        });
-      });
-      const collisions = Object.entries(occ).filter(([, list]) => list.length >= 3).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
-      const sec3Items = collisions.map(([num, list]) => '<li><strong>เลข ' + num + ' ชนกัน ' + list.length + ' จุด</strong> (' + list.join(', ') + ') — ' + getPowerMeaning(Number(num)) + '</li>').join('');
-
-      const monthNames = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-      const goodIdx1 = (tM + 2) % 12;
-      const goodIdx2 = (tM + 10) % 12;
-      const goodSet = new Set([goodIdx1, goodIdx2]);
-      const warnCandidates = [(tM + 5) % 12, (tM + 8) % 12, (tM + 11) % 12].filter(idx => !goodSet.has(idx));
-      const goodM1 = monthNames[goodIdx1];
-      const goodM2 = monthNames[goodIdx2];
-      const warnM1 = monthNames[warnCandidates[0] ?? ((tM + 5) % 12)];
-      const warnM2 = monthNames[warnCandidates[1] ?? ((tM + 8) % 12)];
-      const watchExpenseMonth = monthNames[(tM + 11) % 12];
-
-      const sec0 = '<div class="desc-block"><strong style="color:#ffd700;">0. เรือนมาตา (ช่องที่ 5):</strong> ฐาน 1=' + row1[4] + ' · ฐาน 4=' + row4[4] + ' · ฐาน 9=' + row9[4] + ' (' + getPowerMeaning(row9[4]) + ')</div>';
-      const sec1 = '<div class="desc-block"><strong style="color:#ff8a80;">1. เรือนหินะ (เลข ' + row9[1] + '):</strong> ' + getPowerWeakness(row9[1]) + '</div>';
-      const sec2 = '<div class="desc-block"><strong style="color:#81c784;">2. มัชฌิมา (เลข ' + row9[6] + '):</strong> ' + getPowerMeaning(row9[6]) + ' · ควรคุยกันให้ชัดเรื่องคู่ครองและหุ้นส่วน</div>';
-      const sec3 = '<div class="desc-block"><strong style="color:#64b5f6;">3. เลขชนกันในตาราง:</strong><ul style="margin:6px 0 0 18px;">' + (sec3Items || '<li>ไม่พบเลขชนกันตั้งแต่ 3 จุดขึ้นไป</li>') + '</ul></div>';
-      const sec4 = '<div class="desc-block"><strong style="color:#ffd54f;">4. ทักษาจรประจำปี (' + (dayNamesThai[d] || 'วันเกิด') + ' อายุย่าง ' + ageYang + '):</strong> ศรีจร ' + sri.planet + ' (' + sri.num + '·' + sri.dir + ') · กาลกิณีจร ' + kalakini.planet + ' (' + kalakini.num + '·' + kalakini.dir + ')</div>';
-      const sec5 = '<div class="desc-block"><strong style="color:#ffb74d;">5. จุดชี้ขาด (ทักษาจรชนเรือน):</strong> ศรีจร (' + sri.planet + ' · ' + sri.dir + ') หนุนการเจรจาและโอกาส ส่วนกาลกิณีจร (' + kalakini.planet + ' · ' + kalakini.dir + ') เตือนเรื่องค่าใช้จ่ายตามอารมณ์และจังหวะปะทะ</div>';
-      const sec6 = '<div class="desc-block"><strong style="color:#c39bd3;">6. เดือนเด่น - เดือนระวัง (' + monthNames[tM - 1] + ' พ.ศ. ' + tY + '):</strong> เด่น ' + goodM1 + ', ' + goodM2 + ' · ระวัง ' + warnM1 + ', ' + warnM2 + ' (หมายเหตุ: เดือน' + watchExpenseMonth + ' เด่นเรื่องงาน/การปิดรอบ แต่ให้คุมรายจ่ายแยกต่างหาก)</div>';
-
-      const deepWork = '<div class="desc-block"><strong style="color:#64b5f6;">💼 เจาะลึกการงานและธุรกิจ (ปิตา ' + row9[3] + ' &amp; โภคา ' + row9[5] + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ภาพรวมการทำงาน:</strong> ดวงชะตามีเกณฑ์ได้ขยับขยายบทบาทหน้าที่ หรือได้รับมอบหมายโปรเจกต์สำคัญที่ต้องใช้ทักษะการเจรจาและการแก้ปัญหาเฉพาะหน้าสูง เป็นช่วงที่ผู้ใหญ่และคนรอบข้างมองเห็นศักยภาพ</li><li><strong>คนทำงานประจำ:</strong> มีโอกาสได้ปรับตำแหน่ง ย้ายสายงานไปในจุดที่ก้าวหน้าขึ้น หรือได้ทำงานเบื้องหลังที่สร้างผลงานโดดเด่น</li><li><strong>เจ้าของธุรกิจ / อาชีพอิสระ:</strong> เหมาะกับการเปิดช่องทางทำเงินใหม่ๆ การเจรจาปิดดีลธุรกิจ การทำสัญญา และงานที่เกี่ยวข้องกับการสื่อสาร เทคโนโลยี หรือการค้าขายจะสร้างกำไรได้เป็นกอบเป็นกำ</li></ul></div>';
-      const deepMoney = '<div class="desc-block"><strong style="color:#ffd54f;">💰 เจาะลึกการเงินและโชคลาภ (ธนัง ' + row9[2] + ' &amp; มหาโชค VIP)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>กระแสเงินสด:</strong> การเงินมีสภาพคล่องดีขึ้นอย่างเห็นได้ชัด มีช่องทางหารายได้เข้ามาหลายทาง ทั้งจากงานหลักและรายได้เสริมจากการเจรจาต่อรอง</li><li><strong>เกณฑ์โชคลาภ:</strong> มีดวงผู้ใหญ่อุปถัมภ์ด้านการเงิน หรือได้ลาภลอยจากการเดินทางและตัวเลขที่เกี่ยวข้องกับที่อยู่อาศัย ยานพาหนะ</li><li><strong>ข้อควรระวังทางการเงิน:</strong> ให้ระวังรายจ่ายจุกจิกที่เกิดจากความใจอ่อน การช่วยเหลือคนอื่นเกินกำลัง หรือการซื้อของตามอารมณ์ในเรือนหินะ ควรแบ่งเงินเก็บแยกบัญชีไว้ตั้งแต่ต้นเดือน</li></ul></div>';
-      const deepLove = '<div class="desc-block"><strong style="color:#f48fb1;">❤️ เจาะลึกความรักและครอบครัว (มัชฌิมา ' + row9[6] + ' &amp; มาตา ' + row9[4] + ')</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>คนโสด:</strong> มีเกณฑ์ได้พบเจอคนถูกใจจากการทำงาน การติดต่อประสานงาน หรือมีผู้ใหญ่แนะนำให้รู้จัก เป็นคนที่มีเหตุผล คุยกันรู้เรื่อง และช่วยส่งเสริมเรื่องงานได้</li><li><strong>คนมีคู่:</strong> เป็นช่วงที่ต้องอาศัยความเข้าใจและการสื่อสารที่ตรงไปตรงมา ลดการเก็บเรื่องเล็กน้อยมาคิดมาก หากวางแผนทำธุรกิจร่วมกันหรือวางแผนอนาคตครอบครัวจะไปได้ดีมาก</li><li><strong>ครอบครัวและบริวาร:</strong> ครอบครัวเป็นแรงสนับสนุนสำคัญ แต่อาจมีเรื่องให้ต้องเข้าไปช่วยจัดการหรือดูแลสุขภาพของคนในบ้านบ้างตามจังหวะ</li></ul></div>';
-      const deepHealth = '<div class="desc-block"><strong style="color:#ff8a80;">🩺 สุขภาพและพลังงานชีวิต (หินะ ' + row9[1] + ' &amp; กาลกิณีจร)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>จุดที่ต้องดูแลเป็นพิเศษ:</strong> ระวังอาการอ่อนล้าสะสมจากการคิดเยอะ พักผ่อนไม่เพียงพอ ระบบทางเดินหายใจ ภูมิแพ้ และอาการปวดตึงบริเวณบ่า ไหล่ หลัง</li><li><strong>คำแนะนำการดูแลตัวเอง:</strong> ควรจัดตารางเวลาพักผ่อนให้เป็นระบบ หลีกเลี่ยงความเครียดสะสม และหาเวลาออกกำลังกายเบาๆ หรืออยู่ใกล้ชิดธรรมชาติเพื่อปรับสมดุลธาตุในร่างกาย</li></ul></div>';
-      const deepGuide = '<div class="desc-block"><strong style="color:#81c784;">🧭 ไกด์ไลน์เสริมพลังดวงประจำปี (ทักษาจร &amp; มงคลหนุนดวง)</strong><ul style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>ทิศมงคลหนุนโชค:</strong> การเดินทางหรือจัดโต๊ะทำงานหันไปทาง ' + sri.dir + ' (' + sri.planet + ' ศรีจร) จะช่วยกระตุ้นพลังงานด้านการเจรจา การค้าขาย และความสำเร็จ</li><li><strong>สีมงคลเสริมบารมี:</strong> เน้นใช้โทน สีเขียว (เสริมด้านการเจรจา โชคลาภ ความราบรื่น) และ สีขาว / สีครีม (เสริมด้านผู้ใหญ่เมตตาและสติปัญญา)</li><li><strong>แนวทางการทำบุญเสริมชะตา:</strong> เน้นทำบุญที่เกี่ยวกับแสงสว่าง (เติมน้ำมันตะเกียง, ถวายหลอดไฟ, บริจาคค่าไฟวัด) และการทำทานด้านการศึกษาหรือให้ความรู้ จะช่วยแก้เคล็ดเรือนหินะและเปิดทางให้มหาโชคทำงานได้เต็มที่</li></ul></div>';
-
-      const actionPlan = '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.06);"><strong style="color:#ffd700;">Action Plan 4 ข้อ (พ.ศ. ' + tY + ')</strong><ol style="margin:6px 0 0 18px;"><li><strong>ต้องทำ:</strong> ต่อยอดพลังศรีจร (' + sri.planet + ' · ' + sri.dir + ') ในเดือน' + goodM1 + ' และ' + goodM2 + '</li><li><strong>ห้ามทำ:</strong> คุมเรือนหินะ (' + row9[1] + ') และระวังกาลกิณีจร (' + kalakini.planet + ') ในเดือน' + warnM1 + '</li><li><strong>ความสัมพันธ์:</strong> สื่อสารให้ชัดตามมัชฌิมา (' + row9[6] + ')</li><li><strong>เสริมดวง:</strong> ทำบุญค่าน้ำไฟ แสงสว่าง และรักษาสมดุลงบประมาณ</li></ol></div>';
-
-      return { bodyHtml: sec0 + sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + deepWork + deepMoney + deepLove + deepHealth + deepGuide + actionPlan };
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      initSelectors();
-      await checkVipAndSession();
-      runNum7Standalone();
-    });
-  </script>
-</body>
-</html>
+ถ้าอยากให้คำทำนายวันจร ไม่ซ้ำใครและเจาะจงเฉพาะตัวบุคคลจริงๆ สามารถให้โค้ดเช็กเพิ่มอีก 1 บรรทัดครับ:
+• เช็กว่า "วันจร" ชนกับทักษาจรปีนั้นหรือไม่:
+	• ถ้าวันจรตรงกับ ศรีจร ของปีนั้น \(\rightarrow \) เติมข้อความพิเศษ: "✨ พลังงานทวีคูณ: วันจรตรงกับวันศรีจรประจำปี เป็นจังหวะทองในการลงมือทำและเจรจาเรื่องสำคัญ"
+	• ถ้าวันจรตรงกับ กาลกิณีจร ของปีนั้น \(\rightarrow \) เติมข้อความเตือนพิเศษ: "⚠️ ข้อควรระวังพิเศษ: วันจรตรงกับวันกาลกิณีจรประจำปี แนะนำให้ทำบุญเสริมดวงและรอบคอบเป็นพิเศษ"
+หากต้องการนำชุดคำทำนายนี้ไปใส่ในเว็บทันที บอกได้เลยนะครับว่าอยากให้ผมช่วยส่วนไหนต่อ:
+เขียนโค้ด JavaScript สำหรับผูกคำทำนายวันจรทั้ง 7 วัน พร้อมเงื่อนไขเช็กชนกับศรีจร/กาลกิณีจรเพิ่มคำทำนาย "กำลังฐาน 1–27" สำหรับกล่องบนสุด (ดวงจรรายปี & วันจร) ให้ยาวและเจาะลึกขึ้นอีก
