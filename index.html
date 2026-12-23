@@ -1080,11 +1080,12 @@ header.navbar {
   <li><a href="#" class="active">หน้าแรก</a></li>
   <li><a onclick="scrollToSection('category-bar')">รวมศาสตร์</a></li>
   <li><a onclick="var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();}">ผูกดวงลัคนา</a></li>
-  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('daily');}">ดวงรายวัน</a></li>
-  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('num7base');}">เลข 7 ตัว</a></li>
-  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('compatibility');}">สมพงษ์คู่</a></li>
-  <li><a onclick="var el=document.getElementById('birthDay'); if(!el.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else{openFeatureModal('auspicious');}">ฤกษ์มงคล</a></li>
-  <li><a onclick="openFeatureModal('dream')">ทำนายฝัน</a></li>
+  <li><a href="daily.html">ดวงรายวัน</a></li>
+  <li><a href="num7base.html">เลข 7 ตัว</a></li>
+  <li><a href="compatibility.html">สมพงษ์คู่</a></li>
+  <li><a href="auspicious.html">ฤกษ์มงคล</a></li>
+  <li><a href="dream.html">ทำนายฝัน</a></li>
+  <li><a href="lotto.html">เลขมงคล</a></li>
   <li><a href="wallpaper.html" style="color: #ffd700; font-weight: 600;"><i class="fa-solid fa-mobile-screen"></i> วอลเปเปอร์มงคล</a></li>
 </ul>
     <!-- คอลัมน์ที่ 1: ป้าย VIP (บน) + ปุ่มล็อกอิน/ออกจากระบบ (ล่าง) -->
@@ -12098,7 +12099,7 @@ function printReportBox() {
 AppState.currentLottoMode = 'free';
 
 // ฟังก์ชันเปิด Modal เลขมงคล (ตรวจสอบการกรอกวันเกิดก่อนเปิด)
-function openLottoModal() {
+function openLottoModal() { window.location.href = 'lotto.html'; return;
     var bD = document.getElementById('birthDay');
     if (!bD || !bD.value) {
         if (typeof openFeatureModal === 'function') {
