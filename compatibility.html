@@ -186,10 +186,7 @@
       fillZodiacSelect('z2', '-- เลือกราศีฝ่ายที่ 2 --');
       fillPartyBirth('1');
       fillPartyBirth('2');
-      const sz1 = localStorage.getItem('saved_ascIndex');
-      if (sz1 !== null && /^[0-9]$|^1[01]$/.test(sz1.trim())) {
-        document.getElementById('z1').value = sz1.trim();
-      }
+      // ไม่ดึงราศีตั้งต้นจาก localStorage เพื่อไม่ให้ฟิกเป็นราศีกุมภ์
       ['n1', 'n2', 'z1', 'z2', 'bDay1', 'bMonth1', 'bYear1', 'bDay2', 'bMonth2', 'bYear2'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', () => {
