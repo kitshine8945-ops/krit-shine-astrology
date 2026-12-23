@@ -3802,12 +3802,16 @@ function calculateAscendantAndTransit(e) {
   const ascInfo = ZODIAC_DATA[ascIndex];
   const sunInfo = ZODIAC_DATA[sunSignIndex];
 
-  document.getElementById('resAscendantTitle').textContent =
-    `คุณ ${AppState.userName || 'เจ้าชะตา'} : ลัคนาสถิต${ascInfo.name} (${ascInfo.elem})`;
-  document.getElementById('dispAscendant').textContent = ascInfo.name;
-  document.getElementById('dispAscLord').textContent = `ตนุลัคน์: ${ascInfo.lord}`;
-  document.getElementById('dispSunSign').textContent = sunInfo.name;
-  document.getElementById('dispSunDegree').textContent = `ธาตุกำเนิด: ${sunInfo.elem}`;
+  const titleEl = document.getElementById('resAscendantTitle');
+  if (titleEl) titleEl.textContent = `คุณ ${AppState.userName || 'เจ้าชะตา'} : ลัคนาสถิต${ascInfo.name} (${ascInfo.elem})`;
+  const dispAscEl = document.getElementById('dispAscendant');
+  if (dispAscEl) dispAscEl.textContent = ascInfo.name;
+  const dispLordEl = document.getElementById('dispAscLord');
+  if (dispLordEl) dispLordEl.textContent = `ตนุลัคน์: ${ascInfo.lord}`;
+  const dispSunEl = document.getElementById('dispSunSign');
+  if (dispSunEl) dispSunEl.textContent = sunInfo.name;
+  const dispDegEl = document.getElementById('dispSunDegree');
+  if (dispDegEl) dispDegEl.textContent = `ธาตุกำเนิด: ${sunInfo.elem}`;
 
   const bD_tmp = parseInt(document.getElementById('birthDay')?.value, 10) || AppState.birthDay || 1;
   const bM_tmp = parseInt(document.getElementById('birthMonth')?.value, 10) || AppState.birthMonth || 1;
@@ -3829,53 +3833,42 @@ function calculateAscendantAndTransit(e) {
     sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
   }
 
-  // อัปเดตการ์ด "วันกำเนิด (สากล / ไทย)" แบบไม่ฟิกวันเกิด และจัดขนาดบรรทัดให้พอดีกล่อง
-  (() => {
-    const dayTypeEl = document.getElementById('dispBirthDayType');
-    const lunarEl = document.getElementById('dispBirthDayLunar');
-    if (!dayTypeEl && !lunarEl) return;
+  const dayTypeEl = document.getElementById('dispBirthDayType');
+  const lunarEl = document.getElementById('dispBirthDayLunar');
+  const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+  const birthGregorian = new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp);
+  const isBeforeSunrise = nTimeMin < sunriseMinVal;
+  const thaiDayDate = isBeforeSunrise
+    ? new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp - 1)
+    : birthGregorian;
 
-    const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-    const birthGregorian = new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp);
-    const isBeforeSunrise = (typeof nTimeMin === 'number' && typeof sunriseMinVal === 'number')
-      ? (nTimeMin < sunriseMinVal)
-      : false;
-    const thaiDayDate = isBeforeSunrise
-      ? new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp - 1)
-      : birthGregorian;
+  const gregorianDayName = thaiDays[birthGregorian.getDay()];
+  const thaiDayName = thaiDays[thaiDayDate.getDay()];
 
-    const gregorianDayName = thaiDays[birthGregorian.getDay()];
-    const thaiDayName = thaiDays[thaiDayDate.getDay()];
+  if (dayTypeEl) {
+    dayTypeEl.style.fontSize = '0.95rem';
+    dayTypeEl.style.lineHeight = '1.3';
+    dayTypeEl.style.whiteSpace = 'normal';
+    dayTypeEl.textContent = gregorianDayName === thaiDayName
+      ? `${gregorianDayName} (สากล/ไทย)`
+      : `${gregorianDayName} · ไทย ${thaiDayName}`;
+  }
 
-    if (dayTypeEl) {
-      dayTypeEl.style.fontSize = '0.95rem';
-      dayTypeEl.style.lineHeight = '1.3';
-      dayTypeEl.style.whiteSpace = 'normal';
-      dayTypeEl.textContent = gregorianDayName === thaiDayName
-        ? `${gregorianDayName} (สากล/ไทย)`
-        : `${gregorianDayName} · ไทย ${thaiDayName}`;
-    }
-
-    if (lunarEl) {
-      lunarEl.style.fontSize = '0.76rem';
-      lunarEl.style.lineHeight = '1.35';
-      lunarEl.style.marginTop = '4px';
-
-      if (typeof window.getThaiLunarDate === 'function') {
-        try {
-          const lunarFromEngine = window.getThaiLunarDate(thaiDayDate, isBeforeSunrise);
-          if (lunarFromEngine) {
-            lunarEl.textContent = lunarFromEngine;
-            return;
-          }
-        } catch (_) {}
+  if (lunarEl) {
+    lunarEl.style.fontSize = '0.76rem';
+    lunarEl.style.lineHeight = '1.35';
+    lunarEl.style.marginTop = '4px';
+    if (typeof window.getThaiLunarDate === 'function') {
+      try {
+        const lunarFromEngine = window.getThaiLunarDate(thaiDayDate, isBeforeSunrise);
+        lunarEl.textContent = lunarFromEngine || (isBeforeSunrise ? 'ก่อนอุทัยกาล' : 'ตามอุทัยกาล');
+      } catch (_) {
+        lunarEl.textContent = isBeforeSunrise ? 'ก่อนอุทัยกาล' : 'ตามอุทัยกาล';
       }
-
-      lunarEl.textContent = isBeforeSunrise
-        ? 'ก่อนอุทัยกาล (อิงวันก่อนหน้า)'
-        : 'ตามอุทัยกาล';
+    } else {
+      lunarEl.textContent = isBeforeSunrise ? 'ก่อนอุทัยกาล (อิงวันก่อนหน้า)' : 'ตามอุทัยกาล';
     }
-  })();
+  }
 
   const freeContent = document.getElementById('free-result-content');
   const vipContent = document.getElementById('vip-result-content');
