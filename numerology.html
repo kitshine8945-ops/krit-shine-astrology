@@ -322,35 +322,77 @@
         totalPrediction: totalSumText + totalRootText
       };
     }
-    function calcNameSum(str) {
+    const englishCharValues = {
+      A: 1, I: 1, J: 1, Q: 1, Y: 1,
+      B: 2, K: 2, R: 2,
+      C: 3, G: 3, L: 3, S: 3,
+      D: 4, M: 4, T: 4,
+      E: 5, H: 5, N: 5, X: 5,
+      U: 6, V: 6, W: 6,
+      O: 7, Z: 7,
+      F: 8, P: 8
+    };
+    const englishKalakiniByDay = {
+      sunday: ["S", "C", "Z"],
+      monday: ["A", "E", "I", "O", "U"],
+      tuesday: ["K", "G", "Q"],
+      wednesday: ["J", "Y"],
+      thursday: ["D", "T"],
+      friday: ["Y", "R", "L", "W"],
+      saturday: ["D", "T"]
+    };
+    function calculateNameScore(text, thaiCharValues) {
       let sum = 0;
-      for (const ch of str) {
-        if (/[0-9]/.test(ch)) sum += Number(ch);
-        else if (TH_VAL[ch]) sum += TH_VAL[ch];
+      const rawText = String(text || "").trim();
+      const upperText = rawText.toUpperCase();
+      for (let i = 0; i < rawText.length; i++) {
+        const chRaw = rawText[i];
+        const chUpper = upperText[i];
+        if (/[0-9]/.test(chRaw)) {
+          sum += Number(chRaw);
+        } else if (thaiCharValues[chRaw] !== undefined) {
+          sum += thaiCharValues[chRaw];
+        } else if (englishCharValues[chUpper] !== undefined) {
+          sum += englishCharValues[chUpper];
+        }
       }
-      return sum;
+      const root = sum === 0 ? 0 : (sum % 9 === 0 ? 9 : sum % 9);
+      return { sum, root };
     }
-    function findKalakini(str, dayKey) {
-      const info = KALAKINI_MAP[dayKey] || KALAKINI_MAP.monday;
-      const found = [];
-      for (const ch of str) {
-        if (info.chars.includes(ch) && !found.includes(ch)) found.push(ch);
+    function findKalakiniChars(fullName, birthDay, thaiKalakiniByDay) {
+      const rawText = String(fullName || "");
+      const upperText = rawText.toUpperCase();
+      const badThai = (thaiKalakiniByDay[birthDay] && thaiKalakiniByDay[birthDay].chars) || [];
+      const badEng = englishKalakiniByDay[birthDay] || [];
+      const foundBad = [];
+      for (let i = 0; i < rawText.length; i++) {
+        const chRaw = rawText[i];
+        const chUpper = upperText[i];
+        if (badThai.includes(chRaw) && !foundBad.includes(chRaw)) {
+          foundBad.push(chRaw);
+        } else if (badEng.includes(chUpper) && !foundBad.includes(chUpper)) {
+          foundBad.push(chUpper);
+        }
       }
-      return { label: info.label, found };
+      return foundBad;
     }
     function renderNumerology() {
       const dayKey = document.getElementById('numDay').value;
       const fn = document.getElementById('firstName').value.trim();
       const ln = document.getElementById('lastName').value.trim();
       if (!fn && !ln) { alert('กรุณากรอกชื่อหรือนามสกุลก่อนครับ'); return; }
-      const sFn = calcNameSum(fn), sLn = calcNameSum(ln), sTotal = sFn + sLn;
-      const rFn = reduceDigit(sFn), rLn = reduceDigit(sLn), rTotal = reduceDigit(sTotal);
-      const kal = findKalakini(fn + ' ' + ln, dayKey);
-      const analysis = getNameAnalysisMeanings(sFn, rFn, sLn, rLn, sTotal, rTotal, kal.found);
+      const fnScore = calculateNameScore(fn, TH_VAL);
+      const lnScore = calculateNameScore(ln, TH_VAL);
+      const sFn = fnScore.sum, sLn = lnScore.sum, sTotal = sFn + sLn;
+      const rFn = fnScore.root, rLn = lnScore.root;
+      const rTotal = sTotal === 0 ? 0 : (sTotal % 9 === 0 ? 9 : sTotal % 9);
+      const dayInfo = KALAKINI_MAP[dayKey] || KALAKINI_MAP.monday;
+      const foundBad = findKalakiniChars(fn + ' ' + ln, dayKey, KALAKINI_MAP);
+      const analysis = getNameAnalysisMeanings(sFn, rFn, sLn, rLn, sTotal, rTotal, foundBad);
       const card = document.getElementById('resultCard');
       card.style.display = 'block';
       card.innerHTML =
-        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">ผลวิเคราะห์เลขศาสตร์ &amp; อักษรกาลกิณี (' + kal.label + ')</h2>' +
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">ผลวิเคราะห์เลขศาสตร์ &amp; อักษรกาลกิณี (' + dayInfo.label + ')</h2>' +
         '<div class="grid-3">' +
           '<div class="sub-box"><strong>เลขศาสตร์ชื่อ</strong>ผลรวม ' + sFn + ' · พลังเลข ' + rFn + '<br><span style="color:var(--text-muted);font-size:0.8rem;">' + analysis.firstNameTitle + '</span></div>' +
           '<div class="sub-box"><strong>เลขศาสตร์นามสกุล</strong>ผลรวม ' + sLn + ' · พลังเลข ' + rLn + '<br><span style="color:var(--text-muted);font-size:0.8rem;">' + analysis.lastNameTitle + '</span></div>' +
