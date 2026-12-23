@@ -275,9 +275,14 @@
           }
         } catch (e) { active = false; }
       }
+      if (!active && localStorage.getItem('ks_vip_active') === 'true') {
+        const exp = localStorage.getItem('ks_vip_expire');
+        if (!exp || new Date(exp).getTime() > Date.now()) {
+          active = true;
+        }
+      }
       isVip = active;
       AppState.isVipUser = active;
-      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
       if (!isVip) AppState.currentNum7Mode = 'free';
       updateVipUi();
     }
@@ -293,7 +298,7 @@
           <div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);">
             <div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div>
             <h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4>
-            <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p>
+            <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี (หากเพิ่งสมัคร/ล็อกอิน ให้เปิดผ่านเว็บหลัก https://kritshineastrology.com)</p>
             <a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
           </div>
         `;
