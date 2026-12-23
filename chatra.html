@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -89,7 +89,7 @@
   <main class="container">
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">ดวงฉัตรสามชั้น โบราณจารย์ (ฉบับขยายฟรี)</h1>
-      <p style="color:var(--text-muted); font-size:0.88rem;">วิเคราะห์ 3 วาระค้ำชะตา: ยอดฉัตร (1–25 ปี) · กลางฉัตร (26–50 ปี) · ฐานฉัตร (51 ปีขึ้นไป) พร้อมไฮไลต์ช่วงปัจจุบัน</p>
+      <p style="color:var(--text-muted); font-size:0.88rem;">วิเคราะห์ 3 วาระค้ำชะตาอิงวันเกิดจริง พร้อมคลังคำทำนายขยายทั้ง 3 ชั้น</p>
       <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div><div class="field"><label>ปีจรที่ตรวจ (พ.ศ.)</label><select id="fTargetYearBE" class="control"></select></div></div>
       <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderChatra()"><i class="fa-solid fa-sparkles"></i> วิเคราะห์ดวงฉัตรสามชั้น</button></div>
     </section>
@@ -100,13 +100,13 @@
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const ZODIAC_NAMES = ['ราศีเมษ','ราศีพฤษภ','ราศีเมถุน','ราศีกรกฎ','ราศีสิงห์','ราศีกันย์','ราศีตุลย์','ราศีพิจิก','ราศีธนู','ราศีมังกร','ราศีกุมภ์','ราศีมีน'];
     const DAY_LORDS = [
-      { id: 0, name: 'วันอาทิตย์', num: '๑', planet: 'พระอาทิตย์', color: 'แดงทับทิม / ทอง', dir: 'ทิศตะวันออกเฉียงเหนือ', pray: 'สวดคาถาบูชาพระอาทิตย์ (อะ วิช สุ นุส สา นุส ติ) 17 จบ ถวายน้ำสะอาดหรือแสงสว่าง' },
-      { id: 1, name: 'วันจันทร์', num: '๒', planet: 'พระจันทร์', color: 'ขาวไข่มุก / เงิน', dir: 'ทิศตะวันออก', pray: 'สวดคาถาบูชาพระจันทร์ (อิ ระ ชา คะ ตะ ระ สา) 15 จบ ทำบุญค่าน้ำ/ถวายน้ำดื่ม' },
-      { id: 2, name: 'วันอังคาร', num: '๓', planet: 'พระอังคาร', color: 'ชมพู / แดงกุหลาบ', dir: 'ทิศอาคเนย์', pray: 'สวดคาถาบูชาพระอังคาร (ติ หัง จะ โต โร ถิ นัง) 8 จบ บริจาคโลหิตหรือช่วยงานสาธารณะ' },
-      { id: 3, name: 'วันพุธ (กลางวัน)', num: '๔', planet: 'พระพุธ', color: 'เขียวมรกต / ฟ้าอ่อน', dir: 'ทิศใต้', pray: 'สวดคาถาบูชาพระพุธ (ปิ สัม ระ โล ปุ สัต พุท) 17 จบ ทำบุญหนังสือ/การศึกษา' },
-      { id: 4, name: 'วันพฤหัสบดี', num: '๕', planet: 'พระพฤหัสบดี', color: 'เหลืองทอง / ส้มอำพัน', dir: 'ทิศตะวันตก', pray: 'สวดคาถาบูชาพระพฤหัสบดี (ภะ สัม สัม วิ สะ เท ภะ) 19 จบ ไหว้ครูและถวายสังฆทานยา' },
-      { id: 5, name: 'วันศุกร์', num: '๖', planet: 'พระศุกร์', color: 'ฟ้าคราม / ชมพูพาสเทล', dir: 'ทิศเหนือ', pray: 'สวดคาถาบูชาพระศุกร์ (วา โธ โน อะ มะ มะ วา) 21 จบ ถวายดอกไม้หอมหรือของคู่' },
-      { id: 6, name: 'วันเสาร์', num: '๗', planet: 'พระเสาร์', color: 'ม่วงเข้ม / เทาเงิน', dir: 'ทิศหรดี', pray: 'สวดคาถาบูชาพระเสาร์ (โส มา ณะ กะ ริ ถา โธ) 10 จบ ปล่อยสัตว์น้ำหรือกวาดลานวัด' }
+      { id: 0, name: 'วันอาทิตย์', num: '๑', planet: 'พระอาทิตย์', color: 'แดงทับทิม / ทอง', dir: 'ทิศตะวันออกเฉียงเหนือ', pray: 'คาถาพระอาทิตย์ (6 จบ): อะ วิช สุ นุส สา นุส ติ ถวายน้ำสะอาด แสงสว่าง หรือเติมน้ำมันตะเกียง' },
+      { id: 1, name: 'วันจันทร์', num: '๒', planet: 'พระจันทร์', color: 'ขาวไข่มุก / เงิน', dir: 'ทิศตะวันออก', pray: 'คาถาพระจันทร์ (15 จบ): อิ ระ ชา คะ ตะ ระ สา ทำบุญค่าน้ำดื่ม ยารักษาโรค หรือช่วยเหลือสตรีและเด็ก' },
+      { id: 2, name: 'วันอังคาร', num: '๓', planet: 'พระอังคาร', color: 'ชมพู / แดงกุหลาบ', dir: 'ทิศอาคเนย์', pray: 'คาถาพระอังคาร (8 จบ): ติ หัง จะ โต โร ถิ นัง บริจาคโลหิต เครื่องมือแพทย์ หรือไถ่ชีวิตสัตว์' },
+      { id: 3, name: 'วันพุธ (กลางวัน)', num: '๔', planet: 'พระพุธ', color: 'เขียวมรกต / ฟ้าอ่อน', dir: 'ทิศใต้', pray: 'คาถาพระพุธ (17 จบ): ปิ สัม ระ โล ปุ สัต พุท ทำบุญหนังสือ การศึกษา หรือสังฆทานเครื่องเขียน' },
+      { id: 4, name: 'วันพฤหัสบดี', num: '๕', planet: 'พระพฤหัสบดี', color: 'เหลืองทอง / ส้มอำพัน', dir: 'ทิศตะวันตก', pray: 'คาถาพระพฤหัสบดี (19 จบ): ภะ สัม สัม วิ สะ เท ภะ ถวายผ้าไตร หนังสือธรรมะ หรือช่วยเหลือสถานศึกษา' },
+      { id: 5, name: 'วันศุกร์', num: '๖', planet: 'พระศุกร์', color: 'ฟ้าคราม / ชมพูพาสเทล', dir: 'ทิศเหนือ', pray: 'คาถาพระศุกร์ (21 จบ): วา โธ โน อะ มะ มะ วา ถวายของหอม ดอกไม้สด หรือช่วยเหลือผู้ยากไร้' },
+      { id: 6, name: 'วันเสาร์', num: '๗', planet: 'พระเสาร์', color: 'ม่วงเข้ม / เทาเงิน', dir: 'ทิศหรดี', pray: 'คาถาพระเสาร์ (10 จบ): โส มา ณะ กะ ริ ถา โธ ทำบุญถาวรวัตถุ กระเบื้องหลังคา หรือดูแลผู้สูงอายุ' }
     ];
     function exitPage() {
       if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
@@ -126,10 +126,10 @@
         for (let mn = 0; mn < 60; mn++) minSel.add(new Option(String(mn).padStart(2,'0') + ' น.', mn));
       }
     }
-    function populateTransitYears(startBE, endBE) {
+    function populateTransitYears(startBE, endBE, defaultBE) {
       const tSel = document.getElementById('fTargetYearBE');
-      tSel.add(new Option('-- เลือก --', ''));
       for (let y = startBE; y >= endBE; y--) tSel.add(new Option('พ.ศ. ' + y, y));
+      if (defaultBE) tSel.value = String(defaultBE);
     }
     function calcAscIndex(d, m, yBE, h, mn) {
       const starts = [{m:4,d:13},{m:5,d:14},{m:6,d:14},{m:7,d:16},{m:8,d:16},{m:9,d:16},{m:10,d:17},{m:11,d:16},{m:12,d:15},{m:1,d:14},{m:2,d:13},{m:3,d:14}];
@@ -142,54 +142,46 @@
       const elapsed = hr >= 6 ? (hr - 6) * 60 + min : (18 + hr) * 60 + min;
       return (sunIdx + Math.floor(elapsed / 120)) % 12;
     }
-    const CHATRA_TOP = [
-      'ยอดฉัตรสุริยัน: วาสนาเด่นด้านชื่อเสียงและการเป็นผู้นำ ผู้ใหญ่เมตตาและมอบหมายบทบาทให้แสดงฝีมือไว',
-      'ยอดฉัตรจันทรา: เสน่ห์และวาทศิลป์หนุนนำ ได้รับการอุปถัมภ์จากการสื่อสารและมิตรภาพที่ดี',
-      'ยอดฉัตรนักสู้: ชีวิตปูทางด้วยความมุ่งมั่นและมานะอดทน ผ่านบททดสอบแล้วแกร่งขึ้นเร็ว',
-      'ยอดฉัตรบัณฑิต: เด่นด้านสติปัญญา การเรียนรู้ และการเจรจาต่อรองตั้งแต่วัยเริ่มต้น',
-      'ยอดฉัตรมหาครู: มีเกราะคุณธรรมและผู้ใหญ่คอยชี้แนะ เหมาะกับการสะสมความรู้และวินัย',
-      'ยอดฉัตรโภคทรัพย์: มีแรงดึงดูดด้านโอกาสและรสนิยม ควรฝึกวินัยการออมตั้งแต่เนิ่นๆ',
-      'ยอดฉัตรศิลา: หนักแน่นมั่นคง ค่อยเป็นค่อยไปแต่สร้างความน่าเชื่อถือได้ยาวนาน'
-    ];
-    const CHATRA_MID = [
-      'กลางฉัตรเน้นการสร้างฐานะด้วยความเด็ดขาด มิตรสหายร่วมผลักดันงานใหญ่ให้สำเร็จ',
-      'กลางฉัตรเด่นด้านการประสานงานและครอบครัว ฐานะเติบโตจากการรักษาความสัมพันธ์',
-      'กลางฉัตรเป็นช่วงลุยจริงจัง ต้องคุมจังหวะอารมณ์และงบลงทุนให้สมดุล',
-      'กลางฉัตรขยายเครือข่ายและรายได้หลายทาง การทำสัญญาให้ชัดคือหัวใจ',
-      'กลางฉัตรมั่นคงด้วยวิชาชีพและธรรมาภิบาล ได้รับความไว้วางใจในระดับสูง',
-      'กลางฉัตรต่อยอดธุรกิจและทรัพย์สินได้ดี ระวังรายจ่ายเพื่อภาพลักษณ์เกินตัว',
-      'กลางฉัตรสะสมอสังหาริมทรัพย์และระบบงานที่ยั่งยืน ผลตอบแทนมาตามวินัย'
-    ];
-    const CHATRA_BASE = [
-      'ฐานฉัตรส่งต่อเกียรติยศและผลงานที่ได้รับการยอมรับ วางระบบสืบทอดได้ชัดเจน',
-      'ฐานฉัตรร่มเย็นด้วยความอบอุ่นในครอบครัวและกระแสเงินสดที่ดูแลง่าย',
-      'ฐานฉัตรมั่นคงจากสินทรัพย์ที่สร้างไว้ เน้นรักษาสุขภาพและลดความตึงเครียด',
-      'ฐานฉัตรเติบโตจากความรู้ ที่ปรึกษา และมรดกทางปัญญาที่ทรงคุณค่า',
-      'ฐานฉัตรสงบและมีบารมี เป็นที่พึ่งพิงให้คนรุ่นถัดไปได้อย่างมั่นคง',
-      'ฐานฉัตรอุดมสมบูรณ์ด้วยโภคทรัพย์ ควรจัดพอร์ตให้เน้นสภาพคล่องและความปลอดภัย',
-      'ฐานฉัตรปักหลักถาวร ถือครองทรัพย์สินระยะยาวและส่งต่อความมั่นคงให้วงศ์ตระกูล'
-    ];
+    const CHATRA_BANK = {
+      top: {
+        wisdom: 'สายปัญญา (พุธ/พฤหัส): ดวงชะตาเปิดทางด้านการเรียนรู้และไหวพริบ ผู้ใหญ่เมตตาเอ็นดู หากตั้งใจศึกษาหรือฝึกทักษะเฉพาะทางจะโดดเด่นเกินวัย',
+        pioneer: 'สายบุกเบิก (อาทิตย์/อังคาร): ชีวิตวัยเยาว์ต้องพึ่งพาตนเองสูง มีความกล้าได้กล้าเสีย มักได้ลองผิดลองถูกเร็วกว่าคนรุ่นเดียวกัน เป็นเกราะคุ้มกันชั้นดีในอนาคต',
+        charm: 'สายเสน่ห์ (จันทร์/ศุกร์): เป็นที่รักของคนรอบข้าง มีพรสวรรค์ด้านศิลปะ การเจรจา หรือการเข้าสังคม มักได้รับโอกาสดีๆ จากมิตรสหาย'
+      },
+      mid: {
+        prosper: 'ช่วงรุ่งเรือง (พฤหัส/ศุกร์/อาทิตย์): เป็นจังหวะทองของการสร้างฐานะ การงานขยับขยายมีเกียรติยศชื่อเสียง หากลงทุนหรือขยับขยายธุรกิจจะเห็นผลกำไรชัดเจน',
+        shift: 'ช่วงเปลี่ยนแปลง (ราหู/เกตุ/มฤตยู): ชีวิตมีจุดหักเหครั้งสำคัญ ต้องปรับตัวให้ทันเทคโนโลยีหรือสังคมใหม่ๆ ยิ่งเดินทาง ยิ่งเปลี่ยนสภาพแวดล้อม ยิ่งเกิดทรัพย์',
+        test: 'ช่วงทดสอบ (เสาร์/อังคาร): ภาระหน้าที่หนักอึ้งแต่ผลลัพธ์คุ้มค่า ต้องอาศัยความอดทนและการวางระบบงานที่รัดกุม ระวังเรื่องเอกสารสัญญาและการค้ำประกัน'
+      },
+      base: {
+        stable: 'ฐานมั่นคง (เสาร์/พฤหัส): บั้นปลายชีวิตมีความมั่นคงสูง มีทรัพย์สินและบริวารคอยเกื้อหนุน เหมาะแก่การเป็นที่ปรึกษา ถ่ายทอดวิชา และดูแลสุขภาพให้แข็งแรง',
+        free: 'ฐานอิสระ (พุธ/จันทร์): ชีวิตไม่หยุดนิ่ง ยังคงมีไฟในการทำสิ่งที่รัก มีเกณฑ์เดินทางท่องเที่ยวหรือทำธุรกิจขนาดเล็กที่สร้างความสุขทางใจ'
+      }
+    };
     function initPage() {
       populateBirthSelects(false);
-      populateTransitYears(2599, 2568);
+      populateTransitYears(2599, 2568, 2569);
     }
     function renderChatra() {
       const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value;
       if (!d || !m || !yBE) { alert('กรุณาเลือกวัน เดือน และปีเกิดก่อนครับ'); return; }
-      const tBE = +document.getElementById('fTargetYearBE').value || new Date().getFullYear() + 543;
+      const tBE = +document.getElementById('fTargetYearBE').value || 2569;
       const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
       const ageYang = Math.max(1, (tBE - yBE) + 1);
-      const dayIdx = new Date(yBE - 543, m - 1, d).getDay(), midIdx = (dayIdx + 2) % 7, baseIdx = (dayIdx + 4) % 7;
+      const dayIdx = new Date(yBE - 543, m - 1, d).getDay();
       const stage = ageYang <= 25 ? 'top' : (ageYang <= 50 ? 'mid' : 'base');
-      const stageLabel = stage === 'top' ? '๑. ชั้นยอดฉัตร (ปฐมวัย)' : (stage === 'mid' ? '๒. ชั้นกลางฉัตร (มัชฌิมวัย)' : '๓. ชั้นฐานฉัตร (ปัจฉิมวัย)');
+      const stageLabel = stage === 'top' ? '๑. ชั้นยอดฉัตร (1–25 ปี)' : (stage === 'mid' ? '๒. ชั้นกลางฉัตร (26–50 ปี)' : '๓. ชั้นฐานฉัตร (51 ปีขึ้นไป)');
+      const topPick = (dayIdx === 3 || dayIdx === 4) ? CHATRA_BANK.top.wisdom : ((dayIdx === 0 || dayIdx === 2) ? CHATRA_BANK.top.pioneer : CHATRA_BANK.top.charm);
+      const midPick = (dayIdx === 4 || dayIdx === 5 || dayIdx === 0) ? CHATRA_BANK.mid.prosper : ((dayIdx === 6 || dayIdx === 2) ? CHATRA_BANK.mid.test : CHATRA_BANK.mid.shift);
+      const basePick = (dayIdx === 6 || dayIdx === 4 || dayIdx === 0) ? CHATRA_BANK.base.stable : CHATRA_BANK.base.free;
       const card = document.getElementById('resultCard');
       card.style.display = 'block';
       card.innerHTML =
-        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · อายุย่าง ' + ageYang + ' ปี · กำลังอยู่ใน ' + stageLabel + '</h2>' +
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · อิงฐาน' + DAY_LORDS[dayIdx].name + ' · อายุย่าง ' + ageYang + ' ปี (พ.ศ. ' + tBE + ') · ' + stageLabel + '</h2>' +
         '<div style="display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px;">' +
-          '<div class="sub-box ' + (stage === 'top' ? 'stage-active' : '') + '"><strong>๑. ชั้นยอดฉัตร (1–25 ปี)</strong>' + CHATRA_TOP[dayIdx] + '</div>' +
-          '<div class="sub-box ' + (stage === 'mid' ? 'stage-active' : '') + '"><strong>๒. ชั้นกลางฉัตร (26–50 ปี)</strong>' + CHATRA_MID[midIdx] + '</div>' +
-          '<div class="sub-box ' + (stage === 'base' ? 'stage-active' : '') + '"><strong>๓. ชั้นฐานฉัตร (51 ปีขึ้นไป)</strong>' + CHATRA_BASE[baseIdx] + '</div>' +
+          '<div class="sub-box ' + (stage === 'top' ? 'stage-active' : '') + '"><strong>๑. ชั้นยอดฉัตร (1–25 ปี)</strong>' + topPick + '</div>' +
+          '<div class="sub-box ' + (stage === 'mid' ? 'stage-active' : '') + '"><strong>๒. ชั้นกลางฉัตร (26–50 ปี)</strong>' + midPick + '</div>' +
+          '<div class="sub-box ' + (stage === 'base' ? 'stage-active' : '') + '"><strong>๓. ชั้นฐานฉัตร (51 ปีขึ้นไป)</strong>' + basePick + '</div>' +
         '</div>';
     }
     initPage();
