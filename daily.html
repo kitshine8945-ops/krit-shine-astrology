@@ -105,13 +105,7 @@
             <select id="tYearBE" class="control control-sm"></select>
           </div>
         </div>
-        <div class="field">
-          <label>ช่วงเวลาพยากรณ์ (วันจร)</label>
-          <select id="tPeriod" class="control control-sm">
-            <option value="day">กลางวัน (06:00–17:59)</option>
-            <option value="night">กลางคืน / พุธกลางคืน (18:00–05:59)</option>
-          </select>
-        </div>
+
       </div>
       <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderDaily()"><i class="fa-solid fa-sparkles"></i> วิเคราะห์ดวงรายวัน</button></div>
     </section>
@@ -199,8 +193,8 @@
       if (dow === 3 && Number.isFinite(h) && h >= 18) return DAY_LORDS[7];
       return DAY_LORDS[dow];
     }
-    function getTransitDayLord(dow, period) {
-      if (dow === 3 && period === 'night') return DAY_LORDS[7];
+    function getTransitDayLord(dow, isToday, nowHour) {
+      if (dow === 3 && isToday && (nowHour >= 18 || nowHour < 6)) return DAY_LORDS[7];
       return DAY_LORDS[dow];
     }
     function calcSunZodiacIndex(d, m) {
@@ -233,9 +227,6 @@
       document.getElementById('tDay').value = String(now.getDate());
       document.getElementById('tMonth').value = String(now.getMonth() + 1);
       document.getElementById('tYearBE').value = String(now.getFullYear() + 543);
-      if (now.getHours() >= 18 || now.getHours() < 6) {
-        document.getElementById('tPeriod').value = 'night';
-      }
     }
     function renderDaily() {
       const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value;
@@ -248,14 +239,21 @@
       const tm = +document.getElementById('tMonth').value;
       const tyBE = +document.getElementById('tYearBE').value;
       const tyCE = tyBE > 2400 ? tyBE - 543 : tyBE;
-      const period = document.getElementById('tPeriod').value;
       const tDate = new Date(Date.UTC(tyCE, tm - 1, td, 12, 0, 0));
+
+      const now = new Date();
+      const isToday = (
+        td === now.getDate() &&
+        tm === (now.getMonth() + 1) &&
+        tyBE === (now.getFullYear() + 543)
+      );
+      const isWedNightNow = (tDate.getUTCDay() === 3 && isToday && (now.getHours() >= 18 || now.getHours() < 6));
 
       const birthLord = getBirthDayLord(d, m, yBE, h);
       const zodiacIdx = calcSunZodiacIndex(d, m);
       const zodiacName = ZODIAC_NAMES[zodiacIdx];
-      const transitLord = getTransitDayLord(tDate.getUTCDay(), period);
-      const serial = daySerial(tDate) + (period === 'night' ? 1 : 0);
+      const transitLord = getTransitDayLord(tDate.getUTCDay(), isToday, now.getHours());
+      const serial = daySerial(tDate) + (isWedNightNow ? 1 : 0);
       const seed = birthLord.id * 31 + transitLord.id * 7 + zodiacIdx * 11 + serial;
 
       const pack = DAILY_SETS[seed % DAILY_SETS.length];
