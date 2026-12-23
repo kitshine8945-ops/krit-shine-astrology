@@ -45,6 +45,7 @@
       border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .dob-3 { display: grid; grid-template-columns: 0.85fr 1.25fr 1.15fr; gap: 8px; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
       width: 100%; background: rgba(8,12,24,0.9); color: #fff;
@@ -77,7 +78,7 @@
       .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
       .container { margin: 14px auto 40px; padding: 0 3.5%; }
       .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
-      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .dob-3, .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
     }
     @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
 </style>
@@ -95,7 +96,7 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">คำนวณฤกษ์มงคลเฉพาะบุคคล (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">คัดสรรวันและช่วงเวลาที่ปลอดชงกับวันเกิด พร้อมคำแนะนำรายกิจกรรมและข้อควรระวัง</p>
-      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="bName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="bDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="bMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="bYearBE" class="control"></select></div><div class="field"><label>กิจกรรมมงคล</label><select id="purpose" class="control"><option value="business">เปิดร้าน / เริ่มต้นธุรกิจใหม่</option><option value="car">ออกรถใหม่ / ยานพาหนะ</option><option value="house">ขึ้นบ้านใหม่ / ลงเสาเอก</option><option value="deal">เจรจาธุรกิจ / เซ็นสัญญาสำคัญ</option></select></div><div class="field"><label>เริ่มคัดฤกษ์จากวันที่</label><input id="startDate" class="control" type="date"></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderAuspicious()"><i class="fa-solid fa-calendar-check"></i> คัดสรรฤกษ์มงคล</button></div>
+      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="bName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="bDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="bMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="bYearBE" class="control"></select></div><div class="field"><label>กิจกรรมมงคล</label><select id="purpose" class="control"><option value="business">เปิดร้าน / เริ่มต้นธุรกิจใหม่</option><option value="car">ออกรถใหม่ / ยานพาหนะ</option><option value="house">ขึ้นบ้านใหม่ / ลงเสาเอก</option><option value="deal">เจรจาธุรกิจ / เซ็นสัญญาสำคัญ</option></select></div><div class="field"><label>เริ่มคัดฤกษ์จาก วัน / เดือน / ปี (พ.ศ.)</label><div class="dob-3"><select id="sDay" class="control"></select><select id="sMonth" class="control"></select><select id="sYearBE" class="control"></select></div></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderAuspicious()"><i class="fa-solid fa-calendar-check"></i> คัดสรรฤกษ์มงคล</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
   </main>
@@ -146,11 +147,23 @@
       '13:19 - 15:09 น. (ราชาฤกษ์เจรจา)',
       '16:09 - 17:39 น. (สมโณฤกษ์มั่นคง)'
     ];
+    function initStartSelects() {
+      const dSel = document.getElementById('sDay');
+      const mSel = document.getElementById('sMonth');
+      const ySel = document.getElementById('sYearBE');
+      [dSel, mSel, ySel].forEach(s => { s.innerHTML = ''; });
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(String(d), String(d)));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, String(i + 1))));
+      for (let y = 2599; y >= 2568; y--) ySel.add(new Option('พ.ศ. ' + y, String(y)));
+      const now = new Date();
+      dSel.value = String(now.getDate());
+      mSel.value = String(now.getMonth() + 1);
+      const curBE = now.getFullYear() + 543;
+      ySel.value = ySel.querySelector('option[value="' + curBE + '"]') ? String(curBE) : '2569';
+    }
     function initPage() {
       fillBirthSelects();
-      const now = new Date();
-      const iso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-      document.getElementById('startDate').value = iso;
+      initStartSelects();
     }
     function renderAuspicious() {
       const d = parseInt(document.getElementById('bDay').value, 10);
@@ -160,8 +173,10 @@
       const name = document.getElementById('bName').value.trim() || 'เจ้าชะตา';
       const purposeKey = document.getElementById('purpose').value;
       const purpose = PURPOSE_GUIDES[purposeKey] || PURPOSE_GUIDES.business;
-      const sVal = document.getElementById('startDate').value;
-      const baseDate = sVal ? new Date(sVal + 'T12:00:00') : new Date();
+      const sD = parseInt(document.getElementById('sDay').value, 10) || 1;
+      const sM = parseInt(document.getElementById('sMonth').value, 10) || 1;
+      const sYBE = parseInt(document.getElementById('sYearBE').value, 10) || 2569;
+      const baseDate = new Date(sYBE - 543, sM - 1, sD, 12, 0, 0);
       const birthDayIdx = new Date(yBE - 543, m - 1, d).getDay();
       const clashIdx = DAY_CLASH[birthDayIdx];
       const picks = [];
