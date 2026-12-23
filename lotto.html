@@ -274,6 +274,15 @@
         'เจ้าชะตา: ' + name + ' · วันจรอ้างอิง: ' + tD + ' ' + MONTHS_TH[tM - 1] + ' พ.ศ. ' + tY + ' (วัน' + dayInfo.name + ')';
 
       if (currentMode === 'free' || !isVip) {
+        if (!bD || !bM || !bY) {
+          document.getElementById('outputBox').innerHTML = `
+            <div class="vip-lock">
+              <strong style="color:#ffd700;">ยังไม่ได้ใส่วันเกิด</strong>
+              <p style="color:#cbd5e1; margin-top:6px;">กรุณาเลือก วัน / เดือน / ปีเกิด แล้วกด "คำนวณ" เพื่อแสดงเลขมงคลประจำวันและเฉพาะบุคคล</p>
+            </div>
+          `;
+          return;
+        }
         document.getElementById('outputBox').innerHTML = `
           <div class="box">
             <strong>สถิติเลขเด่นประจำวัน (วัน${dayInfo.name})</strong>
