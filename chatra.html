@@ -119,24 +119,12 @@
       if (includeTime) {
         const hSel = document.getElementById('fHour'), minSel = document.getElementById('fMinute');
         for (let h = 0; h < 24; h++) hSel.add(new Option(String(h).padStart(2,'0') + ' น.', h));
+        minSel.add(new Option('-- เลือก --', ''));
         for (let mn = 0; mn < 60; mn += 5) minSel.add(new Option(String(mn).padStart(2,'0') + ' นาที', mn));
       }
-      const sd = localStorage.getItem('saved_birthDay');
-      const sm = localStorage.getItem('saved_birthMonth');
-      const sy = localStorage.getItem('saved_birthBE');
-      if (sd) dSel.value = sd;
-      if (sm) mSel.value = sm;
-      if (sy) ySel.value = sy;
-      if (includeTime) {
-        const sh = localStorage.getItem('saved_birthHour');
-        const smin = localStorage.getItem('saved_birthMinute');
-        if (sh !== null && sh !== '') document.getElementById('fHour').value = sh;
-        if (smin !== null && smin !== '') document.getElementById('fMinute').value = smin;
-      }
+      // ไม่ดึงค่าวัน/เดือน/ปีเกิด/เวลาเกิดจาก localStorage เพื่อไม่ให้ฟิกวันเดิมค้างไว้
     }
     function calcAscIndex(d, m, yBE, h, mn) {
-      const savedAsc = parseInt(localStorage.getItem('saved_ascIndex'), 10);
-      if (!isNaN(savedAsc) && savedAsc >= 0 && savedAsc < 12 && h === undefined) return savedAsc;
       const starts = [{m:4,d:13},{m:5,d:14},{m:6,d:14},{m:7,d:16},{m:8,d:16},{m:9,d:16},{m:10,d:17},{m:11,d:16},{m:12,d:15},{m:1,d:14},{m:2,d:13},{m:3,d:14}];
       let sunIdx = 0;
       for (let i = 0; i < 12; i++) {
@@ -176,17 +164,17 @@
     ];
     function initTargetYear() {
       const tSel = document.getElementById('fTargetYearBE');
+      tSel.add(new Option('-- เลือก --', ''));
       for (let y = 2575; y >= 2568; y--) tSel.add(new Option('พ.ศ. ' + y, y));
-      tSel.value = '2569';
     }
     function initPage() {
       populateBirthSelects(false);
       initTargetYear();
-      if (document.getElementById('fDay').value && document.getElementById('fMonth').value && document.getElementById('fYearBE').value) renderChatra();
     }
     function renderChatra() {
-      const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value, tBE = +document.getElementById('fTargetYearBE').value || 2569;
+      const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value;
       if (!d || !m || !yBE) { alert('กรุณาเลือกวัน เดือน และปีเกิดก่อนครับ'); return; }
+      const tBE = +document.getElementById('fTargetYearBE').value || new Date().getFullYear() + 543;
       const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
       const ageYang = Math.max(1, (tBE - yBE) + 1);
       const dayIdx = new Date(yBE - 543, m - 1, d).getDay(), midIdx = (dayIdx + 2) % 7, baseIdx = (dayIdx + 4) % 7;
