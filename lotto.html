@@ -283,12 +283,20 @@
           `;
           return;
         }
+        const birthDow = new Date(bY - 543, bM - 1, bD, 12, 0, 0).getDay();
+        const birthInfo = DAY_BASE[birthDow] || DAY_BASE[0];
+        const b1 = ((birthDow + bD - 1) % 9) + 1;
+        const b2 = ((bM + (bY % 9) - 1) % 9) + 1;
+        const b3 = ((dayInfo.nums[0] + b1 - 1) % 9) + 1;
+        const freePair2 = String(b1) + String(b2);
+        const freePair3 = String(b1) + String(b2) + String(b3);
+
         document.getElementById('outputBox').innerHTML = `
           <div class="box">
-            <strong>สถิติเลขเด่นประจำวัน (วัน${dayInfo.name})</strong>
-            <div class="num-hero">${dayInfo.nums.join(' - ')}</div>
-            <div style="text-align:center; color:#cbd5e1;">ชุดเด่น 2 ตัว: <strong>${dayInfo.pair2}</strong> · ชุดเด่น 3 ตัว: <strong>${dayInfo.pair3}</strong></div>
-            <p style="margin-top:8px; text-align:center; color:#9bb0d3;">จุดเน้น: ${dayInfo.focus}</p>
+            <strong>สถิติเลขเด่นประจำวัน (วันเกิด: วัน${birthInfo.name} · วันจร: วัน${dayInfo.name})</strong>
+            <div class="num-hero">${b1} - ${b2} - ${b3}</div>
+            <div style="text-align:center; color:#cbd5e1;">ชุดเด่น 2 ตัว: <strong>${freePair2}</strong> · ชุดเด่น 3 ตัว: <strong>${freePair3}</strong></div>
+            <p style="margin-top:8px; text-align:center; color:#9bb0d3;">จุดเน้น: ${birthInfo.focus} (ผสานวัน${dayInfo.name}: ${dayInfo.focus})</p>
           </div>
         `;
         return;
