@@ -582,9 +582,21 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      initSelectors();
-      await checkVipAndSession();
-      runNum7Standalone();
+      try {
+        initSelectors();
+      } catch (e) {
+        console.error('initSelectors error:', e);
+      }
+      try {
+        await checkVipAndSession();
+      } catch (e) {
+        console.error('checkVipAndSession error:', e);
+      }
+      try {
+        runNum7Standalone();
+      } catch (e) {
+        console.error('runNum7Standalone error:', e);
+      }
     });
   </script>
 </body>
