@@ -489,7 +489,7 @@
       if (!vipActive) {
         analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)';
         analysisBody.innerHTML = ''
-          + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || 'กำลังรวม ' + row4[0]) + ')</p></div>'
+          + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || getPowerMeaning(row4[0])) + ') · วันเกิด ' + bD + '/' + bM + '/' + bY</p></div>'
           + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + (FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong><p style="margin-top:4px;">ปิตา ' + row1[3] + ' (' + FREE_BASE1_MEANING[row1[3]] + ') · มาตา ' + row1[4] + ' (' + FREE_BASE1_MEANING[row1[4]] + ') · โภคา ' + row1[5] + ' (' + FREE_BASE1_MEANING[row1[5]] + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#ffb74d;">• ฐานหินะ & มัชฌิมา:</strong>'
@@ -508,8 +508,8 @@
       analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ' + ageYang + ' ปี (วันจร: ' + tD + '/' + tM + '/' + tY + ')';
       analysisBody.innerHTML = buildDailyTransitBox(d, ageYang, tD, tM, tY, row1, row4, row9)
         + '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
-        + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[0]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[2]) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[0]) + ' · ' + getPowerWeakness(row9[0]) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[2]) + ' · ' + getPowerWeakness(row9[2]) + '</p></div>'
         + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getPowerMeaning(row9[3]) + ' / มาตา: ' + getPowerMeaning(row9[4]) + '</p></div>'
         + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getPowerMeaning(row9[5]) + ' / มัชฌิมา: ' + getPowerMeaning(row9[6]) + '</p></div>'
         + '</div>'
