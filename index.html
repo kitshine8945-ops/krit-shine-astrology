@@ -3802,29 +3802,35 @@ function calculateAscendantAndTransit(e) {
   const ascInfo = ZODIAC_DATA[ascIndex];
   const sunInfo = ZODIAC_DATA[sunSignIndex];
 
-  document.getElementById('resAscendantTitle').textContent = `คุณ ${AppState.userName || 'เจ้าชะตา'} : ลัคนาสถิต${ascInfo.name} (${ascInfo.elem})`;
+  document.getElementById('resAscendantTitle').textContent =
+    `คุณ ${AppState.userName || 'เจ้าชะตา'} : ลัคนาสถิต${ascInfo.name} (${ascInfo.elem})`;
   document.getElementById('dispAscendant').textContent = ascInfo.name;
   document.getElementById('dispAscLord').textContent = `ตนุลัคน์: ${ascInfo.lord}`;
   document.getElementById('dispSunSign').textContent = sunInfo.name;
   document.getElementById('dispSunDegree').textContent = `ธาตุกำเนิด: ${sunInfo.elem}`;
 
-  var bD_tmp = parseInt(document.getElementById('birthDay')?.value, 10) || AppState.birthDay || 1;
-  var bM_tmp = parseInt(document.getElementById('birthMonth')?.value, 10) || AppState.birthMonth || 1;
-  var bY_tmp = parseInt(document.getElementById('birthYearBE')?.value, 10) || AppState.birthBE || 2540;
-  var bH_tmp = parseInt(document.getElementById('birthHour24')?.value, 10);
+  const bD_tmp = parseInt(document.getElementById('birthDay')?.value, 10) || AppState.birthDay || 1;
+  const bM_tmp = parseInt(document.getElementById('birthMonth')?.value, 10) || AppState.birthMonth || 1;
+  const bY_tmp = parseInt(document.getElementById('birthYearBE')?.value, 10) || AppState.birthBE || 2540;
+
+  let bH_tmp = parseInt(document.getElementById('birthHour24')?.value, 10);
   if (Number.isNaN(bH_tmp)) bH_tmp = parseInt(AppState.birthHour, 10) || 0;
-  var bMin_tmp = parseInt(document.getElementById('birthMinute24')?.value, 10);
+
+  let bMin_tmp = parseInt(document.getElementById('birthMinute24')?.value, 10);
   if (Number.isNaN(bMin_tmp)) bMin_tmp = parseInt(AppState.birthMinute, 10) || 0;
-  var nTimeMin = bH_tmp * 60 + bMin_tmp;
 
-  var sunriseMinVal = getExactThaiSunriseMinute(bD_tmp, bM_tmp, bY_tmp);
-  var sH = Math.floor(sunriseMinVal / 60);
-  var sM = sunriseMinVal % 60;
-  var sunriseEl = document.getElementById('dispSunriseTime');
-  if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
+  const nTimeMin = bH_tmp * 60 + bMin_tmp;
+  const sunriseMinVal = getExactThaiSunriseMinute(bD_tmp, bM_tmp, bY_tmp);
+  const sH = Math.floor(sunriseMinVal / 60);
+  const sM = sunriseMinVal % 60;
 
-  // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบไม่ฟิกวันเกิด
-  (function updateThaiBirthDayCard() {
+  const sunriseEl = document.getElementById('dispSunriseTime');
+  if (sunriseEl) {
+    sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
+  }
+
+  // อัปเดตการ์ด "วันกำเนิด (สากล / ไทย)" แบบไม่ฟิกวันเกิด และจัดขนาดบรรทัดให้พอดีกล่อง
+  (() => {
     const dayTypeEl = document.getElementById('dispBirthDayType');
     const lunarEl = document.getElementById('dispBirthDayLunar');
     if (!dayTypeEl && !lunarEl) return;
@@ -3842,13 +3848,19 @@ function calculateAscendantAndTransit(e) {
     const thaiDayName = thaiDays[thaiDayDate.getDay()];
 
     if (dayTypeEl) {
-      dayTypeEl.style.lineHeight = '1.35';
-      dayTypeEl.textContent = (gregorianDayName === thaiDayName)
+      dayTypeEl.style.fontSize = '0.95rem';
+      dayTypeEl.style.lineHeight = '1.3';
+      dayTypeEl.style.whiteSpace = 'normal';
+      dayTypeEl.textContent = gregorianDayName === thaiDayName
         ? `${gregorianDayName} (สากล/ไทย)`
-        : `${gregorianDayName} · ไทย: ${thaiDayName}`;
+        : `${gregorianDayName} · ไทย ${thaiDayName}`;
     }
 
     if (lunarEl) {
+      lunarEl.style.fontSize = '0.76rem';
+      lunarEl.style.lineHeight = '1.35';
+      lunarEl.style.marginTop = '4px';
+
       if (typeof window.getThaiLunarDate === 'function') {
         try {
           const lunarFromEngine = window.getThaiLunarDate(thaiDayDate, isBeforeSunrise);
@@ -3859,20 +3871,9 @@ function calculateAscendantAndTransit(e) {
         } catch (_) {}
       }
 
-      try {
-        const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
-        const synodicMs = 29.53058867 * 86400000;
-        const targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
-        const phaseDay = ((targetMs - refNewMoonMs) % synodicMs + synodicMs) % synodicMs / 86400000;
-        const kCount = Math.floor(phaseDay) + 1;
-        const isWaxing = kCount <= 15;
-        const kham = isWaxing ? kCount : (kCount - 15);
-        const thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
-        const mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
-        lunarEl.textContent = `${isWaxing ? 'ขึ้น' : 'แรม'} ${kham} ค่ำ เดือน ${mThai}`;
-      } catch (_) {
-        lunarEl.textContent = isBeforeSunrise ? 'ก่อนอุทัยกาล' : 'ตามอุทัยกาล';
-      }
+      lunarEl.textContent = isBeforeSunrise
+        ? 'ก่อนอุทัยกาล (อิงวันก่อนหน้า)'
+        : 'ตามอุทัยกาล';
     }
   })();
 
