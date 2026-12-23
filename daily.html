@@ -44,15 +44,15 @@
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
       border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
-      width: 100%; background: #0c1428; color: #fff; color-scheme: dark;
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff; color-scheme: dark;
       border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
     }
     .control option { background: #0c1428; color: #fff; }
-    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .date-select-3 { display: grid; grid-template-columns: 0.85fr 1.25fr 1.1fr; gap: 6px; }
+    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .control-sm { padding: 8px 6px; font-size: 0.82rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-box {
@@ -73,6 +73,7 @@
       .container { margin: 14px auto 40px; padding: 0 3.5%; }
       .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
       .form-grid, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .date-select-3 { grid-template-columns: 1fr 1.2fr 1fr; }
     }
     @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
   </style>
@@ -89,20 +90,27 @@
   <main class="container">
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">ดูดวงชะตารายวันตามวันเกิด &amp; ราศี (ฉบับขยายฟรี)</h1>
-      <p style="color:var(--text-muted); font-size:0.88rem;">ใช้สูตรใหม่ผูกวันเกิด + ราศีเกิด + วันที่พยากรณ์ (ไม่สุ่ม และไม่ใช้ลัคนา)</p>
+      <p style="color:var(--text-muted); font-size:0.88rem;">ใช้สูตรใหม่ผูกวันเกิด + ราศีเกิด + วันที่พยากรณ์ พ.ศ. (ไม่สุ่ม และไม่ใช้ลัคนา)</p>
       <div class="form-grid no-print">
         <div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div>
         <div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div>
         <div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div>
         <div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div>
         <div class="field"><label>เวลาเกิด (00:00 ได้เลย)</label><div class="time-pair"><select id="fHour" class="control control-sm"></select><select id="fMinute" class="control control-sm"></select></div></div>
-        <div class="field" style="grid-column: span 2;">
-          <label>วันที่พยากรณ์ (วันจร · พ.ศ.)</label>
+        <div class="field">
+          <label>วันที่พยากรณ์ (วัน / เดือน / ปี พ.ศ.)</label>
           <div class="date-select-3">
             <select id="tDay" class="control control-sm"></select>
             <select id="tMonth" class="control control-sm"></select>
             <select id="tYearBE" class="control control-sm"></select>
           </div>
+        </div>
+        <div class="field">
+          <label>ช่วงเวลาพยากรณ์ (วันจร)</label>
+          <select id="tPeriod" class="control control-sm">
+            <option value="day">กลางวัน (06:00–17:59)</option>
+            <option value="night">กลางคืน / พุธกลางคืน (18:00–05:59)</option>
+          </select>
         </div>
       </div>
       <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderDaily()"><i class="fa-solid fa-sparkles"></i> วิเคราะห์ดวงรายวัน</button></div>
@@ -120,7 +128,7 @@
       { id: 4, name: 'วันพฤหัสบดี', num: '๕', planet: 'พระพฤหัสบดี', color: 'เหลืองทอง / ส้มอำพัน', dir: 'ทิศตะวันตก', pray: 'คาถาพระพฤหัสบดี (19 จบ): ภะ สัม สัม วิ สะ เท ภะ' },
       { id: 5, name: 'วันศุกร์', num: '๖', planet: 'พระศุกร์', color: 'ฟ้าคราม / ชมพูพาสเทล', dir: 'ทิศเหนือ', pray: 'คาถาพระศุกร์ (21 จบ): วา โธ โน อะ มะ มะ วา' },
       { id: 6, name: 'วันเสาร์', num: '๗', planet: 'พระเสาร์', color: 'ม่วงเข้ม / เทาเงิน', dir: 'ทิศหรดี', pray: 'คาถาพระเสาร์ (10 จบ): โส มา ณะ กะ ริ ถา โธ' },
-      { id: 7, name: 'วันพุธกลางคืน', num: '๘', planet: 'พระราหู', color: 'ดำขลับ / น้ำตาลเข้ม', dir: 'ทิศพายัพ', pray: 'คาถาพระราหู (12 จบ): กิน นุ สัน ตะ ระ มา โน วะ รา หุ' }
+      { id: 7, name: 'วันพุธ (กลางคืน)', num: '๘', planet: 'พระราหู', color: 'ดำขลับ / น้ำตาลเข้ม', dir: 'ทิศพายัพ', pray: 'คาถาพระราหู (12 จบ): กิน นุ สัน ตะ ระ มา โน วะ รา หุ' }
     ];
     const DAILY_SETS = [
       {
@@ -170,35 +178,29 @@
     }
     function populateBirthSelects(includeTime) {
       const dSel = document.getElementById('fDay'), mSel = document.getElementById('fMonth'), ySel = document.getElementById('fYearBE');
-      const tDay = document.getElementById('tDay'), tMonth = document.getElementById('tMonth'), tYear = document.getElementById('tYearBE');
       [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
-      for (let d = 1; d <= 31; d++) {
-        dSel.add(new Option(d, d));
-        tDay.add(new Option(d, d));
-      }
-      MONTHS_TH.forEach((m, i) => {
-        mSel.add(new Option(m, i + 1));
-        tMonth.add(new Option(m, i + 1));
-      });
-      for (let y = 2570; y >= 2470; y--) {
-        ySel.add(new Option('พ.ศ. ' + y, y));
-      }
-      for (let y = 2575; y >= 2565; y--) {
-        tYear.add(new Option('พ.ศ. ' + y, y));
-      }
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
       if (includeTime) {
         const hSel = document.getElementById('fHour'), minSel = document.getElementById('fMinute');
         for (let h = 0; h < 24; h++) hSel.add(new Option(String(h).padStart(2,'0') + ' น.', h));
         for (let mn = 0; mn < 60; mn++) minSel.add(new Option(String(mn).padStart(2,'0') + ' น.', mn));
       }
+      const tdSel = document.getElementById('tDay'), tmSel = document.getElementById('tMonth'), tySel = document.getElementById('tYearBE');
+      for (let d = 1; d <= 31; d++) tdSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => tmSel.add(new Option(m, i + 1)));
+      for (let y = 2575; y >= 2565; y--) tySel.add(new Option('พ.ศ. ' + y, y));
     }
-    function getDayLordByPeriod(d, m, yBE, h) {
+    function getBirthDayLord(d, m, yBE, h) {
       const yCE = yBE > 2400 ? yBE - 543 : yBE;
       const dt = new Date(Date.UTC(yCE, m - 1, d, 12, 0, 0));
       const dow = dt.getUTCDay();
-      if (dow === 3 && Number.isFinite(h) && h >= 18) {
-        return DAY_LORDS[7]; // พุธกลางคืน (18:00 - 23:59)
-      }
+      if (dow === 3 && Number.isFinite(h) && h >= 18) return DAY_LORDS[7];
+      return DAY_LORDS[dow];
+    }
+    function getTransitDayLord(dow, period) {
+      if (dow === 3 && period === 'night') return DAY_LORDS[7];
       return DAY_LORDS[dow];
     }
     function calcSunZodiacIndex(d, m) {
@@ -228,10 +230,12 @@
     function initPage() {
       populateBirthSelects(true);
       const now = new Date();
-      const thNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
-      document.getElementById('tDay').value = String(thNow.getDate());
-      document.getElementById('tMonth').value = String(thNow.getMonth() + 1);
-      document.getElementById('tYearBE').value = String(thNow.getFullYear() + 543);
+      document.getElementById('tDay').value = String(now.getDate());
+      document.getElementById('tMonth').value = String(now.getMonth() + 1);
+      document.getElementById('tYearBE').value = String(now.getFullYear() + 543);
+      if (now.getHours() >= 18 || now.getHours() < 6) {
+        document.getElementById('tPeriod').value = 'night';
+      }
     }
     function renderDaily() {
       const d = +document.getElementById('fDay').value, m = +document.getElementById('fMonth').value, yBE = +document.getElementById('fYearBE').value;
@@ -240,31 +244,29 @@
       const h = hVal === '' ? 0 : +hVal;
       const name = document.getElementById('fName').value.trim() || 'เจ้าชะตา';
 
-      const td = +document.getElementById('tDay').value || 23;
-      const tm = +document.getElementById('tMonth').value || 12;
-      const tyBE = +document.getElementById('tYearBE').value || 2569;
-      const tDate = new Date(Date.UTC(tyBE - 543, tm - 1, td, 12, 0, 0));
+      const td = +document.getElementById('tDay').value;
+      const tm = +document.getElementById('tMonth').value;
+      const tyBE = +document.getElementById('tYearBE').value;
+      const tyCE = tyBE > 2400 ? tyBE - 543 : tyBE;
+      const period = document.getElementById('tPeriod').value;
+      const tDate = new Date(Date.UTC(tyCE, tm - 1, td, 12, 0, 0));
 
-      const thNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
-      const isToday = (td === thNow.getDate() && tm === (thNow.getMonth() + 1) && tyBE === (thNow.getFullYear() + 543));
-      const transitHour = isToday ? thNow.getHours() : 12;
-
-      const birthLord = getDayLordByPeriod(d, m, yBE, h);
+      const birthLord = getBirthDayLord(d, m, yBE, h);
       const zodiacIdx = calcSunZodiacIndex(d, m);
       const zodiacName = ZODIAC_NAMES[zodiacIdx];
-      const transitLord = getDayLordByPeriod(td, tm, tyBE, transitHour);
-      const serial = daySerial(tDate);
+      const transitLord = getTransitDayLord(tDate.getUTCDay(), period);
+      const serial = daySerial(tDate) + (period === 'night' ? 1 : 0);
       const seed = birthLord.id * 31 + transitLord.id * 7 + zodiacIdx * 11 + serial;
 
       const pack = DAILY_SETS[seed % DAILY_SETS.length];
       const luckyNums = buildUniqueLuckyDigits(birthLord.id, transitLord.id, zodiacIdx, serial);
       const birthDateStr = d + ' ' + MONTHS_TH[m - 1] + ' ' + yBE;
-      const thDate = tDate.getUTCDate() + ' ' + MONTHS_TH[tDate.getUTCMonth()] + ' พ.ศ. ' + (tDate.getUTCFullYear() + 543);
+      const thDate = td + ' ' + MONTHS_TH[tm - 1] + ' พ.ศ. ' + tyBE;
 
       const card = document.getElementById('resultCard');
       card.style.display = 'block';
       card.innerHTML =
-        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · ' + birthLord.name + ' ที่ ' + birthDateStr + ' (' + zodiacName + ') พยากรณ์วันที่ ' + thDate + ' (' + transitLord.name + ')</h2>' +
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · เกิด' + birthLord.name + ' ที่ ' + birthDateStr + ' (' + zodiacName + ') พยากรณ์วันที่ ' + thDate + ' (' + transitLord.name + ')</h2>' +
         '<div class="pill-row">' +
           '<span class="pill">วันเกิด: ' + birthLord.name + '</span>' +
           '<span class="pill">ราศีเกิด: ' + zodiacName + '</span>' +
@@ -276,7 +278,7 @@
           '<span class="pill">เลขเด่น: ' + luckyNums.join(' - ') + '</span>' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div class="sub-box"><strong>ภาพรวมดวงวันนี้ (' + birthLord.name + ' · ' + zodiacName + ' · วันจร' + transitLord.name + ')</strong>' + pack.overview + '</div>' +
+          '<div class="sub-box"><strong>ภาพรวมดวงวันนี้ (เกิด' + birthLord.name + ' · ' + zodiacName + ' · วันจร' + transitLord.name + ')</strong>' + pack.overview + '</div>' +
           '<div class="sub-box"><strong>การงาน &amp; การเจรจา</strong>' + pack.work + '</div>' +
           '<div class="sub-box"><strong>การเงิน &amp; โชคลาภ</strong>' + pack.money + '</div>' +
           '<div class="sub-box"><strong>ความรัก &amp; ความสัมพันธ์</strong>' + pack.love + '</div>' +
