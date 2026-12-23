@@ -47,9 +47,11 @@
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
-      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      width: 100%; background: #0c1428; color: #f8fafc; color-scheme: dark;
       border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+      pointer-events: auto; position: relative; z-index: 2;
     }
+    .control option { background: #0c1428; color: #f8fafc; }
     .switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
     .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 14px rgba(255,215,0,0.3); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
@@ -95,7 +97,7 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">วิเคราะห์ดวงสมพงษ์คู่ & หุ้นส่วน (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">แยกหน้าเพื่อเพิ่มคลังคำทำนายคู่ธาตุ เกณฑ์ภพ จุดแข็ง-จุดอ่อน และกติกาทองทั้งสายรักและสายธุรกิจ</p>
-      <div class="switcher no-print"><button type="button" id="btnLove" class="btn btn-gold mode-btn active" onclick="setCompMode('love')"><i class="fa-solid fa-heart"></i> สมพงษ์เนื้อคู่ &amp; ความรัก</button><button type="button" id="btnBiz" class="btn btn-ghost mode-btn" onclick="setCompMode('biz')"><i class="fa-solid fa-briefcase"></i> สมพงษ์หุ้นส่วน &amp; คู่ค้าธุรกิจ</button></div><div class="form-grid no-print"><div class="field"><label>ชื่อฝ่ายที่ 1</label><input id="n1" class="control" type="text" placeholder="ชื่อท่าน"></div><div class="field"><label>ราศีฝ่ายที่ 1</label><select id="z1" class="control"></select></div><div class="field"><label>ชื่อฝ่ายที่ 2</label><input id="n2" class="control" type="text" placeholder="ชื่อคู่ครอง / หุ้นส่วน"></div><div class="field"><label>ราศีฝ่ายที่ 2</label><select id="z2" class="control"></select></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderCompatibility()"><i class="fa-solid fa-calculator"></i> ตรวจสอบดวงสมพงษ์</button></div>
+      <div class="switcher no-print"><button type="button" id="btnLove" class="btn btn-gold mode-btn active" onclick="setCompMode('love')"><i class="fa-solid fa-heart"></i> สมพงษ์เนื้อคู่ &amp; ความรัก</button><button type="button" id="btnBiz" class="btn btn-ghost mode-btn" onclick="setCompMode('biz')"><i class="fa-solid fa-briefcase"></i> สมพงษ์หุ้นส่วน &amp; คู่ค้าธุรกิจ</button></div><div class="form-grid no-print"><div class="field"><label>ชื่อฝ่ายที่ 1</label><input id="n1" class="control" type="text" placeholder="ชื่อท่าน"></div><div class="field"><label>ราศีฝ่ายที่ 1</label><select id="z1" class="control"></select></div><div class="field"><label>วันเกิดฝ่ายที่ 1</label><select id="bDay1" class="control"></select></div><div class="field"><label>เดือนเกิดฝ่ายที่ 1</label><select id="bMonth1" class="control"></select></div><div class="field"><label>ปีเกิดฝ่ายที่ 1 (พ.ศ.)</label><select id="bYear1" class="control"></select></div><div class="field"><label>วันเกิดฝ่ายที่ 2</label><select id="bDay2" class="control"></select></div><div class="field"><label>เดือนเกิดฝ่ายที่ 2</label><select id="bMonth2" class="control"></select></div><div class="field"><label>ปีเกิดฝ่ายที่ 2 (พ.ศ.)</label><select id="bYear2" class="control"></select></div><div class="field"><label>ชื่อฝ่ายที่ 2</label><input id="n2" class="control" type="text" placeholder="ชื่อคู่ครอง / หุ้นส่วน"></div><div class="field"><label>ราศีฝ่ายที่ 2</label><select id="z2" class="control"></select></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderCompatibility()"><i class="fa-solid fa-calculator"></i> ตรวจสอบดวงสมพงษ์</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
   </main>
@@ -123,8 +125,19 @@
     }
     function fillZodiacSelect(id, placeholder) {
       const sel = document.getElementById(id);
-      sel.add(new Option(placeholder || '-- เลือกราศี --', ''));
-      ZODIAC_INFO.forEach((z, i) => sel.add(new Option(z.name + ' (' + z.elem + ')', String(i))));
+      sel.innerHTML = '';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = placeholder || '-- เลือกราศี --';
+      ph.disabled = true;
+      ph.selected = true;
+      sel.appendChild(ph);
+      ZODIAC_INFO.forEach((z, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = z.name + ' (' + z.elem + ')';
+        sel.appendChild(opt);
+      });
     }
     function fillBirthSelects() {
       const dSel = document.getElementById('bDay'), mSel = document.getElementById('bMonth'), ySel = document.getElementById('bYearBE');
@@ -151,11 +164,41 @@
       { title: 'จุดอ่อนที่ต้องระวัง', love: 'ระวังการนำเรื่องงานหรือความเหนื่อยล้าจากภายนอกมาลงกันที่บ้าน รวมถึงการคาดหวังให้อีกฝ่ายเดาใจ', biz: 'ระวังการแบ่งผลประโยชน์คลุมเครือในช่วงเริ่มต้น และความล่าช้าในการตัดสินใจตอนวิกฤต' },
       { title: 'วิธีเสริมดวงคู่ / หุ้นส่วน', love: 'ชวนกันทำบุญร่วมกัน ถวายของเป็นคู่ หรือจัดทริปพักผ่อนสั้นๆ เพื่อรีเซ็ตพลังใจ', biz: 'ทำข้อตกลงหุ้นส่วน (MOU) ให้ครบทั้งกรณีเข้า-ออก และจัดสรรเงินปันผลตามสัดส่วนจริง' }
     ];
+    function fillPartyBirth(prefix) {
+      const dSel = document.getElementById('bDay' + prefix);
+      const mSel = document.getElementById('bMonth' + prefix);
+      const ySel = document.getElementById('bYear' + prefix);
+      [dSel, mSel, ySel].forEach(s => {
+        s.innerHTML = '';
+        const ph = document.createElement('option');
+        ph.value = '';
+        ph.textContent = '-- เลือก --';
+        ph.disabled = true;
+        ph.selected = true;
+        s.appendChild(ph);
+      });
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(String(d), String(d)));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, String(i + 1))));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, String(y)));
+    }
     function initPage() {
       fillZodiacSelect('z1', '-- เลือกราศีฝ่ายที่ 1 --');
       fillZodiacSelect('z2', '-- เลือกราศีฝ่ายที่ 2 --');
+      fillPartyBirth('1');
+      fillPartyBirth('2');
       const sz1 = localStorage.getItem('saved_ascIndex');
-      if (sz1 !== null && sz1 !== '') document.getElementById('z1').value = sz1;
+      if (sz1 !== null && /^[0-9]$|^1[01]$/.test(sz1.trim())) {
+        document.getElementById('z1').value = sz1.trim();
+      }
+      ['n1', 'n2', 'z1', 'z2', 'bDay1', 'bMonth1', 'bYear1', 'bDay2', 'bMonth2', 'bYear2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => {
+          const r = document.getElementById('resultCard');
+          if (r && r.style.display === 'block' && document.getElementById('z1').value !== '' && document.getElementById('z2').value !== '') {
+            renderCompatibility();
+          }
+        });
+      });
     }
     function setCompMode(m) {
       compMode = m;
@@ -173,6 +216,10 @@
       if (isNaN(i1) || isNaN(i2)) { alert('กรุณาเลือกราศีให้ครบทั้ง 2 ฝ่ายก่อนครับ'); return; }
       const n1 = document.getElementById('n1').value.trim() || 'ฝ่ายที่ 1';
       const n2 = document.getElementById('n2').value.trim() || 'ฝ่ายที่ 2';
+      const d1 = document.getElementById('bDay1').value, m1 = document.getElementById('bMonth1').value, y1 = document.getElementById('bYear1').value;
+      const d2 = document.getElementById('bDay2').value, m2 = document.getElementById('bMonth2').value, y2 = document.getElementById('bYear2').value;
+      const bStr1 = (d1 && m1 && y1) ? (d1 + ' ' + MONTHS_TH[+m1 - 1] + ' พ.ศ. ' + y1 + ' (' + DAY_NAMES[new Date(+y1 - 543, +m1 - 1, +d1).getDay()] + ')') : 'ไม่ระบุวันเกิด';
+      const bStr2 = (d2 && m2 && y2) ? (d2 + ' ' + MONTHS_TH[+m2 - 1] + ' พ.ศ. ' + y2 + ' (' + DAY_NAMES[new Date(+y2 - 543, +m2 - 1, +d2).getDay()] + ')') : 'ไม่ระบุวันเกิด';
       const z1 = ZODIAC_INFO[i1], z2 = ZODIAC_INFO[i2];
       const pair = getPairEntry(z1.elem, z2.elem);
       const diff = (i2 - i1 + 12) % 12;
@@ -185,7 +232,7 @@
       card.innerHTML =
         '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + modeTitle + '</h2>' +
         '<div class="score-banner">' +
-          '<div><strong>' + n1 + ' (' + z1.name + ') × ' + n2 + ' (' + z2.name + ')</strong><span class="pill">' + pair.badge + '</span> <span class="pill">เกณฑ์ภพ: ' + houseMap[diff] + '</span></div>' +
+          '<div><strong>' + n1 + ' (' + z1.name + ' · ' + bStr1 + ') × ' + n2 + ' (' + z2.name + ' · ' + bStr2 + ')</strong><span class="pill">' + pair.badge + '</span> <span class="pill">เกณฑ์ภพ: ' + houseMap[diff] + '</span></div>' +
           '<div class="score-num">คะแนน ' + pair.score + '/100</div>' +
         '</div>' +
         '<div class="grid-2">' +
