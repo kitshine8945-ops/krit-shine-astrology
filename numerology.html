@@ -44,6 +44,14 @@
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
       border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-tab {
+      border: 1px solid var(--border-soft); background: rgba(255,255,255,0.05); color: #e2e8f0;
+      border-radius: 10px; padding: 8px 14px; font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .mode-tab.active {
+      background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; border-color: transparent;
+    }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
@@ -108,7 +116,20 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">วิเคราะห์เลขศาสตร์ชื่อ & ตรวจอักษรกาลกิณี (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">แยกหน้าเพื่อคำนวณผลรวมชื่อ-นามสกุล พลังเลข และอักษรต้องระวังตามวันเกิด</p>
-      <div class="form-grid no-print"><div class="field"><label>วันเกิด (ตรวจกาลกิณี)</label><select id="numDay" class="control"><option value="sunday">วันอาทิตย์</option><option value="monday">วันจันทร์</option><option value="tuesday">วันอังคาร</option><option value="wednesday">วันพุธ</option><option value="thursday">วันพฤหัสบดี</option><option value="friday">วันศุกร์</option><option value="saturday">วันเสาร์</option></select></div><div class="field"><label>ชื่อ</label><input id="firstName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>นามสกุล</label><input id="lastName" class="control" type="text" placeholder="ระบุนามสกุล"></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderNumerology()"><i class="fa-solid fa-calculator"></i> ถอดรหัสชื่อ &amp; กาลกิณี</button></div>
+      <div class="mode-tabs no-print">
+        <button type="button" id="tabPerson" class="mode-tab active" onclick="setNumMode('person')"><i class="fa-solid fa-user"></i> วิเคราะห์ชื่อ - นามสกุลบุคคล</button>
+        <button type="button" id="tabBusiness" class="mode-tab" onclick="setNumMode('business')"><i class="fa-solid fa-building"></i> วิเคราะห์ชื่อบริษัท / แบรนด์ / เพจ</button>
+      </div>
+      <div id="personForm" class="form-grid no-print">
+        <div class="field"><label>วันเกิด (ตรวจกาลกิณี)</label><select id="numDay" class="control"><option value="sunday">วันอาทิตย์</option><option value="monday">วันจันทร์</option><option value="tuesday">วันอังคาร</option><option value="wednesday">วันพุธ</option><option value="thursday">วันพฤหัสบดี</option><option value="friday">วันศุกร์</option><option value="saturday">วันเสาร์</option></select></div>
+        <div class="field"><label>ชื่อ</label><input id="firstName" class="control" type="text" placeholder="ระบุชื่อ"></div>
+        <div class="field"><label>นามสกุล</label><input id="lastName" class="control" type="text" placeholder="ระบุนามสกุล"></div>
+      </div>
+      <div id="businessForm" class="form-grid no-print" style="display:none;">
+        <div class="field"><label>วันเกิดเจ้าของกิจการ (ตรวจกาลกิณี)</label><select id="bizDay" class="control"><option value="sunday">วันอาทิตย์</option><option value="monday">วันจันทร์</option><option value="tuesday">วันอังคาร</option><option value="wednesday">วันพุธ</option><option value="thursday">วันพฤหัสบดี</option><option value="friday">วันศุกร์</option><option value="saturday">วันเสาร์</option></select></div>
+        <div class="field"><label>ชื่อบริษัท / แบรนด์ / เว็บไซต์ / เพจ</label><input id="brandName" class="control" type="text" placeholder="ระบุชื่อบริษัท แบรนด์ หรือเว็บไซต์"></div>
+      </div>
+      <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderNumerology()"><i class="fa-solid fa-calculator"></i> ถอดรหัสชื่อ &amp; กาลกิณี</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
   </main>
@@ -376,7 +397,78 @@
       }
       return foundBad;
     }
+    const businessDigitMeanings = {
+      1: {
+        title: "ดาวอาทิตย์ (แบรนด์ผู้นำตลาด ความน่าเชื่อถือ และชื่อเสียง)",
+        prediction: "ชื่อบริษัทนี้ส่งเสริมความโดดเด่น ความเป็นผู้นำ และการเป็นที่จดจำในตลาด ลูกค้าจะมองเห็นภาพลักษณ์ที่สง่างามและน่าเชื่อถือ เหมาะกับธุรกิจองค์กรขนาดใหญ่ งานบริหาร ที่ปรึกษา แบรนด์สินค้าพรีเมียม หรือธุรกิจที่เจ้าของออกหน้าสร้าง Personal Branding ข้อควรระวังคือการแข่งขันสูง ต้องรักษามาตรฐานสินค้าให้ดีเยี่ยมเสมอ"
+      },
+      2: {
+        title: "ดาวจันทร์ (แบรนด์สายบริการ เสน่ห์ดึงดูดลูกค้า และความประณีต)",
+        prediction: "ชื่อบริษัทนี้มีพลังเมตตามหานิยม ดึงดูดลูกค้าให้เข้ามาอุดหนุนด้วยความเต็มใจ สร้างความประทับใจและบอกต่อได้ง่าย เหมาะกับธุรกิจบริการ โรงแรม คาเฟ่ อาหาร เครื่องดื่ม ความงาม แฟชั่น และงานศิลปะ ข้อควรระวังคือกระแสความนิยมอาจขึ้นลงตามเทรนด์ ควรมีโปรโมชันกระตุ้นยอดขายสม่ำเสมอ"
+      },
+      3: {
+        title: "ดาวอังคาร (แบรนด์สายลุย เติบโตไว และชนะคู่แข่ง)",
+        prediction: "ชื่อบริษัทนี้มีพลังงานขับเคลื่อนสูง กระตือรือร้น และกล้าบุกเบิกตลาดใหม่ๆ ธุรกิจจะขยายตัวรวดเร็วและมีพลังในการแข่งขันสูง เหมาะกับธุรกิจขนส่ง โลจิสติกส์ งานช่าง วิศวกรรม กีฬา อะไหล่รถยนต์ หรือสินค้าที่เน้นความรวดเร็วทันใจ ข้อควรระวังคือระวังปัญหาจุกจิกหรือความใจร้อนในการบริการลูกค้า"
+      },
+      4: {
+        title: "ดาวพุธ (แบรนด์แห่งการค้าขาย การตลาด และสื่อออนไลน์)",
+        prediction: "เป็นชื่อบริษัทที่ถูกโฉลกกับการค้าขายและการสื่อสารอย่างยิ่ง ยิ่งทำการตลาดออนไลน์ ยิงแอด หรือทำคอนเทนต์จะยิ่งปัง ปิดการขายง่าย ลูกค้าเข้าถึงไว เหมาะกับธุรกิจ E-commerce การตลาด สื่อบันเทิง สถาบันสอนพิเศษ และนายหน้าตัวแทน ข้อควรระวังคือต้องดูแลระบบหลังบ้านและเอกสารสัญญาให้รอบคอบ"
+      },
+      5: {
+        title: "ดาวพฤหัสบดี (แบรนด์แห่งความมั่นคง คุณธรรม และผู้ใหญ่อุปถัมภ์)",
+        prediction: "เป็นชื่อบริษัทมงคลระดับสูงสุด สร้างความไว้วางใจให้ลูกค้าและคู่ค้าได้ในระยะยาว ธุรกิจเติบโตอย่างมั่นคง ยั่งยืน และมักได้รับการสนับสนุนจากผู้ใหญ่หรือองค์กรใหญ่ เหมาะกับธุรกิจการแพทย์ กฎหมาย การศึกษา ธุรกิจครอบครัว และงานที่ต้องใช้ความน่าเชื่อถือสูง"
+      },
+      6: {
+        title: "ดาวศุกร์ (แบรนด์เรียกทรัพย์ การเงินคล่องตัว และความสุขนิยม)",
+        prediction: "ชื่อบริษัทนี้โดดเด่นด้านการดึงดูดเม็ดเงินและโชคลาภทางการค้า ขายง่ายกำไรงาม ลูกค้าซื้อซ้ำด้วยความพึงพอใจ เหมาะกับธุรกิจความงาม แฟชั่น ของขวัญ บันเทิง อาหารอร่อย และธุรกิจการเงิน ข้อควรระวังคือการบริหารต้นทุนและงบการตลาดไม่ให้บานปลาย"
+      },
+      7: {
+        title: "ดาวเสาร์ (แบรนด์สายอสังหาฯ โครงการใหญ่ และความมั่นคงระยะยาว)",
+        prediction: "ชื่อบริษัทนี้เน้นการสร้างรากฐานธุรกิจที่แข็งแกร่งและมีทรัพย์สินถาวร แม้ช่วงเริ่มต้นอาจต้องใช้เวลาสร้างฐานลูกค้าและเหนื่อยกับการวางระบบ แต่ในระยะยาวจะมั่นคงมั่งคั่งมาก เหมาะกับธุรกิจอสังหาริมทรัพย์ ก่อสร้าง เกษตรกรรม อุตสาหกรรม และโรงงานผลิต"
+      },
+      8: {
+        title: "ดาวราหู (แบรนด์ยุคใหม่ ธุรกิจออนไลน์ และตลาดต่างประเทศ)",
+        prediction: "ชื่อบริษัทนี้มีพลังดึงดูดลูกค้าจำนวนมากแบบก้าวกระโดด ทันสมัย และโกอินเตอร์ได้ง่าย เหมาะกับธุรกิจออนไลน์ แพลตฟอร์มดิจิทัล นำเข้า-ส่งออก ธุรกิจกลางคืน หรือสินค้าที่มีกระแสไวรัล ข้อควรระวังคือยอดขายอาจสวิงขึ้นลงแรง ควรวางแผนสำรองเงินหมุนเวียนให้ดี"
+      },
+      9: {
+        title: "ดาวเกตุ (แบรนด์สายนวัตกรรม โหราศาสตร์ และสิ่งศักดิ์สิทธิ์หนุนนำ)",
+        prediction: "เป็นชื่อบริษัทมงคลมาก มีเอกลักษณ์เฉพาะตัวไม่เหมือนใคร มีสิ่งศักดิ์สิทธิ์คอยเกื้อหนุนให้ธุรกิจแคล้วคลาดจากวิกฤตและมีชื่อเสียงโด่งดัง เหมาะกับธุรกิจสายมู โหราศาสตร์ วัตถุมงคล เทคโนโลยีล้ำสมัย AI และธุรกิจที่ติดต่อกับชาวต่างชาติ"
+      }
+    };
+    let numMode = 'person';
+    function setNumMode(mode) {
+      numMode = mode;
+      document.getElementById('tabPerson').classList.toggle('active', mode === 'person');
+      document.getElementById('tabBusiness').classList.toggle('active', mode === 'business');
+      document.getElementById('personForm').style.display = mode === 'person' ? 'grid' : 'none';
+      document.getElementById('businessForm').style.display = mode === 'business' ? 'grid' : 'none';
+      const card = document.getElementById('resultCard');
+      if (card && card.style.display === 'block') renderNumerology();
+    }
     function renderNumerology() {
+      const card = document.getElementById('resultCard');
+      if (numMode === 'business') {
+        const bizDayKey = document.getElementById('bizDay').value;
+        const brand = document.getElementById('brandName').value.trim();
+        if (!brand) { alert('กรุณากรอกชื่อบริษัท แบรนด์ หรือเว็บไซต์ก่อนครับ'); return; }
+        const bizScore = calculateNameScore(brand, TH_VAL);
+        const dayInfo = KALAKINI_MAP[bizDayKey] || KALAKINI_MAP.monday;
+        const foundBad = findKalakiniChars(brand, bizDayKey, KALAKINI_MAP);
+        const bizInfo = businessDigitMeanings[bizScore.root] || businessDigitMeanings[1];
+        const sumNote = sumNumberMeanings[bizScore.sum] ? `<br><br><span style="color:var(--gold-bright);">[พลังผลรวม ${bizScore.sum}]</span> ${sumNumberMeanings[bizScore.sum]}` : "";
+        const kalText = foundBad.length
+          ? `พบอักษรต้องระวัง: ${foundBad.join(", ")} (ควรเลี่ยงหรือปรับเปลี่ยนตัวอักษรนี้ตามวันเกิดเจ้าของกิจการ)`
+          : "ยอดเยี่ยม! ไม่พบอักษรกาลกิณีตามวันเกิดเจ้าของกิจการ ชื่อนี้ส่งเสริมธุรกิจได้ดี";
+        card.style.display = 'block';
+        card.innerHTML =
+          '<h2 style="color:var(--gold-bright); font-size:1.25rem;">ผลวิเคราะห์ชื่อบริษัท / แบรนด์: ' + brand + ' (' + dayInfo.label + ')</h2>' +
+          '<div class="grid-2">' +
+            '<div class="sub-box"><strong>ผลรวมชื่อบริษัท / แบรนด์</strong>ผลรวม ' + bizScore.sum + ' · พลังเลข ' + bizScore.root + '<br><span style="color:var(--text-muted);font-size:0.82rem;">' + bizInfo.title + '</span></div>' +
+            '<div class="sub-box"><strong>ตรวจอักษรกาลกิณี (อิงวันเกิดเจ้าของ)</strong>' + kalText + '</div>' +
+          '</div>' +
+          '<div class="sub-box" style="margin-top:12px;"><strong>คำทำนายเจาะลึกด้านการค้าขาย &amp; ธุรกิจ</strong>' + bizInfo.prediction + sumNote + '</div>';
+        return;
+      }
       const dayKey = document.getElementById('numDay').value;
       const fn = document.getElementById('firstName').value.trim();
       const ln = document.getElementById('lastName').value.trim();
@@ -389,7 +481,6 @@
       const dayInfo = KALAKINI_MAP[dayKey] || KALAKINI_MAP.monday;
       const foundBad = findKalakiniChars(fn + ' ' + ln, dayKey, KALAKINI_MAP);
       const analysis = getNameAnalysisMeanings(sFn, rFn, sLn, rLn, sTotal, rTotal, foundBad);
-      const card = document.getElementById('resultCard');
       card.style.display = 'block';
       card.innerHTML =
         '<h2 style="color:var(--gold-bright); font-size:1.25rem;">ผลวิเคราะห์เลขศาสตร์ &amp; อักษรกาลกิณี (' + dayInfo.label + ')</h2>' +
