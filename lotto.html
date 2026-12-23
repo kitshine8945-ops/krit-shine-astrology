@@ -74,7 +74,7 @@
       display: none; background: rgba(255,215,0,0.07); border: 1px solid rgba(245,196,105,0.45);
       border-radius: 12px; padding: 14px; margin-bottom: 14px;
     }
-    .transit-grid { display: grid; grid-template-columns: 0.9fr 1.2fr 1fr auto; gap: 8px; align-items: end; }
+    .transit-grid { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; align-items: end; }
     .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .num-hero { font-size: 2rem; font-weight: 700; color: #81c784; text-align: center; margin: 12px 0; letter-spacing: 3px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
@@ -138,11 +138,7 @@
           <div class="field"><label>วันจร</label><select id="transitDay" class="control" onchange="renderLotto()"></select></div>
           <div class="field"><label>เดือนจร</label><select id="transitMonth" class="control" onchange="renderLotto()"></select></div>
           <div class="field"><label>ปีจร (พ.ศ.)</label><select id="transitYearBE" class="control" onchange="renderLotto()"></select></div>
-          <div class="preset-row">
-            <button type="button" class="btn btn-gold" onclick="setTransitPreset('today')">วันนี้</button>
-            <button type="button" class="btn btn-ghost" onclick="setTransitPreset('next1')">ปีหน้า 2570</button>
-            <button type="button" class="btn btn-ghost" onclick="setTransitPreset('next2')">อีก 2 ปี 2571</button>
-          </div>
+
         </div>
       </div>
 
