@@ -181,11 +181,44 @@
       color: #cbd5e1;
       max-width: 600px;
     }
+    .ks-donate-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(234, 179, 8, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .ks-donate-qr {
+      width: 128px;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: block;
+    }
     .ks-support-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       width: auto;
+    }
+    .ks-line-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      padding: 9px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #06c755;
+      color: #fff;
+      border: none;
+      cursor: pointer;
     }
     .ks-support-btn {
       display: inline-flex;
@@ -325,12 +358,20 @@
         <span class="ks-support-tag">เปิดให้ใช้ฟรี · สนับสนุนตามสะดวก</span>
         <h2 class="ks-support-title">ถูกใจเครื่องมือสถิติ? ร่วมสนับสนุน Krit Shine Astrology</h2>
         <p class="ks-support-desc">
-          หน้านี้เปิดให้ใช้งานฟรีเพื่อศึกษาสถิติย้อนหลังเท่านั้น หากเห็นว่ามีประโยชน์และอยากสนับสนุนการดูแลระบบ
-          สามารถสมัครสมาชิกเพื่อใช้ฟีเจอร์วิเคราะห์ดวงชะตาภาพรวมของเว็บได้ตามสะดวก
+          หน้านี้เปิดให้ใช้งานฟรีเพื่อศึกษาสถิติย้อนหลังเท่านั้น หากต้องการสนับสนุนตามสะดวกสามารถสแกน QR แล้วส่งสลิปทาง LINE ได้เลย
+          (ไม่ผูกกับสิทธิ์ VIP และไม่ผ่านระบบตรวจสลิปอัตโนมัติ)
         </p>
+        <div class="ks-donate-box">
+          <img src="./qr-donate.jpg" alt="QR สนับสนุน กฤศ สุขรา" class="ks-donate-qr" />
+          <div class="muted">
+            บัญชี: <strong>กฤศ สุขรา</strong> (PromptPay / กรุงไทย)<br />
+            หลังโอนแล้วกดส่งสลิปแจ้งทาง LINE ด้านข้าง
+          </div>
+        </div>
       </div>
       <div class="ks-support-actions">
-        <a class="ks-support-btn" href="./index.html#modal-member">สมัครสมาชิกสนับสนุน</a>
+        <a class="ks-line-btn" href="https://line.me/R/ti/p/@210bcrms" target="_blank" rel="noopener noreferrer">ส่งสลิปทาง LINE</a>
+        <a class="ks-support-btn" href="./index.html#modal-member">สมัครสมาชิก VIP</a>
         <a class="ks-support-link" href="./index.html">กลับหน้าหลัก</a>
       </div>
     </section>
