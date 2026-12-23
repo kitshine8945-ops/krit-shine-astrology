@@ -12083,28 +12083,7 @@ function printReportBox() {
     
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('
-<script>
-  window.switchLottoMode = window.switchLottoMode || function(mode) {
-    const freeBtn = document.getElementById('btn-lotto-free');
-    const vipBtn = document.getElementById('btn-lotto-vip');
-    const freeBox = document.getElementById('lottoFreeBox');
-    const vipBox = document.getElementById('lottoVipBox');
-    const isVipMode = mode === 'vip';
-    if (freeBtn) freeBtn.classList.toggle('active', !isVipMode);
-    if (vipBtn) vipBtn.classList.toggle('active', isVipMode);
-    if (freeBox) freeBox.style.display = isVipMode ? 'none' : 'block';
-    if (vipBox) vipBox.style.display = isVipMode ? 'block' : 'none';
-  };
-  window.openLottoModal = window.openLottoModal || function() {
-    const modal = document.getElementById('modal-lotto');
-    if (!modal) return;
-    if (modal.parentElement !== document.body) document.body.appendChild(modal);
-    modal.style.display = 'flex';
-    window.switchLottoMode('free');
-  };
-</script>
-</body></html>');
+    printWindow.document.write('</body></html>');
     
     printWindow.document.close();
     printWindow.focus();
