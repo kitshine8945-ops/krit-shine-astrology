@@ -96,7 +96,7 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">คำนวณฤกษ์มงคลเฉพาะบุคคล (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">คัดสรรวันและช่วงเวลาที่ปลอดชงกับวันเกิด พร้อมคำแนะนำรายกิจกรรมและข้อควรระวัง</p>
-      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="bName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="bDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="bMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="bYearBE" class="control"></select></div><div class="field"><label>กิจกรรมมงคล</label><select id="purpose" class="control"><option value="business">เปิดร้าน / เริ่มต้นธุรกิจใหม่</option><option value="car">ออกรถใหม่ / ยานพาหนะ</option><option value="house">ขึ้นบ้านใหม่ / ลงเสาเอก</option><option value="deal">เจรจาธุรกิจ / เซ็นสัญญาสำคัญ</option></select></div><div class="field"><label>เริ่มคัดฤกษ์จาก วัน / เดือน / ปี (พ.ศ.)</label><div class="dob-3"><select id="sDay" class="control"></select><select id="sMonth" class="control"></select><select id="sYearBE" class="control"></select></div></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderAuspicious()"><i class="fa-solid fa-calendar-check"></i> คัดสรรฤกษ์มงคล</button></div>
+      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="bName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="bDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="bMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="bYearBE" class="control"></select></div><div class="field"><label>กิจกรรมมงคล</label><select id="purpose" class="control" onchange="if(document.getElementById('resultCard').style.display==='block')renderAuspicious();"><option value="business">เปิดร้าน / เริ่มต้นธุรกิจใหม่</option><option value="car">ออกรถใหม่ / ยานพาหนะ</option><option value="house">ขึ้นบ้านใหม่ / ลงเสาเอก</option><option value="deal">เจรจาธุรกิจ / เซ็นสัญญาสำคัญ</option></select></div><div class="field"><label>เริ่มคัดฤกษ์จาก วัน / เดือน / ปี (พ.ศ.)</label><div class="dob-3"><select id="sDay" class="control"></select><select id="sMonth" class="control"></select><select id="sYearBE" class="control"></select></div></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderAuspicious()"><i class="fa-solid fa-calendar-check"></i> คัดสรรฤกษ์มงคล</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
   </main>
@@ -135,18 +135,56 @@
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
     }
     const PURPOSE_GUIDES = {
-      business: { name: 'เปิดร้าน / เริ่มต้นธุรกิจใหม่', tip: 'เน้นวันที่มีเกณฑ์รับทรัพย์และลูกค้าเข้า หลีกเลี่ยงวันปะทะกับเจ้าเรือนการเงินหรือวันกาลกิณีประจำวันเกิด' },
-      car: { name: 'ออกรถใหม่ / ยานพาหนะ', tip: 'เลือกวันที่ปลอดเกณฑ์อุบัติเหตุและไม่ชงกับวันเกิดผู้ขับขี่หลัก เตรียมผลไม้-พวงมาลัยให้ครบตามกำลังวัน' },
-      house: { name: 'ขึ้นบ้านใหม่ / ลงเสาเอก', tip: 'เน้นฤกษ์ที่เสริมความร่มเย็นและหลักทรัพย์ หลีกเลี่ยงวันอริ-มรณะ-วินาศของเจ้าบ้าน' },
-      deal: { name: 'เจรจาธุรกิจ / เซ็นสัญญาสำคัญ', tip: 'เลือกวันที่เด่นด้านการเจรจาและข้อตกลง ตรวจทานตัวเลข ค่าปรับ และเงื่อนไขต่ออายุให้ครบก่อนลงนาม' }
+      business: {
+        name: 'เปิดร้าน / เริ่มต้นธุรกิจใหม่',
+        tip: 'เน้นวันที่มีเกณฑ์รับทรัพย์และลูกค้าเข้า หลีกเลี่ยงวันปะทะกับเจ้าเรือนการเงินหรือวันกาลกิณีประจำวันเกิด',
+        shift: 0,
+        slots: [
+          '07:09 - 08:59 น. (เปิดป้ายรับทรัพย์)',
+          '09:19 - 11:09 น. (มหัทธโนฤกษ์ค้าขาย)',
+          '13:19 - 14:59 น. (ราชาฤกษ์เปิดลูกค้า)',
+          '15:39 - 17:09 น. (สมโณฤกษ์มั่นคง)'
+        ],
+        note: 'เตรียมบัญชีรับเงินและป้ายเปิดร้านให้พร้อม หลีกเลี่ยงการต่อรองราคาดุเดือดช่วงเริ่มพิธี'
+      },
+      car: {
+        name: 'ออกรถใหม่ / ยานพาหนะ',
+        tip: 'เลือกวันที่ปลอดเกณฑ์อุบัติเหตุและไม่ชงกับวันเกิดผู้ขับขี่หลัก เตรียมผลไม้-พวงมาลัยให้ครบตามกำลังวัน',
+        shift: 2,
+        slots: [
+          '06:39 - 08:19 น. (ออกรถรับอรุณ)',
+          '09:39 - 11:19 น. (เทวีฤกษ์ปลอดภัย)',
+          '13:49 - 15:29 น. (ราชาฤกษ์เดินทาง)',
+          '16:19 - 17:49 น. (ภูมิปาโลฤกษ์คุ้มครอง)'
+        ],
+        note: 'ตรวจเช็กลมยาง เอกสารประกัน และระยะทางทดลองขับแรก หลีกเลี่ยงการเร่งความเร็วช่วงแรก'
+      },
+      house: {
+        name: 'ขึ้นบ้านใหม่ / ลงเสาเอก',
+        tip: 'เน้นฤกษ์ที่เสริมความร่มเย็นและหลักทรัพย์ หลีกเลี่ยงวันอริ-มรณะ-วินาศของเจ้าบ้าน',
+        shift: 4,
+        slots: [
+          '06:49 - 08:39 น. (ตั้งหลักร่มเย็น)',
+          '09:09 - 10:49 น. (ภูมิปาโลฤกษ์หลักฐาน)',
+          '13:09 - 14:49 น. (มหัทธโนฤกษ์มั่งคั่ง)',
+          '15:49 - 17:29 น. (สมโณฤกษ์สงบสุข)'
+        ],
+        note: 'เปิดไฟ-เปิดน้ำในบ้านก่อนเข้าอยู่จริง เตรียมข้าวสารและน้ำสะอาดตั้งไว้เป็นสิริมงคล'
+      },
+      deal: {
+        name: 'เจรจาธุรกิจ / เซ็นสัญญาสำคัญ',
+        tip: 'เลือกวันที่เด่นด้านการเจรจาและข้อตกลง ตรวจทานตัวเลข ค่าปรับ และเงื่อนไขต่ออายุให้ครบก่อนลงนาม',
+        shift: 6,
+        slots: [
+          '08:19 - 09:59 น. (เจรจาเปิดประเด็น)',
+          '10:19 - 11:59 น. (ราชาฤกษ์ข้อตกลง)',
+          '13:39 - 15:19 น. (ทลิทโทฤกษ์ปิดเงื่อนไข)',
+          '15:39 - 17:19 น. (สมโณฤกษ์ยืนยัน)'
+        ],
+        note: 'ตรวจสำเนาสัญญา วงเงินมัดจำ และวันที่ครบกำหนดให้ตรงกันทุกฉบับก่อนจรดปากกา'
+      }
     };
     const DAY_CLASH = [2, 5, 6, 1, 4, 3, 0];
-    const SLOT_WINDOWS = [
-      '06:39 - 08:29 น. (รุ่งอรุณเปิดทรัพย์)',
-      '09:09 - 10:59 น. (มหัทธโนฤกษ์เสริมฐาน)',
-      '13:19 - 15:09 น. (ราชาฤกษ์เจรจา)',
-      '16:09 - 17:39 น. (สมโณฤกษ์มั่นคง)'
-    ];
     function initStartSelects() {
       const dSel = document.getElementById('sDay');
       const mSel = document.getElementById('sMonth');
@@ -180,12 +218,13 @@
       const birthDayIdx = new Date(yBE - 543, m - 1, d).getDay();
       const clashIdx = DAY_CLASH[birthDayIdx];
       const picks = [];
-      for (let offset = 0; offset < 45 && picks.length < 6; offset++) {
+      const purposeShift = purpose.shift || 0;
+      for (let offset = purposeShift; offset < purposeShift + 60 && picks.length < 6; offset++) {
         const cur = new Date(baseDate.getTime() + offset * 86400000);
         const dow = cur.getDay();
         if (dow === clashIdx || dow === birthDayIdx) continue;
-        const score = ((dow * 7 + cur.getDate() + d + m) % 3) === 0 ? 'ฤกษ์เด่นพิเศษ' : 'ฤกษ์ปลอดชง';
-        const win = SLOT_WINDOWS[(dow + offset) % SLOT_WINDOWS.length];
+        const score = ((dow * 7 + cur.getDate() + d + m + purposeShift) % 3) === 0 ? 'ฤกษ์เด่นพิเศษ' : 'ฤกษ์ปลอดชง';
+        const win = purpose.slots[(dow + offset) % purpose.slots.length];
         const dateStr = cur.getDate() + ' ' + MONTHS_TH[cur.getMonth()] + ' พ.ศ. ' + (cur.getFullYear() + 543);
         picks.push({ dateStr, dowName: DAY_NAMES[dow], score, win });
       }
@@ -194,7 +233,7 @@
           '<strong>ลำดับที่ ' + (idx + 1) + ' · ' + p.dateStr + ' (' + p.dowName + ')</strong>' +
           '<span class="pill">' + p.score + '</span> ' +
           '<p style="margin-top:8px;">ช่วงเวลาแนะนำ: ' + p.win + '</p>' +
-          '<p style="color:var(--text-muted); font-size:0.84rem; margin-top:4px;">คำแนะนำ: เหมาะสำหรับ' + purpose.name + ' หลีกเลี่ยงการเร่งรีบช่วงก่อนเริ่มพิธี 15 นาที</p>' +
+          '<p style="color:var(--text-muted); font-size:0.84rem; margin-top:4px;">คำแนะนำ: ' + purpose.note + '</p>' +
         '</div>'
       ).join('');
       const card = document.getElementById('resultCard');
