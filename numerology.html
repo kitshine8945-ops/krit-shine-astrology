@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เลขศาสตร์/ชื่อ (ฉบับขยายฟรี) - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #171d38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.75;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 1060px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: #0c1428; color: #f8fafc; color-scheme: dark;
+      border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+      min-width: 0;
+    }
+    .control option { background: #0c1428; color: #f8fafc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      display: inline-block; background: rgba(245,196,105,0.12); border: 1px solid rgba(245,196,105,0.35);
+      color: var(--gold-bright); border-radius: 14px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+      line-height: 1.4; max-width: 100%; overflow-wrap: anywhere;
+    }
+    .score-banner {
+      display: flex; flex-direction: column; gap: 10px;
+      background: rgba(245,196,105,0.09); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 14px 16px; margin-top: 12px;
+    }
+    .score-num { font-size: 1.45rem; font-weight: 700; color: #ffd700; }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .btn-exit-x { width: 32px; height: 32px; flex: 0 0 32px; }
+      .container { margin: 12px auto 36px; padding: 0 3%; width: 100%; max-width: 100vw; }
+      .card { padding: 14px 12px; border-radius: 15px; margin-bottom: 12px; }
+      .card h1 { font-size: 1.15rem !important; line-height: 1.35; overflow-wrap: anywhere; }
+      .card h2 { font-size: 1.04rem !important; line-height: 1.35; overflow-wrap: anywhere; }
+      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .control { padding: 10px 10px; font-size: 0.88rem; min-width: 0; }
+      .btn-gold { width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.9rem; }
+      .sub-box { padding: 13px 12px; font-size: 0.86rem; line-height: 1.65; }
+      .score-banner { gap: 8px; padding: 12px; }
+      .score-num { font-size: 1.25rem; }
+      .pill-row { gap: 6px; }
+      .pill { font-size: 0.76rem; padding: 4px 10px; }
+    }
+    @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-arrow-down-9-1"></i><span>Krit Shine Astrology · เลขศาสตร์/ชื่อ</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.45rem;">วิเคราะห์เลขศาสตร์ชื่อ & ตรวจอักษรกาลกิณี (ฉบับขยายฟรี)</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">แยกหน้าเพื่อคำนวณผลรวมชื่อ-นามสกุล พลังเลข และอักษรต้องระวังตามวันเกิด</p>
+      <div class="form-grid no-print"><div class="field"><label>วันเกิด (ตรวจกาลกิณี)</label><select id="numDay" class="control"><option value="sunday">วันอาทิตย์</option><option value="monday">วันจันทร์</option><option value="tuesday">วันอังคาร</option><option value="wednesday">วันพุธ</option><option value="thursday">วันพฤหัสบดี</option><option value="friday">วันศุกร์</option><option value="saturday">วันเสาร์</option></select></div><div class="field"><label>ชื่อ</label><input id="firstName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>นามสกุล</label><input id="lastName" class="control" type="text" placeholder="ระบุนามสกุล"></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderNumerology()"><i class="fa-solid fa-calculator"></i> ถอดรหัสชื่อ &amp; กาลกิณี</button></div>
+    </section>
+    <section id="resultCard" class="card" style="display:none;"></section>
+  </main>
+  <script>
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+    function reduceDigit(n) {
+      let x = n;
+      while (x > 9) x = String(x).split('').reduce((a, b) => a + Number(b), 0);
+      return x || 9;
+    }
+    const TH_VAL = {'ก':1,'ด':1,'ถ':1,'ท':1,'ภ':1,'ฤ':1,'ข':2,'ง':2,'ช':2,'บ':2,'ป':2,'เ':2,'แ':2,'โ':2,'ฆ':3,'ต':3,'ฑ':3,'ฒ':3,'ค':4,'ธ':4,'ญ':4,'ร':4,'ษ':4,'จ':5,'ฉ':5,'ฌ':5,'ฎ':5,'ฏ':5,'ณ':5,'ห':5,'ฬ':5,'อ':5,'ฮ':5,'ก':1,'ซ':6,'ศ':6,'ส':6,'ผ':6,'ฝ':6,'พ':6,'ฟ':6,'ย':6,'ล':6,'ว':6,'ค':4,'ง':7,'จ':7,'ฉ':7,'ช':7,'ซ':7,'ฌ':7,'ญ':7,'ฎ':7,'ฏ':7,'ฐ':7,'ฑ':7,'ฒ':7,'ณ':7,'ด':7,'ต':7,'ถ':7,'ทธ':7,'น':7,'บ':7,'ป':7,'ผ':7,'ฝ':7,'พ':7,'ฟ':7,'ภ':7,'ม':7,'ย':7,'ร':7,'ล':7,'ว':7,'ศ':7,'ษ':7,'ส':7,'ห':7,'ฬ':7,'อ':7,'ฮ':7,'ร':8,'ศ':8,'ษ':8,'ส':8,'ห':8,'ฬ':8,'อ':8,'ฮ':8,'พ':8,'ภ':8,'ม':8,'ย':8,'ร':8,'ล':8,'ว':8,'ฬ':9,'อ':9,'ฮ':9};
+    const KALAKINI_MAP = {
+      sunday: { label: 'วันอาทิตย์', chars: ['ศ','ษ','ส','ห','ฬ','อ','ฮ'] },
+      monday: { label: 'วันจันทร์', chars: ['อ','ฮ','ิ','ี','ึ','ื','ุ','ู'] },
+      tuesday: { label: 'วันอังคาร', chars: ['ก','ข','ค','ฆ','ง'] },
+      wednesday: { label: 'วันพุธ', chars: ['จ','ฉ','ช','ซ','ฌ','ญ'] },
+      thursday: { label: 'วันพฤหัสบดี', chars: ['ด','ต','ถ','ท','ธ','น'] },
+      friday: { label: 'วันศุกร์', chars: ['ย','ร','ล','ว'] },
+      saturday: { label: 'วันเสาร์', chars: ['ญ','ณ','น','ม'] }
+    };
+    const NUM_MEANING = {
+      1: 'พลังผู้นำ เกียรติยศ และความชัดเจน เหมาะกับงานบริหารและสร้างตัวตน',
+      2: 'พลังเมตตา การประสานงาน และความละเอียดอ่อน เหมาะกับงานบริการและคู่ค้า',
+      3: 'พลังการบุกเบิก ความกล้า และความคล่องตัว ระวังอารมณ์ร้อนในการเจรจา',
+      4: 'พลังปัญญา การสื่อสาร เอกสาร และการค้าขาย เหมาะกับงานเจรจาและออนไลน์',
+      5: 'พลังคุณธรรม ผู้ใหญ่เมตตา และสติปัญญา หนุนความก้าวหน้าและที่ปรึกษา',
+      6: 'พลังทรัพย์สิน เสน่ห์ และศิลปะ หนุนรายได้ ความงาม และความร่วมมือ',
+      7: 'พลังความอดทน วางระบบ และบททดสอบระยะยาว เหมาะกับงานโครงสร้าง',
+      8: 'พลังเครือข่าย การพลิกผัน และธุรกิจนอกกรอบ ควรคุมความเสี่ยงให้รัดกุม',
+      9: 'พลังลางสังหรณ์ สิ่งศักดิ์สิทธิ์ และงานเฉพาะทาง เหมาะกับการสร้างเอกลักษณ์'
+    };
+    function calcNameSum(str) {
+      let sum = 0;
+      for (const ch of str) {
+        if (/[0-9]/.test(ch)) sum += Number(ch);
+        else if (TH_VAL[ch]) sum += TH_VAL[ch];
+      }
+      return sum;
+    }
+    function findKalakini(str, dayKey) {
+      const info = KALAKINI_MAP[dayKey] || KALAKINI_MAP.monday;
+      const found = [];
+      for (const ch of str) {
+        if (info.chars.includes(ch) && !found.includes(ch)) found.push(ch);
+      }
+      return { label: info.label, found };
+    }
+    function renderNumerology() {
+      const dayKey = document.getElementById('numDay').value;
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      if (!fn && !ln) { alert('กรุณากรอกชื่อหรือนามสกุลก่อนครับ'); return; }
+      const sFn = calcNameSum(fn), sLn = calcNameSum(ln), sTotal = sFn + sLn;
+      const rFn = reduceDigit(sFn), rLn = reduceDigit(sLn), rTotal = reduceDigit(sTotal);
+      const kal = findKalakini(fn + ' ' + ln, dayKey);
+      const card = document.getElementById('resultCard');
+      card.style.display = 'block';
+      card.innerHTML =
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">ผลวิเคราะห์เลขศาสตร์ &amp; อักษรกาลกิณี (' + kal.label + ')</h2>' +
+        '<div class="grid-3">' +
+          '<div class="sub-box"><strong>เลขศาสตร์ชื่อ</strong>ผลรวม ' + sFn + ' · พลังเลข ' + rFn + '</div>' +
+          '<div class="sub-box"><strong>เลขศาสตร์นามสกุล</strong>ผลรวม ' + sLn + ' · พลังเลข ' + rLn + '</div>' +
+          '<div class="sub-box"><strong>ผลรวมทั้งหมด</strong>ผลรวม ' + sTotal + ' · พลังเลข ' + rTotal + '</div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="sub-box"><strong>ตรวจอักษรกาลกิณี</strong>' + (kal.found.length ? ('พบอักษรต้องระวัง: ' + kal.found.join(', ')) : 'ไม่พบอักษรกาลกิณีในชื่อ-นามสกุลตามเกณฑ์ที่ตรวจ') + '</div>' +
+          '<div class="sub-box"><strong>คำทำนายพลังเลขรวม (' + rTotal + ')</strong>' + (NUM_MEANING[rTotal] || '') + '</div>' +
+          '<div class="sub-box"><strong>คำทำนายชื่อ (' + rFn + ')</strong>' + (NUM_MEANING[rFn] || '') + '</div>' +
+          '<div class="sub-box"><strong>คำทำนายนามสกุล (' + rLn + ')</strong>' + (NUM_MEANING[rLn] || '') + '</div>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>

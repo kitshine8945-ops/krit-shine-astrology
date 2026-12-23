@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บ้านเลขที่มงคล (ฉบับขยายฟรี) - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #171d38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.75;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 1060px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: #0c1428; color: #f8fafc; color-scheme: dark;
+      border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+      min-width: 0;
+    }
+    .control option { background: #0c1428; color: #f8fafc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      display: inline-block; background: rgba(245,196,105,0.12); border: 1px solid rgba(245,196,105,0.35);
+      color: var(--gold-bright); border-radius: 14px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+      line-height: 1.4; max-width: 100%; overflow-wrap: anywhere;
+    }
+    .score-banner {
+      display: flex; flex-direction: column; gap: 10px;
+      background: rgba(245,196,105,0.09); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 14px 16px; margin-top: 12px;
+    }
+    .score-num { font-size: 1.45rem; font-weight: 700; color: #ffd700; }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .btn-exit-x { width: 32px; height: 32px; flex: 0 0 32px; }
+      .container { margin: 12px auto 36px; padding: 0 3%; width: 100%; max-width: 100vw; }
+      .card { padding: 14px 12px; border-radius: 15px; margin-bottom: 12px; }
+      .card h1 { font-size: 1.15rem !important; line-height: 1.35; overflow-wrap: anywhere; }
+      .card h2 { font-size: 1.04rem !important; line-height: 1.35; overflow-wrap: anywhere; }
+      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .control { padding: 10px 10px; font-size: 0.88rem; min-width: 0; }
+      .btn-gold { width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.9rem; }
+      .sub-box { padding: 13px 12px; font-size: 0.86rem; line-height: 1.65; }
+      .score-banner { gap: 8px; padding: 12px; }
+      .score-num { font-size: 1.25rem; }
+      .pill-row { gap: 6px; }
+      .pill { font-size: 0.76rem; padding: 4px 10px; }
+    }
+    @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-house"></i><span>Krit Shine Astrology · บ้านเลขที่</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.45rem;">ตรวจพลังบ้านเลขที่มงคล (ฉบับขยายฟรี)</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">ถอดรหัสกำลังเลขที่อยู่อาศัยพร้อมเคล็ดลับจัดบ้านเสริมดวง</p>
+      <div class="form-grid no-print"><div class="field"><label>บ้านเลขที่</label><input id="houseInput" class="control" type="text" placeholder="เช่น 204/73"></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderHouse()"><i class="fa-solid fa-house"></i> ถอดรหัสบ้านเลขที่</button></div>
+    </section>
+    <section id="resultCard" class="card" style="display:none;"></section>
+  </main>
+  <script>
+
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+    function reduceDigit(n) {
+      let x = n;
+      while (x > 9) x = String(x).split('').reduce((a, b) => a + Number(b), 0);
+      return x || 9;
+    }
+    const HOUSE_BANK = {
+      1:'เด่นความเป็นผู้นำ ชื่อเสียง และเกียรติยศ เหมาะกับโฮมออฟฟิศ ระวังความใจร้อนในบ้าน',
+      2:'บ้านร่มเย็น อ่อนโยน เด่นการต้อนรับ ผู้คนแวะเวียนเยอะ ระวังอารมณ์อ่อนไหว',
+      3:'พลังขับเคลื่อนสูง คึกคัก มีงานเข้าตลอด ควรจัดมุมพักผ่อนให้เงียบสงบ',
+      4:'เด่นการเจรจา ค้าขาย ออนไลน์ และเอกสาร เหมาะกับคนทำงานสื่อ/วางแผน',
+      5:'บ้านมงคล ผู้ใหญ่เมตตา เสริมสติปัญญา การศึกษา และความมั่นคงทางศีลธรรม',
+      6:'เด่นความสวยงาม ความสุข ทรัพย์สิน และความอบอุ่น ระวังรายจ่ายแต่งบ้านเกินงบ',
+      7:'บ้านสร้างฐานะระยะยาว หนักแน่นแต่กดดันง่าย ควรเพิ่มแสงสว่างและต้นไม้',
+      8:'เด่นธุรกิจพลิกเกม ออนไลน์ ต่างถิ่น และโชคจร ควรคุมเอกสารและสัญญาให้รัดกุม',
+      9:'มีเกราะคุ้มครอง ลางสังหรณ์เด่น เหมาะกับสายวิชาการ งานบำบัด และที่ปรึกษา'
+    };
+    function renderHouse() {
+      const raw = document.getElementById('houseInput').value.trim();
+      const digits = raw.replace(/\D/g, '');
+      if (!digits) { alert('กรุณากรอกบ้านเลขที่ก่อนครับ'); return; }
+      const sum = digits.split('').reduce((a, b) => a + Number(b), 0);
+      const root = reduceDigit(sum);
+      const card = document.getElementById('resultCard');
+      card.style.display = 'block';
+      card.innerHTML =
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">บ้านเลขที่ ' + raw + ' · พลังเลข ' + root + '</h2>' +
+        '<div class="score-banner"><div>ผลรวมตัวเลข: <span class="score-num">' + sum + '</span> · กำลังดาว: <span class="pill">เลข ' + root + '</span></div></div>' +
+        '<div class="grid-2">' +
+          '<div class="sub-box"><strong>คำทำนายพลังบ้าน</strong>' + HOUSE_BANK[root] + '</div>' +
+          '<div class="sub-box"><strong>เคล็ดลับจัดบ้านเสริมดวง</strong>รักษาความสะอาดหน้าประตูทางเข้า เปิดรับลมและแสงธรรมชาติให้ครบ หลีกเลี่ยงของชำรุดค้างไว้นาน</div>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>
