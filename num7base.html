@@ -103,23 +103,23 @@
       const tmEl = document.getElementById('transitMonth');
       const tyEl = document.getElementById('transitYearBE');
 
-      dEl.innerHTML = '<option value="">-- วัน --</option>';
-      tdEl.innerHTML = '';
+      if (dEl) dEl.innerHTML = '<option value="">-- วัน --</option>';
+      if (tdEl) tdEl.innerHTML = '';
       for (let d = 1; d <= 31; d++) {
-        dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
-        tdEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+        if (dEl) dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+        if (tdEl) tdEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
       }
-      mEl.innerHTML = '<option value="">-- เดือน --</option>';
-      tmEl.innerHTML = '';
+      if (mEl) mEl.innerHTML = '<option value="">-- เดือน --</option>';
+      if (tmEl) tmEl.innerHTML = '';
       MONTH_NAMES.forEach((n, i) => {
-        mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
-        tmEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
+        if (mEl) mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
+        if (tmEl) tmEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
       });
-      yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
-      tyEl.innerHTML = '';
+      if (yEl) yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
+      if (tyEl) tyEl.innerHTML = '';
       for (let y = 2575; y >= 2470; y--) {
-        if (y <= 2569) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
-        if (y >= 2565) tyEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
+        if (yEl && y <= 2569) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
+        if (tyEl && y >= 2565) tyEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
       }
       setTransitPreset('today');
     }
@@ -131,17 +131,22 @@
       let yBE = now.getFullYear() + 543;
       if (preset === 'next1') yBE = 2570;
       if (preset === 'next2') yBE = 2571;
-      document.getElementById('transitDay').value = String(d);
-      document.getElementById('transitMonth').value = String(m);
-      document.getElementById('transitYearBE').value = String(yBE);
+      const tdEl = document.getElementById('transitDay');
+      const tmEl = document.getElementById('transitMonth');
+      const tyEl = document.getElementById('transitYearBE');
+      if (tdEl) tdEl.value = String(d);
+      if (tmEl) tmEl.value = String(m);
+      if (tyEl) tyEl.value = String(yBE);
       calcNum7Base();
     }
 
     function updateVipUi() {
       const badge = document.getElementById('vipBadge');
       if (badge) badge.style.display = isVip ? 'inline-flex' : 'none';
-      document.getElementById('btn-num7-free').classList.toggle('active', AppState.currentNum7Mode === 'free');
-      document.getElementById('btn-num7-vip').classList.toggle('active', AppState.currentNum7Mode === 'vip');
+      const btnFree = document.getElementById('btn-num7-free');
+      const btnVip = document.getElementById('btn-num7-vip');
+      if (btnFree) btnFree.classList.toggle('active', AppState.currentNum7Mode === 'free');
+      if (btnVip) btnVip.classList.toggle('active', AppState.currentNum7Mode === 'vip');
     }
 
     async function checkVipAndSession() {
@@ -168,9 +173,12 @@
     }
 
     function renderVipLockCard() {
-      document.getElementById('num7TableWrapper').innerHTML = '';
-      document.getElementById('num7AnalysisTitle').textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
-      document.getElementById('num7AnalysisBody').innerHTML = '<div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);"><div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div><h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4><p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p><a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a></div>';
+      const tbl = document.getElementById('num7TableWrapper');
+      const title = document.getElementById('num7AnalysisTitle');
+      const body = document.getElementById('num7AnalysisBody');
+      if (tbl) tbl.innerHTML = '';
+      if (title) title.textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
+      if (body) body.innerHTML = '<div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);"><div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div><h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4><p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p><a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a></div>';
     }
 
     function switchNum7Mode(mode) {
@@ -426,9 +434,9 @@
     }
 
     function calcNum7Base() {
-      const bD = parseInt(document.getElementById('birthDay').value, 10);
-      const bM = parseInt(document.getElementById('birthMonth').value, 10);
-      const bY = parseInt(document.getElementById('birthYearBE').value, 10);
+      const bD = parseInt(document.getElementById('birthDay')?.value, 10);
+      const bM = parseInt(document.getElementById('birthMonth')?.value, 10);
+      const bY = parseInt(document.getElementById('birthYearBE')?.value, 10);
       if (!bD || !bM || !bY) return;
 
       const wantsVip = (AppState.currentNum7Mode === 'vip');
@@ -481,7 +489,7 @@
         html += '<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>' + row9.map(v => '<td>' + v + '</td>').join('') + '</tr>';
       }
       html += '</tbody></table>';
-      document.getElementById('num7TableWrapper').innerHTML = html;
+      const tblEl = document.getElementById('num7TableWrapper'); if (tblEl) tblEl.innerHTML = html;
 
       const analysisTitle = document.getElementById('num7AnalysisTitle');
       const analysisBody = document.getElementById('num7AnalysisBody');
