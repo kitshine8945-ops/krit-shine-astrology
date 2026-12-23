@@ -103,6 +103,57 @@
             margin-top: 0;
         }
 
+        .birth-input-panel {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(227, 179, 65, 0.45);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+        .birth-input-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 1.1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+        .birth-input-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-gold);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .birth-input-group input,
+        .birth-input-group select {
+            width: 100%;
+            background: #0d1117;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .btn-calc-inline {
+            background: linear-gradient(135deg, #ffd700 0%, #d99b26 100%);
+            color: #0d1117;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        @media (max-width: 820px) {
+            .birth-input-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .btn-calc-inline {
+                grid-column: 1 / -1;
+            }
+        }
         .user-info {
             background: rgba(227, 179, 65, 0.1);
             border: 1px solid var(--text-gold);
@@ -394,6 +445,30 @@
 <div class="container">
     <h2>กราฟชีวิต 12 เรือนภพ มายโหราศาสตร์</h2>
     
+   <div class="birth-input-panel">
+        <div class="birth-input-grid">
+            <div class="birth-input-group">
+                <label for="inlineUserName">ชื่อเจ้าชะตา (ไม่บังคับ)</label>
+                <input type="text" id="inlineUserName" placeholder="เช่น กฤศ สุขรา">
+            </div>
+            <div class="birth-input-group">
+                <label for="inlineBirthDay">วันเกิด</label>
+                <select id="inlineBirthDay"></select>
+            </div>
+            <div class="birth-input-group">
+                <label for="inlineBirthMonth">เดือนเกิด</label>
+                <select id="inlineBirthMonth"></select>
+            </div>
+            <div class="birth-input-group">
+                <label for="inlineBirthYearBE">ปีเกิด (พ.ศ.)</label>
+                <select id="inlineBirthYearBE"></select>
+            </div>
+            <button type="button" class="btn-calc-inline" onclick="applyInlineBirthData()">
+                <i class="fa-solid fa-chart-line"></i> คำนวณกราฟ
+            </button>
+        </div>
+    </div>
+
    <div class="user-info">
     <strong>เจ้าชะตา:</strong> <span id="dispUserName">-</span> | 
     <strong>วันเกิด:</strong> <span id="dispUserDob">-</span>
@@ -520,14 +595,143 @@
 </div>
 
 <script>
-    const bDay = parseInt(localStorage.getItem('saved_birthDay'), 10);
-    const bMonth = parseInt(localStorage.getItem('saved_birthMonth'), 10);
-    const bYearBE = parseInt(localStorage.getItem('saved_birthBE'), 10);
-    const userName = localStorage.getItem('saved_userName');
+    let bDay = parseInt(localStorage.getItem('saved_birthDay'), 10) || 30;
+    let bMonth = parseInt(localStorage.getItem('saved_birthMonth'), 10) || 4;
+    let bYearBE = parseInt(localStorage.getItem('saved_birthBE'), 10) || 2522;
+    let userName = localStorage.getItem('saved_userName') || 'เจ้าชะตา';
 
-    if (!bDay || !bMonth || !bYearBE) {
-        alert('กรุณากรอกข้อมูลวันเดือนปีเกิดที่หน้าหลักก่อนครับ');
-        window.location.href = 'index.html';
+    const thMonthsGlobal = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+
+    function populateInlineBirthSelectors() {
+        const dSel = document.getElementById('inlineBirthDay');
+        const mSel = document.getElementById('inlineBirthMonth');
+        const ySel = document.getElementById('inlineBirthYearBE');
+        const nInp = document.getElementById('inlineUserName');
+        if (!dSel || !mSel || !ySel) return;
+
+        dSel.innerHTML = '';
+        for (let d = 1; d <= 31; d++) {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.text = d;
+            if (d === bDay) opt.selected = true;
+            dSel.appendChild(opt);
+        }
+
+        mSel.innerHTML = '';
+        thMonthsGlobal.forEach((name, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx + 1;
+            opt.text = name;
+            if (idx + 1 === bMonth) opt.selected = true;
+            mSel.appendChild(opt);
+        });
+
+        ySel.innerHTML = '';
+        for (let y = 2569; y >= 2470; y--) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.text = 'พ.ศ. ' + y;
+            if (y === bYearBE) opt.selected = true;
+            ySel.appendChild(opt);
+        }
+
+        if (nInp && localStorage.getItem('saved_userName')) {
+            nInp.value = localStorage.getItem('saved_userName');
+        }
+    }
+
+    function recomputeLifeGraphData() {
+        let birthDate = new Date(bYearBE - 543, bMonth - 1, bDay);
+        let dayOfWeek = birthDate.getDay();
+        let startDayOfWeek = dayOfWeek + 1;
+
+        function getMonthCode(m) {
+            if (m === 12) return 1;
+            return m + 1;
+        }
+        let startMonthCode = getMonthCode(bMonth);
+
+        let yearOffset = (bYearBE - 2522) % 12;
+        let startYearCode = 8 + yearOffset;
+        if (startYearCode > 12) startYearCode -= 12;
+        if (startYearCode < 1) startYearCode += 12;
+
+        days = [];
+        months = [];
+        years = [];
+        totals = [];
+        scores = [];
+
+        for (let i = 0; i < 12; i++) {
+            let d = (i < 7) ? (((startDayOfWeek + i - 1) % 7) + 1) : '';
+            let m = ((startMonthCode - 1 + i) % 12) + 1;
+            let y = ((startYearCode - 1 + i) % 12) + 1;
+
+            let tot = (d !== '') ? (d + m + y) : (m + y);
+            let sc = trimToScore(tot);
+
+            days.push(d);
+            months.push(m);
+            years.push(y);
+            totals.push(tot);
+            scores.push(sc);
+        }
+
+        foundationData = houses.map((hName, idx) => {
+            let sc = scores[idx];
+            let zoneText = getZonePrefix(sc);
+            let longDesc = scoreDescriptions[sc] || "เป็นตำแหน่งที่ส่งผลต่อวิถีชีวิตตามวาสนาและจังหวะจรในรอบปี";
+            return {
+                title: `${hName} เลข ${sc}`,
+                subtitle: houseSubtitles[idx],
+                desc: zoneText + longDesc
+            };
+        });
+
+        const dispName = document.getElementById('dispUserName');
+        const dispDob = document.getElementById('dispUserDob');
+        if (dispName) dispName.innerText = userName || 'เจ้าชะตา';
+        if (dispDob) dispDob.innerText = `${bDay} ${thMonthsGlobal[bMonth - 1]} พ.ศ. ${bYearBE}`;
+
+        const currentYearBE = 2569;
+        let defaultAge = currentYearBE - bYearBE;
+        if (defaultAge < 1) defaultAge = 1;
+        if (defaultAge > 84) defaultAge = 84;
+
+        const selectElem = document.getElementById('ageSelect');
+        if (selectElem) {
+            selectElem.innerHTML = '';
+            for (let i = 1; i <= 84; i++) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.text = `อายุ ${i} ปี (พ.ศ. ${bYearBE + i - 1})`;
+                if (i === defaultAge) opt.selected = true;
+                selectElem.appendChild(opt);
+            }
+        }
+
+        buildTable();
+        buildFoundationContent();
+        buildRelationChain();
+        updateVipUIState();
+        setTimeout(() => {
+            updateGraphAndPrediction();
+        }, 50);
+    }
+
+    function applyInlineBirthData() {
+        const dVal = parseInt(document.getElementById('inlineBirthDay')?.value, 10);
+        const mVal = parseInt(document.getElementById('inlineBirthMonth')?.value, 10);
+        const yVal = parseInt(document.getElementById('inlineBirthYearBE')?.value, 10);
+        const nVal = (document.getElementById('inlineUserName')?.value || '').trim();
+        if (!dVal || !mVal || !yVal) return;
+
+        bDay = dVal;
+        bMonth = mVal;
+        bYearBE = yVal;
+        userName = nVal || 'เจ้าชะตา';
+        recomputeLifeGraphData();
     }
 
     const houses = [
@@ -588,11 +792,7 @@
     if (startYearCode > 12) startYearCode -= 12;
     if (startYearCode < 1) startYearCode += 12;
 
-    let days = [];
-    let months = [];
-    let years = [];
-    let totals = [];
-    let scores = [];
+    let days = [], months = [], years = [], totals = [], scores = [], foundationData = [];
 
     function trimToScore(totalSum) {
         while (totalSum > 12) {
@@ -619,7 +819,7 @@
         scores.push(sc);
     }
 
-    const foundationData = houses.map((hName, idx) => {
+    foundationData = houses.map((hName, idx) => {
         let sc = scores[idx];
         let zoneText = getZonePrefix(sc);
         let longDesc = scoreDescriptions[sc] || "เป็นตำแหน่งที่ส่งผลต่อวิถีชีวิตตามวาสนาและจังหวะจรในรอบปี";
@@ -756,38 +956,8 @@
     let isVipUser = (localStorage.getItem('ks_vip_active') === 'true');
 
     window.addEventListener('DOMContentLoaded', () => {
-        const thMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-        
-        const dispName = document.getElementById('dispUserName');
-        const dispDob = document.getElementById('dispUserDob');
-
-        if (dispName) dispName.innerText = userName || '-';
-        if (dispDob) dispDob.innerText = `${bDay} ${thMonths[bMonth - 1]} พ.ศ. ${bYearBE}`;
-        
-        const currentYearBE = 2569;
-        let defaultAge = currentYearBE - bYearBE;
-        if (defaultAge < 1) defaultAge = 1;
-        if (defaultAge > 84) defaultAge = 84;
-
-        const selectElem = document.getElementById('ageSelect');
-        if (selectElem) {
-            selectElem.innerHTML = '';
-            for (let i = 1; i <= 84; i++) {
-                let opt = document.createElement('option');
-                opt.value = i;
-                opt.text = `อายุ ${i} ปี (พ.ศ. ${bYearBE + i - 1})`;
-                if (i === defaultAge) opt.selected = true;
-                selectElem.appendChild(opt);
-            }
-        }
-
-        buildTable();
-        buildFoundationContent();
-        buildRelationChain();
-        updateVipUIState();
-        setTimeout(() => {
-            updateGraphAndPrediction();
-        }, 50);
+        populateInlineBirthSelectors();
+        recomputeLifeGraphData();
     });
 
     function updateVipUIState() {
