@@ -335,11 +335,11 @@
   const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || 1;
   const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (new Date().getFullYear() + 543);
 
+  const isVip = (safeAppState.currentNum7Mode === 'vip' && isVip);
   if (safeAppState.currentNum7Mode === 'vip' && !isVip) {
     renderVipLockCard();
     return;
   }
-  const isVip = (safeAppState.currentNum7Mode === 'vip' && isVip);
 
   // คำนวณอายุย่างจริง (ขยับเพิ่มเมื่อถึงวันเกิดในปีจรนั้นๆ)
   let ageFull = tY - bY;
