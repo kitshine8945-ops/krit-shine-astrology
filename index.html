@@ -1343,26 +1343,27 @@ header.navbar {
   <span class="cat-sub">เปิดหน้าใหม่</span>
 </a>
         
-      <!-- 14. ดูดวงรายวัน -->
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('daily');}">
+    <!-- 14. ดูดวงรายวัน -->
+      <a class="cat-item" href="daily.html" onclick="var bD=document.getElementById('birthDay'); if(bD && !bD.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm(); return false;}">
         <div class="cat-icon-circle"><i class="fa-solid fa-sun"></i></div>
         <div class="cat-name">ดูดวงรายวัน</div>
         <div class="cat-sub">ดวงประจำวันตามลัคนา</div>
-      </div>
+      </a>
 
-      <!-- 15. เป็นต้นไป -->
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('mahataksa');}">
+      <!-- 15. มหาทักษาเสวยอายุ -->
+      <a class="cat-item" href="mahataksa.html" onclick="var bD=document.getElementById('birthDay'); if(bD && !bD.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm(); return false;}">
         <div class="cat-icon-circle"><i class="fa-solid fa-ring"></i></div>
         <div class="cat-name">มหาทักษาเสวยอายุ</div>
         <div class="cat-sub">เทวดาเสวยอายุ &amp; แทรก</div>
-      </div>
+      </a>
 
-      <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('chatra');}">
+      <!-- 16. ดวงฉัตรสามชั้น -->
+      <a class="cat-item" href="chatra.html" onclick="var bD=document.getElementById('birthDay'); if(bD && !bD.value){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm(); return false;}">
         <div class="cat-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
         <div class="cat-name">ดวงฉัตรสามชั้น</div>
         <div class="cat-sub">วิเคราะห์ 3 ระดับชะตา</div>
-      </div>
-
+      </a>
+        
       <div class="cat-item" onclick="var bD=document.getElementById('birthDay').value; if(!bD){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ'); scrollToForm();}else{openFeatureModal('compatibility');}">
         <div class="cat-icon-circle"><i class="fa-solid fa-heart-circle-bolt"></i></div>
         <div class="cat-name">สมพงษ์คู่ &amp; หุ้นส่วน</div>
