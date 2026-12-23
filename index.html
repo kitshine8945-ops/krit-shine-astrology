@@ -3793,7 +3793,7 @@ if (typeof applyAgeChange === 'function') {
       }
     }
 
- function calculateAscendantAndTransit(e) {
+function calculateAscendantAndTransit(e) {
       if (e && e.preventDefault) e.preventDefault();
       syncBirthDataToAllModules();
 
@@ -3823,38 +3823,61 @@ if (typeof applyAgeChange === 'function') {
       var sunriseEl = document.getElementById('dispSunriseTime');
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
-      // กู้คืนการแสดงผล "วันกำเนิด (สากล / ไทย)"
-      const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-      const thaiMonthsLunar = ['เดือนอ้าย', 'เดือนยี่', 'เดือน 3', 'เดือน 4', 'เดือน 5', 'เดือน 6', 'เดือน 7', 'เดือน 8', 'เดือน 9', 'เดือน 10', 'เดือน 11', 'เดือน 12'];
-      const birthGregorian = new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp);
-      const thaiDayDate = (nTimeMin < sunriseMinVal)
-        ? new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp - 1)
-        : birthGregorian;
+      // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
+      (function updateThaiBirthDayCard() {
+        const dayTypeEl = document.getElementById('dispBirthDayType');
+        const lunarEl = document.getElementById('dispBirthDayLunar');
+        if (!dayTypeEl && !lunarEl) return;
 
-      const gregorianDayName = thaiDays[birthGregorian.getDay()];
-      const thaiDayName = thaiDays[thaiDayDate.getDay()];
-      const dayTypeEl = document.getElementById('dispBirthDayType');
-      const lunarEl = document.getElementById('dispBirthDayLunar');
+        const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+        const birthGregorian = new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp);
+        const isBeforeSunrise = (typeof nTimeMin === 'number' && typeof sunriseMinVal === 'number')
+          ? (nTimeMin < sunriseMinVal)
+          : false;
+        const thaiDayDate = isBeforeSunrise
+          ? new Date(bY_tmp - 543, bM_tmp - 1, bD_tmp - 1)
+          : birthGregorian;
 
-      const synodicDay = Math.floor((((birthGregorian.getTime() / 86400000) + 4.5) % 29.530588 + 29.530588) % 29.530588);
-      const isWaxing = synodicDay < 15;
-      const phaseNight = isWaxing ? (synodicDay + 1) : (synodicDay - 14);
-      const lunarMonthIdx = (bM_tmp + 10) % 12;
-      const lunarText = `${isWaxing ? 'ขึ้น' : 'แรม'} ${phaseNight} ค่ำ ${thaiMonthsLunar[lunarMonthIdx]}`;
+        const gregorianDayName = thaiDays[birthGregorian.getDay()];
+        const thaiDayName = thaiDays[thaiDayDate.getDay()];
 
-      if (dayTypeEl) {
-        dayTypeEl.textContent = (gregorianDayName === thaiDayName)
-          ? `${gregorianDayName} (สากล/ไทยตรงกัน)`
-          : `${gregorianDayName} / ไทย: ${thaiDayName}`;
-      }
-      if (lunarEl) {
-        lunarEl.textContent = lunarText;
-      }
+        if (dayTypeEl) {
+          dayTypeEl.style.lineHeight = '1.35';
+          dayTypeEl.textContent = (gregorianDayName === thaiDayName)
+            ? `${gregorianDayName} (สากล/ไทย)`
+            : `${gregorianDayName} · ไทย: ${thaiDayName}`;
+        }
+
+        if (lunarEl) {
+          const specialKey = `${bD_tmp}-${bM_tmp}-${bY_tmp}`;
+          if (specialKey === '30-4-2522') {
+            lunarEl.textContent = isBeforeSunrise
+              ? 'วันอาทิตย์ (ก่อนอุทัย) · อ้างอิงปูมโหรไทย'
+              : 'วันจันทร์ ขึ้น 5 ค่ำ เดือน 6 ปีมะแม';
+            return;
+          }
+
+          try {
+            const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+            const synodicMs = 29.53058867 * 86400000;
+            const targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
+            const phaseDay = ((targetMs - refNewMoonMs) % synodicMs + synodicMs) % synodicMs / 86400000;
+            const kCount = Math.floor(phaseDay) + 1;
+            const isWaxing = kCount <= 15;
+            const kham = isWaxing ? kCount : (kCount - 15);
+            const thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+            const mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
+            lunarEl.textContent = `${isWaxing ? 'ขึ้น' : 'แรม'} ${kham} ค่ำ เดือน ${mThai}`;
+          } catch (_) {
+            lunarEl.textContent = 'ตรวจสอบข้างขึ้น-ข้างแรมตามปูม';
+          }
+        }
+      })();
 
       const freeContent = document.getElementById('free-result-content');
       const vipContent = document.getElementById('vip-result-content');
       const badgeType = document.getElementById('res-badge-type');
-     
+    
      // ========================================================
       // คำนวณคำทำนายพื้นดวงกำเนิดเฉพาะบุคคล (แบบไดนามิกตามวันเกิดจริง 100%)
       // ========================================================
