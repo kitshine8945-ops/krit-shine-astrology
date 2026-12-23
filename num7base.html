@@ -439,57 +439,6 @@
         transitHouseIndex, activeVipNum,
         row1, row2, row3, row4, row5, row6, row7, row8, row9
       });
-      if (!isVip) {
-    const existingExt = analysisBody ? analysisBody.querySelector('#num7DetailedExtension') : null;
-    if (existingExt) existingExt.remove();
-    if (analysisTitle && analysisTitle.textContent.includes(' — เจาะลึก')) {
-      analysisTitle.textContent = analysisTitle.textContent.split(' — เจาะลึก')[0];
-    }
-  } else if ((analysisTitle || analysisBody) && typeof buildNum7DetailedAnalysis === 'function') {
-    const detailed = buildNum7DetailedAnalysis({
-      d,
-      ageYang,
-      tD,
-      tM,
-      tY,
-      isVip,
-      transitHouseIndex,
-      activeVipNum,
-      row1,
-      row2,
-      row3,
-      row4,
-      row5,
-      row6,
-      row7,
-      row8,
-      row9
-    });
-
-    const appendDetailedSection = () => {
-      if (!isVip || !analysisBody) return;
-      if (analysisBody.querySelector('#num7DetailedExtension')) return;
-
-      const extBox = document.createElement('div');
-      extBox.id = 'num7DetailedExtension';
-      extBox.style.cssText = [
-        'margin-top:14px',
-        'padding:14px',
-        'border-radius:10px',
-        'border:1px solid rgba(255,215,0,0.35)',
-        'background:rgba(255,255,255,0.03)'
-      ].join(';');
-      extBox.innerHTML = detailed.bodyHtml;
-      analysisBody.appendChild(extBox);
-    };
-
-    if (analysisTitle && detailed.titleText && !analysisTitle.textContent.includes('เจาะลึกเพิ่มเติมเลข 7 ตัว')) {
-      analysisTitle.textContent = `${analysisTitle.textContent.trim()} — ${detailed.titleText}`;
-    }
-
-    appendDetailedSection();
-    setTimeout(appendDetailedSection, 0);
-  }
     
     // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
       const FREE_BASE1_MEANING = {
@@ -674,34 +623,43 @@
         `;
       } else {
         if (analysisTitle) analysisTitle.textContent = `บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ${ageYang} ปี (วันจร: ${tD}/${tM}/${tY})`;
-        if (analysisBody) analysisBody.innerHTML = `
-        <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:14px; margin-bottom:12px;">
-            <strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร (Dynamic Transit Active):</strong>
-            <p style="margin-top:6px; font-size:0.88rem; color:#fff; line-height:1.7;">${vipTransitText}</p>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            <div class="desc-block">
-              <strong style="color:#ffd700;"><i class="fa-solid fa-crown"></i> อัตตะ ตกกำลังรวม ${row4[0]} (ฐาน ๙ ได้ ${row9[0]}):</strong>
-              <p style="margin-top:4px;">${vipAttaText}</p>
+        if (analysisBody) {
+          analysisBody.innerHTML = `
+          <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:14px; margin-bottom:12px;">
+              <strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร (Dynamic Transit Active):</strong>
+              <p style="margin-top:6px; font-size:0.88rem; color:#fff; line-height:1.7;">${vipTransitText}</p>
             </div>
-            <div class="desc-block">
-              <strong style="color:#81c784;"><i class="fa-solid fa-coins"></i> ธนัง ตกกำลังรวม ${row4[2]} (ฐาน ๙ ได้ ${row9[2]}):</strong>
-              <p style="margin-top:4px;">${vipDhanaText}</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="desc-block">
+                <strong style="color:#ffd700;"><i class="fa-solid fa-crown"></i> อัตตะ ตกกำลังรวม ${row4[0]} (ฐาน ๙ ได้ ${row9[0]}):</strong>
+                <p style="margin-top:4px;">${vipAttaText}</p>
+              </div>
+              <div class="desc-block">
+                <strong style="color:#81c784;"><i class="fa-solid fa-coins"></i> ธนัง ตกกำลังรวม ${row4[2]} (ฐาน ๙ ได้ ${row9[2]}):</strong>
+                <p style="margin-top:4px;">${vipDhanaText}</p>
+              </div>
+              <div class="desc-block">
+                <strong style="color:#64b5f6;"><i class="fa-solid fa-people-roof"></i> ปิตา - มาตา ตกกำลัง ${row9[3]} และ ${row9[4]}:</strong>
+                <p style="margin-top:4px;">${vipPitaText}</p>
+              </div>
+              <div class="desc-block">
+                <strong style="color:#ffb74d;"><i class="fa-solid fa-building-columns"></i> โภคา & มัชฌิมา (ทรัพย์สิน & บั้นปลาย):</strong>
+                <p style="margin-top:4px;">${vipBhogaText}</p>
+              </div>
             </div>
-            <div class="desc-block">
-              <strong style="color:#64b5f6;"><i class="fa-solid fa-people-roof"></i> ปิตา - มาตา ตกกำลัง ${row9[3]} และ ${row9[4]}:</strong>
-              <p style="margin-top:4px;">${vipPitaText}</p>
+            <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:12px; margin-top:12px;">
+              <strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret - ปี พ.ศ. ${tY}):</strong>
+              <p style="margin-top:4px; font-size:0.84rem; color:#fff;">${vipSecretText}</p>
             </div>
-            <div class="desc-block">
-              <strong style="color:#ffb74d;"><i class="fa-solid fa-building-columns"></i> โภคา & มัชฌิมา (ทรัพย์สิน & บั้นปลาย):</strong>
-              <p style="margin-top:4px;">${vipBhogaText}</p>
-            </div>
-          </div>
-          <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:12px; margin-top:12px;">
-            <strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret - ปี พ.ศ. ${tY}):</strong>
-            <p style="margin-top:4px; font-size:0.84rem; color:#fff;">${vipSecretText}</p>
-          </div>
-        `;
+          `;
+          if (extPack && extPack.bodyHtml) {
+            const extDiv = document.createElement('div');
+            extDiv.id = 'num7DetailedExtension';
+            extDiv.style.marginTop = '12px';
+            extDiv.innerHTML = extPack.bodyHtml;
+            analysisBody.appendChild(extDiv);
+          }
+        }
       }
     }
 
