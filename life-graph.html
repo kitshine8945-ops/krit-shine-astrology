@@ -449,7 +449,7 @@
         <div class="birth-input-grid">
             <div class="birth-input-group">
                 <label for="inlineUserName">ชื่อเจ้าชะตา (ไม่บังคับ)</label>
-                <input type="text" id="inlineUserName" placeholder="เช่น กฤศ สุขรา">
+                <input type="text" id="inlineUserName" placeholder="กรอกชื่อเจ้าชะตา">
             </div>
             <div class="birth-input-group">
                 <label for="inlineBirthDay">วันเกิด</label>
@@ -490,12 +490,12 @@
     <i class="fa-solid fa-mobile-screen-button fa-rotate-90" style="font-size: 1.2rem; margin-bottom: 5px;"></i><br>
     <strong>คำแนะนำการใช้งาน:</strong> เพื่อการแสดงผลกราฟและตาราง 12 เรือนภพที่สมบูรณ์ กรุณาพลิกโทรศัพท์เป็น<strong>แนวนอน</strong>
 </div>
-    <div class="table-wrapper">
+    <div class="table-wrapper" style="display:none;">
         <table class="life-table" id="matrixTable">
         </table>
     </div>
 
-    <div class="graph-wrapper" style="position: relative;">
+    <div class="graph-wrapper" style="position: relative; display:none;">
         <svg id="svgGraph"></svg>
         <table class="graph-grid-table" id="graphTable">
             <tbody>
@@ -559,7 +559,7 @@
         </table>
     </div>
 
-    <div class="prediction-box">
+    <div class="prediction-box" style="display:none;">
         <h3 id="predTitle" style="color: var(--text-gold); margin-top: 0;">คำทำนายประจำปี</h3>
         <p id="predDesc">กำลังโหลดคำทำนาย...</p>
         <h4>บทกลอนพยากรณ์โบราณประจำปี:</h4>
@@ -647,14 +647,27 @@
             if (dispName) dispName.innerText = '-';
             if (dispDob) dispDob.innerText = 'กรุณาเลือกวัน / เดือน / ปีเกิด ด้านบนแล้วกด "คำนวณกราฟ"';
             if (selectElem) selectElem.innerHTML = '<option value="">-- รอข้อมูลวันเกิด --</option>';
-            const predTitle = document.getElementById('predTitle');
-            const predDesc = document.getElementById('predDesc');
-            const poemContainer = document.getElementById('poemContent');
-            if (predTitle) predTitle.innerText = 'รอข้อมูลวันเกิด';
-            if (predDesc) predDesc.innerText = 'กรุณาเลือกวันเดือนปีเกิดเพื่อคำนวณกราฟชีวิต 12 เรือนภพ';
-            if (poemContainer) poemContainer.innerHTML = '';
+
+            const tableWrap = document.querySelector('.table-wrapper');
+            const graphWrap = document.querySelector('.graph-wrapper');
+            const predBox = document.querySelector('.prediction-box');
+            const vipSec = document.getElementById('vipContainerSection');
+            if (tableWrap) tableWrap.style.display = 'none';
+            if (graphWrap) graphWrap.style.display = 'none';
+            if (predBox) predBox.style.display = 'none';
+            if (vipSec) vipSec.style.display = 'none';
+
+            document.querySelectorAll('.graph-cell .dot').forEach(d => d.remove());
+            const svg = document.getElementById('svgGraph');
+            if (svg) svg.innerHTML = '';
             return;
         }
+        const tableWrap = document.querySelector('.table-wrapper');
+        const graphWrap = document.querySelector('.graph-wrapper');
+        const predBox = document.querySelector('.prediction-box');
+        if (tableWrap) tableWrap.style.display = '';
+        if (graphWrap) graphWrap.style.display = '';
+        if (predBox) predBox.style.display = '';
         let birthDate = new Date(bYearBE - 543, bMonth - 1, bDay);
         let dayOfWeek = birthDate.getDay();
         let startDayOfWeek = dayOfWeek + 1;
@@ -704,7 +717,7 @@
 
         const dispName = document.getElementById('dispUserName');
         const dispDob = document.getElementById('dispUserDob');
-        if (dispName) dispName.innerText = userName || 'เจ้าชะตา';
+        if (dispName) dispName.innerText = userName || '-';
         if (dispDob) dispDob.innerText = `${bDay} ${thMonthsGlobal[bMonth - 1]} พ.ศ. ${bYearBE}`;
 
         const currentYearBE = 2569;
@@ -743,7 +756,7 @@
         bDay = dVal;
         bMonth = mVal;
         bYearBE = yVal;
-        userName = nVal || 'เจ้าชะตา';
+        userName = nVal || '-';
         recomputeLifeGraphData();
     }
 
