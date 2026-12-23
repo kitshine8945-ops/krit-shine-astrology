@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ฤกษ์มงคลเฉพาะตน (ฉบับขยายฟรี) - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #171d38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.75;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 1060px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 14px rgba(255,215,0,0.3); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      background: rgba(245,196,105,0.12); border: 1px solid rgba(245,196,105,0.35);
+      color: var(--gold-bright); border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600;
+    }
+    .score-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(245,196,105,0.09); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 14px 18px; margin-top: 12px;
+    }
+    .score-num { font-size: 1.5rem; font-weight: 700; color: #ffd700; }
+    @media (max-width: 768px) {
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-calendar-check"></i><span>Krit Shine Astrology · ฤกษ์มงคลเฉพาะตน</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.45rem;">คำนวณฤกษ์มงคลเฉพาะบุคคล (ฉบับขยายฟรี)</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">คัดสรรวันและช่วงเวลาที่ปลอดชงกับวันเกิด พร้อมคำแนะนำรายกิจกรรมและข้อควรระวัง</p>
+      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="bName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="bDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="bMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="bYearBE" class="control"></select></div><div class="field"><label>กิจกรรมมงคล</label><select id="purpose" class="control"><option value="business">เปิดร้าน / เริ่มต้นธุรกิจใหม่</option><option value="car">ออกรถใหม่ / ยานพาหนะ</option><option value="house">ขึ้นบ้านใหม่ / ลงเสาเอก</option><option value="deal">เจรจาธุรกิจ / เซ็นสัญญาสำคัญ</option></select></div><div class="field"><label>เริ่มคัดฤกษ์จากวันที่</label><input id="startDate" class="control" type="date"></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderAuspicious()"><i class="fa-solid fa-calendar-check"></i> คัดสรรฤกษ์มงคล</button></div>
+    </section>
+    <section id="resultCard" class="card" style="display:none;"></section>
+  </main>
+  <script>
+
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const ZODIAC_INFO = [
+      { name: 'ราศีเมษ', elem: 'ธาตุไฟ', lord: 'อังคาร (๓)', trait: 'บุกเบิก เด็ดเดี่ยว กล้าได้กล้าเสีย' },
+      { name: 'ราศีพฤษภ', elem: 'ธาตุดิน', lord: 'ศุกร์ (๖)', trait: 'หนักแน่น รักษาฐานะ รอบคอบ' },
+      { name: 'ราศีเมถุน', elem: 'ธาตุลม', lord: 'พุธ (๔)', trait: 'เจรจาคล่อง ปรับตัวไว ไหวพริบดี' },
+      { name: 'ราศีกรกฎ', elem: 'ธาตุน้ำ', lord: 'จันทร์ (๒)', trait: 'ดูแลเก่ง รักครอบครัว สัญชาตญาณแม่น' },
+      { name: 'ราศีสิงห์', elem: 'ธาตุไฟ', lord: 'อาทิตย์ (๑)', trait: 'มีบารมี เป็นผู้นำ รักศักดิ์ศรี' },
+      { name: 'ราศีกันย์', elem: 'ธาตุดิน', lord: 'พุธ (๔)', trait: 'ละเอียด วางระบบ วิเคราะห์แม่น' },
+      { name: 'ราศีตุลย์', elem: 'ธาตุลม', lord: 'ศุกร์ (๖)', trait: 'ประนีประนอม มีเสน่ห์ สร้างสมดุล' },
+      { name: 'ราศีพิจิก', elem: 'ธาตุน้ำ', lord: 'อังคาร (๓)', trait: 'ลึกซึ้ง เด็ดขาด พลิกวิกฤตเก่ง' },
+      { name: 'ราศีธนู', elem: 'ธาตุไฟ', lord: 'พฤหัส (๕)', trait: 'มองไกล ใฝ่รู้ ขยายโอกาสเก่ง' },
+      { name: 'ราศีมังกร', elem: 'ธาตุดิน', lord: 'เสาร์ (๗)', trait: 'ทรหด มีวินัย สร้างอาณาจักรยาว' },
+      { name: 'ราศีกุมภ์', elem: 'ธาตุลม', lord: 'ราหู (๘)', trait: 'ล้ำสมัย คิดนอกกรอบ เชื่อมเครือข่าย' },
+      { name: 'ราศีมีน', elem: 'ธาตุน้ำ', lord: 'พฤหัส (๕)', trait: 'เมตตา จินตนาการสูง เยียวยาเก่ง' }
+    ];
+    const DAY_NAMES = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+    function fillZodiacSelect(id, placeholder) {
+      const sel = document.getElementById(id);
+      sel.add(new Option(placeholder || '-- เลือกราศี --', ''));
+      ZODIAC_INFO.forEach((z, i) => sel.add(new Option(z.name + ' (' + z.elem + ')', String(i))));
+    }
+    function fillBirthSelects() {
+      const dSel = document.getElementById('bDay'), mSel = document.getElementById('bMonth'), ySel = document.getElementById('bYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
+    }
+    const PURPOSE_GUIDES = {
+      business: { name: 'เปิดร้าน / เริ่มต้นธุรกิจใหม่', tip: 'เน้นวันที่มีเกณฑ์รับทรัพย์และลูกค้าเข้า หลีกเลี่ยงวันปะทะกับเจ้าเรือนการเงินหรือวันกาลกิณีประจำวันเกิด' },
+      car: { name: 'ออกรถใหม่ / ยานพาหนะ', tip: 'เลือกวันที่ปลอดเกณฑ์อุบัติเหตุและไม่ชงกับวันเกิดผู้ขับขี่หลัก เตรียมผลไม้-พวงมาลัยให้ครบตามกำลังวัน' },
+      house: { name: 'ขึ้นบ้านใหม่ / ลงเสาเอก', tip: 'เน้นฤกษ์ที่เสริมความร่มเย็นและหลักทรัพย์ หลีกเลี่ยงวันอริ-มรณะ-วินาศของเจ้าบ้าน' },
+      deal: { name: 'เจรจาธุรกิจ / เซ็นสัญญาสำคัญ', tip: 'เลือกวันที่เด่นด้านการเจรจาและข้อตกลง ตรวจทานตัวเลข ค่าปรับ และเงื่อนไขต่ออายุให้ครบก่อนลงนาม' }
+    };
+    const DAY_CLASH = [2, 5, 6, 1, 4, 3, 0];
+    const SLOT_WINDOWS = [
+      '06:39 - 08:29 น. (รุ่งอรุณเปิดทรัพย์)',
+      '09:09 - 10:59 น. (มหัทธโนฤกษ์เสริมฐาน)',
+      '13:19 - 15:09 น. (ราชาฤกษ์เจรจา)',
+      '16:09 - 17:39 น. (สมโณฤกษ์มั่นคง)'
+    ];
+    function initPage() {
+      fillBirthSelects();
+      const now = new Date();
+      const iso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+      document.getElementById('startDate').value = iso;
+    }
+    function renderAuspicious() {
+      const d = parseInt(document.getElementById('bDay').value, 10);
+      const m = parseInt(document.getElementById('bMonth').value, 10);
+      const yBE = parseInt(document.getElementById('bYearBE').value, 10);
+      if (!d || !m || !yBE) { alert('กรุณาเลือกวัน เดือน และปีเกิดก่อนครับ'); return; }
+      const name = document.getElementById('bName').value.trim() || 'เจ้าชะตา';
+      const purposeKey = document.getElementById('purpose').value;
+      const purpose = PURPOSE_GUIDES[purposeKey] || PURPOSE_GUIDES.business;
+      const sVal = document.getElementById('startDate').value;
+      const baseDate = sVal ? new Date(sVal + 'T12:00:00') : new Date();
+      const birthDayIdx = new Date(yBE - 543, m - 1, d).getDay();
+      const clashIdx = DAY_CLASH[birthDayIdx];
+      const picks = [];
+      for (let offset = 0; offset < 45 && picks.length < 6; offset++) {
+        const cur = new Date(baseDate.getTime() + offset * 86400000);
+        const dow = cur.getDay();
+        if (dow === clashIdx || dow === birthDayIdx) continue;
+        const score = ((dow * 7 + cur.getDate() + d + m) % 3) === 0 ? 'ฤกษ์เด่นพิเศษ' : 'ฤกษ์ปลอดชง';
+        const win = SLOT_WINDOWS[(dow + offset) % SLOT_WINDOWS.length];
+        const dateStr = cur.getDate() + ' ' + MONTHS_TH[cur.getMonth()] + ' พ.ศ. ' + (cur.getFullYear() + 543);
+        picks.push({ dateStr, dowName: DAY_NAMES[dow], score, win });
+      }
+      const itemsHtml = picks.map((p, idx) =>
+        '<div class="sub-box">' +
+          '<strong>ลำดับที่ ' + (idx + 1) + ' · ' + p.dateStr + ' (' + p.dowName + ')</strong>' +
+          '<span class="pill">' + p.score + '</span> ' +
+          '<p style="margin-top:8px;">ช่วงเวลาแนะนำ: ' + p.win + '</p>' +
+          '<p style="color:var(--text-muted); font-size:0.84rem; margin-top:4px;">คำแนะนำ: เหมาะสำหรับ' + purpose.name + ' หลีกเลี่ยงการเร่งรีบช่วงก่อนเริ่มพิธี 15 นาที</p>' +
+        '</div>'
+      ).join('');
+      const card = document.getElementById('resultCard');
+      card.style.display = 'block';
+      card.innerHTML =
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + name + ' · ' + purpose.name + '</h2>' +
+        '<div class="pill-row">' +
+          '<span class="pill">วันเกิด: ' + DAY_NAMES[birthDayIdx] + '</span>' +
+          '<span class="pill">เลี่ยงวันชง/กาลกิณี: ' + DAY_NAMES[clashIdx] + '</span>' +
+        '</div>' +
+        '<div class="sub-box" style="margin-top:12px;"><strong>หลักการใช้ฤกษ์นี้</strong>' + purpose.tip + '</div>' +
+        '<div class="grid-2">' + itemsHtml + '</div>';
+    }
+    initPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมพงษ์คู่ & หุ้นส่วน (ฉบับขยายฟรี) - Krit Shine Astrology</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-midnight: #040816;
+      --gold-main: #f5c469;
+      --gold-bright: #ffe49e;
+      --border-soft: rgba(245, 196, 105, 0.35);
+      --text-muted: #9bb0d3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #171d38 0%, var(--bg-midnight) 65%);
+      color: #f8fafc; font-family: 'Prompt', sans-serif; min-height: 100vh; line-height: 1.75;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 4%;
+      background: rgba(4, 7, 18, 0.95); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-soft); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; }
+    .btn-exit-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,196,105,0.45);
+      background: rgba(239,68,68,0.16); color: #fca5a5; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 1060px; margin: 26px auto 60px; padding: 0 4%; }
+    .card {
+      background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
+      border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
+    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .control {
+      width: 100%; background: rgba(8,12,24,0.9); color: #fff;
+      border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
+    }
+    .switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .mode-btn.active { outline: 2px solid #ffe49e; box-shadow: 0 0 14px rgba(255,215,0,0.3); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
+      border-radius: 14px; padding: 16px; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      background: rgba(245,196,105,0.12); border: 1px solid rgba(245,196,105,0.35);
+      color: var(--gold-bright); border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600;
+    }
+    .score-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(245,196,105,0.09); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 14px 18px; margin-top: 12px;
+    }
+    .score-num { font-size: 1.5rem; font-weight: 700; color: #ffd700; }
+    @media (max-width: 768px) {
+      .navbar { position: relative; padding: 10px 3.5%; gap: 8px; }
+      .brand { width: 100%; font-size: 0.9rem; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { flex: 1 1 auto; justify-content: center; padding: 7px 9px; font-size: 0.76rem; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media print { .navbar, .no-print { display: none !important; } body { background: #fff; color: #111; } }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-heart-circle-bolt"></i><span>Krit Shine Astrology · สมพงษ์คู่ & หุ้นส่วน</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      <button type="button" class="btn-exit-x no-print" onclick="exitPage()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h1 style="color:var(--gold-bright); font-size:1.45rem;">วิเคราะห์ดวงสมพงษ์คู่ & หุ้นส่วน (ฉบับขยายฟรี)</h1>
+      <p style="color:var(--text-muted); font-size:0.88rem;">แยกหน้าเพื่อเพิ่มคลังคำทำนายคู่ธาตุ เกณฑ์ภพ จุดแข็ง-จุดอ่อน และกติกาทองทั้งสายรักและสายธุรกิจ</p>
+      <div class="switcher no-print"><button type="button" id="btnLove" class="btn btn-gold mode-btn active" onclick="setCompMode('love')"><i class="fa-solid fa-heart"></i> สมพงษ์เนื้อคู่ &amp; ความรัก</button><button type="button" id="btnBiz" class="btn btn-ghost mode-btn" onclick="setCompMode('biz')"><i class="fa-solid fa-briefcase"></i> สมพงษ์หุ้นส่วน &amp; คู่ค้าธุรกิจ</button></div><div class="form-grid no-print"><div class="field"><label>ชื่อฝ่ายที่ 1</label><input id="n1" class="control" type="text" placeholder="ชื่อท่าน"></div><div class="field"><label>ราศีฝ่ายที่ 1</label><select id="z1" class="control"></select></div><div class="field"><label>ชื่อฝ่ายที่ 2</label><input id="n2" class="control" type="text" placeholder="ชื่อคู่ครอง / หุ้นส่วน"></div><div class="field"><label>ราศีฝ่ายที่ 2</label><select id="z2" class="control"></select></div></div><div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderCompatibility()"><i class="fa-solid fa-calculator"></i> ตรวจสอบดวงสมพงษ์</button></div>
+    </section>
+    <section id="resultCard" class="card" style="display:none;"></section>
+  </main>
+  <script>
+
+    const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const ZODIAC_INFO = [
+      { name: 'ราศีเมษ', elem: 'ธาตุไฟ', lord: 'อังคาร (๓)', trait: 'บุกเบิก เด็ดเดี่ยว กล้าได้กล้าเสีย' },
+      { name: 'ราศีพฤษภ', elem: 'ธาตุดิน', lord: 'ศุกร์ (๖)', trait: 'หนักแน่น รักษาฐานะ รอบคอบ' },
+      { name: 'ราศีเมถุน', elem: 'ธาตุลม', lord: 'พุธ (๔)', trait: 'เจรจาคล่อง ปรับตัวไว ไหวพริบดี' },
+      { name: 'ราศีกรกฎ', elem: 'ธาตุน้ำ', lord: 'จันทร์ (๒)', trait: 'ดูแลเก่ง รักครอบครัว สัญชาตญาณแม่น' },
+      { name: 'ราศีสิงห์', elem: 'ธาตุไฟ', lord: 'อาทิตย์ (๑)', trait: 'มีบารมี เป็นผู้นำ รักศักดิ์ศรี' },
+      { name: 'ราศีกันย์', elem: 'ธาตุดิน', lord: 'พุธ (๔)', trait: 'ละเอียด วางระบบ วิเคราะห์แม่น' },
+      { name: 'ราศีตุลย์', elem: 'ธาตุลม', lord: 'ศุกร์ (๖)', trait: 'ประนีประนอม มีเสน่ห์ สร้างสมดุล' },
+      { name: 'ราศีพิจิก', elem: 'ธาตุน้ำ', lord: 'อังคาร (๓)', trait: 'ลึกซึ้ง เด็ดขาด พลิกวิกฤตเก่ง' },
+      { name: 'ราศีธนู', elem: 'ธาตุไฟ', lord: 'พฤหัส (๕)', trait: 'มองไกล ใฝ่รู้ ขยายโอกาสเก่ง' },
+      { name: 'ราศีมังกร', elem: 'ธาตุดิน', lord: 'เสาร์ (๗)', trait: 'ทรหด มีวินัย สร้างอาณาจักรยาว' },
+      { name: 'ราศีกุมภ์', elem: 'ธาตุลม', lord: 'ราหู (๘)', trait: 'ล้ำสมัย คิดนอกกรอบ เชื่อมเครือข่าย' },
+      { name: 'ราศีมีน', elem: 'ธาตุน้ำ', lord: 'พฤหัส (๕)', trait: 'เมตตา จินตนาการสูง เยียวยาเก่ง' }
+    ];
+    const DAY_NAMES = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
+    function exitPage() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) window.history.back();
+      else window.location.href = 'index.html';
+    }
+    function fillZodiacSelect(id, placeholder) {
+      const sel = document.getElementById(id);
+      sel.add(new Option(placeholder || '-- เลือกราศี --', ''));
+      ZODIAC_INFO.forEach((z, i) => sel.add(new Option(z.name + ' (' + z.elem + ')', String(i))));
+    }
+    function fillBirthSelects() {
+      const dSel = document.getElementById('bDay'), mSel = document.getElementById('bMonth'), ySel = document.getElementById('bYearBE');
+      [dSel, mSel, ySel].forEach(s => s.add(new Option('-- เลือก --', '')));
+      for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
+    }
+    let compMode = 'love';
+    const ELEMENT_MATRIX = {
+      'ธาตุไฟ|ธาตุไฟ': { score: 82, badge: 'ไฟเสริมไฟ · พลังสูง', love: 'เข้าขากันเร็ว ตรงไปตรงมา รักกันแบบเปิดเผยและผลักดันกันให้กล้าตัดสินใจ แต่ต้องระวังการปะทะคารมเมื่อต่างฝ่ายต่างอยากเป็นฝ่ายนำในเรื่องเดียวกัน', biz: 'ลุยตลาดเร็ว ขยายยอดไว เหมาะกับงานเปิดตัว แคมเปญ และธุรกิจที่ต้องแข่งกับเวลา ควรแยกสิทธิ์การอนุมัติงบให้ชัดเพื่อลดความขัดแย้ง', rule: 'ตั้งกติกาคนถืองบและคนคุมหน้างานให้ชัดเจน อย่าใช้คำประชดตอนปิดงาน' },
+      'ธาตุไฟ|ธาตุดิน': { score: 78, badge: 'ดินรับไฟ · ต่อยอดได้', love: 'ฝ่ายดินช่วยถ่วงสมดุลให้ฝ่ายไฟไม่วู่วาม ส่วนฝ่ายไฟช่วยเติมไฟให้ชีวิตคู่ไม่จำเจ ข้อควรระวังคือฝ่ายดินอาจรู้สึกว่าฝ่ายไฟเปลี่ยนแผนเร็วเกินไป', biz: 'ลงตัวมากระหว่างสายสร้างกระแสกับสายวางระบบ/คุมต้นทุน หากเคารพจังหวะการทำงานของกันและกันจะโตได้ยาว', rule: 'ให้เกียรติความต่างของจังหวะคิด อย่ากดดันให้อีกฝ่ายเปลี่ยนตามทันที' },
+      'ธาตุไฟ|ธาตุลม': { score: 91, badge: 'ลมโหมไฟ · เกื้อหนุนแรง', love: 'สื่อสารกันรู้เรื่อง มีเรื่องคุยไม่รู้จบ เติมไอเดียและแรงบันดาลใจให้กันตลอดเวลา เป็นคู่ที่ช่วยกันเปิดโลกใหม่ได้ดีมาก', biz: 'เหมาะกับธุรกิจสื่อ การตลาด ออนไลน์ แบรนด์ และนวัตกรรม ควรมีคนคอยสรุปงบและปิดบัญชีให้จบเป็นรอบๆ', rule: 'ระวังการรับงานซ้อนหลายทางจนเหนื่อยเกินตัว ให้คัดเฉพาะดีลที่ทำเงินจริง' },
+      'ธาตุไฟ|ธาตุน้ำ': { score: 66, badge: 'ไอน้ำ · ต้องปรับจูน', love: 'ดึงดูดกันแรงในตอนแรกแต่มีมุมอ่อนไหวต่างกัน ฝ่ายน้ำต้องการความมั่นคงทางใจ ส่วนฝ่ายไฟต้องการพื้นที่และคำพูดตรงๆ', biz: 'ทำงานร่วมกันได้หากแบ่งโซนชัดเจน เช่น ฝ่ายไฟคุมการขาย ฝ่ายน้ำคุมลูกค้าสัมพันธ์และรายละเอียด', rule: 'คุยเรื่องความคาดหวังล่วงหน้า ไม่เก็บความน้อยใจไว้รวบยอด' },
+      'ธาตุดิน|ธาตุดิน': { score: 86, badge: 'ภูผาคู่ · มั่นคงสูง', love: 'ซื่อสัตย์ ดูแลกันด้วยความสม่ำเสมอ สร้างบ้านและสินทรัพย์ร่วมกันได้ดี ระวังความเงียบหรือการไม่ยอมง้อกันเมื่อมีปัญหา', biz: 'เหมาะกับอสังหาฯ ก่อสร้าง การผลิต และธุรกิจระยะยาว จุดอ่อนคือขยับตัวช้าเมื่อตลาดเปลี่ยนกะทันหัน', rule: 'นัดทบทวนแผนการตลาดปีละ 2 ครั้งเพื่อไม่ให้ตกเทรนด์' },
+      'ธาตุดิน|ธาตุลม': { score: 72, badge: 'ลมกัดเซาะ · ต้องจัดสมดุล', love: 'อีกคนเน้นความแน่นอน อีกคนเน้นความยืดหยุ่น หากสื่อสารด้วยเหตุผลจะช่วยเติมเต็มกันได้มาก', biz: 'ควรใช้จุดแข็งคนละด้านอย่างชัดเจน เช่น ลมวางกลยุทธ์/สื่อสาร ส่วนดินคุมสัญญา/คุณภาพ/ต้นทุน', rule: 'ตกลงตัวชี้วัดผลงาน (KPI) และกรอบเวลาให้เป็นลายลักษณ์อักษร' },
+      'ธาตุดิน|ธาตุน้ำ': { score: 93, badge: 'โคลนอุดม · เกื้อกูลลึก', love: 'อบอุ่น เกื้อกูล และเข้าใจความต้องการของกันและกันลึกซึ้ง เหมาะกับการสร้างครอบครัวที่มั่นคงและมีทรัพย์สินร่วมกัน', biz: 'หนุนกันดีมากในธุรกิจอาหาร สุขภาพ โรงแรม ที่ปรึกษา และการดูแลลูกค้า ระวังการเกรงใจกันจนไม่กล้าทวงเงินหรือปรับราคา', rule: 'แยกบัญชีเงินยืมและค่าใช้จ่ายส่วนตัวออกจากกองกลางให้ชัดเจน' },
+      'ธาตุลม|ธาตุลม': { score: 84, badge: 'สายลมคู่ · คล่องตัวสูง', love: 'เข้าอกเข้าใจกันทางความคิด เป็นเพื่อนคู่คิดและคู่เดินทางที่ดี ระวังความห่างเหินหากต่างคนต่างโฟกัสงานจนลืมเติมความหวาน', biz: 'เก่งมากด้านคอนเทนต์ ที่ปรึกษา เครือข่าย และดิจิทัล ควรมีผู้ช่วยด้านเอกสารและการเงินมาปิดจุดอ่อน', rule: 'กำหนดผู้รับผิดชอบหลักในแต่ละโปรเจกต์ให้ชัดเพื่อไม่ให้โยนงานกัน' },
+      'ธาตุลม|ธาตุน้ำ': { score: 74, badge: 'ละอองหมอก · ต้องสื่อสารชัด', love: 'มีเสน่ห์และผูกพันทางอารมณ์สูง แต่ต้องระวังการตีความคำพูดผิดไปเอง ควรยืนยันเจตนากันตรงๆ', biz: 'เหมาะกับงานออกแบบ งานเล่าเรื่อง และบริการเฉพาะกลุ่ม หากมีกติกาแบ่งสัดส่วนชัดเจนจะไปได้สวย', rule: 'สรุปผลการประชุมหรือข้อตกลงเป็นข้อความทุกครั้งหลังคุย' },
+      'ธาตุน้ำ|ธาตุน้ำ': { score: 88, badge: 'มหาสมุทร · ผูกพันลึก', love: 'รับรู้ความรู้สึกกันไวมาก ดูแลกันละเอียดอ่อน แต่ควรระวังการดึงอารมณ์ลบของอีกฝ่ายมาแบกไว้จนเครียดทั้งคู่', biz: 'เหมาะกับงานบำบัด การบริการ อาหาร และธุรกิจที่เน้นความไว้วางใจสูง ควรมีที่ปรึกษาด้านตัวเลขช่วยเบรกอารมณ์', rule: 'ตั้งเวลาพักแยกกันบ้างเมื่อเกิดความเครียดสะสม' }
+    ];
+    const PAIR_ADVICE_BANK = [
+      { title: 'จุดแข็งที่ส่งเสริมกัน', love: 'เมื่อทั้งสองฝ่ายสื่อสารความต้องการตรงไปตรงมาโดยไม่ประชด ความสัมพันธ์จะยิ่งมั่นคงและไว้ใจกันมากขึ้น', biz: 'มีมุมมองเสริมกันเรื่องการเปิดตลาดและการรักษาฐานลูกค้าเก่า ทำให้ปิดดีลได้ต่อเนื่อง' },
+      { title: 'จุดอ่อนที่ต้องระวัง', love: 'ระวังการนำเรื่องงานหรือความเหนื่อยล้าจากภายนอกมาลงกันที่บ้าน รวมถึงการคาดหวังให้อีกฝ่ายเดาใจ', biz: 'ระวังการแบ่งผลประโยชน์คลุมเครือในช่วงเริ่มต้น และความล่าช้าในการตัดสินใจตอนวิกฤต' },
+      { title: 'วิธีเสริมดวงคู่ / หุ้นส่วน', love: 'ชวนกันทำบุญร่วมกัน ถวายของเป็นคู่ หรือจัดทริปพักผ่อนสั้นๆ เพื่อรีเซ็ตพลังใจ', biz: 'ทำข้อตกลงหุ้นส่วน (MOU) ให้ครบทั้งกรณีเข้า-ออก และจัดสรรเงินปันผลตามสัดส่วนจริง' }
+    ];
+    function initPage() {
+      fillZodiacSelect('z1', '-- เลือกราศีฝ่ายที่ 1 --');
+      fillZodiacSelect('z2', '-- เลือกราศีฝ่ายที่ 2 --');
+      const sz1 = localStorage.getItem('saved_ascIndex');
+      if (sz1 !== null && sz1 !== '') document.getElementById('z1').value = sz1;
+    }
+    function setCompMode(m) {
+      compMode = m;
+      document.getElementById('btnLove').classList.toggle('active', m === 'love');
+      document.getElementById('btnBiz').classList.toggle('active', m === 'biz');
+      if (document.getElementById('resultCard').style.display === 'block') renderCompatibility();
+    }
+    function getPairEntry(e1, e2) {
+      const k1 = e1 + '|' + e2, k2 = e2 + '|' + e1;
+      return ELEMENT_MATRIX[k1] || ELEMENT_MATRIX[k2] || { score: 80, badge: 'สมดุลดี', love: 'ปรับตัวเข้าหากันได้ดี', biz: 'ทำงานร่วมกันได้ราบรื่น', rule: 'สื่อสารให้ชัดเจน' };
+    }
+    function renderCompatibility() {
+      const i1 = parseInt(document.getElementById('z1').value, 10);
+      const i2 = parseInt(document.getElementById('z2').value, 10);
+      if (isNaN(i1) || isNaN(i2)) { alert('กรุณาเลือกราศีให้ครบทั้ง 2 ฝ่ายก่อนครับ'); return; }
+      const n1 = document.getElementById('n1').value.trim() || 'ฝ่ายที่ 1';
+      const n2 = document.getElementById('n2').value.trim() || 'ฝ่ายที่ 2';
+      const z1 = ZODIAC_INFO[i1], z2 = ZODIAC_INFO[i2];
+      const pair = getPairEntry(z1.elem, z2.elem);
+      const diff = (i2 - i1 + 12) % 12;
+      const houseMap = ['ตนุ (ตัวตนเดียวกัน)','กดุมภะ (เกื้อหนุนการเงิน)','สหัชชะ (คู่คิด/เจรจา)','พันธุ (ครอบครัว/ฐานมั่นคง)','ปุตตะ (สร้างสรรค์/ต่อยอด)','อริ (ต้องฝ่าฟันร่วมกัน)','ปัตนิ (คู่ครอง/คู่สัญญาตรง)','มรณะ (พลิกผัน/เดินทางไกล)','ศุภะ (ผู้ใหญ่หนุน/เกียรติ)','กัมมะ (ร่วมงาน/สร้างชื่อ)','ลาภะ (นำโชคลาภมาให้)','วินาศ (ต้องวางกติกาปิดจุดรั่ว)'];
+      const adv = PAIR_ADVICE_BANK[(i1 + i2) % PAIR_ADVICE_BANK.length];
+      const modeTitle = compMode === 'love' ? 'วิเคราะห์ดวงสมพงษ์เนื้อคู่ & ความรัก (ฉบับขยายฟรี)' : 'วิเคราะห์ดวงสมพงษ์หุ้นส่วน & คู่ค้าธุรกิจ (ฉบับขยายฟรี)';
+      const mainText = compMode === 'love' ? pair.love : pair.biz;
+      const card = document.getElementById('resultCard');
+      card.style.display = 'block';
+      card.innerHTML =
+        '<h2 style="color:var(--gold-bright); font-size:1.25rem;">' + modeTitle + '</h2>' +
+        '<div class="score-banner">' +
+          '<div><strong>' + n1 + ' (' + z1.name + ') × ' + n2 + ' (' + z2.name + ')</strong><span class="pill">' + pair.badge + '</span> <span class="pill">เกณฑ์ภพ: ' + houseMap[diff] + '</span></div>' +
+          '<div class="score-num">คะแนน ' + pair.score + '/100</div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="sub-box"><strong>คำทำนายหลัก</strong>' + mainText + '</div>' +
+          '<div class="sub-box"><strong>กติกาทองสำหรับคู่นี้</strong>' + pair.rule + '</div>' +
+          '<div class="sub-box"><strong>' + adv.title + '</strong>' + (compMode === 'love' ? adv.love : adv.biz) + '</div>' +
+          '<div class="sub-box"><strong>พื้นฐานคู่ธาตุ</strong>' + n1 + ': ' + z1.trait + ' (' + z1.lord + ')<br>' + n2 + ': ' + z2.trait + ' (' + z2.lord + ')</div>' +
+        '</div>';
+    }
+    initPage();
+  </script>
+</body>
+</html>
