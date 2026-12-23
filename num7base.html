@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-midnight: #040816;
@@ -143,7 +144,7 @@
   <header class="top-nav">
     <a href="index.html" class="back-btn"><i class="fa-solid fa-chevron-left"></i> หน้าหลัก</a>
     <strong style="color: var(--gold-bright);">เลข 7 ตัว 4/9 ฐาน</strong>
-    <span style="width: 60px;"></span>
+    <span id="vipBadge" style="display:none; background:linear-gradient(135deg,#ffd700,#ff8c00); color:#1a0f00; font-size:0.76rem; font-weight:700; padding:4px 10px; border-radius:999px;"><i class="fa-solid fa-crown"></i> VIP</span>
   </header>
 
   <div class="panel">
@@ -246,12 +247,70 @@
       });
       if (typeof calcNum7Base === 'function') calcNum7Base();
     }
-    function switchNum7Mode(mode) {
-      AppState.currentNum7Mode = mode;
+
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let isVip = false;
+
+    function updateVipUi() {
+      const badge = document.getElementById('vipBadge');
+      if (badge) badge.style.display = isVip ? 'inline-flex' : 'none';
       const btnFree = document.getElementById('btn-num7-free');
       const btnVip = document.getElementById('btn-num7-vip');
-      if (btnFree) btnFree.classList.toggle('active', mode === 'free');
-      if (btnVip) btnVip.classList.toggle('active', mode === 'vip');
+      if (btnFree) btnFree.classList.toggle('active', AppState.currentNum7Mode === 'free');
+      if (btnVip) btnVip.classList.toggle('active', AppState.currentNum7Mode === 'vip');
+    }
+
+    async function checkVipAndSession() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      isVip = active;
+      AppState.isVipUser = active;
+      localStorage.setItem('ks_vip_active', isVip ? 'true' : 'false');
+      if (!isVip) AppState.currentNum7Mode = 'free';
+      updateVipUi();
+    }
+
+    function renderVipLockCard() {
+      const tableWrapper = document.getElementById('num7TableWrapper');
+      const analysisTitle = document.getElementById('num7AnalysisTitle');
+      const analysisBody = document.getElementById('num7AnalysisBody');
+      if (tableWrapper) tableWrapper.innerHTML = '';
+      if (analysisTitle) analysisTitle.textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
+      if (analysisBody) {
+        analysisBody.innerHTML = `
+          <div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);">
+            <div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div>
+            <h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4>
+            <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p>
+            <a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
+          </div>
+        `;
+      }
+    }
+
+    function switchNum7Mode(mode) {
+      if (mode === 'vip' && !isVip) {
+        AppState.currentNum7Mode = 'free';
+        updateVipUi();
+        if (typeof calcNum7Base === 'function') calcNum7Base();
+        alert('รายงาน VIP ฉบับเต็มสงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      AppState.currentNum7Mode = mode;
+      updateVipUi();
       calcNum7Base();
     }
     function calcNum7Base() {
@@ -276,7 +335,11 @@
   const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || 1;
   const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (new Date().getFullYear() + 543);
 
-  const isVip = (safeAppState.currentNum7Mode === 'vip');
+  if (safeAppState.currentNum7Mode === 'vip' && !isVip) {
+    renderVipLockCard();
+    return;
+  }
+  const isVip = (safeAppState.currentNum7Mode === 'vip' && isVip);
 
   // คำนวณอายุย่างจริง (ขยับเพิ่มเมื่อถึงวันเกิดในปีจรนั้นๆ)
   let ageFull = tY - bY;
@@ -784,8 +847,9 @@
       };
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       initSelectors();
+      await checkVipAndSession();
       runNum7Standalone();
     });
   </script>
