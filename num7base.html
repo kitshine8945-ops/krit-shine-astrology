@@ -328,6 +328,18 @@
       27:"จุดอ่อนคือรับภาระหนักเกินกำลังตัวคนเดียวจนกดดันตัวเองสูง"
     };
 
+    function getDynamicNote(seed, tag) {
+      const notes = [
+        "จังหวะนี้เน้นการวางแผนอย่างมีสติและตรวจสอบรายละเอียดให้ครบ",
+        "พลังงานเอื้อต่อการเริ่มต้นใหม่ แต่ควรเผื่อทางสำรองเสมอ",
+        "เน้นความสม่ำเสมอและการสื่อสารที่ตรงไปตรงมาจะลดแรงเสียดทาน",
+        "เป็นช่วงที่ต้องชั่งน้ำหนักระหว่างโอกาสกับต้นทุนแฝงให้ชัดเจน",
+        "ควรจัดลำดับความสำคัญของงานและงบประมาณไม่ให้กระจัดกระจาย"
+      ];
+      const idx = Math.abs(Number(seed) || 0) % notes.length;
+      return notes[idx] + " (" + tag + ")";
+    }
+
     function getPowerMeaning(num) {
       return POWER_MEANING_1_TO_27[num] || ('กำลังเลข ' + num + ' ส่งผลตามจังหวะกำลังเฉพาะของฐานชะตา');
     }
@@ -498,7 +510,7 @@
         analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)';
         analysisBody.innerHTML = ''
           + '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong><p style="margin-top:4px;">อัตตะตก ' + row1[0] + ' (' + FREE_BASE1_MEANING[row1[0]] + ') และกำลังรวม ' + row4[0] + ' (' + (FREE_BASE4_MEANING[row4[0]] || getPowerMeaning(row4[0])) + ') · วันเกิด ' + bD + '/' + bM + '/' + bY + '</p></div>'
-          + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + (FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ')</p></div>'
+          + '<div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong><p style="margin-top:4px;">ธนังตก ' + row1[2] + ' (' + FREE_BASE1_MEANING[row1[2]] + ') และกำลังรวม ' + row4[2] + ' (' + ((FREE_BASE4_MEANING[row4[2]] || 'กำลังรวม ' + row4[2]) + ' · ' + getDynamicNote(bD * 3 + bM * 7 + row4[2], 'พื้นดวง')) + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong><p style="margin-top:4px;">ปิตา ' + row1[3] + ' (' + FREE_BASE1_MEANING[row1[3]] + ') · มาตา ' + row1[4] + ' (' + FREE_BASE1_MEANING[row1[4]] + ') · โภคา ' + row1[5] + ' (' + FREE_BASE1_MEANING[row1[5]] + ')</p></div>'
           + '<div class="desc-block"><strong style="color:#ffb74d;">• ฐานหินะ & มัชฌิมา:</strong>'
           + '<p style="margin-top:4px;">หินะ ' + row1[1] + ' (รวม ' + row4[1] + '): ' + (FREE_HINA_MEANING[row1[1]] || '') + ' (' + (FREE_BASE4_MEANING[row4[1]] || 'กำลังรวม ' + row4[1]) + ')</p>'
@@ -518,8 +530,8 @@
         + '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">'
         + '<div class="desc-block"><strong style="color:#ffd700;">อัตตะ กำลังรวม ' + row4[0] + ' (ฐาน ๙ ได้ ' + row9[0] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[0]) + ' · ' + getPowerWeakness(row9[0]) + '</p></div>'
         + '<div class="desc-block"><strong style="color:#81c784;">ธนัง กำลังรวม ' + row4[2] + ' (ฐาน ๙ ได้ ' + row9[2] + ')</strong><p style="margin-top:4px;">' + getPowerMeaning(row9[2]) + ' · ' + getPowerWeakness(row9[2]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getPowerMeaning(row9[3]) + ' / มาตา: ' + getPowerMeaning(row9[4]) + '</p></div>'
-        + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getPowerMeaning(row9[5]) + ' / มัชฌิมา: ' + getPowerMeaning(row9[6]) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#64b5f6;">ปิตา - มาตา ฐาน ๙ ได้ ' + row9[3] + ' และ ' + row9[4] + '</strong><p style="margin-top:4px;">ปิตา: ' + getPowerMeaning(row9[3]) + ' / มาตา: ' + getPowerMeaning(row9[4]) + ' · ' + getDynamicNote(tD + tM * 5 + row9[3], 'จร ' + tD + '/' + tM + '/' + tY) + '</p></div>'
+        + '<div class="desc-block"><strong style="color:#ffb74d;">โภคา - มัชฌิมา ฐาน ๙ ได้ ' + row9[5] + ' และ ' + row9[6] + '</strong><p style="margin-top:4px;">โภคา: ' + getPowerMeaning(row9[5]) + ' / มัชฌิมา: ' + getPowerMeaning(row9[6]) + ' · ' + getDynamicNote(tY + tD * 2 + row9[6], 'อายุย่าง ' + ageYang) + '</p></div>'
         + '</div>'
         + '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret):</strong><p style="margin-top:4px; color:#fff;">' + getPowerWeakness(activeVipNum) + ' แนะนำทำบุญค่าน้ำไฟ แสงสว่าง หรือช่วยเหลือผู้คนตามกำลังศรัทธา</p></div>'
         + extPack.bodyHtml;
