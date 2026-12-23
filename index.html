@@ -12083,8 +12083,8 @@ function printReportBox() {
     
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('
-<script>
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
   window.switchLottoMode = window.switchLottoMode || function(mode) {
     const freeBtn = document.getElementById('btn-lotto-free');
     const vipBtn = document.getElementById('btn-lotto-vip');
