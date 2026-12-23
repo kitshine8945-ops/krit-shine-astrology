@@ -44,12 +44,14 @@
       background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,14,28,0.96));
       border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; align-items: end; }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
       width: 100%; background: rgba(8,12,24,0.9); color: #fff;
       border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 10px; font-family: inherit;
     }
+    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .control-sm { padding: 8px 6px; font-size: 0.82rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-box {
@@ -88,7 +90,7 @@
     <section class="card">
       <h1 style="color:var(--gold-bright); font-size:1.45rem;">ดูดวงชะตารายวันเฉพาะลัคนา (ฉบับขยายฟรี)</h1>
       <p style="color:var(--text-muted); font-size:0.88rem;">แยกไฟล์ออกมาเพื่อเพิ่มคำทำนายรายวัน เจาะงาน เงิน รัก สุขภาพ ช่วงเวลาทอง และข้อควรเลี่ยง โดยไม่ทำหน้าหลักหนัก</p>
-      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div><div class="field"><label>ชั่วโมงเกิด</label><select id="fHour" class="control"></select></div><div class="field"><label>นาทีเกิด</label><select id="fMinute" class="control"></select></div><div class="field"><label>วันที่พยากรณ์</label><input id="fTargetDate" class="control" type="date"></div></div>
+      <div class="form-grid no-print"><div class="field"><label>ชื่อเจ้าชะตา</label><input id="fName" class="control" type="text" placeholder="ระบุชื่อ"></div><div class="field"><label>วันเกิด</label><select id="fDay" class="control"></select></div><div class="field"><label>เดือนเกิด</label><select id="fMonth" class="control"></select></div><div class="field"><label>ปีเกิด (พ.ศ.)</label><select id="fYearBE" class="control"></select></div><div class="field"><label>เวลาเกิด (ชม./นาที)</label><div class="time-pair"><select id="fHour" class="control control-sm"></select><select id="fMinute" class="control control-sm"></select></div></div><div class="field"><label>วันที่พยากรณ์</label><input id="fTargetDate" class="control" type="date"></div></div>
       <div style="margin-top:14px;" class="no-print"><button type="button" class="btn btn-gold" onclick="renderDaily()"><i class="fa-solid fa-sparkles"></i> วิเคราะห์ดวงรายวัน</button></div>
     </section>
     <section id="resultCard" class="card" style="display:none;"></section>
@@ -118,11 +120,16 @@
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option('พ.ศ. ' + y, y));
       if (includeTime) {
         const hSel = document.getElementById('fHour'), minSel = document.getElementById('fMinute');
+        hSel.add(new Option('ชม.', ''));
         for (let h = 0; h < 24; h++) hSel.add(new Option(String(h).padStart(2,'0') + ' น.', h));
-        minSel.add(new Option('-- เลือก --', ''));
-        for (let mn = 0; mn < 60; mn += 5) minSel.add(new Option(String(mn).padStart(2,'0') + ' นาที', mn));
+        minSel.add(new Option('นาที', ''));
+        for (let mn = 0; mn < 60; mn++) minSel.add(new Option(String(mn).padStart(2,'0') + ' น.', mn));
       }
-      // ไม่ดึงค่าวัน/เดือน/ปีเกิด/เวลาเกิดจาก localStorage เพื่อไม่ให้ฟิกวันเดิมค้างไว้
+    }
+    function populateTransitYears(startBE, endBE) {
+      const tSel = document.getElementById('fTargetYearBE');
+      tSel.add(new Option('-- เลือก --', ''));
+      for (let y = startBE; y >= endBE; y--) tSel.add(new Option('พ.ศ. ' + y, y));
     }
     function calcAscIndex(d, m, yBE, h, mn) {
       const starts = [{m:4,d:13},{m:5,d:14},{m:6,d:14},{m:7,d:16},{m:8,d:16},{m:9,d:16},{m:10,d:17},{m:11,d:16},{m:12,d:15},{m:1,d:14},{m:2,d:13},{m:3,d:14}];
