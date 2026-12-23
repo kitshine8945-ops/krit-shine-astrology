@@ -31,7 +31,7 @@
     }
     .back-btn { color: var(--gold-bright); text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
     .panel { width: 100%; max-width: 960px; background: rgba(15, 23, 42, 0.96); border: 1.5px solid var(--border-soft); border-radius: 16px; padding: 22px; }
-    .birth-bar { display: grid; grid-template-columns: 1.3fr 0.7fr 1fr 0.9fr 0.8fr 0.8fr auto; gap: 8px; margin-bottom: 16px; align-items: end; }
+    .birth-bar { display: grid; grid-template-columns: 1.4fr 0.8fr 1.1fr 1fr auto; gap: 8px; margin-bottom: 16px; align-items: end; }
     .birth-bar label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 4px; }
     .form-control { width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; }
     .btn-calc { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -58,8 +58,6 @@
       <div><label>วัน</label><select id="birthDay" class="form-control"></select></div>
       <div><label>เดือน</label><select id="birthMonth" class="form-control"></select></div>
       <div><label>ปี พ.ศ.</label><select id="birthYearBE" class="form-control"></select></div>
-      <div><label>ชั่วโมง</label><select id="birthHour24" class="form-control"></select></div>
-      <div><label>นาที</label><select id="birthMinute24" class="form-control"></select></div>
       <button type="button" class="btn-calc" onclick="runNum7Standalone()">คำนวณ</button>
     </div>
 
@@ -69,6 +67,18 @@
       <button type="button" class="tier-btn" id="btn-num7-vip" onclick="switchNum7Mode('vip')"><i class="fa-solid fa-crown"></i> เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)</button>
     </div>
     <h3 style="color:var(--gold-bright); text-align:center; margin-bottom:12px;"><i class="fa-solid fa-table-cells"></i> พยากรณ์ศาสตร์เลข 7 ตัว (คลังทำนายจัดเต็ม)</h3>
+    <div id="vipTransitBar" style="display:none; background:rgba(255,215,0,0.07); border:1px solid rgba(245,196,105,0.45); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:end;">
+        <div style="flex:1; min-width:85px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">วันจร</label><select id="transitDay" class="form-control" onchange="calcNum7Base()"></select></div>
+        <div style="flex:1.2; min-width:115px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">เดือนจร</label><select id="transitMonth" class="form-control" onchange="calcNum7Base()"></select></div>
+        <div style="flex:1; min-width:105px;"><label style="display:block; font-size:0.75rem; color:#ffd700; margin-bottom:3px;">ปีจร (พ.ศ.)</label><select id="transitYearBE" class="form-control" onchange="calcNum7Base()"></select></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-calc" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('today')">วันนี้</button>
+          <button type="button" class="tier-btn active" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('next1')">ปีหน้า 2570</button>
+          <button type="button" class="tier-btn active" style="padding:8px 10px; font-size:0.78rem;" onclick="setTransitPreset('next2')">อีก 2 ปี 2571</button>
+        </div>
+      </div>
+    </div>
     <div id="num7TableWrapper" style="overflow-x:auto;"></div>
     <div id="num7AnalysisBox" style="margin-top:14px; background:rgba(14,20,38,0.95); padding:18px; border-radius:12px; border:1px solid var(--border-soft);">
       <h4 id="num7AnalysisTitle" style="color:#ffd700; margin-bottom:8px;"></h4>
@@ -89,19 +99,42 @@
       const dEl = document.getElementById('birthDay');
       const mEl = document.getElementById('birthMonth');
       const yEl = document.getElementById('birthYearBE');
-      const hEl = document.getElementById('birthHour24');
-      const minEl = document.getElementById('birthMinute24');
+      const tdEl = document.getElementById('transitDay');
+      const tmEl = document.getElementById('transitMonth');
+      const tyEl = document.getElementById('transitYearBE');
 
       dEl.innerHTML = '<option value="">-- วัน --</option>';
-      for (let d = 1; d <= 31; d++) dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+      tdEl.innerHTML = '';
+      for (let d = 1; d <= 31; d++) {
+        dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+        tdEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+      }
       mEl.innerHTML = '<option value="">-- เดือน --</option>';
-      MONTH_NAMES.forEach((n, i) => { mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>'; });
+      tmEl.innerHTML = '';
+      MONTH_NAMES.forEach((n, i) => {
+        mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
+        tmEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>';
+      });
       yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
-      for (let y = 2569; y >= 2470; y--) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
-      hEl.innerHTML = '<option value="">-- ชม. --</option>';
-      for (let h = 0; h < 24; h++) hEl.innerHTML += '<option value="' + h + '">' + String(h).padStart(2, '0') + ' น.</option>';
-      minEl.innerHTML = '<option value="">-- นาที --</option>';
-      for (let m = 0; m < 60; m++) minEl.innerHTML += '<option value="' + m + '">' + String(m).padStart(2, '0') + ' น.</option>';
+      tyEl.innerHTML = '';
+      for (let y = 2575; y >= 2470; y--) {
+        if (y <= 2569) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
+        if (y >= 2565) tyEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
+      }
+      setTransitPreset('today');
+    }
+
+    function setTransitPreset(preset) {
+      const now = new Date();
+      const d = now.getDate();
+      const m = now.getMonth() + 1;
+      let yBE = now.getFullYear() + 543;
+      if (preset === 'next1') yBE = 2570;
+      if (preset === 'next2') yBE = 2571;
+      document.getElementById('transitDay').value = String(d);
+      document.getElementById('transitMonth').value = String(m);
+      document.getElementById('transitYearBE').value = String(yBE);
+      calcNum7Base();
     }
 
     function updateVipUi() {
@@ -159,8 +192,6 @@
       const dVal = parseInt(document.getElementById('birthDay').value, 10);
       const mVal = parseInt(document.getElementById('birthMonth').value, 10);
       const yVal = parseInt(document.getElementById('birthYearBE').value, 10);
-      const hVal = parseInt(document.getElementById('birthHour24').value, 10);
-      const minVal = parseInt(document.getElementById('birthMinute24').value, 10);
 
       if (!dVal || !mVal || !yVal) {
         document.querySelectorAll('.dynamic-user-badge').forEach(b => { b.textContent = 'กรุณาเลือก วัน / เดือน / ปีเกิด แล้วกด "คำนวณ"'; });
@@ -172,8 +203,6 @@
 
       AppState.userName = rawName || '-';
       AppState.birthDay = dVal; AppState.birthMonth = mVal; AppState.birthBE = yVal;
-      AppState.birthHour = Number.isNaN(hVal) ? 6 : hVal;
-      AppState.birthMinute = Number.isNaN(minVal) ? 0 : minVal;
 
       document.querySelectorAll('.dynamic-user-badge').forEach(b => {
         b.textContent = 'เจ้าชะตา: ' + AppState.userName + ' · วันเกิด: ' + AppState.birthDay + ' ' + MONTH_NAMES[AppState.birthMonth - 1] + ' พ.ศ. ' + AppState.birthBE;
