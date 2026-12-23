@@ -14030,20 +14030,24 @@ function renderBaziDirect() {
     }
 
 try {
-    const luck = document.getElementById('bazi-vip-luckcycle');
-    if (luck) {
-      luck.innerHTML = "<strong><i class='fa-solid fa-compass'></i> มหาวัฏจักรโชคชะตา 10 ปี (Luck Pillars) อิงวันจร " + 
-                       tD + " " + tMName + " " + tY + ":</strong><br>" +
-                       "วัฏจักรพลังงานประจำปี พ.ศ. " + tY + " (วันจร " + tD + "/" + tM + "): " +
-                       "ธาตุให้คุณส่งกำลังหนุนนำ ทำให้การเจรจาค้าขายและการขยายเครือข่ายเติบโตอย่างก้าวกระโดดสำหรับดิถี " + 
-                       dayMaster.name;
+      const luck = document.getElementById('bazi-vip-luckcycle');
+      if (luck) {
+        luck.innerHTML = "<strong><i class='fa-solid fa-compass'></i> มหาวัฏจักรโชคชะตา 10 ปี (Luck Pillars) อิงวันจร " +
+                         tD + " " + tMName + " " + tY + ":</strong><br>" +
+                         "วัฏจักรพลังงานประจำปี พ.ศ. " + tY + " (วันจร " + tD + "/" + tM + "): " +
+                         "ธาตุให้คุณส่งกำลังหนุนนำ ทำให้การเจรจาค้าขายและการขยายเครือข่ายเติบโตอย่างก้าวกระโดดสำหรับดิถี " +
+                         dayMaster.name;
+      }
+    } catch (err) {
+      console.error("BaZi Render Error:", err);
     }
   } catch (err) {
-    console.error("BaZi Render Error:", err);
+    console.error("BaZi calculation error:", err);
   }
+}
 
-  window.renderBaziDirect = renderBaziDirect;
-  window.calcBaziEngine = renderBaziDirect;
+window.renderBaziDirect = renderBaziDirect;
+window.calcBaziEngine = renderBaziDirect;
 // ฟังก์ชันเปิดโมดอลปาจื่อ (BaZi Modal)
 function openBaziModal() {
   const modal = document.getElementById('modal-bazi');
@@ -14389,8 +14393,7 @@ function renderSajuDirect() {
 
       let daeunIdx = Math.abs((dVal * 19) + (mVal * 7) + (yVal % 100) + (tD * 13) + (tM * 5) + (tY % 100)) % DAEUN_POOLS.length;
       let selectedDaeunText = DAEUN_POOLS[daeunIdx];
-
-    try {
+try {
     const luck = document.getElementById('saju-vip-luckcycle');
     if (luck) {
       luck.innerHTML = "<strong><i class='fa-solid fa-compass'></i> มหาวัฏจักรแดอุน 10 ปี (Dae-un - 대운) อิงวันเกิด:</strong> " + selectedDaeunText;
@@ -14399,7 +14402,6 @@ function renderSajuDirect() {
     console.error("Saju Render Error:", err);
   }
 }
-
 window.renderSajuDirect = renderSajuDirect;
 window.calcSajuEngine = renderSajuDirect;
 
