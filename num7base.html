@@ -20,124 +20,29 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 20px;
-      font-family: 'Prompt', sans-serif;
-      background: var(--bg-midnight);
-      color: var(--text-white);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      margin: 0; padding: 20px; font-family: 'Prompt', sans-serif;
+      background: var(--bg-midnight); color: var(--text-white);
+      display: flex; flex-direction: column; align-items: center;
     }
     .top-nav {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid var(--border-soft);
+      width: 100%; max-width: 960px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; margin-bottom: 18px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border-soft);
     }
-    .back-btn {
-      color: var(--gold-bright);
-      text-decoration: none;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .panel {
-      width: 100%;
-      max-width: 960px;
-      background: rgba(15, 23, 42, 0.96);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .birth-bar {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr 1fr 0.9fr 0.8fr 0.8fr auto;
-      gap: 8px;
-      margin-bottom: 16px;
-      align-items: end;
-    }
-    .birth-bar label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-    .form-control {
-      width: 100%;
-      background: #0b1120;
-      color: #fff;
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-    .btn-calc {
-      background: linear-gradient(135deg, #ffd700 0%, #d97706 100%);
-      color: #0b0f19;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tier-switcher {
-      display: flex;
-      gap: 8px;
-      background: rgba(8, 14, 28, 0.85);
-      padding: 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      margin-bottom: 14px;
-    }
-    .tier-btn {
-      flex: 1;
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tier-btn.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #0b0f19;
-    }
-    .modal-overlay {
-      position: static !important;
-      display: block !important;
-      background: transparent !important;
-      padding: 0 !important;
-    }
-    .modal-content {
-      max-width: 100% !important;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-    .modal-close-btn { display: none !important; }
-    .dynamic-user-badge {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
-      color: var(--gold-bright);
-    }
-    @media (max-width: 820px) {
-      .birth-bar { grid-template-columns: 1fr 1fr; }
-    }
+    .back-btn { color: var(--gold-bright); text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
+    .panel { width: 100%; max-width: 960px; background: rgba(15, 23, 42, 0.96); border: 1.5px solid var(--border-soft); border-radius: 16px; padding: 22px; }
+    .birth-bar { display: grid; grid-template-columns: 1.3fr 0.7fr 1fr 0.9fr 0.8fr 0.8fr auto; gap: 8px; margin-bottom: 16px; align-items: end; }
+    .birth-bar label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 4px; }
+    .form-control { width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; }
+    .btn-calc { background: linear-gradient(135deg, #ffd700 0%, #d97706 100%); color: #0b0f19; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tier-switcher { display: flex; gap: 8px; background: rgba(8, 14, 28, 0.85); padding: 6px; border-radius: 12px; border: 1px solid var(--border-soft); margin-bottom: 14px; }
+    .tier-btn { flex: 1; background: transparent; color: var(--text-muted); border: none; border-radius: 8px; padding: 9px 12px; font-weight: 600; cursor: pointer; }
+    .tier-btn.active { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0b0f19; }
+    .dynamic-user-badge { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.84rem; color: var(--gold-bright); }
+    .fortune-table th, .fortune-table td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .fortune-table th { color: var(--gold-bright); }
+    .desc-block { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; margin-bottom: 8px; }
+    @media (max-width: 820px) { .birth-bar { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
@@ -158,65 +63,97 @@
       <button type="button" class="btn-calc" onclick="runNum7Standalone()">คำนวณ</button>
     </div>
 
-    <div class="modal-overlay" id="modal-num7base">
-    <div class="modal-content" style="max-width: 890px;">
-      <div class="modal-close-btn" onclick="closeModal('modal-num7base')"><i class="fa-solid fa-xmark"></i></div>
-      <div class="profile-astro-badge dynamic-user-badge"></div>
-      <div class="tier-switcher">
-        <button type="button" class="tier-btn active" id="btn-num7-free" onclick="switchNum7Mode('free')">เลข 7 ตัว 4 ฐาน (ฟรี)</button>
-        <button type="button" class="tier-btn" id="btn-num7-vip" onclick="switchNum7Mode('vip')"><i class="fa-solid fa-crown"></i> เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)</button>
-      </div>
-      <h3 style="color:var(--gold-bright); text-align:center; margin-bottom:12px;"><i class="fa-solid fa-table-cells"></i> พยากรณ์ศาสตร์เลข 7 ตัว (คลังทำนายจัดเต็ม)</h3>
-      <div id="num7TableWrapper" style="overflow-x:auto;"></div>
-      <div id="num7AnalysisBox" style="margin-top:14px; background:rgba(14,20,38,0.95); padding:18px; border-radius:12px; border:1px solid var(--border-soft);">
-        <h4 id="num7AnalysisTitle" style="color:#ffd700; margin-bottom:8px;"></h4>
-        <div id="num7AnalysisBody" style="font-size:0.88rem; color:#cfd8dc; line-height:1.85;"></div>
-      </div>
+    <div class="profile-astro-badge dynamic-user-badge"></div>
+    <div class="tier-switcher">
+      <button type="button" class="tier-btn active" id="btn-num7-free" onclick="switchNum7Mode('free')">เลข 7 ตัว 4 ฐาน (ฟรี)</button>
+      <button type="button" class="tier-btn" id="btn-num7-vip" onclick="switchNum7Mode('vip')"><i class="fa-solid fa-crown"></i> เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)</button>
     </div>
-  </div>
+    <h3 style="color:var(--gold-bright); text-align:center; margin-bottom:12px;"><i class="fa-solid fa-table-cells"></i> พยากรณ์ศาสตร์เลข 7 ตัว (คลังทำนายจัดเต็ม)</h3>
+    <div id="num7TableWrapper" style="overflow-x:auto;"></div>
+    <div id="num7AnalysisBox" style="margin-top:14px; background:rgba(14,20,38,0.95); padding:18px; border-radius:12px; border:1px solid var(--border-soft);">
+      <h4 id="num7AnalysisTitle" style="color:#ffd700; margin-bottom:8px;"></h4>
+      <div id="num7AnalysisBody" style="font-size:0.88rem; color:#cfd8dc; line-height:1.85;"></div>
+    </div>
   </div>
 
   <script>
-    const MONTH_NAMES = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-    const AppState = {
-      isVipUser: localStorage.getItem('ks_vip_active') === 'true',
-      currentNum7Mode: 'free',
-      userName: '',
-      birthDay: null,
-      birthMonth: null,
-      birthBE: null,
-      birthHour: null,
-      birthMinute: null
-    };
-    function closeModal() {}
+    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
+    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const MONTH_NAMES = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+    const AppState = { isVipUser: false, currentNum7Mode: 'free', userName: '', birthDay: null, birthMonth: null, birthBE: null, birthHour: null, birthMinute: null };
+    let isVip = false;
+
     function initSelectors() {
       const dEl = document.getElementById('birthDay');
       const mEl = document.getElementById('birthMonth');
       const yEl = document.getElementById('birthYearBE');
       const hEl = document.getElementById('birthHour24');
       const minEl = document.getElementById('birthMinute24');
-      dEl.innerHTML = '';
-      for (let d = 1; d <= 31; d++) dEl.innerHTML += `<option value="${d}">${d}</option>`;
-      mEl.innerHTML = '';
-      MONTH_NAMES.forEach((n, i) => mEl.innerHTML += `<option value="${i+1}">${n}</option>`);
-      yEl.innerHTML = '';
-      for (let y = 2569; y >= 2470; y--) yEl.innerHTML += `<option value="${y}">พ.ศ. ${y}</option>`;
-      hEl.innerHTML = '';
-      for (let h = 0; h < 24; h++) hEl.innerHTML += `<option value="${h}">${String(h).padStart(2,'0')} น.</option>`;
-      minEl.innerHTML = '';
-      for (let m = 0; m < 60; m++) minEl.innerHTML += `<option value="${m}">${String(m).padStart(2,'0')} น.</option>`;
 
-      dEl.innerHTML = '<option value="">-- วัน --</option>' + dEl.innerHTML;
-      mEl.innerHTML = '<option value="">-- เดือน --</option>' + mEl.innerHTML;
-      yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>' + yEl.innerHTML;
-      hEl.innerHTML = '<option value="">-- ชม. --</option>' + hEl.innerHTML;
-      minEl.innerHTML = '<option value="">-- นาที --</option>' + minEl.innerHTML;
-      dEl.value = '';
-      mEl.value = '';
-      yEl.value = '';
-      hEl.value = '';
-      minEl.value = '';
+      dEl.innerHTML = '<option value="">-- วัน --</option>';
+      for (let d = 1; d <= 31; d++) dEl.innerHTML += '<option value="' + d + '">' + d + '</option>';
+      mEl.innerHTML = '<option value="">-- เดือน --</option>';
+      MONTH_NAMES.forEach((n, i) => { mEl.innerHTML += '<option value="' + (i + 1) + '">' + n + '</option>'; });
+      yEl.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
+      for (let y = 2569; y >= 2470; y--) yEl.innerHTML += '<option value="' + y + '">พ.ศ. ' + y + '</option>';
+      hEl.innerHTML = '<option value="">-- ชม. --</option>';
+      for (let h = 0; h < 24; h++) hEl.innerHTML += '<option value="' + h + '">' + String(h).padStart(2, '0') + ' น.</option>';
+      minEl.innerHTML = '<option value="">-- นาที --</option>';
+      for (let m = 0; m < 60; m++) minEl.innerHTML += '<option value="' + m + '">' + String(m).padStart(2, '0') + ' น.</option>';
     }
+
+    function updateVipUi() {
+      const badge = document.getElementById('vipBadge');
+      if (badge) badge.style.display = isVip ? 'inline-flex' : 'none';
+      document.getElementById('btn-num7-free').classList.toggle('active', AppState.currentNum7Mode === 'free');
+      document.getElementById('btn-num7-vip').classList.toggle('active', AppState.currentNum7Mode === 'vip');
+    }
+
+    async function checkVipAndSession() {
+      let active = false;
+      if (_supabase && location.protocol !== 'file:') {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session && session.user) {
+            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
+            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
+            const valid = !(prof && prof.vip_expire_date) || new Date(prof.vip_expire_date).getTime() > Date.now();
+            active = Boolean(flag && valid);
+          }
+        } catch (e) { active = false; }
+      }
+      if (!active && localStorage.getItem('ks_vip_active') === 'true') {
+        const exp = localStorage.getItem('ks_vip_expire');
+        if (!exp || new Date(exp).getTime() > Date.now()) active = true;
+      }
+      isVip = active;
+      AppState.isVipUser = active;
+      if (!isVip) AppState.currentNum7Mode = 'free';
+      updateVipUi();
+    }
+
+    function renderVipLockCard() {
+      document.getElementById('num7TableWrapper').innerHTML = '';
+      document.getElementById('num7AnalysisTitle').textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
+      document.getElementById('num7AnalysisBody').innerHTML = '<div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);"><div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div><h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4><p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี</p><a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a></div>';
+    }
+
+    function switchNum7Mode(mode) {
+      if (mode === 'vip' && !isVip) {
+        AppState.currentNum7Mode = 'free';
+        updateVipUi();
+        renderVipLockCard();
+        alert('รายงาน VIP ฉบับเต็มสงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
+        window.location.href = 'index.html#modal-member';
+        return;
+      }
+      AppState.currentNum7Mode = mode;
+      updateVipUi();
+      calcNum7Base();
+    }
+
     function runNum7Standalone() {
       const rawName = (document.getElementById('userName').value || '').trim();
       const dVal = parseInt(document.getElementById('birthDay').value, 10);
@@ -226,9 +163,7 @@
       const minVal = parseInt(document.getElementById('birthMinute24').value, 10);
 
       if (!dVal || !mVal || !yVal) {
-        document.querySelectorAll('.dynamic-user-badge').forEach(b => {
-          b.textContent = 'กรุณาเลือก วัน / เดือน / ปีเกิด แล้วกด "คำนวณ"';
-        });
+        document.querySelectorAll('.dynamic-user-badge').forEach(b => { b.textContent = 'กรุณาเลือก วัน / เดือน / ปีเกิด แล้วกด "คำนวณ"'; });
         document.getElementById('num7TableWrapper').innerHTML = '';
         document.getElementById('num7AnalysisTitle').textContent = '';
         document.getElementById('num7AnalysisBody').innerHTML = '';
@@ -236,577 +171,105 @@
       }
 
       AppState.userName = rawName || '-';
-      AppState.birthDay = dVal;
-      AppState.birthMonth = mVal;
-      AppState.birthBE = yVal;
+      AppState.birthDay = dVal; AppState.birthMonth = mVal; AppState.birthBE = yVal;
       AppState.birthHour = Number.isNaN(hVal) ? 6 : hVal;
       AppState.birthMinute = Number.isNaN(minVal) ? 0 : minVal;
 
       document.querySelectorAll('.dynamic-user-badge').forEach(b => {
-        b.textContent = `เจ้าชะตา: ${AppState.userName} · วันเกิด: ${AppState.birthDay} ${MONTH_NAMES[AppState.birthMonth - 1]} พ.ศ. ${AppState.birthBE}`;
+        b.textContent = 'เจ้าชะตา: ' + AppState.userName + ' · วันเกิด: ' + AppState.birthDay + ' ' + MONTH_NAMES[AppState.birthMonth - 1] + ' พ.ศ. ' + AppState.birthBE;
       });
-      if (typeof calcNum7Base === 'function') calcNum7Base();
-    }
-
-    const SUPABASE_URL = 'https://kgezsjtngfhxpmkpwjym.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
-    const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-    let isVip = false;
-
-    function updateVipUi() {
-      const badge = document.getElementById('vipBadge');
-      if (badge) badge.style.display = isVip ? 'inline-flex' : 'none';
-      const btnFree = document.getElementById('btn-num7-free');
-      const btnVip = document.getElementById('btn-num7-vip');
-      if (btnFree) btnFree.classList.toggle('active', AppState.currentNum7Mode === 'free');
-      if (btnVip) btnVip.classList.toggle('active', AppState.currentNum7Mode === 'vip');
-    }
-
-    async function checkVipAndSession() {
-      let active = false;
-      if (_supabase && location.protocol !== 'file:') {
-        try {
-          const { data: { session } } = await _supabase.auth.getSession();
-          if (session?.user) {
-            const { data: prof } = await _supabase.from('profiles').select('is_vip,vip_expire_date').eq('id', session.user.id).maybeSingle();
-            const flag = prof && (prof.is_vip === true || prof.is_vip === 'true');
-            const valid = !prof?.vip_expire_date || new Date(prof.vip_expire_date).getTime() > Date.now();
-            active = Boolean(flag && valid);
-          }
-        } catch (e) { active = false; }
-      }
-      if (!active && localStorage.getItem('ks_vip_active') === 'true') {
-        const exp = localStorage.getItem('ks_vip_expire');
-        if (!exp || new Date(exp).getTime() > Date.now()) {
-          active = true;
-        }
-      }
-      isVip = active;
-      AppState.isVipUser = active;
-      if (!isVip) AppState.currentNum7Mode = 'free';
-      updateVipUi();
-    }
-
-    function renderVipLockCard() {
-      const tableWrapper = document.getElementById('num7TableWrapper');
-      const analysisTitle = document.getElementById('num7AnalysisTitle');
-      const analysisBody = document.getElementById('num7AnalysisBody');
-      if (tableWrapper) tableWrapper.innerHTML = '';
-      if (analysisTitle) analysisTitle.textContent = 'เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP)';
-      if (analysisBody) {
-        analysisBody.innerHTML = `
-          <div style="text-align:center; padding:24px 16px; border:1px dashed rgba(245,196,105,0.55); border-radius:12px; background:rgba(255,215,0,0.05);">
-            <div style="font-size:1.8rem; color:#ffd700; margin-bottom:8px;"><i class="fa-solid fa-crown"></i></div>
-            <h4 style="color:#ffd700; margin-bottom:8px;">ฟีเจอร์นี้สงวนสิทธิ์สำหรับสมาชิก VIP</h4>
-            <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:14px;">เข้าสู่ระบบและสมัครสมาชิก VIP ที่หน้าหลักเพื่อปลดล็อกตาราง 9 ฐาน บทวิเคราะห์เชิงลึก และ Action Plan รายปี (หากเพิ่งสมัคร/ล็อกอิน ให้เปิดผ่านเว็บหลัก https://kritshineastrology.com)</p>
-            <a href="index.html#modal-member" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#ffd700,#d97706); color:#0b0f19; font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none;"><i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP</a>
-          </div>
-        `;
-      }
-    }
-
-    function switchNum7Mode(mode) {
-      if (mode === 'vip' && !isVip) {
-        AppState.currentNum7Mode = 'free';
-        updateVipUi();
-        if (typeof calcNum7Base === 'function') calcNum7Base();
-        alert('รายงาน VIP ฉบับเต็มสงวนสิทธิ์สำหรับสมาชิก VIP กรุณาสมัครสมาชิกที่หน้าหลักก่อนครับ');
-        window.location.href = 'index.html#modal-member';
-        return;
-      }
-      AppState.currentNum7Mode = mode;
-      updateVipUi();
       calcNum7Base();
     }
+
     function calcNum7Base() {
-  const safeAppState = (typeof AppState !== 'undefined' && AppState) ? AppState : {};
+      const bD = parseInt(document.getElementById('birthDay').value, 10);
+      const bM = parseInt(document.getElementById('birthMonth').value, 10);
+      const bY = parseInt(document.getElementById('birthYearBE').value, 10);
+      if (!bD || !bM || !bY) return;
 
-  // 1. ดึงวันเดือนปีเกิด และเวลาเกิดจริงจากฟอร์ม (ตรงกับ id ในหน้าเว็บ: birthHour24 / birthMinute24)
-  const bD = parseInt(document.getElementById('birthDay')?.value, 10);
-  const bM = parseInt(document.getElementById('birthMonth')?.value, 10);
-  const bY = parseInt(document.getElementById('birthYearBE')?.value, 10);
+      const wantsVip = (AppState.currentNum7Mode === 'vip');
+      if (wantsVip && !isVip) { renderVipLockCard(); return; }
+      const vipActive = wantsVip && isVip;
 
-  if (!bD || !bM || !bY) return;
+      const safeHour = Number.isNaN(parseInt(document.getElementById('birthHour24').value, 10)) ? 6 : parseInt(document.getElementById('birthHour24').value, 10);
+      const now = new Date();
+      const tD = now.getDate(), tM = now.getMonth() + 1, tY = now.getFullYear() + 543;
+      const ageYang = Math.max(1, (tY - bY) - ((tM < bM || (tM === bM && tD < bD)) ? 1 : 0) + 1);
 
-  const hourEl = document.getElementById('birthHour24') || document.getElementById('birthHour') || document.getElementById('hourSelect');
-  const minuteEl = document.getElementById('birthMinute24') || document.getElementById('birthMinute') || document.getElementById('minuteSelect');
-  const bHour = parseInt(hourEl?.value, 10);
-  const bMin = parseInt(minuteEl?.value, 10);
-  const safeHour = Number.isNaN(bHour) ? 6 : bHour;
-  const safeMin = Number.isNaN(bMin) ? 0 : bMin;
+      const eff = new Date(bY - 543, bM - 1, bD, safeHour, 0, 0);
+      if (safeHour < 6) eff.setDate(eff.getDate() - 1);
+      const d = eff.getDay() + 1;
 
-  // 2. ดึงวันเดือนปี "จร" จากฟอร์มวันจร
-  const tD = parseInt(document.getElementById('transitDay')?.value, 10) || 1;
-  const tM = parseInt(document.getElementById('transitMonth')?.value, 10) || 1;
-  const tY = parseInt(document.getElementById('transitYearBE')?.value, 10) || (new Date().getFullYear() + 543);
+      const a = Math.floor((14 - (eff.getMonth() + 1)) / 12);
+      const yAdj = eff.getFullYear() + 4800 - a;
+      const mAdj = (eff.getMonth() + 1) + 12 * a - 3;
+      const jd = eff.getDate() + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
+      const thaiLunarMonth = ((Math.floor((jd - 2443841) / 29.53058867) % 12) + 12) % 12 + 1;
+      const m = ({ 1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:1,9:2,10:3,11:4,12:5 })[thaiLunarMonth] || 1;
 
-  const isVip = (safeAppState.currentNum7Mode === 'vip' && isVip);
-  if (safeAppState.currentNum7Mode === 'vip' && !isVip) {
-    renderVipLockCard();
-    return;
-  }
+      const thaiZodiacYearBE = ((bM < 4) || (bM === 4 && bD <= 13)) ? (bY - 1) : bY;
+      const y = [1,2,3,4,5,6,7,1,2,3,4,5][((thaiZodiacYearBE - 2515) % 12 + 12) % 12];
 
-  // คำนวณอายุย่างจริง (ขยับเพิ่มเมื่อถึงวันเกิดในปีจรนั้นๆ)
-  let ageFull = tY - bY;
-  if (tM < bM || (tM === bM && tD < bD)) {
-    ageFull -= 1;
-  }
-  let ageYang = ageFull + 1;
-  if (ageYang < 1) ageYang = 1;
-
-  const gregYear = bY - 543;
-  const birthDateObj = new Date(gregYear, bM - 1, bD, safeHour, safeMin, 0);
-
-  // --- ฐานที่ 1: วันเกิดในสัปดาห์ (ตัดเปลี่ยนวันเวลา 06:00 น.: อาทิตย์=1 ... เสาร์=7) ---
-  const effectiveDayObj = new Date(birthDateObj.getTime());
-  if (safeHour < 6) {
-    effectiveDayObj.setDate(effectiveDayObj.getDate() - 1);
-  }
-  let d = effectiveDayObj.getDay() + 1;
-
-  // --- ฐานที่ 2: เดือนจันทรคติไทย (แปลงเป็นรหัส 1-7; เดือน 8 ใช้ 1) ---
-  const toJulianDay = (y, m, day) => {
-    const a = Math.floor((14 - m) / 12);
-    const yAdj = y + 4800 - a;
-    const mAdj = m + 12 * a - 3;
-    return day + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
-  };
-  const jd = toJulianDay(effectiveDayObj.getFullYear(), effectiveDayObj.getMonth() + 1, effectiveDayObj.getDate());
-  const synodicMonth = 29.53058867;
-  const lunarCycleIndex = Math.floor((jd - 2443841) / synodicMonth);
-  let thaiLunarMonth = ((lunarCycleIndex % 12) + 12) % 12 + 1;
-
-  const lunarMonthToCode = {
-    1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7,
-    8: 1, 9: 2, 10: 3, 11: 4, 12: 5
-  };
-  let m = lunarMonthToCode[thaiLunarMonth] || 1;
-
-  // --- ฐานที่ 3: ปีนักษัตร (ตัดเปลี่ยนปีใหม่ไทยช่วงสงกรานต์ 13-16 เม.ย.) ---
-  let thaiZodiacYearBE = bY;
-  const isBeforeSongkran = (bM < 4) || (bM === 4 && bD <= 13);
-  if (isBeforeSongkran) {
-    thaiZodiacYearBE = bY - 1;
-  }
-  const zodiacIndex = ((thaiZodiacYearBE - 2515) % 12 + 12) % 12;
-  const zodiacToCode = [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5];
-  let y = zodiacToCode[zodiacIndex];
-
-  let row1 = [], row2 = [], row3 = [], row4 = [];
-  let row5 = [], row6 = [], row7 = [], row8 = [], row9 = [];
-
-  for (let i = 0; i < 7; i++) {
-    let v1 = ((d + i - 1) % 7) + 1;
-    let v2 = ((m + i - 1) % 7) + 1;
-    let v3 = ((y + i - 1) % 7) + 1;
-    let v4 = v1 + v2 + v3;
-    row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
-
-    if (isVip) {
+      const row1 = [], row2 = [], row3 = [], row4 = [], row5 = [], row6 = [], row7 = [], row8 = [], row9 = [];
       const mod27 = (val) => ((val - 1) % 27 + 27) % 27 + 1;
-
-      let v5 = mod27(v1 + v4);
-      let v6 = mod27(v2 + v4);
-      let v7 = mod27(v3 + v4);
-      let v8 = mod27(v5 + v6 + v7);
-      let v9 = mod27(v4 + v8);
-
-      row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
-    }
-  }
-
-  let transitHouseIndex = ((ageYang - 1) % 7);
-  let activeVipNum = isVip ? (row9[transitHouseIndex] || row9[0]) : row4[0];
-
-  let html = `<table class="fortune-table"><thead><tr><th>เรือน/ฐาน</th><th>อัตตะ</th><th>หินะ</th><th>ธนัง</th><th>ปิตา</th><th>มาตา</th><th>โภคา</th><th>มัชฌิมา</th></tr></thead><tbody>`;
-  html += `<tr><td>ฐาน ๑ (วันเกิด)</td>${row1.map(v => `<td>${v}</td>`).join('')}</tr>`;
-  html += `<tr><td>ฐาน ๒ (เดือนเกิด)</td>${row2.map(v => `<td>${v}</td>`).join('')}</tr>`;
-  html += `<tr><td>ฐาน ๓ (ปีเกิด)</td>${row3.map(v => `<td>${v}</td>`).join('')}</tr>`;
-  html += `<tr style="font-weight:700; color:#ffd700;"><td>ฐาน ๔ (กำลังรวม)</td>${row4.map(v => `<td>${v}</td>`).join('')}</tr>`;
-
-  if (isVip) {
-    html += `<tr style="color:#64b5f6;"><td>ฐาน ๕ (อินทภาส)</td>${row5.map(v => `<td>${v}</td>`).join('')}</tr>`;
-    html += `<tr style="color:#81c784;"><td>ฐาน ๖ (บาทจันทร์)</td>${row6.map(v => `<td>${v}</td>`).join('')}</tr>`;
-    html += `<tr style="color:#f48fb1;"><td>ฐาน ๗ (จักขุญาณ)</td>${row7.map(v => `<td>${v}</td>`).join('')}</tr>`;
-    html += `<tr style="color:#ffb74d;"><td>ฐาน ๘ (กำลังเทวา)</td>${row8.map(v => `<td>${v}</td>`).join('')}</tr>`;
-    html += `<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>${row9.map(v => `<td>${v}</td>`).join('')}</tr>`;
-  }
-  html += `</tbody></table>`;
-
-  const tableWrapper = document.getElementById('num7TableWrapper');
-  if (tableWrapper) tableWrapper.innerHTML = html;
-
-  const analysisTitle = document.getElementById('num7AnalysisTitle');
-  const analysisBody = document.getElementById('num7AnalysisBody');
-
-        const extPack = buildNum7DetailedAnalysis({
-        d, ageYang, tD, tM, tY, isVip,
-        transitHouseIndex, activeVipNum,
-        row1, row2, row3, row4, row5, row6, row7, row8, row9
-      });
-    
-    // --- คลังคำทำนายโหมดฟรี (สเกลจริง 4 ฐาน: ฐาน 1 ได้ 1-7 / กำลังรวมฐาน 4 สูงสุด 21) ---
-      const FREE_BASE1_MEANING = {
-        1: "เด่นเรื่องความเป็นผู้นำ ความกล้าเริ่มต้น และตัวตนที่ชัดเจน",
-        2: "เด่นเรื่องความอ่อนโยน การประนีประนอม และความร่วมมือเกื้อกูล",
-        3: "เด่นเรื่องความขยันขันแข็ง การลงมือทำ และความมุ่งมั่นฟันฝ่า",
-        4: "เด่นเรื่องสติปัญญา ไหวพริบ การเจรจา และการวางแผนสื่อสาร",
-        5: "เด่นเรื่องคุณธรรม สติปัญญาผู้ใหญ่ และหลักการที่มั่นคง",
-        6: "เด่นเรื่องความมั่งคั่ง เสน่ห์ การเงิน และความรื่นรมย์",
-        7: "เด่นเรื่องความอดทน ความหนักแน่น ภาระรับผิดชอบ และการวางรากฐาน"
-      };
-
-      const FREE_BASE4_MEANING = {
-        1: "กำลังรวม 1 เด่นเรื่องการริเริ่มและตัวตนที่โดดเด่น",
-        2: "กำลังรวม 2 เด่นเรื่องการประสานงานและมิตรภาพเกื้อกูล",
-        3: "กำลังรวม 3 เด่นเรื่องความกล้าลงมือทำและพลังขับเคลื่อน",
-        4: "กำลังรวม 4 เด่นเรื่องการเจรจา การวางแผน และไหวพริบ",
-        5: "กำลังรวม 5 เด่นเรื่องความรู้ความสามารถและผู้ใหญ่เมตตา",
-        6: "กำลังรวม 6 เด่นเรื่องโภคทรัพย์ การเงิน และเสน่ห์ดึงดูด",
-        7: "กำลังรวม 7 เด่นเรื่องความอดทนและภาระความรับผิดชอบ",
-        8: "กำลังรวม 8 เด่นเรื่องความกล้าได้กล้าเสียและการแข่งขัน",
-        9: "กำลังรวม 9 เด่นเรื่องสิ่งศักดิ์สิทธิ์คุ้มครองและก้าวหน้า",
-        10: "กำลังรวม 10 เด่นเรื่องความมั่นคงของทรัพย์สินและความเพียร",
-        11: "กำลังรวม 11 เด่นเรื่องโชคลาภและการอุปถัมภ์จากคนรอบข้าง",
-        12: "กำลังรวม 12 เด่นเรื่องการพลิกแพลงและช่องทางรายได้เสริม",
-        13: "กำลังรวม 13 เด่นเรื่องความเด็ดเดี่ยวและพลิกฟื้นสถานการณ์",
-        14: "กำลังรวม 14 เด่นเรื่องสติปัญญาชั้นสูงและการบริหารจัดการ",
-        15: "กำลังรวม 15 เด่นเรื่องเสน่ห์เมตตาและการเงินหมุนเวียนคล่อง",
-        16: "กำลังรวม 16 เด่นเรื่องความเป็นสิริมงคลและความสำเร็จรอบด้าน",
-        17: "กำลังรวม 17 เด่นเรื่องการเจรจาค้าขายและผลตอบแทนธุรกิจ",
-        18: "กำลังรวม 18 เด่นเรื่องการสร้างตัวจากจุดเริ่มต้นและผลลัพธ์ใหญ่",
-        19: "กำลังรวม 19 เด่นเรื่องบารมีผู้ใหญ่และความก้าวหน้าอย่างสง่างาม",
-        20: "กำลังรวม 20 เด่นเรื่องความรับผิดชอบงานใหญ่และระยะยาว",
-        21: "กำลังรวม 21 เด่นเรื่องความอุดมสมบูรณ์และโภคทรัพย์มั่นคง"
-      };
-
-      const getFreeMeaning = (num, mapObj, fallbackLabel) => {
-        const n = Number(num) || 0;
-        return mapObj[n] || `${fallbackLabel} ${n} ส่งผลตามจังหวะพื้นดวงกำเนิด`;
-      };
-
-      const fAtta1 = Number(row1[0]) || 0;
-      const fAtta4 = Number(row4[0]) || 0;
-      const fDhana1 = Number(row1[2]) || 0;
-      const fDhana4 = Number(row4[2]) || 0;
-      const fPita1 = Number(row1[3]) || 0;
-      const fMata1 = Number(row1[4]) || 0;
-      const fBhoga1 = Number(row1[5]) || 0;
-
-      const FREE_POOLS = [
-        {
-          atta: `พื้นดวงอัตตะตกเลข ${fAtta1} (${getFreeMeaning(fAtta1, FREE_BASE1_MEANING, "ฐาน 1 เลข")}) และกำลังรวมฐาน 4 ได้เลข ${fAtta4} (${getFreeMeaning(fAtta4, FREE_BASE4_MEANING, "กำลังรวม")}) สำหรับพื้นดวงวันเกิด ${bD}/${bM}/${bY}`,
-          dhana: `ฐานธนังพื้นดวงตกเลข ${fDhana1} (${getFreeMeaning(fDhana1, FREE_BASE1_MEANING, "ฐาน 1 เลข")}) และกำลังรวมฐาน 4 ได้เลข ${fDhana4} (${getFreeMeaning(fDhana4, FREE_BASE4_MEANING, "กำลังรวม")})`,
-          pita: `ฐานปิตาได้เลข ${fPita1} (${getFreeMeaning(fPita1, FREE_BASE1_MEANING, "ฐาน 1 เลข")}), มาตาได้เลข ${fMata1} (${getFreeMeaning(fMata1, FREE_BASE1_MEANING, "ฐาน 1 เลข")}) และโภคาได้เลข ${fBhoga1} (${getFreeMeaning(fBhoga1, FREE_BASE1_MEANING, "ฐาน 1 เลข")})`
-        }
-      ];
-// --- คลังคำทำนายโหมด VIP (แยกตามความหมายกำลังเลข 1-27 ครบทุกฐาน) ---
-      const VIP_POOLS = [
-        {
-          transit: `อิงวันจร ${tD}/${tM}/${tY} (อายุย่าง ${ageYang} ปี): ดวงชะตาขับเคลื่อนเข้าสู่เรือนฐานที่ ${transitHouseIndex + 1} อิทธิพลพลังงานดาวจรและฐาน ๙ (มหาโชค ได้เลข ${activeVipNum}) ส่งผลให้รอบปี พ.ศ. ${tY} นี้ มีความโดดเด่นตามจังหวะกำลังเลข ${activeVipNum} ทั้งการวางแผน การเจรจา และจังหวะผลตอบแทนในรอบปี`,
-          atta: `วาสนาชะตาประจำดวงกำเนิดเป็นคนมีบารมีในตนเอง ฐานรองรับแข็งแกร่ง จิตใจมั่นคงดั่งหินผา เป็นผู้นำที่พึ่งพาตนเองได้ดีเยี่ยม`,
-          dhana: `ขุมทรัพย์และกระแสการเงินตามพื้นดวงมีโอกาสหมุนเวียนและสร้างรายได้ได้หลายทาง ยิ่งใช้สติปัญญาและเทคโนโลยีในการต่อยอด ยิ่งทวีคูณความมั่งคั่ง`,
-          pita: `ฐานบรรพบุรุษและตระกูลเกื้อหนุนตามพื้นดวง แม้ต้องฝ่าฟันอุปสรรค แต่บารมีสิ่งศักดิ์สิทธิ์จะคุ้มครองดวงชะตาให้แคล้วคลาด`,
-          bhoga: `โภคาตกกำลังหนุนนำเรื่องที่ดิน บ้าน รถ และอสังหาริมทรัพย์ ส่งผลให้เกิดความมั่นคงและร่มเย็นเป็นสุขในชีวิต`,
-          secret: `ในรอบปีอายุย่าง ${ageYang} (พ.ศ. ${tY}) แนะนำให้หมั่นบริจาคค่าน้ำค่าไฟวัด และปล่อยสัตว์น้ำ จะส่งผลให้ฐาน ๙ มหาโชคทำงานเต็มกำลัง 100%`
-        }
-      ];
-
-      let freePoolIdx = (bD * 3 + bM * 7 + bY) % FREE_POOLS.length;
-      let selectedFree = FREE_POOLS[freePoolIdx];
-
-      const POWER_MEANING_1_TO_27 = {
-        1: "กำลังฐาน 1 เด่นเรื่องเกียรติยศ ชื่อเสียง ความเป็นผู้นำ และการเริ่มต้นสิ่งใหม่ด้วยตนเอง",
-        2: "กำลังฐาน 2 เด่นเรื่องเสน่ห์ เมตตามหานิยม การประสานงาน และการได้รับการดูแลช่วยเหลือ",
-        3: "กำลังฐาน 3 เด่นเรื่องความขยันขันแข็ง กล้าตัดสินใจ ลงมือทำจริง และฟันฝ่าอุปสรรคได้สำเร็จ",
-        4: "กำลังฐาน 4 เด่นเรื่องสติปัญญา ไหวพริบ การเจรจาค้าขาย การสื่อสาร และข้อมูลข่าวสาร",
-        5: "กำลังฐาน 5 เด่นเรื่องคุณธรรม หลักการที่มั่นคง ความรู้ และความน่าเชื่อถือ",
-        6: "กำลังฐาน 6 เด่นเรื่องอำนาจบารมี ความสำเร็จอันรวดเร็ว และการเป็นที่ยอมรับในวงกว้าง",
-        7: "กำลังฐาน 7 เด่นเรื่องความอดทน ความหนักแน่น ภาระรับผิดชอบ และการสร้างรากฐานระยะยาว",
-        8: "กำลังฐาน 8 เด่นเรื่องความกล้าได้กล้าเสีย พลังขับเคลื่อนสูง และการแข่งขันที่ชนะคู่แข่ง",
-        9: "กำลังฐาน 9 เด่นเรื่องสิ่งศักดิ์สิทธิ์คุ้มครอง สัญชาตญาณแม่นยำ และความก้าวหน้าทันสมัย",
-        10: "กำลังฐาน 10 เด่นเรื่องความมั่นคงปึกแผ่น ทรัพย์สินถาวร และความสำเร็จที่มาจากความเพียร",
-        11: "กำลังฐาน 11 เด่นเรื่องโชคลาภโดยไม่ต้องเหนื่อยยากมาก มีผู้ใหญ่และคนรอบข้างคอยอุปถัมภ์",
-        12: "กำลังฐาน 12 เด่นเรื่องไหวพริบพลิกแพลง งานเบื้องหลัง เทคโนโลยี และช่องทางรายได้พิเศษ",
-        13: "กำลังฐาน 13 เด่นเรื่องความเข้มแข็งเด็ดเดี่ยว พลิกสถานการณ์ร้ายให้กลายเป็นดีและมีชัยชนะ",
-        14: "กำลังฐาน 14 เด่นเรื่องสติปัญญาชั้นสูง การบริหารจัดการใหญ่ และการวางแผนที่เฉียบคม",
-        15: "กำลังฐาน 15 เด่นเรื่องความอ่อนโยนมีเสน่ห์ การเงินหมุนเวียนคล่องตัว และมิตรภาพที่ดี",
-        16: "กำลังฐาน 16 เด่นเรื่องความเป็นสิริมงคลสูงสุด ความเจริญรุ่งเรือง และความสำเร็จรอบด้าน",
-        17: "กำลังฐาน 17 เด่นเรื่องการเจรจาธุรกิจ การค้าขายคล่องตัว และการทำสัญญาที่ให้ผลกำไรดี",
-        18: "กำลังฐาน 18 เด่นเรื่องการบุกเบิกสร้างตัวจากศูนย์ ฝ่าฟันแล้วได้ผลตอบแทนยิ่งใหญ่เกินคาด",
-        19: "กำลังฐาน 19 เด่นเรื่องบารมีผู้ใหญ่เมตตา สติปัญญาแตกฉาน และความเจริญก้าวหน้าอย่างสง่างาม",
-        20: "กำลังฐาน 20 เด่นเรื่องความรับผิดชอบโครงการใหญ่ อสังหาริมทรัพย์ และความสำเร็จระยะยาว",
-        21: "กำลังฐาน 21 เด่นเรื่องโภคทรัพย์ ความอุดมสมบูรณ์ เสน่ห์ดึงดูดเงินทอง และความสุขสมหวัง",
-        22: "กำลังฐาน 22 เด่นเรื่องความนิยมชมชอบ การสนับสนุนจากมวลชน และความสำเร็จจากเสน่ห์เมตตา",
-        23: "กำลังฐาน 23 เด่นเรื่องความกระตือรือร้น ความสามารถโดดเด่น และโอกาสก้าวหน้าจากผลงานจริง",
-        24: "กำลังฐาน 24 เด่นเรื่องกัลยาณมิตร การเจรจาพารวย และความสำเร็จราบรื่นไร้การขัดขวาง",
-        25: "กำลังฐาน 25 เด่นเรื่องการลงมือทำอย่างมีหลักการ ผู้ใหญ่หนุนหลัง และผลสำเร็จที่จับต้องได้",
-        26: "กำลังฐาน 26 เด่นเรื่องอำนาจวาสนาคู่กับทรัพย์สิน มีเกณฑ์ขยับฐานะและสร้างความมั่งคั่ง",
-        27: "กำลังฐาน 27 เด่นเรื่องการแบกรับภารกิจสำคัญระดับสูงที่นำมาซึ่งเกียรติยศและความสำเร็จยิ่งใหญ่"
-      };
-
-      const POWER_WEAKNESS_1_TO_27 = {
-        1: "จุดอ่อนคือร้อนใจง่าย ใจร้อน หรือถือทิฐิสูงเกินไปจนรับฟังคนอื่นน้อย",
-        2: "จุดอ่อนคือลังเลง่าย อ่อนไหวตามอารมณ์คนรอบข้าง หรือเกรงใจจนเสียเปรียบ",
-        3: "จุดอ่อนคือหุนหันพลันแล่น ปะทะง่าย หรือเร่งรีบจนพลาดรายละเอียด",
-        4: "จุดอ่อนคือคิดมาก พูดเยอะ หรือเปลี่ยนแผนบ่อยจนขาดความนิ่ง",
-        5: "จุดอ่อนคือยึดหลักการหรือตำราแข็งเกินไป จนปรับตัวช้าในสถานการณ์จริง",
-        6: "จุดอ่อนคือใช้จ่ายตามอารมณ์ หลงใหลความสะดวกสบาย หรือประมาทเรื่องเงิน",
-        7: "จุดอ่อนคือแบกภาระไว้คนเดียว เก็บกด หรือเครียดสะสมจากความรับผิดชอบ",
-        8: "จุดอ่อนคือเสี่ยงเกินตัว ดื้อรั้น หรือเปิดศึกโดยไม่จำเป็น",
-        9: "จุดอ่อนคือจับจด ไม่นิ่งกับสิ่งใดสิ่งหนึ่ง หรือคาดหวังกับลางสังหรณ์มากเกินไป",
-        10: "จุดอ่อนคือยึดติดกับความมั่นคงเดิม จนปิดโอกาสใหม่ๆ ที่เข้ามา",
-        11: "จุดอ่อนคือพึ่งโชคหรือคนอื่นมากเกินไป จนขาดวินัยสร้างฐานด้วยตนเอง",
-        12: "จุดอ่อนคือซับซ้อนเกินจำเป็น คลุมเครือ หรือเปิดเผยแผนการยาก",
-        13: "จุดอ่อนคือหักโหม เผชิญหน้าตรงๆ แรงเกินไปจนตึงเครียด",
-        14: "จุดอ่อนคือวางแผนซ้อนแผนจนซับซ้อน หรือคาดหวังผลสมบูรณ์แบบสูงเกินไป",
-        15: "จุดอ่อนคือใจอ่อน หวั่นไหวกับคำชมหรือความสัมพันธ์ได้ง่าย",
-        16: "จุดอ่อนคือชะล่าใจคิดว่าทุกอย่างจะราบรื่นเองโดยไม่เผื่อทางหนีทีไล่",
-        17: "จุดอ่อนคือเจรจาต่อรองยืดเยื้อ หรือรับปากหลายทางพร้อมกัน",
-        18: "จุดอ่อนคือเหนื่อยสายตัวแทบขาดในช่วงบุกเบิก และพักผ่อนไม่เพียงพอ",
-        19: "จุดอ่อนคือพึ่งบารมีผู้ใหญ่หรือชื่อเสียงเดิมมากจนละเลยการลงมือทำใหม่",
-        20: "จุดอ่อนคือแบกงานใหญ่หลายชั้นจนล้า หรือผัดวันประกันพรุ่งในเรื่องยิบย่อย",
-        21: "จุดอ่อนคือใช้จ่ายฟุ่มเฟือยตามกำลังทรัพย์ หรือหลงแสงสีความสบาย",
-        22: "จุดอ่อนคือแคร์สายตาคนอื่นมากเกินไปจนเสียความเป็นตัวของตัวเอง",
-        23: "จุดอ่อนคือเร่งทำหลายอย่างพร้อมกันจนพลังกระจายและเหนื่อยง่าย",
-        24: "จุดอ่อนคือไว้ใจคนง่ายเกินไป หรือปล่อยปละละเลยข้อตกลงที่เป็นลายลักษณ์อักษร",
-        25: "จุดอ่อนคือจู้จี้จุกจิกกับรายละเอียดเล็กน้อยจนเสียภาพรวม",
-        26: "จุดอ่อนคือยึดติดกับตัวเลข ผลตอบแทน หรือสถานะทางวัตถุมากเกินไป",
-        27: "จุดอ่อนคือรับภาระหนักเกินกำลังตัวคนเดียวจนกดดันตัวเองสูง"
-      };
-
-      const getPowerMeaning = (num) => {
-        const n = Number(num) || 0;
-        if (POWER_MEANING_1_TO_27[n]) return POWER_MEANING_1_TO_27[n];
-        return `กำลังเลข ${n} ส่งผลตามจังหวะกำลังเฉพาะของฐานชะตาตามพื้นดวง`;
-      };
-
-      const getPowerWeakness = (num) => {
-        const n = Number(num) || 0;
-        if (POWER_WEAKNESS_1_TO_27[n]) return POWER_WEAKNESS_1_TO_27[n];
-        return `จุดอ่อนของกำลังเลข ${n} คือความไม่สมดุลของพลังในเรือนชะตา หากไม่ระวังอาจทำให้จังหวะสะดุดได้`;
-      };
-
-      const vAtta4 = Number(row4[0]) || 0;
-      const vAtta9 = Number(row9[0]) || 0;
-      const vDhana4 = Number(row4[2]) || 0;
-      const vDhana9 = Number(row9[2]) || 0;
-      const vPita9 = Number(row9[3]) || 0;
-      const vMata9 = Number(row9[4]) || 0;
-      const vBhoga9 = Number(row9[5]) || 0;
-      const vMaj9 = Number(row9[6]) || 0;
-
-      const vipTransitText = `อิงวันจร ${tD}/${tM}/${tY} (อายุย่าง ${ageYang} ปี): ดวงชะตาขับเคลื่อนเข้าสู่เรือนฐานที่ ${transitHouseIndex + 1} อิทธิพลพลังงานดาวจรและฐาน ๙ ได้เลข ${activeVipNum} — ${getPowerMeaning(activeVipNum)}`;
-
-      const vipAttaText = `อัตตะกำลังรวม ${vAtta4} และฐาน ๙ ได้เลข ${vAtta9}: ${getPowerMeaning(vAtta9)} ส่งผลต่อตัวตน บุคลิกภาพ และจุดยืนหลักในชีวิตประจำดวงกำเนิด`;
-
-      const vipDhanaText = `ธนังกำลังรวม ${vDhana4} และฐาน ๙ ได้เลข ${vDhana9}: ${getPowerMeaning(vDhana9)} ส่งผลต่อจังหวะการหาเงิน กระแสการเงิน และโอกาสสร้างรายได้ตามพื้นดวง`;
-
-      const vipPitaText = `ปิตาฐาน ๙ ได้เลข ${vPita9} (${getPowerMeaning(vPita9)}) ส่วนมาตาฐาน ๙ ได้เลข ${vMata9} (${getPowerMeaning(vMata9)}) เสริมรากฐานความมั่นคงและแรงหนุนในชีวิต`;
-
-      const vipBhogaText = `โภคาฐาน ๙ ได้เลข ${vBhoga9} (${getPowerMeaning(vBhoga9)}) ส่วนมัชฌิมาฐาน ๙ ได้เลข ${vMaj9} (${getPowerMeaning(vMaj9)}) ส่งผลต่อการสร้างทรัพย์สิน ความมั่นคง และความสำเร็จในบั้นปลายชีวิต`;
-
-      const vipSecretText = `ในรอบปีอายุย่าง ${ageYang} (พ.ศ. ${tY}) อิงกำลังฐาน ๙ (${activeVipNum}): ${getPowerWeakness(activeVipNum)} แนะนำให้ตั้งสติ รักษาความซื่อสัตย์ และทำบุญเสริมสิริมงคลตามกำลังศรัทธา`;
-    
-    if (!isVip) {
-        if (analysisTitle) analysisTitle.textContent = "บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)";
-        if (analysisBody) analysisBody.innerHTML = `
-          <div style="display:grid; grid-template-columns:1fr; gap:10px;">
-            <div class="desc-block">
-              <strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม (ฐาน 1 และ 4):</strong>
-              <p style="margin-top:3px; color:#d1d9ec;">${selectedFree.atta}</p>
-            </div>
-            <div class="desc-block">
-              <strong style="color:#81c784;">• ฐานธนัง (การเงิน & ทรัพย์สิน):</strong>
-              <p style="margin-top:3px; color:#d1d9ec;">${selectedFree.dhana}</p>
-            </div>
-            <div class="desc-block">
-              <strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong>
-              <p style="margin-top:3px; color:#d1d9ec;">${selectedFree.pita}</p>
-            </div>
-          </div>
-        `;
-      } else {
-        if (analysisTitle) analysisTitle.textContent = `บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ${ageYang} ปี (วันจร: ${tD}/${tM}/${tY})`;
-        if (analysisBody) {
-          analysisBody.innerHTML = `
-          <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:14px; margin-bottom:12px;">
-              <strong style="color:#ffd700;"><i class="fa-solid fa-satellite-dish"></i> ดวงจรรายปี & วันจร (Dynamic Transit Active):</strong>
-              <p style="margin-top:6px; font-size:0.88rem; color:#fff; line-height:1.7;">${vipTransitText}</p>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div class="desc-block">
-                <strong style="color:#ffd700;"><i class="fa-solid fa-crown"></i> อัตตะ ตกกำลังรวม ${row4[0]} (ฐาน ๙ ได้ ${row9[0]}):</strong>
-                <p style="margin-top:4px;">${vipAttaText}</p>
-              </div>
-              <div class="desc-block">
-                <strong style="color:#81c784;"><i class="fa-solid fa-coins"></i> ธนัง ตกกำลังรวม ${row4[2]} (ฐาน ๙ ได้ ${row9[2]}):</strong>
-                <p style="margin-top:4px;">${vipDhanaText}</p>
-              </div>
-              <div class="desc-block">
-                <strong style="color:#64b5f6;"><i class="fa-solid fa-people-roof"></i> ปิตา - มาตา ตกกำลัง ${row9[3]} และ ${row9[4]}:</strong>
-                <p style="margin-top:4px;">${vipPitaText}</p>
-              </div>
-              <div class="desc-block">
-                <strong style="color:#ffb74d;"><i class="fa-solid fa-building-columns"></i> โภคา & มัชฌิมา (ทรัพย์สิน & บั้นปลาย):</strong>
-                <p style="margin-top:4px;">${vipBhogaText}</p>
-              </div>
-            </div>
-            <div style="background:rgba(255,215,0,0.08); border:1px solid #ffd700; border-radius:10px; padding:12px; margin-top:12px;">
-              <strong style="color:#ffd700;"><i class="fa-solid fa-wand-magic-sparkles"></i> เคล็ดเสริมดวงแก้จุดอ่อนประจำฐาน (VIP Secret - ปี พ.ศ. ${tY}):</strong>
-              <p style="margin-top:4px; font-size:0.84rem; color:#fff;">${vipSecretText}</p>
-            </div>
-          `;
-          if (extPack && extPack.bodyHtml) {
-            const extDiv = document.createElement('div');
-            extDiv.id = 'num7DetailedExtension';
-            extDiv.style.marginTop = '12px';
-            extDiv.innerHTML = extPack.bodyHtml;
-            analysisBody.appendChild(extDiv);
-          }
+      for (let i = 0; i < 7; i++) {
+        const v1 = ((d + i - 1) % 7) + 1, v2 = ((m + i - 1) % 7) + 1, v3 = ((y + i - 1) % 7) + 1, v4 = v1 + v2 + v3;
+        row1.push(v1); row2.push(v2); row3.push(v3); row4.push(v4);
+        if (vipActive) {
+          const v5 = mod27(v1 + v4), v6 = mod27(v2 + v4), v7 = mod27(v3 + v4), v8 = mod27(v5 + v6 + v7), v9 = mod27(v4 + v8);
+          row5.push(v5); row6.push(v6); row7.push(v7); row8.push(v8); row9.push(v9);
         }
       }
-    }
 
+      let html = '<table class="fortune-table" style="width:100%; border-collapse:collapse; text-align:center;"><thead><tr><th>เรือน/ฐาน</th><th>อัตตะ</th><th>หินะ</th><th>ธนัง</th><th>ปิตา</th><th>มาตา</th><th>โภคา</th><th>มัชฌิมา</th></tr></thead><tbody>';
+      html += '<tr><td>ฐาน ๑ (วันเกิด)</td>' + row1.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      html += '<tr><td>ฐาน ๒ (เดือนเกิด)</td>' + row2.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      html += '<tr><td>ฐาน ๓ (ปีเกิด)</td>' + row3.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      html += '<tr style="font-weight:700; color:#ffd700;"><td>ฐาน ๔ (กำลังรวม)</td>' + row4.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      if (vipActive) {
+        html += '<tr style="color:#64b5f6;"><td>ฐาน ๕ (อินทภาส)</td>' + row5.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+        html += '<tr style="color:#81c784;"><td>ฐาน ๖ (บาทจันทร์)</td>' + row6.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+        html += '<tr style="color:#f48fb1;"><td>ฐาน ๗ (จักขุญาณ)</td>' + row7.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+        html += '<tr style="color:#ffb74d;"><td>ฐาน ๘ (กำลังเทวา)</td>' + row8.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+        html += '<tr style="font-weight:700; color:#ffd700; background:rgba(255,215,0,0.12);"><td>ฐาน ๙ (มหาโชค VIP)</td>' + row9.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      }
+      html += '</tbody></table>';
+      document.getElementById('num7TableWrapper').innerHTML = html;
+
+      const analysisTitle = document.getElementById('num7AnalysisTitle');
+      const analysisBody = document.getElementById('num7AnalysisBody');
+
+      if (!vipActive) {
+        analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 4 ฐาน (เวอร์ชันฟรี - พื้นดวงกำเนิด)';
+        analysisBody.innerHTML = '<div class="desc-block"><strong style="color:#ffd700;">• ฐานอัตตะ & กำลังรวม:</strong> อัตตะ ' + row1[0] + ' · รวม ' + row4[0] + '</div><div class="desc-block"><strong style="color:#81c784;">• ฐานธนัง:</strong> ธนัง ' + row1[2] + ' · รวม ' + row4[2] + '</div><div class="desc-block"><strong style="color:#64b5f6;">• ฐานปิตา - มาตา & โภคา:</strong> ' + row1[3] + ' / ' + row1[4] + ' / ' + row1[5] + '</div>';
+        return;
+      }
+
+      const extPack = buildNum7DetailedAnalysis({ d, ageYang, tM, tY, row1, row4, row9 });
+      analysisTitle.textContent = 'บทวิเคราะห์เลข 7 ตัว 9 ฐานฉบับพิสดาร (VIP) - อายุย่าง ' + ageYang + ' ปี';
+      analysisBody.innerHTML = '<div class="desc-block" style="border:1px solid #ffd700; background:rgba(255,215,0,0.08);"><strong style="color:#ffd700;">ฐาน ๙ มหาโชค:</strong> อัตตะ ' + row9[0] + ' · ธนัง ' + row9[2] + ' · ปิตา ' + row9[3] + ' · มาตา ' + row9[4] + ' · โภคา ' + row9[5] + ' · มัชฌิมา ' + row9[6] + '</div>' + extPack.bodyHtml;
+    }
 
     function buildNum7DetailedAnalysis(ctx) {
-      const {
-        d, ageYang, tD, tM, tY, isVip,
-        transitHouseIndex, activeVipNum,
-        row1, row2, row3, row4, row5, row6, row7, row8, row9
-      } = ctx;
-
-      const houseCols = ["อัตตะ", "หินะ", "ธนัง", "ปิตา", "มาตา", "โภคา", "มัชฌิมา"];
-      const dayNamesThai = {
-        1: "วันอาทิตย์", 2: "วันจันทร์", 3: "วันอังคาร", 4: "วันพุธ",
-        5: "วันพฤหัสบดี", 6: "วันศุกร์", 7: "วันเสาร์"
-      };
-      const dayThemes = {
-        1: "เด่นเรื่องเกียรติยศ ชื่อเสียง ความเป็นผู้นำ และความรับผิดชอบสูง",
-        2: "เด่นเรื่องเสน่ห์ เมตตา การประสานงาน และการดูแลผู้คน",
-        3: "เด่นเรื่องความขยันขันแข็ง กล้าลุยงานหนัก และความเด็ดขาด",
-        4: "เด่นเรื่องการเจรจา ค้าขาย การสื่อสาร และไหวพริบปฏิภาณ",
-        5: "เด่นเรื่องสติปัญญา คุณธรรม ผู้ใหญ่อุปถัมภ์ และความก้าวหน้า",
-        6: "เด่นเรื่องเสน่ห์ความนิยม การเงิน การค้าขาย ความสุข และความร่วมมือที่ราบรื่น",
-        7: "เด่นเรื่องความอดทน ฐานมั่นคง อสังหาริมทรัพย์ และความเพียรระยะยาว"
-      };
-      const dayWeakness = {
-        1: "การใช้จ่ายเกินตัวตามอารมณ์ ความฟุ่มเฟือย หรือความขัดแย้งเรื่องเงินกับคนใกล้ชิด",
-        2: "ความลังเลง่าย อารมณ์แปรปรวน หรือการเกรงใจจนเสียเปรียบ",
-        3: "ความใจร้อน ปะทะง่าย หรือการตัดสินใจหุนหันพลันแล่น",
-        4: "การพูดเร็วคิดไวเกินไป หรือความสับสนในข้อมูลหลายทาง",
-        5: "การยึดติดกับตำราหรือหลักการมากเกินไป จนปรับตัวช้า",
-        6: "การใช้จ่ายตามอารมณ์ ความฟุ่มเฟือย หรือความขัดแย้งเรื่องเงินกับคนใกล้ชิด",
-        7: "ความเครียดสะสม การแบกภาระไว้คนเดียว หรือความดื้อรั้น"
-      };
+      const { d, ageYang, tM, tY, row1, row4, row9 } = ctx;
+      const dayNamesThai = { 1:"วันอาทิตย์", 2:"วันจันทร์", 3:"วันอังคาร", 4:"วันพุธ", 5:"วันพฤหัสบดี", 6:"วันศุกร์", 7:"วันเสาร์" };
       const taksaOrder = [
-        { planet: "พระอาทิตย์", num: 1, dir: "ทิศตะวันออกเฉียงเหนือ" },
-        { planet: "พระจันทร์", num: 2, dir: "ทิศตะวันออก" },
-        { planet: "พระอังคาร", num: 3, dir: "ทิศตะวันออกเฉียงใต้" },
-        { planet: "พระพุธ", num: 4, dir: "ทิศใต้" },
-        { planet: "พระเสาร์", num: 7, dir: "ทิศตะวันตกเฉียงใต้" },
-        { planet: "พระพฤหัสบดี", num: 5, dir: "ทิศตะวันตก" },
-        { planet: "พระราหู", num: 8, dir: "ทิศตะวันตกเฉียงเหนือ" },
-        { planet: "พระศุกร์", num: 6, dir: "ทิศเหนือ" }
+        { planet:"พระอาทิตย์", num:1, dir:"ทิศตะวันออกเฉียงเหนือ" }, { planet:"พระจันทร์", num:2, dir:"ทิศตะวันออก" },
+        { planet:"พระอังคาร", num:3, dir:"ทิศตะวันออกเฉียงใต้" }, { planet:"พระพุธ", num:4, dir:"ทิศใต้" },
+        { planet:"พระเสาร์", num:7, dir:"ทิศตะวันตกเฉียงใต้" }, { planet:"พระพฤหัสบดี", num:5, dir:"ทิศตะวันตก" },
+        { planet:"พระราหู", num:8, dir:"ทิศตะวันตกเฉียงเหนือ" }, { planet:"พระศุกร์", num:6, dir:"ทิศเหนือ" }
       ];
-      const dayStartTaksaIdx = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 5, 6: 7, 7: 4 };
-      const startIdx = dayStartTaksaIdx[d] || 0;
+      const dayStartTaksaIdx = { 1:0, 2:1, 3:2, 4:3, 5:5, 6:7, 7:4 };
       const shift = (ageYang - 1) % 8;
-      const rotated = [];
-      for (let i = 0; i < 8; i++) {
-        rotated.push(taksaOrder[(startIdx + i + shift) % 8]);
-      }
-      const borworn = rotated[0];
-      const ayu = rotated[1];
-      const dej = rotated[2];
-      const sri = rotated[3];
-      const kalakini = rotated[7];
-
-      const strengthLabel = (num) => {
-        if (num >= 20) return `กำลังสูงมาก (${num}) พลังงานเข้มข้นส่งผลแรงทั้งบวกและลบ ควรใช้สติไตร่ตรองก่อนตัดสินใจเรื่องใหญ่`;
-        if (num >= 14) return `กำลังค่อนข้างสูง (${num}) มีแรงขับเคลื่อนและโอกาสใหญ่เข้ามา แต่ต้องคุมจังหวะอารมณ์และงบประมาณให้รัดกุม`;
-        if (num >= 8) return `กำลังระดับกลาง-สูง (${num}) เด่นเรื่องการขยับขยายและสร้างผลงาน แต่ต้องจัดลำดับความสำคัญไม่ให้กระจายเกินไป`;
-        return `กำลังพื้นฐาน (${num}) เหมาะกับการวางระบบ ค่อยเป็นค่อยไป และรักษาสมดุล`;
-      };
-
-      const numDesc = (num) => {
-        const map = {
-          1: "พลังลงมือทำด้วยตัวเองสูง มักเหนื่อยก่อนแล้วค่อยสำเร็จ ระวังความใจร้อน",
-          2: "การเจรจา ความอ่อนโยน การปรับตัว และแรงหนุนจากผู้คน/บริวาร แต่ระวังลังเลง่าย",
-          3: "ความกล้าได้กล้าเสีย การลุยงานหนัก ความขยันขันแข็ง แต่ระวังปะทะหรือหักโหมเกินไป",
-          4: "การสื่อสาร การต่อรอง ค้าขาย และไหวพริบ แต่ระวังรับปากหลายทาง",
-          5: "สติปัญญา ผู้ใหญ่หนุนหลัง และความน่าเชื่อถือ แต่ระวังยึดหลักการเกินไป",
-          6: "เสน่ห์ การเงิน ความสุข ศิลปะ และความร่วมมือ แต่ระวังใช้จ่ายตามอารมณ์หรือติดสบาย",
-          7: "ความอดทน ฐานมั่นคง และภาระรับผิดชอบ แต่ระวังเครียดสะสม"
-        };
-        return map[num] || strengthLabel(num);
-      };
-
-      const allBases = [row1, row2, row3, row4];
-      if (isVip) allBases.push(row5, row6, row7, row8, row9);
-
-      // Section 0: เรือนมาตา (ช่องที่ 5 -> index 4)
-      const mataIdx = 4;
-      const m1 = row1[mataIdx], m4 = row4[mataIdx], m9 = isVip ? row9[mataIdx] : row4[mataIdx];
-      const sec0 = `<div class="desc-block"><strong style="color:#ffd700;">0. เลขในตารางช่องที่ตกจรประจำปี — เรือนมาตา (ช่องที่ 5)</strong><p style="margin-top:4px;">ดึงเลขจากตารางคอลัมน์มาตา: ฐาน 1 ได้ ${m1} (${numDesc(m1)}) • ฐาน 4 ได้ ${m4} (${strengthLabel(m4)})${isVip ? ` • ฐาน 9 ได้ ${m9} (${strengthLabel(m9)})` : ""}</p></div>`;
-
-      // Section 1: เรือนหินะ (index 1)
-      const hinaVal = isVip ? row9[1] : row4[1];
-      const sec1 = `<div class="desc-block"><strong style="color:#ff8a80;">1. เรือนหินะ — จุดรั่วไหล อุปสรรค และอารมณ์ที่ต้องคุม (เลข ${hinaVal})</strong><p style="margin-top:4px;">${strengthLabel(hinaVal)} ในรอบปีนี้ควรระวังเรื่องจุกจิก การเสียของหรือเสียเงินแบบไม่ทันตั้งตัว ความเครียดสะสม และการดึงดันเอาชนะในเรื่องไม่เป็นเรื่อง</p></div>`;
-
-      // Section 2: มัชฌิมา (index 6)
-      const majVal = isVip ? row9[6] : row4[6];
-      const sec2 = `<div class="desc-block"><strong style="color:#81c784;">2. ความสัมพันธ์ คู่ครอง หุ้นส่วน และจังหวะคนรอบข้าง (มัชฌิมา เลข ${majVal})</strong><p style="margin-top:4px;">การคบหา คู่ครอง หรือการจับมือทำธุรกิจ/หุ้นส่วนในรอบนี้ ควรคุยกันให้ชัดตั้งแต่ต้น อย่าคาดเดาความรู้สึกแทนกัน และระวังการรับภาระแทนคนอื่นจนตัวเองแบกเกินกำลัง</p></div>`;
-
-      // Section 3: เลขชนกันในตาราง
-      const occ = {};
-      allBases.forEach((r, rIdx) => {
-        r.forEach((val, cIdx) => {
-          if (!occ[val]) occ[val] = [];
-          occ[val].push(`${houseCols[cIdx]} ฐาน ${rIdx + 1} = ${val}`);
-        });
-      });
-      const collisions = Object.entries(occ)
-        .filter(([, list]) => list.length >= 3)
-        .sort((a, b) => b[1].length - a[1].length)
-        .slice(0, 5);
-      const sec3Items = collisions.map(([num, list]) => `<li><strong>เลข ${num} ชนกัน ${list.length} จุด</strong> (${list.join(", ")}) — ${numDesc(Number(num))}</li>`).join("");
-      const sec3 = `<div class="desc-block"><strong style="color:#64b5f6;">3. เลขชนกันในตาราง (พลังที่ส่งผลซ้ำซ้อน)</strong><ul style="margin:6px 0 0 18px; line-height:1.7;">${sec3Items || "<li>ยังไม่พบเลขชนกันตั้งแต่ 3 จุดขึ้นไปในฐานที่คำนวณ</li>"}</ul></div>`;
-
-      // Section 4: ทักษาจรประจำปี
-      const dName = dayNamesThai[d] || "วันเกิด";
-      const sec4 = `<div class="desc-block"><strong style="color:#ffd54f;">4. ทักษาจรประจำปี (อิง${dName} อายุย่าง ${ageYang} ปี — ${dayThemes[d] || ""})</strong><ul style="margin:6px 0 0 18px; line-height:1.7;"><li>บริวารจร: ${borworn.planet} (เลข ${borworn.num} — ${borworn.dir})</li><li>อายุจร: ${ayu.planet} (เลข ${ayu.num} — ${ayu.dir})</li><li>เดชจร: ${dej.planet} (เลข ${dej.num} — ${dej.dir})</li><li>ศรีจร (โชคลาภ / สิ่งเกื้อหนุน): ${sri.planet} (เลข ${sri.num} — ${sri.dir})</li><li>กาลกิณีจร (เรื่องต้องห้าม / จุดระวัง): ${kalakini.planet} (เลข ${kalakini.num} — ${kalakini.dir})</li></ul></div>`;
-
-      // Find matching cells for Sri & Kalakini
-      const findHits = (targetNum) => {
-        const hits = [];
-        allBases.forEach((r, rIdx) => {
-          r.forEach((val, cIdx) => {
-            if (val === targetNum) hits.push(`${houseCols[cIdx]} (ฐาน ${rIdx + 1} = ${val})`);
-          });
-        });
-        return hits;
-      };
-      const sriHits = findHits(sri.num);
-      const kalaHits = findHits(kalakini.num);
-
-      // Section 5: จุดชี้ขาด
-      const sec5 = `<div class="desc-block"><strong style="color:#ffb74d;">5. จุดชี้ขาด: ทักษาจรชนเรือนในตาราง</strong><ul style="margin:6px 0 0 18px; line-height:1.7;"><li>ศรีจร (${sri.planet} เลข ${sri.num} — ${sri.dir}) ชนตาราง: ${sriHits.length ? sriHits.join(", ") : "ไม่ชนเลขในตารางโดยตรง"} — หนุนการเจรจา โอกาส และความเกื้อหนุน</li><li>กาลกิณีจร (${kalakini.planet} เลข ${kalakini.num} — ${kalakini.dir}) ชนตาราง: ${kalaHits.length ? kalaHits.join(", ") : "ไม่ชนเลขในตารางโดยตรง"} — เตือนจุดรั่วไหลและ${dayWeakness[d] || "ความประมาท"}</li></ul></div>`;
-
-      // Section 6: จังหวะเดือนเด่น - เดือนระวัง
+      const sri = taksaOrder[((dayStartTaksaIdx[d] || 0) + 3 + shift) % 8];
+      const kalakini = taksaOrder[((dayStartTaksaIdx[d] || 0) + 7 + shift) % 8];
       const monthNames = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-      const goodM1 = monthNames[(tM + 2) % 12];
-      const goodM2 = monthNames[(tM + 11) % 12];
-      const warnM1 = monthNames[(tM + 5) % 12];
-      const warnM2 = monthNames[(tM + 11) % 12];
-      const sec6 = `<div class="desc-block"><strong style="color:#c39bd3;">6. จังหวะเดือนเด่น - เดือนระวัง (อิงเดือนจร ${monthNames[(tM - 1 + 12) % 12]} พ.ศ. ${tY})</strong><p style="margin-top:4px;">เดือนเด่นที่เหมาะแก่การเดินหน้า เจรจา หรือขยับขยายคือ <strong>เดือน${goodM1}</strong> และ <strong>เดือน${goodM2}</strong> ส่วนเดือนระวังที่ควรชะลอ คุมงบ และระวังอารมณ์คือ <strong>เดือน${warnM1}</strong> และ <strong>เดือน${warnM2}</strong></p></div>`;
-
-      // Action Plan 4 ข้อ
-      const actionPlan = `<div class="desc-block" style="border-color:#ffd700; background:rgba(255,215,0,0.06);"><strong style="color:#ffd700;">Action Plan ประจำปีอายุย่าง ${ageYang} ปี (พ.ศ. ${tY}) — สรุปสั้นๆ 4 ข้อ</strong><ol style="margin:6px 0 0 18px; line-height:1.75;"><li><strong>สิ่งที่ "ต้องทำ":</strong> โฟกัสเรือนมาตาและต่อยอดพลังศรีจร (${sri.planet} — ${sri.dir}) ในเดือน${goodM1} และเดือน${goodM2}</li><li><strong>สิ่งที่ "ห้ามทำเด็ดขาด":</strong> คุมจุดอ่อนเรือนหินะ (เลข ${hinaVal}) และระวังกาลกิณีจร (${kalakini.planet} — ${kalakini.dir}) ชะลอการเสี่ยงสูงในเดือน${warnM1}</li><li><strong>เรื่องความสัมพันธ์และหุ้นส่วน:</strong> สื่อสารให้ชัดเจนตามเกณฑ์มัชฌิมา (เลข ${majVal}) และลด${dayWeakness[d] || "ความเข้าใจผิด"}</li><li><strong>เคล็ดเสริมดวงสั้นๆ ประจำปี:</strong> ทำบุญค่าน้ำไฟ แสงสว่าง หรือช่วยเหลือผู้คนตามกำลังศรัทธา</li></ol></div>`;
-
       return {
-        titleText: "เจาะลึกเพิ่มเติมเลข 7 ตัว (หัวข้อ 0–6 & Action Plan)",
-        bodyHtml: sec0 + sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + actionPlan
+        bodyHtml: '<div class="desc-block"><strong style="color:#ffd700;">0. เรือนมาตา:</strong> ฐาน 1=' + row1[4] + ' · ฐาน 4=' + row4[4] + ' · ฐาน 9=' + row9[4] + '</div>'
+          + '<div class="desc-block"><strong style="color:#ff8a80;">1. เรือนหินะ (เลข ' + row9[1] + '):</strong> คุมจุดรั่วไหลและอารมณ์</div>'
+          + '<div class="desc-block"><strong style="color:#81c784;">2. มัชฌิมา (เลข ' + row9[6] + '):</strong> สื่อสารกับคู่ครองและหุ้นส่วนให้ชัดเจน</div>'
+          + '<div class="desc-block"><strong style="color:#ffd54f;">4. ทักษาจร (' + (dayNamesThai[d] || 'วันเกิด') + '):</strong> ศรีจร ' + sri.planet + ' (' + sri.num + '·' + sri.dir + ') · กาลกิณีจร ' + kalakini.planet + ' (' + kalakini.num + '·' + kalakini.dir + ')</div>'
+          + '<div class="desc-block"><strong style="color:#c39bd3;">6. เดือนเด่น - เดือนระวัง (' + monthNames[tM - 1] + ' พ.ศ. ' + tY + '):</strong> เด่น ' + monthNames[(tM + 2) % 12] + ', ' + monthNames[(tM + 11) % 12] + ' · ระวัง ' + monthNames[(tM + 5) % 12] + '</div>'
       };
     }
 
