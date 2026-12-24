@@ -71,7 +71,7 @@
       border-radius: 12px;
       padding: 12px;
     }
-    .transit-date-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+    .transit-date-grid { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 8px; }
     .transit-date-panel > label { color: var(--gold-bright); font-weight: 600; }
     @media (max-width: 600px) {
       .field-wide { grid-column: 1 / -1; }
@@ -340,12 +340,8 @@
           </select>
           </div>
         </div>
-        <div class="field">
-          <label>ปีจรที่ต้องการตรวจ (พ.ศ.)</label>
-          <select id="transitYearBE" class="control"></select>
-        </div>
         <div class="field field-wide transit-date-panel">
-          <label>เลือกวันจรสำหรับเจาะลึก (VIP) — ไม่บังคับ</label>
+          <label>เลือกวัน / เดือน / ปีจรสำหรับเจาะลึก (VIP) — ไม่บังคับ</label>
           <div class="transit-date-grid">
             <div class="field">
               <label for="transitDay">วันจร</label>
@@ -359,8 +355,12 @@
                 <option value="">-- เดือน --</option>
               </select>
             </div>
+            <div class="field">
+              <label for="transitYearBE">ปีจร (พ.ศ.)</label>
+              <select id="transitYearBE" class="control" aria-label="ปีจร พ.ศ."></select>
+            </div>
           </div>
-          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันและเดือนเพื่อดูเสาเดือนและเสาวันจรเพิ่มเติม หากไม่เลือกจะแสดงภาพรวมทั้งปีตามปีจรที่เลือก</small>
+          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวัน เดือน และปีในแถวเดียวกันเพื่อเจาะลึกวันจร หรือเว้นวันและเดือนไว้เพื่อดูภาพรวมทั้งปี</small>
         </div>
       </div>
 
