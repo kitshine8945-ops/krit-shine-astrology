@@ -326,8 +326,13 @@
           </div>
         </div>
         <div class="field">
-          <label>ปีจรที่ต้องการตรวจชง (พ.ศ.)</label>
+          <label>ปีจรที่ต้องการตรวจ (พ.ศ.)</label>
           <select id="transitYearBE" class="control"></select>
+        </div>
+        <div class="field">
+          <label for="transitDate">เดือน/วันที่ต้องการเจาะลึก (ไม่บังคับ)</label>
+          <input id="transitDate" class="control" type="date" aria-label="เลือกวันที่ต้องการตรวจดวงจร">
+          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันเพื่อดูเสาเดือนและเสาวันจรเพิ่มเติม หากไม่เลือกจะแสดงภาพรวมทั้งปี</small>
         </div>
       </div>
 
@@ -574,6 +579,7 @@
       document.getElementById('baziMonth').value = '';
       document.getElementById('baziYearBE').value = '';
       document.getElementById('baziProvince').value = '';
+      document.getElementById('transitDate').value = '';
       document.getElementById('baziHour').value = '';
       document.getElementById('baziMinute').value = '';
       lastComputed = null;
@@ -776,6 +782,7 @@
       const minVal = document.getElementById('baziMinute').value;
       const transitBE = +document.getElementById('transitYearBE').value;
       const province = document.getElementById('baziProvince').value;
+      const transitDateValue = document.getElementById('transitDate').value;
 
       if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !province) {
         document.getElementById('emptyNotice').style.display = 'block';
@@ -786,6 +793,15 @@
       const day = +dayVal, month = +monthVal, yearBE = +yearBEVal, hour = +hourVal, minute = +minVal;
       const gender = document.getElementById('baziGender').value;
       const yearCE = yearBE - 543;
+      if (transitDateValue) {
+        const selectedTransitDate = new Date(`${transitDateValue}T12:00:00`);
+        if (selectedTransitDate.getFullYear() + 543 !== transitBE) {
+          document.getElementById('emptyNotice').innerHTML = 'วันที่เจาะลึกต้องอยู่ในปี พ.ศ. เดียวกับปีจรที่เลือก กรุณาตรวจสอบปีและวันที่อีกครั้ง';
+          document.getElementById('emptyNotice').style.display = 'block';
+          document.getElementById('resultWrap').style.display = 'none';
+          return;
+        }
+      }
       const beforeLiChun = (month === 1) || (month === 2 && day < 4);
       const baziYearCE = beforeLiChun ? yearCE - 1 : yearCE;
 
@@ -814,6 +830,39 @@
       const transitGod = getTenGod(dayStemIdx, tStemIdx);
       const transitBranchRelation = evaluateClash(yearBranchIdx, tBranchIdx);
       const transitYearLabel = `พ.ศ. ${transitBE} (${transitStem.ch}${transitBranch.ch} · ${transitStem.th}/${transitBranch.th})`;
+      let transitDateAnalysisHtml = '';
+      if (transitDateValue) {
+        const selectedDate = new Date(`${transitDateValue}T12:00:00`);
+        const tdYear = selectedDate.getFullYear();
+        const tdMonth = selectedDate.getMonth() + 1;
+        const tdDay = selectedDate.getDate();
+        const tdJdn = jdnFromGregorian(tdYear, tdMonth, tdDay);
+        const tdDayStemIdx = (((tdJdn + 9) % 10) + 10) % 10;
+        const tdDayBranchIdx = (((tdJdn + 1) % 12) + 12) % 12;
+        const monthBranchMapForTransit = [1,2,3,4,5,6,7,8,9,10,11,0];
+        const tdMonthBranchIdx = monthBranchMapForTransit[tdMonth - 1];
+        const tdSolarYearCE = (tdMonth === 1 || (tdMonth === 2 && tdDay < 4)) ? tdYear - 1 : tdYear;
+        const tdSolarYearStemIdx = (((tdSolarYearCE - 4) % 10) + 10) % 10;
+        const tdTigerStart = [2,4,6,8,0][tdSolarYearStemIdx % 5];
+        const tdMonthStemIdx = (tdTigerStart + (((tdMonthBranchIdx - 2) % 12) + 12) % 12) % 10;
+        const natalBranchRelations = pillars.map(p => ({
+          label: p.label,
+          branch: BRANCHES[p.b].ch,
+          relation: evaluateClash(p.b, tdDayBranchIdx)
+        }));
+        const relationLines = natalBranchRelations.map(x =>
+          `<div style="margin-top:4px;"><b>${x.label} (${x.branch})</b>: ${x.relation.level}</div>`
+        ).join('');
+        const dateLabel = `${String(tdDay).padStart(2,'0')}/${String(tdMonth).padStart(2,'0')}/${tdYear + 543}`;
+        transitDateAnalysisHtml = `
+          <div class="vip-highlight" style="margin:12px 0;">
+            <strong style="color:#ffd700;">เจาะลึกเดือนและวันจร · ${dateLabel}</strong>
+            <p style="margin-top:7px;">เสาเดือนจร: <b>${STEMS[tdMonthStemIdx].ch}${BRANCHES[tdMonthBranchIdx].ch}</b> · สิบเทพเดือน: <b>${getTenGod(dayStemIdx,tdMonthStemIdx)}</b> · ธาตุเดือน: <b>${ELEM_TH[STEMS[tdMonthStemIdx].elem]}</b></p>
+            <p style="margin-top:5px;">เสาวันจร: <b>${STEMS[tdDayStemIdx].ch}${BRANCHES[tdDayBranchIdx].ch}</b> · สิบเทพวัน: <b>${getTenGod(dayStemIdx,tdDayStemIdx)}</b> · ธาตุวัน: <b>${ELEM_TH[STEMS[tdDayStemIdx].elem]}</b></p>
+            <div style="margin-top:7px;"><b>ความสัมพันธ์ของกิ่งวันจรกับพื้นดวงทั้ง 4 เสา</b>${relationLines}</div>
+            <p style="margin-top:8px;color:#cbd5e1;">การอ่านเสาเดือนใช้กิ่งเดือนตามเดือนปฏิทินและเกณฑ์เปลี่ยนปีลี่ชุนเบื้องต้น; การเปลี่ยนเดือนตาม节气ภายในเดือนยังต้องใช้วัน/เวลาจุด节气ที่แม่นยำเพื่อการคำนวณระดับละเอียด</p>
+          </div>`;
+      }
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
       const pillars = [
@@ -1181,6 +1230,7 @@
               <div class="free-box"><strong>วิถีธุรกิจตามเสาเดือน (${monthGod})</strong>${careerByGod}</div>
             </div>
 
+            ${transitDateAnalysisHtml}
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">4. ปฏิทิน 12 เดือน ประจำปีจร พ.ศ. ${transitBE}</h4>
             <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
 
@@ -1217,7 +1267,7 @@
         `;
       }
 
-      lastComputed = { name: document.getElementById('baziName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, province, transitBE };
+      lastComputed = { name: document.getElementById('baziName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, province, transitBE, transitDateValue };
     }
 
     initSelects();
