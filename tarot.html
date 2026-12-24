@@ -23,10 +23,10 @@
       color: var(--text-white);
       font-family: 'Prompt', sans-serif;
       min-height: 100vh;
-      padding: 18px 12px 40px;
+      padding: 18px 12px 44px;
     }
     .tarot-topbar {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
@@ -41,14 +41,14 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: var(--gold-bright);
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
     }
     .tarot-wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       background: linear-gradient(160deg, rgba(15, 23, 42, 0.98) 0%, rgba(8, 14, 28, 0.98) 100%);
       border: 1.5px solid rgba(234, 179, 8, 0.65);
@@ -81,68 +81,121 @@
       color: #0b0f19;
       font-weight: 700;
     }
-    .tarot-celtic-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    #tarot-slots-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
-      margin: 16px 0;
+      margin: 14px 0;
     }
-    .tarot-card {
-      background: rgba(18, 28, 54, 0.95);
-      border: 1.5px solid rgba(234, 179, 8, 0.45);
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
+    .tarot-slot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 116px;
+    }
+    .tarot-slot-perspective {
+      height: 174px;
+      width: 114px;
+      perspective: 1000px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .tarot-card:hover {
-      transform: translateY(-3px);
-      border-color: #ffd700;
-    }
-    .tarot-card img {
+    .tarot-slot-inner {
+      position: relative;
       width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
       border-radius: 10px;
+    }
+    .tarot-slot-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+    .tarot-slot-front {
+      background: #0d0e1e;
+    }
+    .tarot-slot-back {
+      background: linear-gradient(145deg, #182440, #0c1220);
+      transform: rotateY(180deg);
+    }
+    .tarot-slot-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
-    .tarot-card-pos {
-      margin-top: 8px;
+    .tarot-slot-label {
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--gold-bright);
-      font-size: 0.85rem;
-      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
     }
-    .tarot-card-name {
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      margin-top: 2px;
+    .tarot-detailed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .btn-tarot-shuffle {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 223, 128, 0.65);
+      background: linear-gradient(135deg, #c8962e 0%, #f5d76e 50%, #c8962e 100%);
+      color: #0d0e1e;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
     }
     @media (max-width: 768px) {
-      body { padding: 10px 8px 28px; }
+      body { padding: 10px 8px 30px; }
       .tarot-wrap { padding: 16px 12px; border-radius: 16px; }
       .tier-switcher { gap: 6px; padding: 4px; }
-      .tier-btn { font-size: 0.74rem; padding: 8px 6px; white-space: nowrap; }
-      .tarot-celtic-grid {
+      .tier-btn { font-size: 0.75rem; padding: 8px 6px; white-space: nowrap; }
+      #tarot-slots-wrapper {
+        display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        gap: 10px !important;
+        padding: 12px 8px !important;
       }
-      .tarot-card { padding: 7px; border-radius: 12px; }
-      .tarot-card-pos { font-size: 0.74rem; }
-      .tarot-card-name { font-size: 0.68rem; }
+      .tarot-slot-card {
+        width: 100% !important;
+        min-width: 0;
+      }
+      .tarot-slot-perspective {
+        width: 100% !important;
+        max-width: 156px;
+        height: auto !important;
+        aspect-ratio: 2 / 3;
+      }
+      .tarot-slot-label {
+        font-size: 0.66rem;
+      }
+      .tarot-detailed-grid {
+        grid-template-columns: 1fr !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="tarot-topbar">
     <a class="tarot-back-btn" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก</a>
-    <span style="font-size:0.82rem; color:var(--text-muted);">Krit Shine Astrology · ไพ่ทาโรต์</span>
+    <span style="font-size:0.82rem; color:var(--text-muted);">Krit Shine Astrology · ไพ่ทาโรต์ 22 ใบ</span>
   </div>
 
   <div class="tarot-wrap">
     <div class="tier-switcher">
-      <button type="button" class="tier-btn active" id="btn-tarot-free" onclick="switchTarotMode('free')">เปิดไพ่ 3 ใบ (ฟรี)</button>
-      <button type="button" class="tier-btn" id="btn-tarot-vip" onclick="switchTarotMode('vip')"><i class="fa-solid fa-crown"></i> เปิดไพ่ 10 ใบ (VIP)</button>
+      <button type="button" class="tier-btn active" id="btn-tarot-free" onclick="switchTarotMode('free')">เปิดไพ่ 3 ใบ (ดูฟรี)</button>
+      <button type="button" class="tier-btn" id="btn-tarot-vip" onclick="switchTarotMode('vip')"><i class="fa-solid fa-crown"></i> The Celtic Cross 10 ใบ (VIP)</button>
     </div>
 
     <div style="text-align: center; margin-bottom: 12px;">
@@ -150,99 +203,166 @@
       <p id="tarot-modal-desc" style="font-size: 0.85rem; color: var(--text-muted);">ตั้งจิตอธิษฐานแล้วคลิกเปิดไพ่เพื่อดูแนวโน้ม อดีต ปัจจุบัน และอนาคต</p>
     </div>
 
-    <div class="tarot-celtic-grid" id="tarot-slots-wrapper"></div>
+    <div id="tarot-slots-wrapper"></div>
 
     <div id="tarot-result-area" style="display: none; margin-top: 15px;">
-      <div id="tarot-detailed-list" style="display: grid; grid-template-columns: 1fr; gap: 10px;"></div>
+      <div id="tarot-detailed-list" class="tarot-detailed-grid"></div>
       <div style="background: rgba(14,20,38,0.95); border: 1.5px solid var(--gold-main); border-radius: 12px; padding: 16px; margin-top: 15px;">
         <h4 style="color: var(--gold-bright); margin-bottom: 6px;"><i class="fa-solid fa-feather"></i> บทสังเคราะห์คำทำนาย</h4>
-        <p id="tarot-summary-text" style="font-size: 0.88rem; color: #d0d7e6; line-height: 1.65;"></p>
+        <p id="tarot-summary-text" style="font-size: 0.88rem; color: #d0d7e6; line-height: 1.7;"></p>
       </div>
     </div>
 
-    <button type="button" class="btn-tarot-shuffle" style="margin-top: 16px; width: 100%; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255, 223, 128, 0.65); background: linear-gradient(135deg, #c8962e 0%, #f5d76e 50%, #c8962e 100%); color: #0d0e1e; font-weight: 700; font-size: 0.92rem; cursor: pointer;" onclick="renderTarotDeck()">
+    <button type="button" class="btn-tarot-shuffle" onclick="renderTarotDeck()">
       <i class="fa-solid fa-arrows-rotate"></i> ล้างไพ่ / สับไพ่ใหม่
     </button>
   </div>
 
   <script>
-    (function() {
-      var TAROT_MODE = 'free';
-      var DECK = [
-        { name: 'The Sun', th: 'ดวงอาทิตย์', meaning: 'ความสำเร็จ ชัดเจน พลังบวก และการคลี่คลายปัญหา' },
-        { name: 'The Moon', th: 'ดวงจันทร์', meaning: 'ลางสังหรณ์ อารมณ์อ่อนไหว และสิ่งที่ต้องตรวจสอบให้ชัด' },
-        { name: 'The Star', th: 'ดวงดาว', meaning: 'ความหวัง การเยียวยา และทิศทางที่ดีในระยะยาว' },
-        { name: 'Strength', th: 'พละกำลัง', meaning: 'ความอดทน สุขุม และคุมสถานการณ์ได้ด้วยใจที่นิ่ง' },
-        { name: 'Wheel of Fortune', th: 'กงล้อแห่งโชคชะตา', meaning: 'จังหวะพลิกผัน โอกาสใหม่ และการเปลี่ยนแปลงรอบใหญ่' },
-        { name: 'The Hermit', th: 'ฤๅษี', meaning: 'การทบทวนตนเอง หาคำตอบจากภายใน และวางแผนอย่างรอบคอบ' },
-        { name: 'Temperance', th: 'ความสมดุล', meaning: 'การประนีประนอม ผสานงานและชีวิตให้ลงตัว' },
-        { name: 'The Empress', th: 'จักรพรรดินี', meaning: 'ความอุดมสมบูรณ์ ความรัก การดูแล และการเติบโต' },
-        { name: 'The Emperor', th: 'จักรพรรดิ', meaning: 'โครงสร้าง วินัย ความเป็นผู้นำ และความมั่นคง' },
-        { name: 'Judgement', th: 'การฟื้นฟู', meaning: 'การตื่นรู้ การตัดสินใจครั้งสำคัญ และเริ่มต้นใหม่' }
-      ];
-      var POS_FREE = ['๑. อดีต / ปูมหลัง', '๒. ปัจจุบัน / สถานการณ์จริง', '๓. อนาคต / แนวโน้มผลลัพธ์'];
-      var POS_VIP = [
-        '๑. สถานการณ์ปัจจุบัน', '๒. อุปสรรคขวางหน้า', '๓. รากเหง้าจิตใต้สำนึก',
-        '๔. อดีตที่เพิ่งผ่านพ้น', '๕. เป้าหมาย / สิ่งที่คาดหวัง', '๖. อนาคตอันใกล้',
-        '๗. ตัวตนและท่าทีของคุณ', '๘. สิ่งแวดล้อม / ผู้คนรอบข้าง', '๙. ความหวังหรือความกังวล', '๑๐. บทสรุปผลลัพธ์'
-      ];
+    const FULL_TAROT_DECK = [
+      { name: "0. The Fool", th: "ผู้ไร้เดียงสา", img: "tarot-00-fool.png", desc: "การเริ่มต้นใหม่ การเดินทางด้วยความหวัง อิสรภาพ ความกล้าที่จะเสี่ยง" },
+      { name: "I. The Magician", th: "ผู้วิเศษ", img: "tarot-01-magician.png", desc: "สติปัญญา พรสวรรค์ เครื่องมือและโอกาสพร้อมสรรพ การเนรมิตเป้าหมายให้สำเร็จ" },
+      { name: "II. The High Priestess", th: "นักบวชหญิง", img: "tarot-02-high-priestess.png", desc: "ปรีชาญาณ ลางสังหรณ์แม่นยำ ความลับ ความเงียบสงบ และความลึกซึ้งทางจิตวิญญาณ" },
+      { name: "III. The Empress", th: "จักรพรรดินี", img: "tarot-03-empress.png", desc: "ความอุดมสมบูรณ์ โชคลาภ ความรัก ความเจริญงอกงาม และความสุขในครอบครัว" },
+      { name: "IV. The Emperor", th: "จักรพรรดิ", img: "tarot-04-emperor.png", desc: "อำนาจบารมี ความมั่นคง โครงสร้าง วินัย และความเป็นผู้นำองค์กร" },
+      { name: "V. The Hierophant", th: "พระสังฆราช", img: "tarot-05-hierophant.png", desc: "คุณธรรม จารีตประเพณี การเรียนรู้ ผู้ใหญ่ให้ความเมตตาชี้แนะทางออก" },
+      { name: "VI. The Lovers", th: "คู่รัก", img: "tarot-06-lovers.png", desc: "ความรัก เสน่หา การตัดสินใจเลือกครั้งสำคัญ และความผูกพันทางใจ" },
+      { name: "VII. The Chariot", th: "อัศวินรถศึก", img: "tarot-07-chariot.png", desc: "ชัยชนะ การควบคุมอารมณ์ การฝ่าฟันอุปสรรค และการมุ่งไปข้างหน้าไม่ยอมแพ้" },
+      { name: "VIII. Strength", th: "พลังความเข้มแข็ง", img: "tarot-08-strength.png", desc: "ความอดทน สติระงับอารมณ์ ชนะปัญหาด้วยความนุ่มนวลและปัญญา" },
+      { name: "IX. The Hermit", th: "ฤาษี", img: "tarot-09-hermit.png", desc: "การค้นหาความจริง การปลีกวิเวก สมาธิ ปัญญาญาณ และการทบทวนตนเอง" },
+      { name: "X. Wheel of Fortune", th: "กงล้อแห่งโชคชะตา", img: "tarot-10-wheel-of-fortune.png", desc: "จังหวะชีวิตพลิกผัน โชคลาภกะทันหัน วงล้อแห่งความสำเร็จหมุนมาถึง" },
+      { name: "XI. Justice", th: "ความยุติธรรม", img: "tarot-11-justice.png", desc: "ความเที่ยงตรง เอกสารสัญญา การตัดสินใจบนพื้นฐานของเหตุผลและความจริง" },
+      { name: "XII. The Hanged Man", th: "คนถูกแขวน", img: "tarot-12-hanged-man.png", desc: "การมองต่างมุม การยอมเสียสละเพื่อสิ่งที่ดีกว่า การรอคอยจังหวะที่เหมาะสม" },
+      { name: "XIII. Death", th: "การสิ้นสุดเพื่อเกิดใหม่", img: "tarot-13-death.png", desc: "การจบสิ้นของวงจรเดิม การสลัดทิ้งสิ่งเก่าเพื่อต้อนรับการเปลี่ยนแปลงที่ดีกว่า" },
+      { name: "XIV. Temperance", th: "การปรับสมดุล", img: "tarot-14-temperance.png", desc: "การประนีประนอม การรักษาความพอดี การปรับตัวเข้ากับสถานการณ์ใหม่" },
+      { name: "XV. The Devil", th: "ซาตาน", img: "tarot-15-devil.png", desc: "กิเลส ความหลงใหล พันธนาการทางวัตถุ ระวังสิ่งเย้ายวนใจ" },
+      { name: "XVI. The Tower", th: "หอคอยถล่ม", img: "tarot-16-tower.png", desc: "เหตุการณ์ไม่คาดคิด การตื่นรู้ การพังทลายของสิ่งลวงตาเพื่อสร้างใหม่" },
+      { name: "XVII. The Star", th: "ดวงดาวแห่งความหวัง", img: "tarot-17-star.png", desc: "แรงบันดาลใจ ความหวังใหม่ ความเยียวยา สันติสุขในใจ" },
+      { name: "XVIII. The Moon", th: "ดวงจันทร์ลึกลับ", img: "tarot-18-moon.png", desc: "ความกังวล จินตนาการ ลางสังหรณ์ สิ่งที่ยังไม่เปิดเผยชัดเจน" },
+      { name: "XIX. The Sun", th: "พระอาทิตย์", img: "tarot-19-sun.png", desc: "ความสำเร็จอันเจิดจ้า ความมีชีวิตชีวา ความสุข ความโปร่งใส และโชคลาภใหญ่" },
+      { name: "XX. Judgement", th: "การพิพากษา", img: "tarot-20-judgement.png", desc: "การฟื้นคืนชีพ การได้รับรางวัลจากผลกรรมดี การตัดสินใจครั้งสำคัญเพื่อชีวิตใหม่" },
+      { name: "XXI. The World", th: "จักรวาลสัมฤทธิ์ผล", img: "tarot-21-world.png", desc: "ความสำเร็จสมบูรณ์แบบ วงจรชีวิตก้าวสู่ระดับสูงสุด การบรรลุเป้าหมาย" }
+    ];
 
-      function pickCards(count) {
-        var pool = DECK.slice();
-        for (var i = pool.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-        }
-        return pool.slice(0, count);
-      }
+    const THREE_CARD_BACKS = [
+      "tarot-3card-1-past.png",
+      "tarot-3card-2-present.png",
+      "tarot-3card-3-future.png"
+    ];
 
-      window.switchTarotMode = function(mode) {
-        TAROT_MODE = (mode === 'vip') ? 'vip' : 'free';
-        document.getElementById('btn-tarot-free').classList.toggle('active', TAROT_MODE === 'free');
-        document.getElementById('btn-tarot-vip').classList.toggle('active', TAROT_MODE === 'vip');
-        document.getElementById('tarot-modal-desc').textContent = TAROT_MODE === 'vip'
-          ? 'คลิกเปิดไพ่ 10 ใบ (Celtic Cross) เพื่อเจาะลึกทุกมิติ'
-          : 'คลิกเปิดไพ่เพื่อดูแนวโน้ม อดีต ปัจจุบัน และอนาคต';
-        renderTarotDeck();
-      };
+    const CELTIC_CARD_BACKS = [
+      "tarot-celtic-01-present.png",
+      "tarot-celtic-02-obstacle.png",
+      "tarot-celtic-03-subconscious.png",
+      "tarot-celtic-04-past.png",
+      "tarot-celtic-05-hopes.png",
+      "tarot-celtic-06-near-future.png",
+      "tarot-celtic-07-attitude.png",
+      "tarot-celtic-08-environment.png",
+      "tarot-celtic-09-fears.png",
+      "tarot-celtic-10-outcome.png"
+    ];
 
-      window.renderTarotDeck = function() {
-        var count = TAROT_MODE === 'vip' ? 10 : 3;
-        var positions = TAROT_MODE === 'vip' ? POS_VIP : POS_FREE;
-        var cards = pickCards(count);
-        var wrap = document.getElementById('tarot-slots-wrapper');
-        var list = document.getElementById('tarot-detailed-list');
-        var area = document.getElementById('tarot-result-area');
-        var sumEl = document.getElementById('tarot-summary-text');
-        wrap.innerHTML = '';
-        list.innerHTML = '';
+    const CELTIC_POSITIONS = [
+      "๑. สถานการณ์ปัจจุบัน",
+      "๒. อุปสรรคขวางหน้า",
+      "๓. รากเหง้าจิตใต้สำนึก",
+      "๔. อดีตที่เพิ่งผ่านพ้น",
+      "๕. สิ่งที่คาดหวัง",
+      "๖. อนาคตอันใกล้ (3 เดือน)",
+      "๗. ทัศนคติของตนเอง",
+      "๘. สิ่งแวดล้อมรอบข้าง",
+      "๙. ความหวังและความกลัว",
+      "๑๐. บทสรุปผลลัพธ์สุดท้าย"
+    ];
 
-        cards.forEach(function(card, idx) {
-          var slot = document.createElement('div');
-          slot.className = 'tarot-card';
-          slot.innerHTML =
-            '<img src="tarot/back.png" data-front="tarot/' + (idx + 1) + '.png" alt="' + card.th + '" onerror="this.style.display=\'none\'">' +
-            '<div class="tarot-card-pos">' + positions[idx] + '</div>' +
-            '<div class="tarot-card-name">' + card.th + ' (' + card.name + ')</div>';
-          slot.addEventListener('click', function() {
-            var img = slot.querySelector('img');
-            if (img && img.dataset.front) img.src = img.dataset.front;
-            slot.style.borderColor = '#ffd700';
-          });
-          wrap.appendChild(slot);
+    const THREE_POSITIONS = [
+      "๑. อดีต / ปูมหลัง",
+      "๒. ปัจจุบัน / สถานการณ์จริง",
+      "๓. อนาคต / แนวโน้มผลลัพธ์"
+    ];
 
-          var item = document.createElement('div');
-          item.style.cssText = 'background:rgba(15,23,42,0.85);border:1px solid rgba(234,179,8,0.3);border-radius:10px;padding:10px 12px;font-size:0.84rem;';
-          item.innerHTML = '<strong style="color:#ffd700;">' + positions[idx] + ' — ' + card.th + ':</strong> <span style="color:#cbd5e1;">' + card.meaning + '</span>';
-          list.appendChild(item);
-        });
+    const AppState = { currentTarotMode: 'free' };
+    let tarotFlippedCount = 0;
+    let currentTarotDeck = [];
 
-        sumEl.textContent = 'ภาพรวมการเปิดไพ่ ' + count + ' ใบ เน้นการตั้งสติและใช้จังหวะของ ' + cards[0].th + ' ต่อยอดสู่ ' + cards[cards.length - 1].th + ' อย่างรอบคอบ';
-        area.style.display = 'block';
-      };
-
+    function switchTarotMode(mode) {
+      AppState.currentTarotMode = (mode === 'vip') ? 'vip' : 'free';
+      document.getElementById('btn-tarot-free').classList.toggle('active', AppState.currentTarotMode === 'free');
+      document.getElementById('btn-tarot-vip').classList.toggle('active', AppState.currentTarotMode === 'vip');
+      document.getElementById('tarot-modal-desc').textContent = AppState.currentTarotMode === 'vip'
+        ? 'คลิกเปิดไพ่ 10 ใบ (The Celtic Cross) เพื่อเจาะลึกทุกมิติ'
+        : 'คลิกเปิดไพ่เพื่อดูแนวโน้ม อดีต ปัจจุบัน และอนาคต';
       renderTarotDeck();
-    })();
+    }
+
+    function renderTarotDeck() {
+      const wrapper = document.getElementById('tarot-slots-wrapper');
+      if (!wrapper) return;
+      wrapper.innerHTML = '';
+      wrapper.style.background = "linear-gradient(rgba(10, 12, 28, 0.35), rgba(10, 12, 28, 0.45)), url('tarot-stage-cosmos.png') center/cover no-repeat";
+      wrapper.style.borderRadius = '14px';
+      wrapper.style.padding = '16px 10px';
+      wrapper.style.border = '1.5px solid var(--gold-main)';
+
+      document.getElementById('tarot-result-area').style.display = 'none';
+      tarotFlippedCount = 0;
+
+      const isFree = (AppState.currentTarotMode === 'free');
+      const count = isFree ? 3 : 10;
+      const backImages = isFree ? THREE_CARD_BACKS : CELTIC_CARD_BACKS;
+      const posLabels = isFree ? THREE_POSITIONS : CELTIC_POSITIONS;
+
+      const shuffled = [...FULL_TAROT_DECK];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      currentTarotDeck = shuffled.slice(0, count);
+
+      wrapper.innerHTML = currentTarotDeck.map((card, idx) => `
+        <div class="tarot-slot-card">
+          <div class="tarot-slot-perspective" onclick="flipTarotCardItem(${idx})">
+            <div id="tarot-card-item-${idx}" class="tarot-slot-inner">
+              <div class="tarot-slot-face tarot-slot-front">
+                <img src="${backImages[idx]}" alt="${posLabels[idx]}" onerror="this.style.display='none'">
+              </div>
+              <div id="tarot-back-item-${idx}" class="tarot-slot-face tarot-slot-back"></div>
+            </div>
+          </div>
+          <div class="tarot-slot-label">${posLabels[idx]}</div>
+        </div>
+      `).join('');
+    }
+
+    function flipTarotCardItem(idx) {
+      const cardInner = document.getElementById(`tarot-card-item-${idx}`);
+      if (!cardInner || cardInner.style.transform === 'rotateY(180deg)') return;
+
+      const card = currentTarotDeck[idx];
+      const back = document.getElementById(`tarot-back-item-${idx}`);
+      back.innerHTML = `<img src="${card.img}" alt="${card.name}" onerror="this.style.display='none'">`;
+      cardInner.style.transform = 'rotateY(180deg)';
+      tarotFlippedCount++;
+
+      const isFree = (AppState.currentTarotMode === 'free');
+      const posLabels = isFree ? THREE_POSITIONS : CELTIC_POSITIONS;
+      const maxCount = isFree ? 3 : 10;
+
+      if (tarotFlippedCount === maxCount) {
+        document.getElementById('tarot-detailed-list').innerHTML = currentTarotDeck.map((c, i) => `
+          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border-soft); border-radius:8px; padding:10px;">
+            <div style="font-size:0.75rem; color:var(--gold-main); font-weight:700;">ตำแหน่งที่ ${i+1} : ${posLabels[i]}</div>
+            <div style="font-size:0.88rem; color:#fff; font-weight:600; margin:2px 0;">${c.name} (${c.th})</div>
+            <div style="font-size:0.78rem; color:#cfd8dc;">${c.desc}</div>
+          </div>
+        `).join('');
+        document.getElementById('tarot-summary-text').innerHTML = `สิ่งศักดิ์สิทธิ์และจักรวาลส่งสารผ่านไพ่ <strong>${currentTarotDeck[0].th}</strong> นำพาไปสู่ผลลัพธ์อันงดงามด้วย <strong>${currentTarotDeck[currentTarotDeck.length - 1].th}</strong> จงมีความเพียรและมุ่งมั่นต่อไป`;
+        document.getElementById('tarot-result-area').style.display = 'block';
+      }
+    }
+
+    renderTarotDeck();
   </script>
 </body>
 </html>
