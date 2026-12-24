@@ -418,6 +418,21 @@
       }
     };
 
+    const SR_HOUSE_LAYER_NOTE = {
+      1: 'ปีนี้เปิดหน้าตัวตนใหม่ ต้องยืนด้วยลำแข้งและภาพลักษณ์ของตัวเอง',
+      2: 'ปีนี้โฟกัสกระแสเงินสด การตั้งราคา และความคุ้มค่าของสินทรัพย์',
+      3: 'ปีนี้เด่นการเจรจา คอนเทนต์ การเดินทางใกล้ และเครือข่ายใหม่',
+      4: 'ปีนี้ผูกกับบ้าน ครอบครัว ที่อยู่อาศัย และฐานความมั่นคงภายใน',
+      5: 'ปีนี้เด่นงานสร้างสรรค์ โปรเจกต์ใหม่ ความรัก และความกล้าเสี่ยง',
+      6: 'ปีนี้เน้นระบบงาน แก้จุดอ่อน ดูแลสุขภาพ และวินัยประจำวัน',
+      7: 'ปีนี้หมุนรอบคู่ครอง หุ้นส่วน สัญญา และสมดุลความสัมพันธ์',
+      8: 'ปีนี้มีจุดเปลี่ยนเชิงลึก ภาษี หนี้สิน หรือผลประโยชน์ร่วม',
+      9: 'ปีนี้เปิดโลกกว้าง การเรียนต่อ ต่างประเทศ และมุมมองระยะยาว',
+      10: 'ปีนี้โฟกัสตำแหน่ง ชื่อเสียง ผลงานสาธารณะ และความรับผิดชอบหลัก',
+      11: 'ปีนี้เด่นสังคม ทีมงาน เป้าหมายระยะยาว และโอกาสจากคนรู้จัก',
+      12: 'ปีนี้เหมาะกับการปิดงานเก่า วางแผนเบื้องหลัง และฟื้นฟูพลังใจ'
+    };
+
     const ASPECT_PAIR_NOTES = {
       'Mercury — Venus': 'พรสวรรค์ด้านการพูดและเสน่ห์ในการสื่อสาร พูดจาน่าฟัง โน้มน้าวใจคนเก่ง มีหัวด้านศิลปะ การออกแบบ หรือการค้าขาย',
       'Mercury — Mars': 'สมองไว คิดเร็วทำเร็ว และกล้าพูดตรงไปตรงมา แก้ปัญหาเฉพาะหน้าเก่งแต่คำพูดอาจแรงเกินไปในยามรีบ',
@@ -541,6 +556,44 @@
       const Ms = mod360(357.52911 + 35999.05029 * T) * Math.PI / 180;
       const Cs = (1.914602 - 0.004817 * T) * Math.sin(Ms) + (0.019993 - 0.000101 * T) * Math.sin(2 * Ms);
       return mod360(L0s + Cs);
+    }
+
+    function calcExactSolarReturnDate(natalSunDeg, yearCE, birthDateObj) {
+      const target = mod360(natalSunDeg);
+      const approx = new Date(Date.UTC(
+        yearCE,
+        birthDateObj.getUTCMonth(),
+        birthDateObj.getUTCDate(),
+        birthDateObj.getUTCHours(),
+        birthDateObj.getUTCMinutes(),
+        0
+      ));
+      let low = approx.getTime() - 3 * 86400000;
+      let high = approx.getTime() + 3 * 86400000;
+      const signedDiff = (ms) => ((mod360(calcSunLonTropical(new Date(ms))) - target + 540) % 360) - 180;
+      let fLow = signedDiff(low);
+      let fHigh = signedDiff(high);
+      if (fLow > 0 && fHigh < 0) {
+        low -= 2 * 86400000;
+        fLow = signedDiff(low);
+      }
+      for (let i = 0; i < 45; i++) {
+        const mid = (low + high) / 2;
+        const fMid = signedDiff(mid);
+        if (Math.abs(fMid) < 1e-5) { low = high = mid; break; }
+        if ((fLow <= 0 && fMid >= 0) || (fLow >= 0 && fMid <= 0)) { high = mid; fHigh = fMid; }
+        else { low = mid; fLow = fMid; }
+      }
+      return new Date((low + high) / 2);
+    }
+
+    function formatBkkDateTime(dateObj) {
+      const bkk = new Date(dateObj.getTime() + 7 * 3600000);
+      const dd = String(bkk.getUTCDate()).padStart(2, '0');
+      const mm = String(bkk.getUTCMonth() + 1).padStart(2, '0');
+      const hh = String(bkk.getUTCHours()).padStart(2, '0');
+      const mi = String(bkk.getUTCMinutes()).padStart(2, '0');
+      return `${dd}/${mm} ${hh}:${mi} น.`;
     }
 
     function keplerGeocentricLon(body, T, sunLonRad, sunR) {
@@ -866,8 +919,8 @@
       const ascIdx = byKey.ASC.signIdx;
       const freeCards = buildFreeCardsData(byKey, ascIdx);
 
-      const solarReturnDate = new Date(Date.UTC(transitYearCE, m - 1, d, h - 7, min, 0));
-      const solarReturnAscDeg = calcAscendantTropical(solarReturnDate, BKK_LAT, BKK_LON);
+      const srDate = calcExactSolarReturnDate(byKey.Sun.deg, transitYearCE, natalDate);
+      const solarReturnAscDeg = calcAscendantTropical(srDate, BKK_LAT, BKK_LON);
       const solarReturnAscIdx = Math.floor(mod360(solarReturnAscDeg) / 30) % 12;
 
       document.getElementById('emptyNotice').style.display = 'none';
@@ -907,24 +960,21 @@
         }).join('');
 
         const cycleNum = ((tBE - yBE) % 12 + 12) % 12 + 1;
-        const yearCycleLabel = `รอบปีที่ ${cycleNum} จากดวงกำเนิด · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]}`;
+        const yearCycleLabel = `รอบปีที่ ${cycleNum} · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]} (${formatBkkDateTime(srDate)})`;
 
         const monthsHtml = MONTHS_TH.map((mName, idx) => {
           const mDate = new Date(Date.UTC(transitYearCE, idx, 15, 12, 0, 0));
-          const mPlanets = calcWesternPlanets(mDate);
-          const sunP = mPlanets[0];
+          const sunP = calcWesternPlanets(mDate)[0];
           const baseHIdx = houseOfSign(sunP.signIdx, ascIdx) - 1;
           const srHIdx = houseOfSign(sunP.signIdx, solarReturnAscIdx) - 1;
-          const mDom = pickDominantTransit(sunP, natal, ascIdx);
-          const baseCopy = TRANSIT_SUN_HOUSE_NOTES[baseHIdx] || '';
-          const monthlyAngleText = srHIdx === baseHIdx
-            ? `${baseCopy} · ${mDom.copy}`
-            : `${baseCopy} · จังหวะปี ${tBE}: ${mDom.copy}`;
+          const layer1 = TRANSIT_SUN_HOUSE_NOTES[baseHIdx] || '';
+          const layer2 = SR_HOUSE_LAYER_NOTE[srHIdx + 1] || '';
 
           return `
             <div class="month-cell">
               <strong>${mName} (วันที่ 15)</strong>
-              <div style="color:#e2e8f0;margin-top:4px;">${monthlyAngleText}</div>
+              <div style="color:#e2e8f0;margin-top:4px;">${layer1}</div>
+              <div style="color:#fde68a;font-size:0.78rem;margin-top:4px;">ชั้นรอบปี ${tBE} (SR เรือน ${srHIdx + 1}): ${layer2}</div>
               <div style="color:#f5c469;font-size:0.74rem;margin-top:4px;">${yearCycleLabel}</div>
               <div class="tech-note">${formatSignDeg(sunP.deg)} · กำเนิดเรือน ${baseHIdx + 1} · SR เรือน ${srHIdx + 1}</div>
             </div>
