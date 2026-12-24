@@ -258,10 +258,10 @@
       </div>
 
       <div class="mode-bar no-print">
-        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">อิลจู &amp; พื้นฐาน (ฟรี)</button>
-        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</button>
-        <button type="button" class="btn btn-gold" onclick="renderSaju()"><i class="fa-solid fa-calculator"></i> คำนวณดวง</button>
-        <button type="button" class="btn btn-ghost" onclick="clearFormAndStorage()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active">อิลจู &amp; พื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</button>
+        <button type="button" id="btnCalculateSaju" class="btn btn-gold"><i class="fa-solid fa-calculator"></i> คำนวณดวง</button>
+        <button type="button" id="btnClearSaju" class="btn btn-ghost"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
       </div>
     </section>
 
@@ -1276,9 +1276,29 @@ const sipsinLabel = {
       }
     }
 
+    // Bind controls explicitly rather than relying on inline onclick attributes.
+    // This remains functional when the hosting site blocks inline event handlers.
     initSelects();
+
+    const calculateButton = document.getElementById('btnCalculateSaju');
+    const clearButton = document.getElementById('btnClearSaju');
+    const freeButton = document.getElementById('btnFree');
+    const vipButton = document.getElementById('btnVip');
+
+    if (calculateButton) calculateButton.addEventListener('click', renderSaju);
+    if (clearButton) clearButton.addEventListener('click', clearFormAndStorage);
+    if (freeButton) freeButton.addEventListener('click', () => setMode('free'));
+    if (vipButton) vipButton.addEventListener('click', () => setMode('vip'));
+
+    window.renderSaju = renderSaju;
+    window.setMode = setMode;
+    window.clearFormAndStorage = clearFormAndStorage;
+    window.exitSajuPage = exitSajuPage;
+    window.goToVipMembership = goToVipMembership;
+
     ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
-      document.getElementById(id).addEventListener('change', invalidateSajuResult);
+      const field = document.getElementById(id);
+      if (field) field.addEventListener('change', invalidateSajuResult);
     });
     checkVipAndSession();
   </script>
