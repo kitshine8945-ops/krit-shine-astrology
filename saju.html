@@ -195,13 +195,18 @@
     }
   \n
 
-.date-pair { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 6px; }
-
-.location-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
-@media (max-width: 600px) {
-      .field-wide { grid-column: 1 / -1; }
-      .hero-box { padding: 16px; }
+    /* Corrected form grid: match the BaZi layout on desktop and keep controls grouped. */
+    .form-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 12px !important; }
+    .form-grid .field-wide { grid-column: span 2 !important; min-width: 0; }
+    .date-pair { display: grid !important; grid-template-columns: 0.8fr 1.2fr 1fr !important; gap: 6px !important; width: 100%; }
+    .time-pair { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; width: 100%; }
+    .location-pair { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; width: 100%; }
+    .transit-date-grid { display: grid !important; grid-template-columns: 0.8fr 1.2fr 1fr !important; gap: 8px !important; width: 100%; }
+    .transit-date-grid > .field { min-width: 0; }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr !important; }
+      .form-grid .field-wide { grid-column: 1 / -1 !important; }
+    }
 </style>
 </head>
 <body>
