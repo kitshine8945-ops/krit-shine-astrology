@@ -12565,29 +12565,38 @@ function printReportBox() {
 </style>
 
 
-<style id="ks-floating-mobile-bottom">
+
+
+
+<style id="ks-floating-mobile-clean">
   @media (max-width: 768px) {
+    /* Hide oversized expanded floating popups on mobile unless explicitly opened */
+    #planetTransitPopup:not(.is-open),
+    .planet-transit-popup:not(.is-open) {
+      max-width: 170px !important;
+      width: auto !important;
+      height: auto !important;
+      max-height: 44px !important;
+      overflow: hidden !important;
+      padding: 6px 10px !important;
+      top: auto !important;
+      bottom: 12px !important;
+      left: 10px !important;
+      right: auto !important;
+      z-index: 99990 !important;
+    }
     #ks-ai-top-left-badge,
     [id*="ks-ai"][id*="badge"],
     .ks-ai-floating-badge {
       top: auto !important;
+      bottom: 62px !important;
       left: 10px !important;
-      bottom: 64px !important;
       right: auto !important;
+      max-width: 175px !important;
+      width: auto !important;
+      height: auto !important;
+      transform: none !important;
       z-index: 99990 !important;
-      transform: scale(0.88);
-      transform-origin: bottom left;
-    }
-    #planetTransitPopup,
-    [id*="planetTransit"][id*="Popup"],
-    .planet-transit-popup {
-      top: auto !important;
-      left: 10px !important;
-      bottom: 16px !important;
-      right: auto !important;
-      z-index: 99990 !important;
-      transform: scale(0.88);
-      transform-origin: bottom left;
     }
   }
 </style>
