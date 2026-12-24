@@ -210,7 +210,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-compass"></i> ห้องวิเคราะห์ซาจู พัลจา (Saju · 사주팔자) โหราศาสตร์เกาหลี</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        กรอกชื่อ วันเดือนปีเกิด เวลาเกิด และจังหวัดที่เกิด จากนั้นกด “คำนวณดวง” เพื่อคำนวณ 4 เสาชะตา (연주·월주·일주·시주) ตรวจความสัมพันธ์กิ่งจรกับพื้นดวง ถอดรหัสอิลจู (Ilju) และรายงาน VIP อุนเซ (운세) ฉบับสมบูรณ์ (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
+        กรอกชื่อ วันเดือนปีเกิด เวลาเกิด และจังหวัดที่เกิด จากนั้นกด “คำนวณดวง” เพื่อคำนวณ 4 เสาชะตา (연주·월주·일주·시주) ตรวจปีชง/ชงร่วม ถอดรหัสอิลจู (Ilju) และรายงาน VIP อุนเซ (운세) ฉบับสมบูรณ์ (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
       </p>
 
       <div class="form-grid no-print">
@@ -645,7 +645,7 @@
     }
 
     // Twelve Saju month pillars run from one Jie boundary to the next, beginning at Li Chun.
-    function buildTransitSolarMonths(transitBE, dayStemIdx, natalBranches, transitBranchIdx, yongPrimary, yongSecondary, jiPrimary) {
+    function buildTransitSolarMonths(transitBE, dayStemIdx, natalBranches, yongPrimary, yongSecondary, jiPrimary) {
       const solarYear = getSolarYearPillar(transitBE);
       const events = getJieEventsAround(solarYear.yearCE);
       const startIndex = events.findIndex(e => e.lon === 315 && e.year === solarYear.yearCE);
@@ -659,29 +659,20 @@
         const tigerStart = [2,4,6,8,0][solarYear.stemIdx % 5];
         const stemIdx = (tigerStart + (((branchIdx - 2) % 12) + 12) % 12) % 10;
         const elem = BRANCHES[branchIdx].elem;
-        const comparisonBranches = [...natalBranches, transitBranchIdx, branchIdx];
-        const pairRelations = natalBranches.flatMap(b => getBranchPairRelations(b, branchIdx, comparisonBranches));
-        const transitRelations = getBranchPairRelations(transitBranchIdx, branchIdx, comparisonBranches);
-        const hasClash = pairRelations.includes('六冲 ชงตรง') || transitRelations.includes('六冲 ชงตรง');
-        const hasSame = pairRelations.includes('伏吟 กิ่งซ้ำ') || transitRelations.includes('伏吟 กิ่งซ้ำ');
-        const hasHarm = pairRelations.includes('六害 หกทำร้าย') || transitRelations.includes('六害 หกทำร้าย');
-        const hasPunish = pairRelations.includes('三刑 กลุ่ม刑') || transitRelations.includes('三刑 กลุ่ม刑') || pairRelations.includes('自刑 ลงโทษตนเอง');
-        const hasHarmony = pairRelations.some(x => x.includes('六合') || x.includes('三合') || x.includes('三会')) || transitRelations.some(x => x.includes('六合') || x.includes('三合') || x.includes('三会'));
+        const isClash = natalBranches.some(b => DIRECT_CLASH[b] === branchIdx);
+        const isSame = natalBranches.some(b => b === branchIdx);
         const helpful = elem === yongPrimary || elem === yongSecondary;
         const unfavorable = elem === jiPrimary;
         let cls = '', tag = 'ช่วงทบทวนและจัดสมดุล';
-        if (hasClash) { cls = 'warn'; tag = 'พบความสัมพันธ์ชงตรงกับกิ่งในพื้นดวง/ปีจร'; }
-        else if (hasPunish || hasHarm) { cls = 'warn'; tag = 'พบความสัมพันธ์刑 หรือ 六害 ควรพิจารณาร่วมกับธาตุ'; }
-        else if (hasSame) { cls = 'fuyin'; tag = 'พบกิ่งซ้ำกับพื้นดวงหรือปีจร'; }
-        else if (hasHarmony) { cls = 'good'; tag = 'พบความสัมพันธ์ประสาน 六合/三合/三会'; }
+        if (isClash) { cls = 'warn'; tag = 'กิ่งเดือนปะทะกิ่งในพื้นดวง'; }
+        else if (isSame) { cls = 'fuyin'; tag = 'กิ่งเดือนซ้ำกับพื้นดวง'; }
         else if (helpful && !unfavorable) { cls = 'good'; tag = 'ธาตุเดือนเกื้อหนุนยงชิน'; }
         else if (unfavorable) { cls = 'warn'; tag = 'ธาตุเดือนสัมพันธ์กีชิน'; }
         return {
           branchIdx, stemIdx, god: getSipSin(dayStemIdx, stemIdx),
           label: `${BRANCHES[branchIdx].kr} · ${BRANCHES[branchIdx].th}`,
           range: `${formatThaiSolarDate(start.instant)}–${formatThaiSolarDate(end.instant)}`,
-          cls, tag,
-          relations: [...new Set([...pairRelations, ...transitRelations])]
+          cls, tag
         };
       });
     }
@@ -744,70 +735,9 @@
         return { level: 'ชงตรง (충·沖)', cls: 'badge-direct', advice: 'ปะทะโดยตรงกับปีเกิด ระวังการเดินทางไกล โยกย้ายงาน การเงินผันผวน และสุขภาพ' };
       }
       if (CO_CLASH_SIX_COMB[birthBranchIdx] === transitBranchIdx) {
-        return { level: '六合 หกประสาน', cls: 'badge-co', advice: 'เป็นความสัมพันธ์แบบหกประสาน อาจเอื้อต่อการร่วมมือ หุ้นส่วน และความสัมพันธ์ แต่ต้องพิจารณาธาตุและองค์ประกอบอื่นร่วมด้วย ไม่ใช่คู่ชง' };
+        return { level: 'ชงร่วม / ผสาน (육합·六合)', cls: 'badge-co', advice: 'มีความผูกพัน/ดึงดูดสูง ทั้งเกื้อหนุนเรื่องหุ้นส่วน-ความรัก และมีเกณฑ์ถูกดึงเข้าสู่ความรับผิดชอบใหม่' };
       }
       return { level: 'ไม่ชงตรง', cls: 'badge-safe', advice: 'จีจีปีไม่ปะทะตรงกับปีจร เน้นดูสมดุล 5 ธาตุและชิบชินในเสาเดือน/เสาวันเป็นหลัก' };
-    }
-
-    // Pair and group relationships between Earthly Branches (地支).
-    const BRANCH_HARM = new Set(['0-7','1-6','2-5','3-4','8-11','9-10']);
-    const BRANCH_BREAK = new Set(['0-9','1-4','2-11','3-6','5-8','7-10']);
-    const BRANCH_PUNISH_GROUPS = [[2,5,8],[1,10,7],[0,3]];
-    const BRANCH_TRINES = [
-      { members:[8,0,4], name:'三合 วงสามประสานธาตุน้ำ' },
-      { members:[11,3,7], name:'三合 วงสามประสานธาตุไม้' },
-      { members:[2,6,10], name:'三合 วงสามประสานธาตุไฟ' },
-      { members:[5,9,1], name:'三合 วงสามประสานธาตุทอง' }
-    ];
-    const BRANCH_SEASONAL = [
-      { members:[2,3,4], name:'三会 ชุมนุมธาตุไม้' },
-      { members:[5,6,7], name:'三会 ชุมนุมธาตุไฟ' },
-      { members:[8,9,10], name:'三会 ชุมนุมธาตุทอง' },
-      { members:[11,0,1], name:'三会 ชุมนุมธาตุน้ำ' }
-    ];
-    function pairKey(a,b) { return [Math.min(a,b),Math.max(a,b)].join('-'); }
-    function getBranchPairRelations(a,b,allBranches=[]) {
-      const rel=[]; const key=pairKey(a,b);
-      if (a===b) rel.push('伏吟 กิ่งซ้ำ');
-      if (DIRECT_CLASH[a]===b) rel.push('六冲 ชงตรง');
-      if (CO_CLASH_SIX_COMB[a]===b) rel.push('六合 หกประสาน');
-      if (BRANCH_HARM.has(key)) rel.push('六害 หกทำร้าย');
-      if (BRANCH_BREAK.has(key)) rel.push('六破 หกแตก');
-      if (SELF_PUNISHMENT.has(a) && a===b) rel.push('自刑 ลงโทษตนเอง');
-      const present = new Set(allBranches);
-      for (const group of BRANCH_PUNISH_GROUPS) {
-        const isPairPunishment = group.length === 2 && group.includes(a) && group.includes(b) && a!==b;
-        const isThreePunishment = group.length === 3 && group.includes(a) && group.includes(b) && group.every(x=>present.has(x));
-        if (isPairPunishment || isThreePunishment) rel.push('三刑 กลุ่ม刑');
-      }
-
-      for (const group of [...BRANCH_TRINES, ...BRANCH_SEASONAL]) {
-        if (group.members.includes(a) && group.members.includes(b) && group.members.every(x=>present.has(x))) rel.push(group.name);
-      }
-      return [...new Set(rel)];
-    }
-    function evaluateTransitAgainstNatal(pillars, transitBranchIdx) {
-      const natalBranches = pillars.map(p=>p.b);
-      const all = [...natalBranches, transitBranchIdx];
-      return pillars.map(p=>({
-        label:p.label,
-        branch:p.b,
-        branchName:`${BRANCHES[p.b].kr} · ${BRANCHES[p.b].th}`,
-        relations:getBranchPairRelations(p.b, transitBranchIdx, all)
-      })).filter(x=>x.relations.length);
-    }
-    function summarizeTransitRelations(pillars, transitBranchIdx) {
-      const found=evaluateTransitAgainstNatal(pillars, transitBranchIdx);
-      return found.length ? found.map(x=>`${x.label}: ${x.branchName} — ${x.relations.join(' / ')}`).join('<br>') : 'ไม่พบคู่สัมพันธ์หลักแบบชง ประสาน ทำร้าย แตก หรือ刑 ระหว่างกิ่งปีจรกับกิ่งพื้นดวงทั้งสี่';
-    }
-    function evaluateTransitOverall(pillars, transitBranchIdx) {
-      const found = evaluateTransitAgainstNatal(pillars, transitBranchIdx);
-      const all = found.flatMap(x=>x.relations);
-      if (all.includes('六冲 ชงตรง')) return { level:'พบชงตรงกับพื้นดวง', cls:'badge-direct', advice:'มีจุดปะทะกับกิ่งในพื้นดวงอย่างน้อยหนึ่งเสา ควรอ่านร่วมกับธาตุ ชอนกัน และแดอุน ไม่ควรตัดสินจากคำว่าชงเพียงอย่างเดียว' };
-      if (all.some(x=>x.includes('刑') || x.includes('六害') || x.includes('六破'))) return { level:'พบ刑 / 害 / 破', cls:'badge-direct', advice:'พบความสัมพันธ์ด้านแรงเสียดทานหรือข้อขัดแย้งบางรูปแบบ ควรพิจารณาร่วมกับองค์ประกอบอื่นของดวง' };
-      if (all.includes('伏吟 กิ่งซ้ำ')) return { level:'พบกิ่งซ้ำ / 伏吟', cls:'badge-co', advice:'กิ่งปีจรซ้ำกับกิ่งในพื้นดวง อาจเน้นย้ำเรื่องหรือบทบาทของเสานั้น ควรพิจารณาความหมายของตำแหน่งเสาร่วมด้วย' };
-      if (all.some(x=>x.includes('六合') || x.includes('三合') || x.includes('三会'))) return { level:'พบความสัมพันธ์ประสาน', cls:'badge-co', advice:'พบความสัมพันธ์แบบประสานบางรูปแบบ อาจส่งเสริมการร่วมมือหรือการรวมตัว แต่การแปรธาตุต้องตรวจเงื่อนไขเพิ่มเติม' };
-      return { level:'ไม่พบคู่สัมพันธ์หลักโดยตรง', cls:'badge-safe', advice:'ไม่พบคู่สัมพันธ์หลักระหว่างกิ่งปีจรกับกิ่งพื้นดวงทั้งสี่ในชุดกฎที่ตรวจ ควรอ่านสิบเทพ ธาตุ และแดอุนประกอบ' };
     }
 
 
@@ -912,6 +842,7 @@
       const tStemIdx = transitPillar.stemIdx;
       const tBranchIdx = transitPillar.branchIdx;
 
+      const clash = evaluateClash(yearBranchIdx, tBranchIdx);
       const transitGod = getSipSin(dayStemIdx, tStemIdx);
       const transitElem = STEMS[tStemIdx].elem;
       const transitBranchElem = BRANCHES[tBranchIdx].elem;
@@ -922,7 +853,6 @@
         { label: 'อิลจู (일주 · เสาวัน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
         { label: 'ชีจู (시주 · เสายาม)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
       ];
-      const clash = evaluateTransitOverall(pillars, tBranchIdx);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -940,11 +870,11 @@
           <span class="badge-clash ${clash.cls}">${clash.level}</span>
         </div>
         <div class="clash-grid">
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">กิ่งปีจร</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[tBranchIdx].kr} · ${BRANCHES[tBranchIdx].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">กิ่งปีเกิด</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[yearBranchIdx].kr} · ${BRANCHES[yearBranchIdx].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่สัมพันธ์ปีจรกับพื้นดวงทั้ง 4 เสา</div><div style="font-size:.9rem;color:#fde047;">${summarizeTransitRelations(pillars, tBranchIdx)}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">จีจีปีเกิดของคุณ</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[yearBranchIdx].kr} · ${BRANCHES[yearBranchIdx].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง (충)</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (육합)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}</div></div>
         </div>
-        <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice} ผลความสัมพันธ์นี้เป็นการคัดกรองกิ่งปีจรเทียบกิ่งพื้นดวง ต้องอ่านร่วมกับชอนกัน ธาตุ และโครงสร้างดวงทั้งหมด</p>
+        <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice}</p>
       `;
 
       document.getElementById('transitForecastBox').innerHTML = `
@@ -954,8 +884,7 @@
           <span class="badge-clash badge-safe">สิบเทพปีจร: ${transitGod}</span>
           <span class="badge-clash badge-safe">${transitRelationText}</span>
         </div>
-        <p style="margin:0;color:#e2e8f0;">ปีจรนี้นำพลังของธาตุ${ELEM_TH[transitElem]} และกิ่งธาตุ${ELEM_TH[transitBranchElem]} เข้ามาสัมพันธ์กับอิลจู (${STEMS[dayStemIdx].th}) โดยตรวจความสัมพันธ์กับกิ่งทั้ง 4 เสาแล้ว</p>
-        <div style="margin-top:8px;font-size:.82rem;color:#cbd5e1;">${summarizeTransitRelations(pillars, tBranchIdx)}</div>
+        <p style="margin:0;color:#e2e8f0;">ปีจรนี้นำพลังของธาตุ${ELEM_TH[transitElem]} เข้ามาสัมพันธ์กับอิลจูของคุณ (${STEMS[dayStemIdx].th}) ${clash.advice}</p>
       `;
 
       const scores = calcFiveElementScores(pillars);
@@ -1115,7 +1044,7 @@ const sipsinLabel = {
 
         const natalBranches = pillars.map(p => p.b);
         const solarMonths = buildTransitSolarMonths(
-          transitBE, dayStemIdx, natalBranches, tBranchIdx, yj.yongPrimary, yj.yongSecondary, yj.jiPrimary
+          transitBE, dayStemIdx, natalBranches, yj.yongPrimary, yj.yongSecondary, yj.jiPrimary
         );
         const monthlyCalendarHtml = solarMonths.map((mObj, idx) => `
           <div class="month-cell ${mObj.cls}">
@@ -1129,7 +1058,7 @@ const sipsinLabel = {
         const yearlyItems = Array.from({ length: 5 }, (_, idx) => {
           const yBE = transitBE + idx;
           const yp = getSolarYearPillar(yBE);
-          return { yBE, sI: yp.stemIdx, bI: yp.branchIdx, god: getSipSin(dayStemIdx, yp.stemIdx), rel: evaluateTransitOverall(pillars, yp.branchIdx), allRelations: evaluateTransitAgainstNatal(pillars, yp.branchIdx) };
+          return { yBE, sI: yp.stemIdx, bI: yp.branchIdx, god: getSipSin(dayStemIdx, yp.stemIdx), rel: evaluateClash(yearBranchIdx, yp.branchIdx) };
         });
 
         const yearlyRows = yearlyItems.map(item => `
@@ -1137,7 +1066,7 @@ const sipsinLabel = {
             <td>พ.ศ. ${item.yBE}</td>
             <td style="color:#ffd700;font-weight:700;">${STEMS[item.sI].kr} · ${BRANCHES[item.bI].th}</td>
             <td>${item.god}</td>
-            <td><span class="badge-clash ${item.rel.cls}">${item.rel.level}</span>${item.allRelations.length ? `<div style="font-size:.72rem;color:#cbd5e1;margin-top:4px;">${item.allRelations.map(r=>`${r.label}: ${r.relations.join(' / ')}`).join('<br>')}</div>` : ''}</td>
+            <td><span class="badge-clash ${item.rel.cls}">${item.rel.level}</span></td>
           </tr>
         `).join('');
 
@@ -1149,7 +1078,6 @@ const sipsinLabel = {
             </div>
             <div style="color:#ffd700;font-weight:600;">${STEMS[item.sI].kr} · ${BRANCHES[item.bI].th}</div>
             <div style="color:#cbd5e1;margin-top:2px;">십신จร: ${item.god}</div>
-            ${item.allRelations.length ? `<div style="font-size:.72rem;color:#cbd5e1;margin-top:4px;">${item.allRelations.map(r=>`${r.label}: ${r.relations.join(' / ')}`).join(' · ')}</div>` : ''}
           </div>
         `).join('');
 
@@ -1233,7 +1161,7 @@ const sipsinLabel = {
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">4. ปฏิทิน 12 เดือนตามสารท (절기) ประจำปีจร พ.ศ. ${transitBE}</h4>
             <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี &amp; เกณฑ์ความสัมพันธ์กิ่งจรกับพื้นดวง (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี &amp; เกณฑ์ชง/ชงร่วม (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
             <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> แสดงเป็นการ์ดอัตโนมัติบนมือถือทั่วไป</div>
             <div class="table-scroll">
               <table>
@@ -1276,77 +1204,62 @@ const sipsinLabel = {
       }
     }
 
-    // Robust startup: register click delegation before populating selects.
-    // This ensures a select initialization issue cannot leave every button inert.
-    function bindSajuPageControls() {
-      window.renderSaju = renderSaju;
-      window.setMode = setMode;
-      window.clearFormAndStorage = clearFormAndStorage;
-      window.exitSajuPage = exitSajuPage;
-      window.goToVipMembership = goToVipMembership;
+    // Bind all page actions before any data initialization.
+    // Delegated listeners also handle buttons rendered later in the VIP report.
+    window.renderSaju = renderSaju;
+    window.setMode = setMode;
+    window.clearFormAndStorage = clearFormAndStorage;
+    window.goToVipMembership = goToVipMembership;
+    window.exitSajuPage = exitSajuPage;
 
-      document.addEventListener('click', function (event) {
-        const button = event.target.closest('button');
-        if (!button) return;
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest('button');
+      if (!button) return;
 
-        switch (button.id) {
-          case 'btnCalculateSaju':
-            event.preventDefault();
-            renderSaju();
-            break;
-          case 'btnClearSaju':
-            event.preventDefault();
-            clearFormAndStorage();
-            break;
-          case 'btnFree':
-            event.preventDefault();
-            setMode('free');
-            break;
-          case 'btnVip':
-            event.preventDefault();
-            setMode('vip');
-            break;
-          default:
-            if (button.matches('[data-action="exit-saju"]')) {
-              event.preventDefault();
-              exitSajuPage();
-            } else if (button.matches('[data-action="print-saju"]')) {
-              event.preventDefault();
-              window.print();
-            } else if (button.matches('[data-action="vip-membership"]')) {
-              event.preventDefault();
-              goToVipMembership();
-            }
-        }
-      }, true);
-
-      try {
-        initSelects();
-      } catch (error) {
-        console.error('Saju select initialization failed:', error);
-        const notice = document.getElementById('emptyNotice');
-        if (notice) {
-          notice.style.display = 'block';
-          notice.textContent = 'เตรียมแบบฟอร์มไม่สำเร็จ: ' + (error?.message || 'เกิดข้อผิดพลาด');
-        }
+      if (button.id === 'btnCalculateSaju') {
+        event.preventDefault();
+        renderSaju();
+      } else if (button.id === 'btnClearSaju') {
+        event.preventDefault();
+        clearFormAndStorage();
+      } else if (button.id === 'btnFree') {
+        event.preventDefault();
+        setMode('free');
+      } else if (button.id === 'btnVip') {
+        event.preventDefault();
+        setMode('vip');
+      } else if (button.dataset.action === 'print-saju') {
+        event.preventDefault();
+        window.print();
+      } else if (button.dataset.action === 'vip-membership') {
+        event.preventDefault();
+        goToVipMembership();
+      } else if (button.dataset.action === 'exit-saju') {
+        event.preventDefault();
+        exitSajuPage();
       }
+    }, true);
 
-      ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
-        const field = document.getElementById(id);
-        if (field) field.addEventListener('change', invalidateSajuResult);
-      });
-
-      // VIP lookup is non-blocking; failures must not disable the page.
-      Promise.resolve().then(() => checkVipAndSession()).catch(error => {
-        console.warn('Saju VIP initialization skipped:', error);
-      });
+    try {
+      initSelects();
+    } catch (error) {
+      console.error('Saju form initialization error:', error);
+      const notice = document.getElementById('emptyNotice');
+      if (notice) {
+        notice.style.display = 'block';
+        notice.textContent = 'เตรียมแบบฟอร์มไม่สำเร็จ: ' + (error?.message || 'เกิดข้อผิดพลาด');
+      }
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bindSajuPageControls, { once: true });
-    } else {
-      bindSajuPageControls();
-    }
+    ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.addEventListener('change', invalidateSajuResult);
+    });
+
+    // VIP status is optional for basic calculation; never let it block the free tools.
+    Promise.resolve().then(() => checkVipAndSession()).catch(error => {
+      console.warn('VIP status check failed; free mode remains available:', error);
+    });
   </script>
 </body>
 </html>
