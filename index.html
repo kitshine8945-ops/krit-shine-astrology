@@ -1225,9 +1225,13 @@ header.navbar {
   </style>
     <section class="category-section" id="category-bar">
     <style>
-      .ks-hub-header {
+      .ks-hub-wrap {
+        max-width: 1340px;
+        margin: 0 auto;
+      }
+      .ks-hub-head {
         text-align: center;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
       }
       .ks-hub-kicker {
         display: inline-flex;
@@ -1235,31 +1239,30 @@ header.navbar {
         gap: 8px;
         padding: 4px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(245, 196, 105, 0.45);
-        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(245, 196, 105, 0.5);
+        background: rgba(15, 23, 42, 0.9);
         color: #ffe49e;
         font-size: 0.78rem;
         font-weight: 600;
-        letter-spacing: 0.6px;
         margin-bottom: 8px;
       }
-      .ks-cat-jump-bar {
+      .ks-hub-jump {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
-        margin: 0 auto 24px;
+        margin: 0 auto 22px;
         padding: 10px 12px;
         border-radius: 16px;
-        background: rgba(10, 16, 35, 0.9);
+        background: rgba(10, 16, 35, 0.92);
         border: 1px solid rgba(234, 179, 8, 0.35);
         position: sticky;
         top: 104px;
-        z-index: 40;
+        z-index: 45;
         backdrop-filter: blur(10px);
       }
       @media (max-width: 768px) {
-        .ks-cat-jump-bar {
+        .ks-hub-jump {
           top: 58px;
           justify-content: flex-start;
           flex-wrap: nowrap;
@@ -1269,435 +1272,413 @@ header.navbar {
           gap: 6px;
           padding: 8px 10px;
         }
-        .ks-cat-jump-bar::-webkit-scrollbar { display: none; }
+        .ks-hub-jump::-webkit-scrollbar { display: none; }
       }
-      .ks-jump-pill {
+      .ks-hub-jump-btn {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         padding: 6px 12px;
         border-radius: 999px;
-        border: 1px solid rgba(234, 179, 8, 0.4);
-        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(234, 179, 8, 0.42);
+        background: rgba(15, 23, 42, 0.95);
         color: #f8fafc;
         font-size: 0.78rem;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
+        cursor: pointer;
         transition: all 0.2s ease;
       }
-      .ks-jump-pill:hover {
+      .ks-hub-jump-btn:hover,
+      .ks-hub-jump-btn.is-active {
         border-color: #ffd700;
-        color: #ffd700;
-        background: rgba(30, 41, 59, 0.98);
-        transform: translateY(-1px);
+        color: #0b0f19;
+        background: linear-gradient(135deg, #ffd700, #d97706);
       }
-      .ks-cat-group {
-        margin-bottom: 26px;
-        padding: 18px 16px 20px;
-        border-radius: 20px;
-        border: 1px solid rgba(234, 179, 8, 0.28);
-        background: linear-gradient(165deg, rgba(12, 19, 39, 0.88) 0%, rgba(6, 10, 22, 0.95) 100%);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-        scroll-margin-top: 162px;
+      .ks-poster-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
-      @media (max-width: 768px) {
-        .ks-cat-group {
-          padding: 14px 10px 16px;
-          border-radius: 16px;
-          margin-bottom: 18px;
-          scroll-margin-top: 116px;
+      @media (max-width: 960px) {
+        .ks-poster-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
         }
       }
-      .ks-cat-group-head {
+      @media (max-width: 560px) {
+        .ks-poster-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+      .ks-poster-card {
+        background: linear-gradient(165deg, rgba(16, 24, 48, 0.96) 0%, rgba(7, 11, 24, 0.99) 100%);
+        border: 1.5px solid rgba(234, 179, 8, 0.45);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .ks-poster-card:hover {
+        transform: translateY(-4px);
+        border-color: #ffd700;
+        box-shadow: 0 14px 30px rgba(234, 179, 8, 0.28);
+      }
+      .ks-poster-card.is-selected {
+        border-color: #ffd700;
+        box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.35), 0 14px 30px rgba(234, 179, 8, 0.32);
+      }
+      .ks-poster-img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+      }
+      .ks-poster-body {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .ks-poster-title {
+        color: #ffd700;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 6px;
+      }
+      .ks-poster-desc {
+        color: #cbd5e1;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+      .ks-poster-cta {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(245, 196, 105, 0.14);
+        border: 1px solid rgba(255, 215, 0, 0.55);
+        color: #ffe49e;
+        font-size: 0.8rem;
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+      .ks-poster-card:hover .ks-poster-cta,
+      .ks-poster-card.is-selected .ks-poster-cta {
+        background: linear-gradient(135deg, #ffd700, #d97706);
+        color: #0b0f19;
+      }
+
+      /* แผงแสดงรายศาสตร์เมื่อกดเข้าหมวด */
+      .ks-category-drawer {
+        margin-top: 22px;
+        padding: 18px 16px 20px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(255, 215, 0, 0.6);
+        background: linear-gradient(165deg, rgba(14, 22, 46, 0.96) 0%, rgba(6, 10, 22, 0.99) 100%);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        scroll-margin-top: 155px;
+      }
+      .ks-drawer-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 10px;
+        padding-bottom: 12px;
         margin-bottom: 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px dashed rgba(245, 196, 105, 0.3);
+        border-bottom: 1px dashed rgba(245, 196, 105, 0.35);
       }
-      .ks-cat-group-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+      .ks-drawer-title {
         color: #ffd700;
-        font-size: 1.05rem;
+        font-size: 1.08rem;
         font-weight: 700;
-      }
-      .ks-cat-num {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #ffd700, #d97706);
-        color: #120e03;
-        font-size: 0.85rem;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
-      .ks-cat-actions {
         display: flex;
         align-items: center;
         gap: 8px;
       }
-      .ks-cat-count {
-        font-size: 0.74rem;
-        color: #9bb0d3;
-      }
-      .ks-toggle-all-btn {
-        background: rgba(245, 196, 105, 0.14);
-        border: 1px solid rgba(245, 196, 105, 0.5);
+      .ks-drawer-close {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(245, 196, 105, 0.45);
         color: #ffe49e;
-        padding: 4px 12px;
+        padding: 5px 12px;
         border-radius: 999px;
-        font-size: 0.75rem;
+        font-size: 0.78rem;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.2s ease;
       }
-      .ks-toggle-all-btn:hover {
-        background: linear-gradient(135deg, #f59e0b, #d97706);
-        color: #0b0f19;
+      .ks-drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 12px;
       }
-      .ks-card-badge {
-        font-size: 0.6rem;
+      @media (max-width: 768px) {
+        .ks-drawer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+      }
+      .ks-tool-card {
+        background: linear-gradient(160deg, rgba(18, 28, 54, 0.94) 0%, rgba(9, 14, 29, 0.98) 100%);
+        border: 1px solid rgba(234, 179, 8, 0.38);
+        border-radius: 15px;
+        padding: 14px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .ks-tool-card:hover {
+        transform: translateY(-3px);
+        border-color: #ffd700;
+      }
+      .ks-tool-card.is-soon {
+        opacity: 0.78;
+      }
+      .ks-tool-badge {
+        font-size: 0.62rem;
         font-weight: 700;
-        padding: 2px 7px;
+        padding: 2px 8px;
         border-radius: 999px;
-        letter-spacing: 0.4px;
         line-height: 1.2;
       }
-      .ks-badge-free {
-        background: rgba(52, 211, 153, 0.18);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.45);
-      }
-      .ks-badge-vip {
-        background: rgba(255, 215, 0, 0.18);
-        color: #ffd700;
-        border: 1px solid rgba(255, 215, 0, 0.55);
-      }
-      .ks-badge-soon {
-        background: rgba(148, 163, 184, 0.2);
-        color: #cbd5e1;
-        border: 1px solid rgba(148, 163, 184, 0.45);
-      }
-      .ks-cat-group.is-collapsed .ks-cat-extra {
-        display: none !important;
-      }
-      .category-grid .cat-item.ks-new-gate {
-        height: 100%;
-        justify-content: flex-start;
-        text-decoration: none;
-      }
-      .category-grid .cat-item.ks-soon-card {
-        opacity: 0.82;
-      }
+      .ks-t-free { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+      .ks-t-vip  { background: rgba(255, 215, 0, 0.18); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.55); }
+      .ks-t-soon { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.45); }
     </style>
 
-    <div class="ks-hub-header">
-      <div class="ks-hub-kicker"><i class="fa-solid fa-sparkles"></i> KRIT SHINE ASTROLOGY · ศูนย์รวมศาสตร์พยากรณ์ 6 หมวด</div>
-      <h3 class="category-section-title" style="margin-bottom: 4px;"><i class="fa-solid fa-wand-magic-sparkles"></i> เลือกหมวดศาสตร์ที่ต้องการ เพื่อค้นหาคำตอบของชีวิต</h3>
-    </div>
+    <div class="ks-hub-wrap">
+      <div class="ks-hub-head">
+        <div class="ks-hub-kicker"><i class="fa-solid fa-sparkles"></i> KRIT SHINE ASTROLOGY · ศูนย์รวมศาสตร์พยากรณ์ 6 หมวด</div>
+        <h3 class="category-section-title" style="margin-bottom: 4px;"><i class="fa-solid fa-wand-magic-sparkles"></i> เลือกหมวดเพื่อเปิดดูศาสตร์ย่อยภายใน</h3>
+      </div>
 
-    <!-- แถบเลือกหมวดหมู่ด้านบน (เลื่อนไปยังหมวดนั้นโดยตรง) -->
-    <nav class="ks-cat-jump-bar" aria-label="หมวดศาสตร์พยากรณ์">
-      <a class="ks-jump-pill" href="#cat-group-1">① ผูกดวง</a>
-      <a class="ks-jump-pill" href="#cat-group-2">② ดาวจร</a>
-      <a class="ks-jump-pill" href="#cat-group-3">③ ความรัก</a>
-      <a class="ks-jump-pill" href="#cat-group-4">④ เลขศาสตร์</a>
-      <a class="ks-jump-pill" href="#cat-group-5">⑤ เสริมดวง</a>
-      <a class="ks-jump-pill" href="#cat-group-6">⑥ จิตวิญญาณ</a>
-    </nav>
+      <!-- แถบเลือกหมวดหมู่ด้านบน -->
+      <nav class="ks-hub-jump" aria-label="เลือกหมวดศาสตร์">
+        <button type="button" class="ks-hub-jump-btn is-active" data-cat-jump="1" onclick="selectCategoryHub(1, true)">① ผูกดวง</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="2" onclick="selectCategoryHub(2, true)">② ดาวจร</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="3" onclick="selectCategoryHub(3, true)">③ ความรัก</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="4" onclick="selectCategoryHub(4, true)">④ เลขศาสตร์</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="5" onclick="selectCategoryHub(5, true)">⑤ เสริมดวง</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="6" onclick="selectCategoryHub(6, true)">⑥ จิตวิญญาณ</button>
+      </nav>
 
-    <!-- ① ผูกดวงและวิเคราะห์พื้นชะตา -->
-    <div class="ks-cat-group is-collapsed" id="cat-group-1">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">1</span> ผูกดวงและวิเคราะห์พื้นชะตา</div>
-        <div class="ks-cat-actions">
-          <span class="ks-cat-count">9 ศาสตร์</span>
-          <button type="button" class="ks-toggle-all-btn" onclick="toggleCategoryGroup('cat-group-1', this)">ดูทั้งหมด</button>
+      <!-- การ์ดโปสเตอร์ 6 หมวด (ใช้ชื่อไฟล์ .png ที่อัปโหลดแล้ว) -->
+      <div class="ks-poster-grid">
+        <div class="ks-poster-card is-selected" data-cat-card="1" onclick="selectCategoryHub(1, true)">
+          <img class="ks-poster-img" src="cat-1-natal.png" alt="หมวด 1 ผูกดวงและวิเคราะห์พื้นชะตา">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">① ผูกดวงและวิเคราะห์พื้นชะตา</div>
+            <div class="ks-poster-desc">ลัคนาไทย สากล เลข 7 ตัว กราฟชีวิต มหาทักษา ฉัตรสามชั้น ยูเรเนียน ปาจื่อ ซาจู</div>
+            <span class="ks-poster-cta">เข้าดู 9 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
-      </div>
-      <div class="category-grid">
-        <div class="cat-item" onclick="scrollToForm()">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(255, 215, 0, 0.22);border:1.5px solid #ffd700;"><i class="fa-solid fa-sun" style="color:#ffd700;"></i></div>
-          <div class="cat-name" style="color: #ffd700; white-space: normal !important; line-height: 1.25;">ผูกดวงลัคนา<br>โหราศาสตร์ไทย</div>
-          <div class="cat-sub">สุริยยาตร์ 12 ราศี</div>
-        </div>
-        <div class="cat-item" style="border-color:rgba(192, 132, 252, 0.55) !important;background:linear-gradient(160deg, rgba(35, 20, 62, 0.92) 0%, rgba(10, 13, 30, 0.96) 100%) !important;" onclick="window.location.href='western.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(192, 132, 252, 0.22);border:1.5px solid #e9d5ff;"><i class="fa-solid fa-compass" style="color:#e9d5ff;"></i></div>
-          <div class="cat-name">โหราศาสตร์สากล</div>
-          <div class="cat-sub">Natal Chart Big 3</div>
-        </div>
-        <div class="cat-item" style="border-color:rgba(52, 211, 153, 0.55) !important;background:linear-gradient(160deg, rgba(10, 40, 34, 0.92) 0%, rgba(9, 15, 28, 0.96) 100%) !important;" onclick="window.location.href='num7base.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(52, 211, 153, 0.22);border:1.5px solid #6ee7b7;"><i class="fa-solid fa-table-cells" style="color:#6ee7b7;"></i></div>
-          <div class="cat-name">เลข 7 ตัว 4/9 ฐาน</div>
-          <div class="cat-sub">ฟรี vs VIP คลังทำนาย</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="window.location.href='life-graph.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(245, 158, 11, 0.22);border:1.5px solid #fde68a;"><i class="fa-solid fa-chart-line" style="color:#fde68a;"></i></div>
-          <div class="cat-name" style="color: #ffd700;">กราฟชีวิต</div>
-          <div class="cat-sub">พยากรณ์ชะตา 1-84 ปี</div>
-        </div>
-        <a class="cat-item ks-cat-extra" style="border-color:rgba(52, 211, 153, 0.55) !important;background:linear-gradient(160deg, rgba(10, 40, 34, 0.92) 0%, rgba(9, 15, 28, 0.96) 100%) !important;" href="mahataksa.html">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(52, 211, 153, 0.22);border:1.5px solid #6ee7b7;"><i class="fa-solid fa-ring" style="color:#6ee7b7;"></i></div>
-          <div class="cat-name">มหาทักษาเสวยอายุ</div>
-          <div class="cat-sub">เทวดาเสวยอายุ &amp; แทรก</div>
-        </a>
-        <a class="cat-item ks-cat-extra" style="border-color:rgba(251, 113, 133, 0.55) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;" href="chatra.html">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.22);border:1.5px solid #fda4af;"><i class="fa-solid fa-shield-halved" style="color:#fda4af;"></i></div>
-          <div class="cat-name">ดวงฉัตรสามชั้น</div>
-          <div class="cat-sub">วิเคราะห์ 3 ระดับชะตา</div>
-        </a>
-        <div class="cat-item ks-cat-extra" style="border-color:rgba(56, 189, 248, 0.55) !important;background:linear-gradient(160deg, rgba(12, 34, 56, 0.92) 0%, rgba(9, 15, 30, 0.96) 100%) !important;" onclick="window.location.href='uranian.html';">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(56, 189, 248, 0.22);border:1.5px solid #7dd3fc;"><i class="fa-solid fa-atom" style="color:#7dd3fc;"></i></div>
-          <div class="cat-name">ยูเรเนียน</div>
-          <div class="cat-sub">ฮาร์มอนิก &amp; ดาวทิพย์</div>
-        </div>
-        <div class="cat-item ks-cat-extra" style="border-color:rgba(251, 113, 133, 0.55) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;" onclick="window.location.href='bazi.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.22);border:1.5px solid #fda4af;"><i class="fa-solid fa-yin-yang" style="color:#fda4af;"></i></div>
-          <div class="cat-name">ปาจื่อ (BaZi)</div>
-          <div class="cat-sub">4 เสาหลัก &amp; ฮวงจุ้ย</div>
-        </div>
-        <div class="cat-item ks-cat-extra" style="border-color:rgba(255, 215, 0, 0.55) !important;background:linear-gradient(160deg, rgba(42, 31, 10, 0.92) 0%, rgba(12, 16, 30, 0.96) 100%) !important;" onclick="window.location.href='saju.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(255, 215, 0, 0.22);border:1.5px solid #ffd700;"><i class="fa-solid fa-compass" style="color:#ffd700;"></i></div>
-          <div class="cat-name">ซาจู (Saju)</div>
-          <div class="cat-sub">4 เสาชะตาเกาหลี</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ② พยากรณ์ดวงชะตาและดาวจร -->
-    <div class="ks-cat-group is-collapsed" id="cat-group-2">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">2</span> พยากรณ์ดวงชะตาและดาวจร</div>
-        <div class="ks-cat-actions">
-          <span class="ks-cat-count">5 ศาสตร์</span>
-          <button type="button" class="ks-toggle-all-btn" onclick="toggleCategoryGroup('cat-group-2', this)">ดูทั้งหมด</button>
+        <div class="ks-poster-card" data-cat-card="2" onclick="selectCategoryHub(2, true)">
+          <img class="ks-poster-img" src="cat-2-transit.png" alt="หมวด 2 พยากรณ์ดวงชะตาและดาวจร">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">② พยากรณ์ดวงชะตาและดาวจร</div>
+            <div class="ks-poster-desc">ดวงรายวัน ดาวย้าย ตรวจสอบดาวจร 12 ภพ ปฏิทิน 30 ปี มหาพิชัยสงคราม</div>
+            <span class="ks-poster-cta">เข้าดู 5 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
-      </div>
-      <div class="category-grid">
-        <a class="cat-item" style="border-color:rgba(245, 158, 11, 0.55) !important;background:linear-gradient(160deg, rgba(46, 28, 8, 0.92) 0%, rgba(10, 14, 28, 0.96) 100%) !important;" href="daily.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(245, 158, 11, 0.22);border:1.5px solid #fde68a;"><i class="fa-solid fa-sun" style="color:#fde68a;"></i></div>
-          <div class="cat-name">ดูดวงรายวัน</div>
-          <div class="cat-sub">ดวงประจำวันตามลัคนา</div>
-        </a>
-        <div class="cat-item" onclick="window.location.href='transit-planets.html';">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(192, 132, 252, 0.22);border:1.5px solid #e9d5ff;"><i class="fa-solid fa-satellite-dish" style="color:#e9d5ff;"></i></div>
-          <div class="cat-name" style="color: #ffd700;">ดาวย้าย</div>
-          <div class="cat-sub">เช็กตำแหน่งดาวจร 10 ดวง</div>
-        </div>
-        <div class="cat-item" onclick="window.location.href='transit-planets.html';">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(56, 189, 248, 0.22);border:1.5px solid #7dd3fc;"><i class="fa-solid fa-globe" style="color:#7dd3fc;"></i></div>
-          <div class="cat-name">ตรวจสอบดาวจร 12 ภพ</div>
-          <div class="cat-sub">ดาวจรเข้าเรือนชะตา</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="window.location.href='transit-planets.html';">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(245, 158, 11, 0.22);border:1.5px solid #fde68a;"><i class="fa-solid fa-calendar-days" style="color:#fde68a;"></i></div>
-          <div class="cat-name">ปฏิทินดาวย้าย 30 ปี</div>
-          <div class="cat-sub">พ.ศ. 2569–2599</div>
-        </div>
-        <a id="war-gate-new" href="war-cycle.html" class="cat-item ks-new-gate ks-cat-extra ks-soon-card" style="height:100%;border-color:rgba(148, 163, 184, 0.5) !important;background:linear-gradient(160deg,#1e293b,#0a0f1e) !important;">
-          <span class="ks-card-badge ks-badge-soon">Coming Soon</span>
-          <span class="cat-icon-circle" style="background:rgba(56,189,248,0.18);border:1.5px solid #38bdf8;"><i class="fa-solid fa-shield-halved" style="color:#bae6fd;"></i></span>
-          <span class="cat-name" style="color:#bae6fd;">มหาพิชัยสงคราม</span>
-          <span class="cat-sub">จังหวะพลิกชีวิต 12 ฤดูกาล</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- ③ ความรัก คู่ครอง และหุ้นส่วน -->
-    <div class="ks-cat-group" id="cat-group-3">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">3</span> ความรัก คู่ครอง และหุ้นส่วน</div>
-        <div class="ks-cat-actions"><span class="ks-cat-count">2 ศาสตร์</span></div>
-      </div>
-      <div class="category-grid">
-        <a class="cat-item" style="border-color:rgba(255, 215, 0, 0.55) !important;background:linear-gradient(160deg, rgba(42, 31, 10, 0.92) 0%, rgba(12, 16, 30, 0.96) 100%) !important;" href="compatibility.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(255, 215, 0, 0.22);border:1.5px solid #ffd700;"><i class="fa-solid fa-heart-circle-bolt" style="color:#ffd700;"></i></div>
-          <div class="cat-name">สมพงษ์คู่รัก</div>
-          <div class="cat-sub">เช็กเกณฑ์เนื้อคู่ &amp; ความรัก</div>
-        </a>
-        <a class="cat-item" style="border-color:rgba(251, 113, 133, 0.55) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;" href="compatibility.html">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.22);border:1.5px solid #fda4af;"><i class="fa-solid fa-handshake" style="color:#fda4af;"></i></div>
-          <div class="cat-name">สมพงษ์หุ้นส่วนธุรกิจ</div>
-          <div class="cat-sub">เกณฑ์คู่ค้า &amp; การลงทุน</div>
-        </a>
-      </div>
-    </div>
+        <div class="ks-poster-card" data-cat-card="3" onclick="selectCategoryHub(3, true)">
+          <img class="ks-poster-img" src="cat-3-love.png" alt="หมวด 3 ความรัก คู่ครอง และหุ้นส่วน">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">③ ความรัก คู่ครอง และหุ้นส่วน</div>
+            <div class="ks-poster-desc">สมพงษ์คู่รัก และสมพงษ์หุ้นส่วนธุรกิจ</div>
+            <span class="ks-poster-cta">เข้าดู 2 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
+        </div>
 
-    <!-- ④ เลขศาสตร์ โชคลาภ และทรัพย์สิน -->
-    <div class="ks-cat-group is-collapsed" id="cat-group-4">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">4</span> เลขศาสตร์ โชคลาภ และทรัพย์สิน</div>
-        <div class="ks-cat-actions">
-          <span class="ks-cat-count">7 ศาสตร์</span>
-          <button type="button" class="ks-toggle-all-btn" onclick="toggleCategoryGroup('cat-group-4', this)">ดูทั้งหมด</button>
+        <div class="ks-poster-card" data-cat-card="4" onclick="selectCategoryHub(4, true)">
+          <img class="ks-poster-img" src="cat-4-numerology.png" alt="หมวด 4 เลขศาสตร์ โชคลาภ และทรัพย์สิน">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">④ เลขศาสตร์ โชคลาภ และทรัพย์สิน</div>
+            <div class="ks-poster-desc">เลขมงคล สถิติ Lab 1–4 ชื่อ เบอร์โทร บ้านเลขที่ ทำนายฝัน ขุมทรัพย์</div>
+            <span class="ks-poster-cta">เข้าดู 7 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
-      </div>
-      <div class="category-grid">
-        <a class="cat-item" href="lotto.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(52, 211, 153, 0.22);border:1.5px solid #6ee7b7;"><i class="fa-solid fa-ticket" style="color:#6ee7b7;"></i></div>
-          <div class="cat-name">คำนวณเลขมงคล</div>
-          <div class="cat-sub">เลขเด่นประจำวัน &amp; เสริมโชค</div>
-        </a>
-        <div class="cat-item" onclick="window.location.href='auspicious-lab.html'">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(245, 158, 11, 0.22);border:1.5px solid #fde68a;"><i class="fa-solid fa-chart-column" style="color:#fde68a;"></i></div>
-          <div class="cat-name" style="color: #ffd700;">สถิติเลขมงคล</div>
-          <div class="cat-sub">Lab 1–4 ซิงก์ฐานข้อมูล</div>
-        </div>
-        <a class="cat-item" style="border-color:rgba(192, 132, 252, 0.55) !important;background:linear-gradient(160deg, rgba(35, 20, 62, 0.92) 0%, rgba(10, 13, 30, 0.96) 100%) !important;" href="numerology.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(192, 132, 252, 0.22);border:1.5px solid #e9d5ff;"><i class="fa-solid fa-arrow-down-9-1" style="color:#e9d5ff;"></i></div>
-          <div class="cat-name">เลขศาสตร์/ชื่อ</div>
-          <div class="cat-sub">ตรวจอักษรกาลกิณี</div>
-        </a>
-        <a class="cat-item ks-cat-extra" style="border-color:rgba(245, 158, 11, 0.55) !important;background:linear-gradient(160deg, rgba(46, 28, 8, 0.92) 0%, rgba(10, 14, 28, 0.96) 100%) !important;" href="phone.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(245, 158, 11, 0.22);border:1.5px solid #fde68a;"><i class="fa-solid fa-mobile-screen-button" style="color:#fde68a;"></i></div>
-          <div class="cat-name">เบอร์โทรศัพท์</div>
-          <div class="cat-sub">ถอดรหัสคู่เลขรับทรัพย์</div>
-        </a>
-        <a class="cat-item ks-cat-extra" style="border-color:rgba(52, 211, 153, 0.55) !important;background:linear-gradient(160deg, rgba(10, 40, 34, 0.92) 0%, rgba(9, 15, 28, 0.96) 100%) !important;" href="house.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(52, 211, 153, 0.22);border:1.5px solid #6ee7b7;"><i class="fa-solid fa-house" style="color:#6ee7b7;"></i></div>
-          <div class="cat-name">บ้านเลขที่</div>
-          <div class="cat-sub">พลังกำลังดาวร่มเย็น</div>
-        </a>
-        <a class="cat-item ks-cat-extra" style="border-color:rgba(251, 113, 133, 0.55) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;" href="dream.html">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.22);border:1.5px solid #fda4af;"><i class="fa-solid fa-cloud-moon" style="color:#fda4af;"></i></div>
-          <div class="cat-name">ทำนายฝัน</div>
-          <div class="cat-sub">ถอดรหัสเลขเด็ด</div>
-        </a>
-        <a id="vault-gate-new" href="vault-wealth.html" class="cat-item ks-new-gate ks-cat-extra ks-soon-card" style="height:100%;border-color:rgba(148, 163, 184, 0.5) !important;background:linear-gradient(160deg,#271d08,#090d1a) !important;">
-          <span class="ks-card-badge ks-badge-soon">Coming Soon</span>
-          <span class="cat-icon-circle" style="background:rgba(245,158,11,0.18);border:1.5px solid #fbbf24;"><i class="fa-solid fa-coins" style="color:#fde68a;"></i></span>
-          <span class="cat-name" style="color:#fde68a;">ขุมทรัพย์มหาเศรษฐี</span>
-          <span class="cat-sub">เปิดสายธารเงิน &amp; รหัสรวย</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- ⑤ เสริมดวง ฮวงจุ้ย และฤกษ์มงคล -->
-    <div class="ks-cat-group" id="cat-group-5">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">5</span> เสริมดวง ฮวงจุ้ย และฤกษ์มงคล</div>
-        <div class="ks-cat-actions"><span class="ks-cat-count">3 ศาสตร์</span></div>
-      </div>
-      <div class="category-grid">
-        <div class="cat-item" onclick="window.location.href='wallpaper.html'">
-          <span class="ks-card-badge ks-badge-vip">59.- / ภาพ</span>
-          <div class="cat-icon-circle" style="background:rgba(56, 189, 248, 0.22);border:1.5px solid #7dd3fc;"><i class="fa-solid fa-mobile-screen-button" style="color:#7dd3fc;"></i></div>
-          <div class="cat-name" style="color: #ffd700;">วอลเปเปอร์มงคล</div>
-          <div class="cat-sub">ออกแบบเสริมดวงเฉพาะคุณ</div>
+        <div class="ks-poster-card" data-cat-card="5" onclick="selectCategoryHub(5, true)">
+          <img class="ks-poster-img" src="cat-5-fengshui.png" alt="หมวด 5 เสริมดวง ฮวงจุ้ย และฤกษ์มงคล">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">⑤ เสริมดวง ฮวงจุ้ย และฤกษ์มงคล</div>
+            <div class="ks-poster-desc">วอลเปเปอร์มงคล ฤกษ์มงคลเฉพาะบุคคล ฮวงจุ้ยดวงชะตา</div>
+            <span class="ks-poster-cta">เข้าดู 3 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
-        <a class="cat-item" style="border-color:rgba(56, 189, 248, 0.55) !important;background:linear-gradient(160deg, rgba(12, 34, 56, 0.92) 0%, rgba(9, 15, 30, 0.96) 100%) !important;" href="auspicious.html">
-          <span class="ks-card-badge ks-badge-vip">VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(56, 189, 248, 0.22);border:1.5px solid #7dd3fc;"><i class="fa-solid fa-calendar-check" style="color:#7dd3fc;"></i></div>
-          <div class="cat-name">ฤกษ์มงคลเฉพาะตน</div>
-          <div class="cat-sub">เปิดร้าน ออกรถ ไม่ชง</div>
-        </a>
-        <div class="cat-item" onclick="window.location.href='fengshui-compass.html';">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(52, 211, 153, 0.22);border:1.5px solid #6ee7b7;"><i class="fa-solid fa-compass" style="color:#6ee7b7;"></i></div>
-          <div class="cat-name" style="color: #ffd700;">ฮวงจุ้ยดวงชะตา</div>
-          <div class="cat-sub">เข็มทิศ &amp; ทิศมงคล 8 ทิศ</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ⑥ ไพ่ทาโรต์ จิตวิญญาณ และศาสตร์เสี่ยงทาย -->
-    <div class="ks-cat-group is-collapsed" id="cat-group-6">
-      <div class="ks-cat-group-head">
-        <div class="ks-cat-group-title"><span class="ks-cat-num">6</span> ไพ่ทาโรต์ จิตวิญญาณ และศาสตร์เสี่ยงทาย</div>
-        <div class="ks-cat-actions">
-          <span class="ks-cat-count">8 ศาสตร์</span>
-          <button type="button" class="ks-toggle-all-btn" onclick="toggleCategoryGroup('cat-group-6', this)">ดูทั้งหมด</button>
+        <div class="ks-poster-card" data-cat-card="6" onclick="selectCategoryHub(6, true)">
+          <img class="ks-poster-img" src="cat-6-tarot.png" alt="หมวด 6 ไพ่ทาโรต์ จิตวิญญาณ และศาสตร์เสี่ยงทาย">
+          <div class="ks-poster-body">
+            <div class="ks-poster-title">⑥ ไพ่ทาโรต์ จิตวิญญาณ และเสี่ยงทาย</div>
+            <div class="ks-poster-desc">ไพ่ทาโรต์ กรรมข้ามภพ ถอดรหัสจิตวิญญาณ เซียมซี ปัวะปวย อี้จิง วงล้อ ลูกแก้ว</div>
+            <span class="ks-poster-cta">เข้าดู 8 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
       </div>
-      <div class="category-grid">
-        <div class="cat-item" style="border-color:rgba(251, 113, 133, 0.55) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;" onclick="openFeatureModal('tarot')">
-          <span class="ks-card-badge ks-badge-free">FREE / VIP</span>
-          <div class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.22);border:1.5px solid #fda4af;"><i class="fa-solid fa-clone" style="color:#fda4af;"></i></div>
-          <div class="cat-name">ไพ่ทาโรต์</div>
-          <div class="cat-sub">3 ใบ (ฟรี) &amp; 10 ใบ (VIP)</div>
+
+      <!-- แผงแสดงรายศาสตร์ภายในหมวดที่เลือก -->
+      <div class="ks-category-drawer" id="ksCategoryDrawer">
+        <div class="ks-drawer-top">
+          <div class="ks-drawer-title" id="ksDrawerTitle"><i class="fa-solid fa-layer-group"></i> หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา</div>
+          <button type="button" class="ks-drawer-close" onclick="closeCategoryDrawer()"><i class="fa-solid fa-xmark"></i> ปิดหมวด</button>
         </div>
-        <a id="karma-gate-new" href="karma-code.html" class="cat-item ks-new-gate ks-soon-card" style="border-color:rgba(148, 163, 184, 0.5) !important;background:linear-gradient(160deg, rgba(52, 16, 30, 0.92) 0%, rgba(10, 13, 28, 0.96) 100%) !important;">
-          <span class="ks-card-badge ks-badge-soon">Coming Soon</span>
-          <span class="cat-icon-circle" style="background:rgba(251, 113, 133, 0.18);border:1.5px solid #fda4af;"><i class="fa-solid fa-scroll" style="color:#fda4af;"></i></span>
-          <span class="cat-name" style="color:#fda4af;">กรรมข้ามภพ</span>
-          <span class="cat-sub">ถอดบทเรียนชีวิต &amp; วาสนา</span>
-        </a>
-        <a id="soul-gate-new" href="soul-aura.html" class="cat-item ks-new-gate ks-soon-card" style="height:100%;border-color:rgba(148, 163, 184, 0.5) !important;background:linear-gradient(160deg,#1e1b4b,#090d1e) !important;">
-          <span class="ks-card-badge ks-badge-soon">Coming Soon</span>
-          <span class="cat-icon-circle" style="background:rgba(192,132,252,0.18);border:1.5px solid #c084fc;"><i class="fa-solid fa-atom" style="color:#e9d5ff;"></i></span>
-          <span class="cat-name" style="color:#e9d5ff;">ถอดรหัสจิตวิญญาณ</span>
-          <span class="cat-sub">ธาตุกายสิทธิ์เสริมออร่า</span>
-        </a>
-        <div class="cat-item ks-cat-extra" onclick="var m=document.getElementById('siamsiModal'); if(m){ document.body.appendChild(m); m.style.cssText='display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;'; }">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle">🎋</div>
-          <div class="cat-name">เสี่ยงเซียมซี</div>
-          <div class="cat-sub">ทำนายชะตา โชคลาภ</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="var p=document.getElementById('bwaBweiModal'); if(p){ document.body.appendChild(p); p.style.cssText='display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;'; }">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle">🏮</div>
-          <div class="cat-name">ปัวะปวย เสี่ยงทาย</div>
-          <div class="cat-sub">ถามเทพเจ้า ใช่/ไม่ใช่</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="var m=document.getElementById('ichingModal'); if(m){ document.body.appendChild(m); m.style.cssText='display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;'; }">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle">🪙</div>
-          <div class="cat-name">เหรียญอี้จิง</div>
-          <div class="cat-sub">หยิน-หยาง ทิศทางชะตา</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="var m=document.getElementById('astroWheelModal'); if(m){ document.body.appendChild(m); m.style.cssText='display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;'; }">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle">🎡</div>
-          <div class="cat-name">วงล้อดาวนำโชค</div>
-          <div class="cat-sub">ดาวเด่นประจำวัน</div>
-        </div>
-        <div class="cat-item ks-cat-extra" onclick="var m=document.getElementById('cosmicBallModal'); if(m){ document.body.appendChild(m); m.style.cssText='display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;'; }">
-          <span class="ks-card-badge ks-badge-free">FREE</span>
-          <div class="cat-icon-circle">🔮</div>
-          <div class="cat-name">ลูกแก้วจักรวาล</div>
-          <div class="cat-sub">ทำนายใจ คำตอบด่วน</div>
-        </div>
+        <div class="ks-drawer-grid" id="ksDrawerGrid"></div>
       </div>
     </div>
 
     <script>
-      function toggleCategoryGroup(groupId, btn) {
-        var el = document.getElementById(groupId);
-        if (!el) return;
-        var collapsed = el.classList.toggle('is-collapsed');
-        if (btn) btn.textContent = collapsed ? 'ดูทั้งหมด' : 'ย่อรายการ';
-      }
+      (function initCategoryHub() {
+        var KS_HUB_DATA = {
+          1: {
+            title: 'หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา',
+            items: [
+              { name: 'ผูกดวงลัคนาไทย', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ scrollToForm(); } },
+              { name: 'โหราศาสตร์สากล', sub: 'Natal Chart Big 3', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
+              { name: 'เลข 7 ตัว 4/9 ฐาน', sub: 'ฟรี vs VIP คลังทำนาย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-table-cells', href: 'num7base.html' },
+              { name: 'กราฟชีวิต', sub: 'พยากรณ์ชะตา 1–84 ปี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-chart-line', href: 'life-graph.html' },
+              { name: 'มหาทักษาเสวยอายุ', sub: 'เทวดาเสวยอายุ & แทรก', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-ring', href: 'mahataksa.html' },
+              { name: 'ดวงฉัตรสามชั้น', sub: 'วิเคราะห์ 3 ระดับชะตา', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-shield-halved', href: 'chatra.html' },
+              { name: 'ยูเรเนียน', sub: 'ฮาร์มอนิก & ดาวทิพย์', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-atom', href: 'uranian.html' },
+              { name: 'ปาจื่อ (BaZi)', sub: '4 เสาหลัก & ฮวงจุ้ย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-yin-yang', href: 'bazi.html' },
+              { name: 'ซาจู (Saju)', sub: '4 เสาชะตาเกาหลี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'saju.html' }
+            ]
+          },
+          2: {
+            title: 'หมวด 2 — พยากรณ์ดวงชะตาและดาวจร',
+            items: [
+              { name: 'ดูดวงรายวัน', sub: 'ดวงประจำวันตามลัคนา', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-sun', href: 'daily.html' },
+              { name: 'ดาวย้าย', sub: 'เช็กตำแหน่งดาวจร 10 ดวง', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-satellite-dish', href: 'transit-planets.html' },
+              { name: 'ตรวจสอบดาวจร 12 ภพ', sub: 'ดาวจรเข้าเรือนชะตา', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-globe', href: 'transit-planets.html' },
+              { name: 'ปฏิทินดาวย้าย 30 ปี', sub: 'พ.ศ. 2569–2599', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-calendar-days', href: 'transit-planets.html' },
+              { name: 'มหาพิชัยสงคราม', sub: 'จังหวะพลิกชีวิต 12 ฤดูกาล', badge: 'Coming Soon', cls: 'ks-t-soon', icon: 'fa-shield-halved', href: 'war-cycle.html', soon: true }
+            ]
+          },
+          3: {
+            title: 'หมวด 3 — ความรัก คู่ครอง และหุ้นส่วน',
+            items: [
+              { name: 'สมพงษ์คู่รัก', sub: 'เช็กเกณฑ์เนื้อคู่ & ความรัก', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-heart-circle-bolt', href: 'compatibility.html' },
+              { name: 'สมพงษ์หุ้นส่วนธุรกิจ', sub: 'เกณฑ์คู่ค้า & การลงทุน', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-handshake', href: 'compatibility.html' }
+            ]
+          },
+          4: {
+            title: 'หมวด 4 — เลขศาสตร์ โชคลาภ และทรัพย์สิน',
+            items: [
+              { name: 'คำนวณเลขมงคล', sub: 'เลขเด่นประจำวัน & เสริมโชค', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-ticket', href: 'lotto.html' },
+              { name: 'สถิติเลขมงคล Lab 1–4', sub: 'ซิงก์ฐานข้อมูลอัตโนมัติ', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-chart-column', href: 'auspicious-lab.html' },
+              { name: 'เลขศาสตร์ชื่อและนามสกุล', sub: 'ตรวจอักษรกาลกิณี', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-arrow-down-9-1', href: 'numerology.html' },
+              { name: 'เบอร์โทรศัพท์', sub: 'ถอดรหัสคู่เลขรับทรัพย์', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-mobile-screen-button', href: 'phone.html' },
+              { name: 'บ้านเลขที่', sub: 'พลังกำลังดาวร่มเย็น', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-house', href: 'house.html' },
+              { name: 'ทำนายฝัน', sub: 'ถอดรหัสเลขเด็ด', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-cloud-moon', href: 'dream.html' },
+              { name: 'ขุมทรัพย์มหาเศรษฐี', sub: 'เปิดสายธารเงิน & รหัสรวย', badge: 'Coming Soon', cls: 'ks-t-soon', icon: 'fa-coins', href: 'vault-wealth.html', soon: true }
+            ]
+          },
+          5: {
+            title: 'หมวด 5 — เสริมดวง ฮวงจุ้ย และฤกษ์มงคล',
+            items: [
+              { name: 'วอลเปเปอร์มงคล', sub: 'ออกแบบเฉพาะคุณ 59.-/ภาพ', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-mobile-screen-button', href: 'wallpaper.html' },
+              { name: 'ฤกษ์มงคลเฉพาะบุคคล', sub: 'เปิดร้าน ออกรถ ไม่ชง', badge: 'VIP', cls: 'ks-t-vip', icon: 'fa-calendar-check', href: 'auspicious.html' },
+              { name: 'ฮวงจุ้ยดวงชะตา', sub: 'เข็มทิศ & ทิศมงคล 8 ทิศ', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'fengshui-compass.html' }
+            ]
+          },
+          6: {
+            title: 'หมวด 6 — ไพ่ทาโรต์ จิตวิญญาณ และศาสตร์เสี่ยงทาย',
+            items: [
+              { name: 'ไพ่ทาโรต์', sub: '3 ใบ (ฟรี) & 10 ใบ (VIP)', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-clone', action: function(){ if (typeof openFeatureModal === 'function') openFeatureModal('tarot'); } },
+              { name: 'กรรมข้ามภพ', sub: 'ถอดบทเรียนชีวิต & วาสนา', badge: 'Coming Soon', cls: 'ks-t-soon', icon: 'fa-scroll', href: 'karma-code.html', soon: true },
+              { name: 'ถอดรหัสจิตวิญญาณ', sub: 'ธาตุกายสิทธิ์เสริมออร่า', badge: 'Coming Soon', cls: 'ks-t-soon', icon: 'fa-atom', href: 'soul-aura.html', soon: true },
+              { name: 'เสี่ยงเซียมซี', sub: 'ทำนายชะตา โชคลาภ', badge: 'FREE', cls: 'ks-t-free', emoji: '🎋', modalId: 'siamsiModal' },
+              { name: 'ปัวะปวย เสี่ยงทาย', sub: 'ถามเทพเจ้า ใช่/ไม่ใช่', badge: 'FREE', cls: 'ks-t-free', emoji: '🏮', modalId: 'bwaBweiModal' },
+              { name: 'เหรียญอี้จิง', sub: 'หยิน-หยาง ทิศทางชะตา', badge: 'FREE', cls: 'ks-t-free', emoji: '🪙', modalId: 'ichingModal' },
+              { name: 'วงล้อดาวนำโชค', sub: 'ดาวเด่นประจำวัน', badge: 'FREE', cls: 'ks-t-free', emoji: '🎡', modalId: 'astroWheelModal' },
+              { name: 'ลูกแก้วจักรวาล', sub: 'ทำนายใจ คำตอบด่วน', badge: 'FREE', cls: 'ks-t-free', emoji: '🔮', modalId: 'cosmicBallModal' }
+            ]
+          }
+        };
+
+        window.selectCategoryHub = function(catId, shouldScroll) {
+          var cfg = KS_HUB_DATA[catId];
+          if (!cfg) return;
+
+          document.querySelectorAll('[data-cat-card]').forEach(function(el) {
+            el.classList.toggle('is-selected', Number(el.getAttribute('data-cat-card')) === Number(catId));
+          });
+          document.querySelectorAll('[data-cat-jump]').forEach(function(el) {
+            el.classList.toggle('is-active', Number(el.getAttribute('data-cat-jump')) === Number(catId));
+          });
+
+          var drawer = document.getElementById('ksCategoryDrawer');
+          var titleEl = document.getElementById('ksDrawerTitle');
+          var gridEl = document.getElementById('ksDrawerGrid');
+          if (!drawer || !titleEl || !gridEl) return;
+
+          titleEl.innerHTML = '<i class="fa-solid fa-layer-group"></i> ' + cfg.title;
+          gridEl.innerHTML = '';
+
+          cfg.items.forEach(function(item) {
+            var card = document.createElement(item.href ? 'a' : 'div');
+            card.className = 'ks-tool-card' + (item.soon ? ' is-soon' : '');
+            if (item.href) card.href = item.href;
+
+            var iconHtml = item.emoji
+              ? '<div class="cat-icon-circle">' + item.emoji + '</div>'
+              : '<div class="cat-icon-circle"><i class="fa-solid ' + item.icon + '"></i></div>';
+
+            card.innerHTML =
+              '<span class="ks-tool-badge ' + item.cls + '">' + item.badge + '</span>' +
+              iconHtml +
+              '<div class="cat-name">' + item.name + '</div>' +
+              '<div class="cat-sub">' + item.sub + '</div>';
+
+            if (item.action) {
+              card.addEventListener('click', function(e) {
+                e.preventDefault();
+                item.action();
+              });
+            } else if (item.modalId) {
+              card.addEventListener('click', function() {
+                var m = document.getElementById(item.modalId);
+                if (m) {
+                  document.body.appendChild(m);
+                  m.style.cssText = 'display:flex !important; position:fixed !important; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:15px; box-sizing:border-box;';
+                }
+              });
+            }
+            gridEl.appendChild(card);
+          });
+
+          drawer.style.display = 'block';
+          if (shouldScroll) {
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        };
+
+        window.closeCategoryDrawer = function() {
+          var drawer = document.getElementById('ksCategoryDrawer');
+          if (drawer) drawer.style.display = 'none';
+        };
+
+        window.selectCategoryHub(1, false);
+      })();
     </script>
   </section>
 
