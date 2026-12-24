@@ -63,7 +63,7 @@
     .hero-box h1 { color: var(--gold-bright); font-size: 1.65rem; margin-bottom: 6px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
     .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .field-wide { grid-column: 1 / -1; }\n    .transit-date-panel { background: rgba(255,215,0,0.055); border: 1px solid rgba(245,196,105,0.42); border-radius: 12px; padding: 12px; }\n    .transit-date-grid { display:grid; grid-template-columns:0.8fr 1.2fr 1fr; gap:8px; }\n    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
       width: 100%; background: rgba(8,12,24,0.9); color: #fff;
       border: 1px solid rgba(234,179,8,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
@@ -244,8 +244,97 @@
           </div>
         </div>
         <div class="field">
-          <label>ปีจรที่ต้องการตรวจชง (พ.ศ.)</label>
-          <select id="transitYearBE" class="control"></select>
+          <label>จังหวัดที่เกิด</label>
+          <select id="sajuProvince" class="control" aria-label="จังหวัดที่เกิด">
+            <option value="">-- เลือกจังหวัดเกิด --</option>
+            <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+            <option value="กระบี่">กระบี่</option>
+            <option value="กาญจนบุรี">กาญจนบุรี</option>
+            <option value="กาฬสินธุ์">กาฬสินธุ์</option>
+            <option value="กำแพงเพชร">กำแพงเพชร</option>
+            <option value="ขอนแก่น">ขอนแก่น</option>
+            <option value="จันทบุรี">จันทบุรี</option>
+            <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+            <option value="ชลบุรี">ชลบุรี</option>
+            <option value="ชัยนาท">ชัยนาท</option>
+            <option value="ชัยภูมิ">ชัยภูมิ</option>
+            <option value="ชุมพร">ชุมพร</option>
+            <option value="เชียงราย">เชียงราย</option>
+            <option value="เชียงใหม่">เชียงใหม่</option>
+            <option value="ตรัง">ตรัง</option>
+            <option value="ตราด">ตราด</option>
+            <option value="ตาก">ตาก</option>
+            <option value="นครนายก">นครนายก</option>
+            <option value="นครปฐม">นครปฐม</option>
+            <option value="นครพนม">นครพนม</option>
+            <option value="นครราชสีมา">นครราชสีมา</option>
+            <option value="นครศรีธรรมราช">นครศรีธรรมราช</option>
+            <option value="นครสวรรค์">นครสวรรค์</option>
+            <option value="นนทบุรี">นนทบุรี</option>
+            <option value="นราธิวาส">นราธิวาส</option>
+            <option value="น่าน">น่าน</option>
+            <option value="บึงกาฬ">บึงกาฬ</option>
+            <option value="บุรีรัมย์">บุรีรัมย์</option>
+            <option value="ปทุมธานี">ปทุมธานี</option>
+            <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+            <option value="ปราจีนบุรี">ปราจีนบุรี</option>
+            <option value="ปัตตานี">ปัตตานี</option>
+            <option value="พระนครศรีอยุธยา">พระนครศรีอยุธยา</option>
+            <option value="พะเยา">พะเยา</option>
+            <option value="พังงา">พังงา</option>
+            <option value="พัทลุง">พัทลุง</option>
+            <option value="พิจิตร">พิจิตร</option>
+            <option value="พิษณุโลก">พิษณุโลก</option>
+            <option value="เพชรบุรี">เพชรบุรี</option>
+            <option value="เพชรบูรณ์">เพชรบูรณ์</option>
+            <option value="แพร่">แพร่</option>
+            <option value="ภูเก็ต">ภูเก็ต</option>
+            <option value="มหาสารคาม">มหาสารคาม</option>
+            <option value="มุกดาหาร">มุกดาหาร</option>
+            <option value="แม่ฮ่องสอน">แม่ฮ่องสอน</option>
+            <option value="ยโสธร">ยโสธร</option>
+            <option value="ยะลา">ยะลา</option>
+            <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+            <option value="ระนอง">ระนอง</option>
+            <option value="ระยอง">ระยอง</option>
+            <option value="ราชบุรี">ราชบุรี</option>
+            <option value="ลพบุรี">ลพบุรี</option>
+            <option value="ลำปาง">ลำปาง</option>
+            <option value="ลำพูน">ลำพูน</option>
+            <option value="เลย">เลย</option>
+            <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+            <option value="สกลนคร">สกลนคร</option>
+            <option value="สงขลา">สงขลา</option>
+            <option value="สตูล">สตูล</option>
+            <option value="สมุทรปราการ">สมุทรปราการ</option>
+            <option value="สมุทรสงคราม">สมุทรสงคราม</option>
+            <option value="สมุทรสาคร">สมุทรสาคร</option>
+            <option value="สระแก้ว">สระแก้ว</option>
+            <option value="สระบุรี">สระบุรี</option>
+            <option value="สิงห์บุรี">สิงห์บุรี</option>
+            <option value="สุโขทัย">สุโขทัย</option>
+            <option value="สุพรรณบุรี">สุพรรณบุรี</option>
+            <option value="สุราษฎร์ธานี">สุราษฎร์ธานี</option>
+            <option value="สุรินทร์">สุรินทร์</option>
+            <option value="หนองคาย">หนองคาย</option>
+            <option value="หนองบัวลำภู">หนองบัวลำภู</option>
+            <option value="อ่างทอง">อ่างทอง</option>
+            <option value="อุดรธานี">อุดรธานี</option>
+            <option value="อุตรดิตถ์">อุตรดิตถ์</option>
+            <option value="อุทัยธานี">อุทัยธานี</option>
+            <option value="อุบลราชธานี">อุบลราชธานี</option>
+            <option value="อำนาจเจริญ">อำนาจเจริญ</option>
+          </select>
+          <small style="color:var(--text-muted);font-size:.72rem;">ใช้ระบุสถานที่เกิดประกอบการอ่านดวง</small>
+        </div>
+        <div class="field field-wide transit-date-panel">
+          <label>เลือกวัน / เดือน / ปีจร — ตั้งต้นเป็นวันปัจจุบัน</label>
+          <div class="transit-date-grid">
+            <div class="field"><label for="transitDay">วันจร</label><select id="transitDay" class="control"><option value="">-- วัน --</option></select></div>
+            <div class="field"><label for="transitMonth">เดือนจร</label><select id="transitMonth" class="control"><option value="">-- เดือน --</option></select></div>
+            <div class="field"><label for="transitYearBE">ปีจร (พ.ศ.)</label><select id="transitYearBE" class="control"></select></div>
+          </div>
+          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันที่ต้องการตรวจเพื่อคำนวณก้านฟ้าและกิ่งดินของวันจรตามปฏิทินซาจู</small>
         </div>
       </div>
 
@@ -334,6 +423,21 @@
       '辛': 'อิลจู 신금 (辛) เปรียบเสมือนอัญมณีล้ำค่า รักความสมบูรณ์แบบ มีรสนิยมดี ละเอียดอ่อน ช่างเลือก และให้คุณค่ากับภาพลักษณ์ แต่เจ้าระเบียบและกังวลกับสายตาคนรอบข้าง',
       '壬': 'อิลจู 임수 (壬) เปรียบเสมือนแม่น้ำใหญ่หรือมหาสมุทร มีวิสัยทัศน์กว้างไกล ฉลาดหลักแหลม ชอบความท้าทายและการเดินทาง ไม่ชอบอยู่นิ่ง แต่บางครั้งใจร้อนและเปลี่ยนเป้าหมายไว',
       '癸': 'อิลจู 계수 (癸) เปรียบเสมือนสายฝนหรือน้ำค้าง อ่อนโยน ช่างจินตนาการ มีไหวพริบดี อ่านใจคนเก่ง และปรับตัวเข้ากับทุกสถานการณ์ได้เนียน แต่คิดลึกและเก็บความกังวลไว้คนเดียว'
+    };
+
+
+    // อิลจู 10 ชอนกัน: แยกเนื้อหาตามก้านฟ้าวันเกิด ไม่ใช้ข้อความกว้าง ๆ แค่ 5 ธาตุ
+    const FREE_READING_BY_ILJU = {
+      '甲': {strength:'เป็นคนยืนหยัด มีวิสัยทัศน์และรับผิดชอบสูง ชอบสร้างสิ่งที่มั่นคง จุดพัฒนาคือยืดหยุ่นเมื่อเงื่อนไขเปลี่ยน',career:'เด่นงานวางระบบ บริหารโครงการ การศึกษา และพัฒนาธุรกิจ',wealth:'สร้างฐานะจากความต่อเนื่อง ควรแบ่งเงินลงทุนและไม่ทุ่มกับเป้าหมายเดียว',love:'จริงใจและปกป้องคนรัก ควรเปิดพื้นที่รับฟังความเห็นต่าง',health:'ดูแลการพักผ่อน สายตา เส้นเอ็น และความตึงจากการรับผิดชอบมาก',caution:'ระวังยึดหลักตนเองมากไปและแบกภาระเกินส่วน',remedy:'แบ่งเป้าหมายเป็นช่วงและทบทวนแผนกับคนที่มองต่าง'},
+      '乙': {strength:'ปรับตัวเก่ง อ่านบรรยากาศและประสานผู้คนได้ดี จุดพัฒนาคือกล้าบอกความต้องการของตน',career:'เด่นงานประสานงาน สื่อสาร ออกแบบ บริการ และการตลาด',wealth:'มีโอกาสจากเครือข่าย ควรติดตามต้นทุนย่อยและไม่รับภาระเพราะเกรงใจ',love:'ใส่ใจความรู้สึกและต้องการความเข้าใจ ควรสื่อสารตรงแทนการคาดหวังให้อีกฝ่ายเดา',health:'ดูแลการพักผ่อน สายตาและอาการล้าจากการปรับตัว',caution:'ระวังลังเลและยอมตามแรงกดดัน',remedy:'ฝึกปฏิเสธอย่างสุภาพและแยกภาระตนกับผู้อื่น'},
+      '丙': {strength:'เปิดเผย สร้างแรงบันดาลใจและดึงดูดผู้คนได้ดี จุดพัฒนาคือบริหารพลังและความคาดหวัง',career:'เด่นงานสื่อสาร การตลาด การสอน การนำทีมและงานสาธารณะ',wealth:'โอกาสมาจากชื่อเสียงและเครือข่าย ควรกันเงินสำรองก่อนขยายงาน',love:'แสดงความรู้สึกชัดเจน ควรฟังอีกฝ่ายให้ครบก่อนสรุป',health:'ใส่ใจการนอน ระบบไหลเวียนและเวลาพัก',caution:'ระวังใจร้อนและรับงานมากเกินกำลัง',remedy:'กำหนดเวลาพักและใช้ข้อมูลก่อนตัดสินใจ'},
+      '丁': {strength:'ละเอียดอ่อน ช่างสังเกตและใส่ใจคุณภาพ จุดพัฒนาคือหยุดคิดวนและไม่เก็บความกังวลไว้คนเดียว',career:'เด่นงานวิเคราะห์ สร้างสรรค์ ให้คำปรึกษาและงานที่ต้องใช้ความละเอียด',wealth:'สร้างรายได้จากความเชี่ยวชาญ ควรตั้งราคาตามต้นทุนและเวลา',love:'ต้องการความอบอุ่น ควรพูดเมื่อไม่สบายใจไม่ปล่อยให้สะสม',health:'ดูแลการนอน ความเครียดและการพักสายตา',caution:'ระวังความสมบูรณ์แบบและคิดแทนผู้อื่น',remedy:'แยกข้อเท็จจริงจากความกังวลและกำหนดเวลาจบงาน'},
+      '戊': {strength:'หนักแน่น เป็นหลักให้คนอื่นและรับมือแรงกดดันได้ จุดพัฒนาคือเปิดรับวิธีใหม่',career:'เด่นบริหารงาน ปฏิบัติการ อสังหาริมทรัพย์และจัดการทรัพยากร',wealth:'เน้นสะสมทรัพย์ระยะยาว ควรดูสภาพคล่องและไม่ผูกเงินทั้งหมดกับสินทรัพย์เดียว',love:'แสดงความมั่นคงผ่านการกระทำ ควรสื่อสารความรู้สึกควบคู่กัน',health:'ดูแลระบบย่อยอาหารและพักจากงานต่อเนื่อง',caution:'ระวังแบกภาระและปรับตัวช้า',remedy:'กระจายหน้าที่และทดลองวิธีใหม่ในขอบเขตที่ควบคุมได้'},
+      '己': {strength:'จัดการรายละเอียดและทรัพยากรได้รอบคอบ จุดพัฒนาคือไม่กังวลกับเรื่องย่อยจนตัดสินใจช้า',career:'เด่นบริหารจัดการ บัญชี วางแผนและงานบริการ',wealth:'รักษาเงินและจัดงบได้ดี ควรระวังรายจ่ายเล็กน้อยสะสม',love:'ใส่ใจคนรัก ควรไม่รับหน้าที่ดูแลทุกอย่างไว้ฝ่ายเดียว',health:'กินเป็นเวลาและเคลื่อนไหวร่างกายสม่ำเสมอ',caution:'ระวังคิดแทนคนอื่นและเก็บงานไว้กับตน',remedy:'จัดลำดับงานและกำหนดเวลาตัดสินใจ'},
+      '庚': {strength:'เด็ดขาด กล้าแก้ปัญหาและยืนหยัดในหลักการ จุดพัฒนาคือสื่อสารตรงโดยไม่กดดันผู้อื่น',career:'เด่นวิศวกรรม เทคโนโลยี กฎหมายและงานจัดการวิกฤต',wealth:'สร้างรายได้จากความชำนาญ ควรประเมินความเสี่ยงก่อนลงทุน',love:'ซื่อสัตย์และชัดเจน ควรรับฟังความรู้สึกไม่ใช้เหตุผลเอาชนะ',health:'ดูแลระบบทางเดินหายใจ ผิวพรรณและความตึงกล้ามเนื้อ',caution:'ระวังปะทะด้วยคำพูดและเร่งตัดสินใจ',remedy:'เว้นจังหวะก่อนตอบโต้และตรวจข้อมูลให้ครบ'},
+      '辛': {strength:'มีมาตรฐาน รสนิยมและเห็นรายละเอียดที่คนอื่นมองข้าม จุดพัฒนาคือไม่กดดันตนเองให้สมบูรณ์แบบ',career:'เด่นงานคุณภาพ การเงิน วิเคราะห์ข้อมูล ความงามและงานเฉพาะทาง',wealth:'เหมาะกับบริหารเงินอย่างมีวินัย ตรวจเงื่อนไขและค่าธรรมเนียมให้ครบ',love:'ให้ความสำคัญกับความเคารพ ควรสื่อสารความคาดหวังโดยไม่จับผิด',health:'ดูแลผิว ระบบทางเดินหายใจและการพักผ่อน',caution:'ระวังวิจารณ์ตนเองมากและชะลอการเริ่มต้น',remedy:'กำหนดเกณฑ์งานที่เพียงพอและแยกเรื่องสำคัญจากเรื่องตกแต่ง'},
+      '壬': {strength:'มองภาพกว้าง เชื่อมโยงข้อมูลและปรับตัวกับสถานการณ์ใหญ่ได้ จุดพัฒนาคือไม่กระจายความสนใจหลายทาง',career:'เด่นกลยุทธ์ การค้า โลจิสติกส์ วิจัยและงานเครือข่าย',wealth:'มีโอกาสหลายช่องทาง ควรติดตามกระแสเงินสดและไม่ใช้ทุนหลายโครงการพร้อมกัน',love:'ต้องการพื้นที่และแลกเปลี่ยนความคิด ควรสื่อสารแผนและเวลาให้ชัด',health:'ดูแลการพักผ่อนและเวลาฟื้นตัว',caution:'ระวังเปลี่ยนเป้าหมายเร็วและรับโอกาสมากเกินไป',remedy:'จำกัดเป้าหมายหลักและวางแผนเงินสด'},
+      '癸': {strength:'สังเกตเก่ง เข้าใจคนและคิดลึก จุดพัฒนาคือพูดความต้องการแทนการเก็บความกังวล',career:'เด่นงานวิจัย วิเคราะห์ วางแผน ที่ปรึกษาและงานเขียน',wealth:'เหมาะกับวางแผนสะสมความมั่นคง ควรตรวจสอบข้อมูลก่อนตัดสินใจ',love:'เข้าใจความรู้สึกคนอื่น ควรพูดเรื่องกังวลตรง ๆ',health:'ดูแลการนอนและลดความเครียดจากการคิดมาก',caution:'ระวังลังเลและรับข้อมูลมากจนไม่ลงมือทำ',remedy:'กำหนดเวลาตัดสินใจและปรึกษาคนที่ไว้ใจ'}
     };
 
     const FREE_READING_BY_ELEM = {
@@ -462,6 +566,8 @@
       const hSel = document.getElementById('sajuHour');
       const minSel = document.getElementById('sajuMinute');
       const tSel = document.getElementById('transitYearBE');
+      const tdSel = document.getElementById('transitDay');
+      const tmSel = document.getElementById('transitMonth');
 
       dSel.add(new Option('-- วัน --', ''));
       mSel.add(new Option('-- เดือน --', ''));
@@ -470,14 +576,19 @@
       minSel.add(new Option('-- นาที --', ''));
 
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+      for (let d = 1; d <= 31; d++) tdSel.add(new Option(`วันที่ ${d}`, d));
+      MONTHS_TH.forEach((m, i) => tmSel.add(new Option(m, i + 1)));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
       for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
       for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
-      for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
+      for (let y = 2585; y >= 2555; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
 
-      const nowBE = new Date().getFullYear() + 543;
-      tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : '2569';
+      const today = new Date();
+      const nowBE = today.getFullYear() + 543;
+      tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : String(nowBE);
+      tdSel.value = String(today.getDate());
+      tmSel.value = String(today.getMonth() + 1);
     }
 
     function clearFormAndStorage() {
@@ -662,6 +773,9 @@
       const hourVal = document.getElementById('sajuHour').value;
       const minVal = document.getElementById('sajuMinute').value;
       const transitBE = +document.getElementById('transitYearBE').value;
+      const transitDay = +document.getElementById('transitDay').value;
+      const transitMonth = +document.getElementById('transitMonth').value;
+      const province = document.getElementById('sajuProvince').value;
 
       if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '') {
         document.getElementById('emptyNotice').style.display = 'block';
@@ -695,6 +809,28 @@
       const transitCE = transitBE - 543;
       const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
       const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
+      const transitDate = new Date(transitCE, transitMonth - 1, transitDay, 12);
+      if (!transitDay || !transitMonth || transitDate.getFullYear() !== transitCE || transitDate.getMonth() !== transitMonth - 1 || transitDate.getDate() !== transitDay) {
+        document.getElementById('emptyNotice').textContent = 'วันที่จรที่เลือกไม่ถูกต้อง กรุณาตรวจสอบวัน เดือน และปีจร';
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
+      const transitJdn = jdnFromGregorian(transitCE, transitMonth, transitDay);
+      const transitDayStemIdx = (((transitJdn + 9) % 10) + 10) % 10;
+      const transitDayBranchIdx = (((transitJdn + 1) % 12) + 12) % 12;
+      const transitDayGod = getSipSin(dayStemIdx, transitDayStemIdx);
+      const transitMonthBranchIdx = [1,2,3,4,5,6,7,8,9,10,11,0][transitMonth - 1];
+      const transitTigerStart = [2,4,6,8,0][tStemIdx % 5];
+      const transitMonthStemIdx = (transitTigerStart + (((transitMonthBranchIdx - 2) % 12) + 12) % 12) % 10;
+      const transitMonthGod = getSipSin(dayStemIdx, transitMonthStemIdx);
+      const dayContacts = pillars.map(p => {
+        if (p.b === transitDayBranchIdx) return `${p.label.split(' ')[0]} ทับกิ่งวันจร`;
+        if (DIRECT_CLASH[p.b] === transitDayBranchIdx) return `${p.label.split(' ')[0]} ชงกับกิ่งวันจร`;
+        if (CO_CLASH_SIX_COMB[p.b] === transitDayBranchIdx) return `${p.label.split(' ')[0]} ฮะกับกิ่งวันจร`;
+        return null;
+      }).filter(Boolean);
+      const dayContactSummary = dayContacts.length ? dayContacts.join(' · ') : 'วันจรไม่พบคู่ชง/ฮะตรงกับกิ่งทั้ง 4 เสา';
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
       const pillars = [
@@ -713,6 +849,8 @@
             <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง &amp; ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].kr} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
               เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
+              · สถานที่เกิด ${province || 'ไม่ได้ระบุจังหวัด'}
+              · วันจร ${transitDay}/${transitMonth}/${transitBE} = ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) · เสาเดือนจร ${STEMS[transitMonthStemIdx].ch}${BRANCHES[transitMonthBranchIdx].ch} (${transitMonthGod}) · ${dayContactSummary}
               ${beforeIpChun ? '· ปรับเสาปีตามเกณฑ์ก่อนอิปชุน (4 ก.พ.)' : ''}
               ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
             </div>
@@ -744,7 +882,7 @@
       }).join('');
 
       const dm = STEMS[dayStemIdx];
-      const r = FREE_READING_BY_ELEM[dm.elem];
+      const r = FREE_READING_BY_ILJU[dm.ch] || FREE_READING_BY_ELEM[dm.elem];
       document.getElementById('freeReadingGrid').innerHTML = `
         <div class="free-box" style="grid-column:1/-1;"><strong>1. พื้นดวง &amp; อิลจู (${dm.th})</strong>${ILJU_TEN_STEMS[dm.ch]}</div>
         <div class="free-box"><strong>2. จุดแข็งประจำตัว</strong>${r.strength}</div>
@@ -754,6 +892,13 @@
         <div class="free-box"><strong>6. สุขภาพ</strong>${r.health}</div>
         <div class="free-box"><strong>7. จุดควรระวัง</strong>${r.caution}</div>
         <div class="free-box"><strong>8. แนวทางเสริมดวง</strong>${r.remedy}</div>
+        <div class="free-box" style="grid-column:1/-1;border-color:rgba(245,196,105,0.55);">
+          <strong>พลังวันจรที่เลือก (${transitDay}/${transitMonth}/${transitBE})</strong>
+          ก้านฟ้าและกิ่งดินวันจร: <b>${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch}</b>
+          · สิบเทพเทียบอิลจู: <b>${transitDayGod}</b>
+          · เดือนจร: <b>${STEMS[transitMonthStemIdx].ch}${BRANCHES[transitMonthBranchIdx].ch}</b> (${transitMonthGod})
+          <br>${dayContactSummary}
+        </div>
       `;
 
       const reactionsInChart = [];
@@ -850,9 +995,11 @@ const sipsinLabel = {
         const hasDirectWealth = allGodKeys.includes('정재');
         const hasIndirectWealth = allGodKeys.includes('편재');
 
+        const transitDayVipNote = `วันจร ${transitDay}/${transitMonth}/${transitBE}: ${STEMS[transitDayStemIdx].kr} ${BRANCHES[transitDayBranchIdx].kr} · สิบเทพ ${transitDayGod} · ${dayContactSummary}`;
+        const transitMonthVipNote = `เดือนจร ${MONTHS_TH[transitMonth - 1]}: ${STEMS[transitMonthStemIdx].kr} ${BRANCHES[transitMonthBranchIdx].kr} · สิบเทพ ${transitMonthGod}`;
         const workAnalysis =
           `ในแดอุนปัจจุบัน (${STEMS[currentLuck.sIdx].kr}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในวอลจูมาใช้ร่วมกับธาตุยงชิน ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
-          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}`;
+          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th} วัน/เดือนจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote}`;
 
         let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
@@ -864,16 +1011,16 @@ const sipsinLabel = {
         } else {
           wealthAnalysis += `ควรสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
-        wealthAnalysis += `หลีกเลี่ยงการค้ำประกันหรือความเสี่ยงสูงในช่วงที่จีจีปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}`;
+        wealthAnalysis += `หลีกเลี่ยงการค้ำประกันหรือความเสี่ยงสูงในช่วงที่จีจีปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th} วันจรประกอบ: ${transitDayVipNote}`;
 
         const loveAnalysis =
           `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
-          `หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
+          `วันจรประกอบความสัมพันธ์: ${transitDayVipNote} · ${transitMonthVipNote} หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
 
         const healthAnalysis =
           `ควรดูแลอวัยวะที่เกี่ยวกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
           `พร้อมระวังธาตุกีชิน (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
-          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
+          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) เดือนจร ${transitMonthVipNote} วันจร ${transitDay}/${transitMonth}/${transitBE} เป็น ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) ควรใช้เป็นจังหวะพิจารณางานและการเงินเฉพาะวัน ไม่แทนภาพรวมทั้งปี · เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
 
         const neutralLabels = ['ทบทวนแผนงาน', 'ทรงตัว / เก็บงาน', 'วางระบบภายใน', 'ประเมินความเสี่ยง'];
         let neutralIdx = 0;
@@ -960,7 +1107,7 @@ const sipsinLabel = {
             <div class="vip-highlight">
               <strong style="color:#ffd700;font-size:1rem;">แดอุนปัจจุบัน (อายุย่าง ${currentAgeYang} ปี): ${STEMS[currentLuck.sIdx].kr} · ${BRANCHES[currentLuck.bIdx].th} (${currentLuck.god}) · ช่วงอายุ ${currentLuck.ageStart}–${currentLuck.ageEnd} ปี</strong>
               <p style="margin-top:6px;font-size:0.88rem;color:#e2e8f0;">
-                กระแสหลักของ 10 ปีนี้อยู่ที่ธาตุ${ELEM_TH[STEMS[currentLuck.sIdx].elem]} ควรใช้ธาตุ${ELEM_TH[yj.yongPrimary]} เป็นตัวเชื่อมสมดุล และวางจังหวะขยายงานให้สอดคล้องกับปีจร
+                กระแสหลักของ 10 ปีนี้อยู่ที่ธาตุ${ELEM_TH[STEMS[currentLuck.sIdx].elem]} ควรใช้ธาตุ${ELEM_TH[yj.yongPrimary]} เป็นตัวเชื่อมสมดุล และวางจังหวะขยายงานให้สอดคล้องกับปีจร<br><b>วัน/เดือนจรที่เลือก:</b> ${transitDayVipNote} · ${transitMonthVipNote}
               </p>
             </div>
 
