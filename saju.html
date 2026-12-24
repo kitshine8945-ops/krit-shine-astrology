@@ -63,7 +63,12 @@
     .hero-box h1 { color: var(--gold-bright); font-size: 1.65rem; margin-bottom: 6px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
     .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .field-wide { grid-column: 1 / -1; }\n    .transit-date-panel { background: rgba(255,215,0,0.055); border: 1px solid rgba(245,196,105,0.42); border-radius: 12px; padding: 12px; }\n    .transit-date-grid { display:grid; grid-template-columns:0.8fr 1.2fr 1fr; gap:8px; }\n    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+    .field-wide { grid-column: span 2; }\n    .transit-date-panel {
+      background: rgba(255,215,0,0.055);
+      border: 1px solid rgba(245,196,105,0.42);
+      border-radius: 12px;
+      padding: 12px;
+    }\n    .transit-date-grid { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 8px; }\n    .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
       width: 100%; background: rgba(8,12,24,0.9); color: #fff;
       border: 1px solid rgba(234,179,8,0.35); border-radius: 10px; padding: 9px 10px; font-family: inherit;
@@ -188,13 +193,15 @@
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
       }
     }
-  \n    /* Form layout aligned with the BaZi page; Saju-specific calculation IDs remain unchanged. */
-    .date-pair { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 6px; }
-    .field-wide { grid-column: span 2; }
-    @media (max-width: 640px) {
+  \n
+
+.date-pair { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 6px; }
+
+.location-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+@media (max-width: 600px) {
       .field-wide { grid-column: 1 / -1; }
-      .date-pair { grid-template-columns: 0.8fr 1.2fr 1fr; }
-    }
+      .hero-box { padding: 16px; }
 </style>
 </head>
 <body>
@@ -227,8 +234,8 @@
         <div class="field">
           <label>เพศ (ใช้คำนวณทิศแดอุน / 대운)</label>
           <select id="sajuGender" class="control">
-            <option value="male">ชาย (양 · หยาง)</option>
-            <option value="female">หญิง (음 · หยิน)</option>
+            <option value="male">ชาย (หยาง)</option>
+            <option value="female">หญิง (หยิน)</option>
           </select>
         </div>
         <div class="field field-wide">
@@ -247,8 +254,9 @@
           </div>
         </div>
         <div class="field field-wide">
-          <label>สถานที่เกิด (จังหวัด ณ วันเกิด)</label>
-          <select id="sajuProvince" class="control" aria-label="จังหวัดที่เกิด">
+          <label>สถานที่เกิด (จังหวัด / เขตหรืออำเภอ ณ วันเกิด)</label>
+          <div class="location-pair">
+          <select id="sajuProvince" class="control" aria-label="จังหวัดเกิด">
             <option value="">-- เลือกจังหวัดเกิด --</option>
             <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
             <option value="กระบี่">กระบี่</option>
@@ -328,25 +336,32 @@
             <option value="อุบลราชธานี">อุบลราชธานี</option>
             <option value="อำนาจเจริญ">อำนาจเจริญ</option>
           </select>
-          <small style="color:var(--text-muted);font-size:.72rem;">ใช้ระบุสถานที่เกิดประกอบการอ่านดวง</small>
+          <select id="sajuDistrict" class="control" aria-label="เขตหรืออำเภอเกิด" disabled>
+            <option value="">เลือกเขต / อำเภอ</option>
+          </select>
+          </div>
         </div>
         <div class="field field-wide transit-date-panel">
           <label>เลือกวัน / เดือน / ปีจรสำหรับเจาะลึก (VIP) — ไม่บังคับ</label>
           <div class="transit-date-grid">
             <div class="field">
               <label for="transitDay">วันจร</label>
-              <select id="transitDay" class="control" aria-label="วันจร"><option value="">-- วัน --</option></select>
+              <select id="transitDay" class="control" aria-label="วันจร">
+                <option value="">-- วัน --</option>
+              </select>
             </div>
             <div class="field">
               <label for="transitMonth">เดือนจร</label>
-              <select id="transitMonth" class="control" aria-label="เดือนจร"><option value="">-- เดือน --</option></select>
+              <select id="transitMonth" class="control" aria-label="เดือนจร">
+                <option value="">-- เดือน --</option>
+              </select>
             </div>
             <div class="field">
               <label for="transitYearBE">ปีจร (พ.ศ.)</label>
               <select id="transitYearBE" class="control" aria-label="ปีจร พ.ศ."></select>
             </div>
           </div>
-          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันที่ต้องการตรวจเพื่อคำนวณก้านฟ้าและกิ่งดินของวันจรตามปฏิทินซาจู</small>
+          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวัน เดือน และปีในแถวเดียวกันเพื่อเจาะลึกวันจร หรือเว้นวันและเดือนไว้เพื่อดูภาพรวมทั้งปี</small>
         </div>
       </div>
 
