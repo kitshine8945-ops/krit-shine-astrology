@@ -600,8 +600,11 @@
       for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
       for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
 
-      const nowBE = new Date().getFullYear() + 543;
+      const today = new Date();
+      const nowBE = today.getFullYear() + 543;
       tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : '2569';
+      transitDaySel.value = String(today.getDate());
+      transitMonthSel.value = String(today.getMonth() + 1);
     }
 
     function clearFormAndStorage() {
@@ -829,6 +832,16 @@
       const transitDateValue = (transitDayValue && transitMonthValue)
         ? `${transitBE - 543}-${String(transitMonthValue).padStart(2,'0')}-${String(transitDayValue).padStart(2,'0')}`
         : '';
+      if (transitDateValue) {
+        const [yy, mm, dd] = transitDateValue.split('-').map(Number);
+        const candidate = new Date(yy, mm - 1, dd, 12);
+        if (candidate.getFullYear() !== yy || candidate.getMonth() !== mm - 1 || candidate.getDate() !== dd) {
+          document.getElementById('emptyNotice').innerHTML = 'วันที่เลือกไม่มีอยู่ในเดือนนี้ กรุณาตรวจสอบวันและเดือนจรอีกครั้ง';
+          document.getElementById('emptyNotice').style.display = 'block';
+          document.getElementById('resultWrap').style.display = 'none';
+          return;
+        }
+      }
 
       if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !province || !district) {
         document.getElementById('emptyNotice').style.display = 'block';
@@ -880,6 +893,13 @@
       const transitGod = getTenGod(dayStemIdx, tStemIdx);
       const transitBranchRelation = evaluateClash(yearBranchIdx, tBranchIdx);
       const transitYearLabel = `พ.ศ. ${transitBE} (${transitStem.ch}${transitBranch.ch} · ${transitStem.th}/${transitBranch.th})`;
+      const pillars = [
+        { label: 'เสาปี (บรรพบุรุษ)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
+        { label: 'เสาเดือน (อาชีพ/ฐานะ)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
+        { label: 'เสาวัน (ดิถี/ตัวตน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
+        { label: 'เสายาม (บุตร/บั้นปลาย)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
+      ];
+
       let transitDateAnalysisHtml = '';
       if (transitDateValue) {
         const selectedDate = new Date(`${transitDateValue}T12:00:00`);
@@ -915,13 +935,6 @@
       }
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
-      const pillars = [
-        { label: 'เสาปี (บรรพบุรุษ)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
-        { label: 'เสาเดือน (อาชีพ/ฐานะ)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
-        { label: 'เสาวัน (ดิถี/ตัวตน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
-        { label: 'เสายาม (บุตร/บั้นปลาย)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
-      ];
-
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
 
