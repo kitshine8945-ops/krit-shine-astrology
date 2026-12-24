@@ -431,7 +431,7 @@
         Poseidon_Zeus: 'การเปลี่ยนวิสัยทัศน์และไอเดียให้กลายเป็นแผนงานจริง',
         Apollon_Zeus: 'การต่อยอดความคิดสร้างสรรค์สู่ความสำเร็จเชิงธุรกิจ',
         Cupido_Vulkanus: 'แรงดึงดูดและพลังขับเคลื่อนในกลุ่มคนหมู่มาก',
-        Admetos_Hades: 'ความอดทนในการปลดล็อกอุปสรรคที่ยืดเยื้อมาานาน',
+        Admetos_Hades: 'ความอดทนในการปลดล็อกอุปสรรคที่ยืดเยื้อยาวนาน',
         Apollon_Poseidon: 'ปัญญาเฉียบแหลมและการเผยแพร่องค์ความรู้'
       };
       return shortCores[key] || getUranianPrediction(p1, p2);
@@ -673,24 +673,23 @@
 
       let yearlyTrigger = '';
       if (orbJup <= 1.2) {
-        yearlyTrigger = ` • พฤหัสจรปี ${transitYearBE} (ห่าง ${orbJup.toFixed(2)}°) หนุนโอกาสและการขยายตัวด้าน${area}`;
+        yearlyTrigger = `พฤหัสจรปี ${transitYearBE} (ห่าง ${orbJup.toFixed(2)}°) หนุนโอกาสและการขยายตัวด้าน${area}`;
       } else if (orbSat <= 1.2) {
-        yearlyTrigger = ` • เสาร์จรปี ${transitYearBE} (ห่าง ${orbSat.toFixed(2)}°) บีบให้จัดระเบียบและรับผิดชอบด้าน${area}`;
+        yearlyTrigger = `เสาร์จรปี ${transitYearBE} (ห่าง ${orbSat.toFixed(2)}°) บีบให้จัดระเบียบและรับผิดชอบด้าน${area}`;
       } else {
         const yearCycle = (transitYearBE + monthIdx) % 3;
         const cycleNotes = [
-          ` • รอบปี ${transitYearBE}: เน้นวางแผน เก็บข้อมูล และคัดกรองจังหวะด้าน${area}`,
-          ` • รอบปี ${transitYearBE}: เร่งลงมือทำ ปิดงาน และตัดสินใจให้ขาดด้าน${area}`,
-          ` • รอบปี ${transitYearBE}: เก็บเกี่ยวผลลัพธ์ ต่อยอด และปรับสมดุลด้าน${area}`
+          `รอบปี ${transitYearBE} เน้นวางแผน เก็บข้อมูล และคัดกรองจังหวะด้าน${area}`,
+          `รอบปี ${transitYearBE} เร่งลงมือทำ ปิดงาน และตัดสินใจให้ขาดด้าน${area}`,
+          `รอบปี ${transitYearBE} เก็บเกี่ยวผลลัพธ์ ต่อยอด และปรับสมดุลด้าน${area}`
         ];
         yearlyTrigger = cycleNotes[yearCycle];
       }
 
       if (matchedTnp) {
-        const core = getTnpPairCore(matchedTnp.key, matchedTnp.key);
-        return `เรือน ${houseNum} (${area}): อาทิตย์จรเข้ามุม 22.5° กับ${matchedTnp.key}กำเนิด (${core})${yearlyTrigger}`;
+        return `${yearlyTrigger} โดยมีแรงหนุนจาก${matchedTnp.key}กำเนิด ในเรื่อง${area} (เรือน ${houseNum})`;
       }
-      return `เรือน ${houseNum} (${area}): ปรับจังหวะพื้นฐานของเรือนชะตา${yearlyTrigger}`;
+      return `${yearlyTrigger} เป็นจังหวะทบทวนและจัดการเรื่อง${area} (เรือน ${houseNum}) ตามพื้นฐานดวง`;
     }
 
     function generateUranianMonthlyCalendar(transitYearCE, transitYearBE, natalTnp, transitTnp, ascDeg) {
