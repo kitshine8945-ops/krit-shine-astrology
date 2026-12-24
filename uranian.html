@@ -81,9 +81,14 @@
     }
     .sub-box strong { color: var(--gold-bright); display: block; margin-bottom: 6px; font-size: 0.94rem; }
     .tech-note { color: #94a3b8; font-size: 0.78rem; margin-top: 6px; line-height: 1.45; }
+    .transit-zone {
+      margin-top: 22px; padding: 18px; border-radius: 16px;
+      border: 1.5px solid rgba(255,215,0,0.55);
+      background: linear-gradient(180deg, rgba(245,196,105,0.08), rgba(8,14,28,0.82));
+    }
     .vip-highlight {
       background: linear-gradient(135deg, rgba(245,196,105,0.16), rgba(56,189,248,0.08));
-      border: 1.5px solid rgba(255,215,0,0.65); border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      border: 1px solid rgba(255,215,0,0.5); border-radius: 14px; padding: 16px; margin-bottom: 16px;
     }
     .hit-item {
       background: rgba(8,12,24,0.75); border: 1px solid rgba(255,215,0,0.35);
@@ -110,7 +115,8 @@
     .month-cell { border-radius: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.82rem; }
     .month-cell.peak { border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.09); }
     .month-cell.focus { border-color: rgba(148,163,184,0.35); background: rgba(15,23,42,0.65); }
-    .section-label { color: #ffd700; font-size: 1rem; margin: 20px 0 8px; }
+    .section-label { color: #ffd700; font-size: 1.02rem; margin: 20px 0 8px; }
+    .section-label:first-child { margin-top: 0; }
     .pdpa {
       font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.08);
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
@@ -128,7 +134,7 @@
       .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .mode-bar .btn { width: 100%; font-size: 0.8rem; padding: 9px 10px; }
       .form-grid, .grid-2, .month-grid { grid-template-columns: 1fr; }
-      .hero-box, .card { padding: 15px; border-radius: 16px; }
+      .hero-box, .card, .transit-zone { padding: 15px; border-radius: 16px; }
 
       .table-wrap { border: none; background: transparent; overflow: visible; }
       table.tnp-table, table.tnp-table thead, table.tnp-table tbody, table.tnp-table th, table.tnp-table tr, table.tnp-table td {
@@ -165,7 +171,7 @@
     @media print {
       .navbar, .mode-bar, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .sub-box, .vip-highlight, .month-cell, .table-wrap { break-inside: avoid; background: #fff !important; color: #111 !important; }
+      .card, .sub-box, .vip-highlight, .month-cell, .table-wrap, .transit-zone { break-inside: avoid; background: #fff !important; color: #111 !important; }
     }
   </style>
 </head>
@@ -303,6 +309,17 @@
       'อพอลลอน': 'Apollon', 'แอดเมตอส': 'Admetos', 'วัลคานุส': 'Vulkanus', 'โพไซดอน': 'Poseidon'
     };
 
+    const TNP_DOMAIN_TRAIT = {
+      'คิวปิโด': 'การรวมกลุ่ม เครือข่าย ครอบครัว และหุ้นส่วน',
+      'ฮาเดส': 'งานเบื้องหลัง การตรวจสอบเชิงลึก และการแก้ปัญหาเก่า',
+      'เซอุส': 'การริเริ่มโปรเจกต์ใหม่ เป้าหมายชัดเจน และแรงขับเคลื่อน',
+      'โครโนส': 'ความเป็นผู้นำ มาตรฐานงาน และการยอมรับจากผู้ใหญ่',
+      'อพอลลอน': 'การขยายตัว โอกาสทางธุรกิจ องค์ความรู้ และชื่อเสียง',
+      'แอดเมตอส': 'ความมั่นคงระยะยาว การตรึงฐานทรัพย์สิน และความอดทน',
+      'วัลคานุส': 'พลังใจเข้มแข็ง ความเด็ดขาด และการลงมือทำจริงจัง',
+      'โพไซดอน': 'วิสัยทัศน์ หลักการที่ชัดเจน และความเข้าใจภาพรวม'
+    };
+
     const ELEM_RULE = {
       'ไฟ': { drive: 'เร่งความเร็วและเปิดประเด็น', risk: 'วู่วามและใช้แรงเกินงบ' },
       'ดิน': { drive: 'ตรึงฐานและเก็บผลลัพธ์', risk: 'ยืดเยื้อและเปลี่ยนช้า' },
@@ -394,7 +411,7 @@
     function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
       const jd = dateObj.getTime() / 86400000 + 2440587.5;
       const T = (jd - 2451545.0) / 36525.0;
-      const gmst = modAngle(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T, 360);
+      const gmst = modAngle(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0, 360);
       const lstRad = modAngle(gmst + lonDeg, 360) * Math.PI / 180;
       const epsRad = (23.4392911 - 0.0130042 * T) * Math.PI / 180;
       const latRad = latDeg * Math.PI / 180;
@@ -434,14 +451,41 @@
       });
     }
 
-    function synthesizeExactPairReading(keyA, keyB, natalMap, ascHarmonic) {
-      const nA = natalMap[keyA];
-      const nB = natalMap[keyB];
-      const mid = calculateMidpoint(nA.deg360, nB.deg360);
-      const ascDiff = getOrb22_5(mid.deg22_5, ascHarmonic.deg22_5);
+    // คำนวณแกนชะตาตามดวงจริง (เลือกดาวในกลุ่มที่เข้ามุมใกล้แกนลัคนา/อาทิตย์กำเนิดของเจ้าชะตาที่สุด)
+    function buildDynamicAxisReading(candidateKeys, natalMap, ascHarmonic, sunHarm) {
+      let bestPair = [candidateKeys[0], candidateKeys[1]];
+      let bestMid = calculateMidpoint(natalMap[bestPair[0]].deg360, natalMap[bestPair[1]].deg360);
+      let bestOrb = Math.min(
+        getOrb22_5(bestMid.deg22_5, ascHarmonic.deg22_5),
+        getOrb22_5(bestMid.deg22_5, sunHarm.deg22_5)
+      );
+
+      for (let i = 0; i < candidateKeys.length; i++) {
+        for (let j = i + 1; j < candidateKeys.length; j++) {
+          const kA = candidateKeys[i];
+          const kB = candidateKeys[j];
+          const mp = calculateMidpoint(natalMap[kA].deg360, natalMap[kB].deg360);
+          const orbAsc = getOrb22_5(mp.deg22_5, ascHarmonic.deg22_5);
+          const orbSun = getOrb22_5(mp.deg22_5, sunHarm.deg22_5);
+          const minOrb = Math.min(orbAsc, orbSun);
+          if (minOrb < bestOrb) {
+            bestOrb = minOrb;
+            bestPair = [kA, kB];
+            bestMid = mp;
+          }
+        }
+      }
+
+      const [p1, p2] = bestPair;
+      const anchorName = getOrb22_5(bestMid.deg22_5, ascHarmonic.deg22_5) <= getOrb22_5(bestMid.deg22_5, sunHarm.deg22_5)
+        ? 'แกนลัคนา'
+        : 'แกนอาทิตย์';
+      const elemNote = ELEM_RULE[bestMid.elem];
+
       return {
-        text: getUranianPrediction(keyA, keyB),
-        meta: `จุดกึ่งกลาง ${mid.signPos} · จาน 90°: ${mid.deg90}° · จาน 22.5°: ${mid.deg22_5}° · ห่างลัคนา ${ascDiff.toFixed(2)}°`
+        pairLabel: `${p1} / ${p2}`,
+        text: `${getUranianPrediction(p1, p2)} (ศูนย์รังสีอยู่ราศี${bestMid.signName} ธาตุ${bestMid.elem}: เน้น${elemNote.drive})`,
+        meta: `คู่เด่น ${p1}/${p2} · ศูนย์กลาง ${bestMid.signPos} · ใกล้${anchorName} ${bestOrb.toFixed(2)}°`
       };
     }
 
@@ -490,22 +534,42 @@
       return aspects.sort((x, y) => x.orb - y.orb);
     }
 
+    // จุดสะท้อนเปลี่ยนคำทำนายจริงตามดาวที่สะท้อนถึง หรือราศี/ธาตุที่จุดสะท้อนตกอยู่
     function calcAntisciaList(tnpList) {
       return tnpList.map((p) => {
         const deg = parseFloat(p.deg360);
         const antiscia = modAngle(180 - deg, 360);
         const contra = modAngle(antiscia + 180, 360);
-        const nearHit = tnpList.find((other) => {
-          if (other.key === p.key) return false;
-          const d1 = Math.min(Math.abs(parseFloat(other.deg360) - antiscia), 360 - Math.abs(parseFloat(other.deg360) - antiscia));
-          const d2 = Math.min(Math.abs(parseFloat(other.deg360) - contra), 360 - Math.abs(parseFloat(other.deg360) - contra));
-          return Math.min(d1, d2) <= 2.0;
+        const antiHarm = getHarmonics(antiscia);
+        const contraHarm = getHarmonics(contra);
+
+        let bestMatch = null;
+        let minOrb = 999;
+        tnpList.forEach((other) => {
+          if (other.key === p.key) return;
+          const oDeg = parseFloat(other.deg360);
+          const d1 = Math.min(Math.abs(oDeg - antiscia), 360 - Math.abs(oDeg - antiscia));
+          const d2 = Math.min(Math.abs(oDeg - contra), 360 - Math.abs(oDeg - contra));
+          const dMin = Math.min(d1, d2);
+          if (dMin <= 2.5 && dMin < minOrb) {
+            minOrb = dMin;
+            bestMatch = { target: other, type: d1 <= d2 ? 'จุดสะท้อน' : 'จุดตรงข้าม', orb: dMin };
+          }
         });
+
+        const elemRule = ELEM_RULE[antiHarm.elem];
+        const prediction = bestMatch
+          ? `${getUranianPrediction(p.key, bestMatch.target.key)} (สะท้อนเชื่อมถึง${bestMatch.target.key}ในราศี${antiHarm.signName})`
+          : `เงาสะท้อนของ${p.key}ตกในราศี${antiHarm.signName} (ธาตุ${antiHarm.elem}) ส่งผลให้เบื้องหลังเรื่อง${TNP_DOMAIN_TRAIT[p.key]}ต้องอาศัยการ${elemRule.drive}`;
+
         return {
           key: p.key,
-          antisciaPos: formatSignDegMin(antiscia),
-          contraPos: formatSignDegMin(contra),
-          linkText: nearHit ? `เชื่อมโยงกับ ${nearHit.key} (≤ 2.0°)` : 'ทำงานแยกตัวในระยะ 2.0°'
+          prediction,
+          antisciaPos: antiHarm.signPos,
+          contraPos: contraHarm.signPos,
+          linkText: bestMatch
+            ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)`
+            : `สะท้อนอิสระในราศี${antiHarm.signName} (ธาตุ${antiHarm.elem})`
         };
       });
     }
@@ -545,7 +609,7 @@
         const inOrb = minNatalDiff <= orbLimit;
         const advice = inOrb
           ? getUranianPrediction(bestTransit.key, bestNatal.key)
-          : `อาทิตย์จรกระตุ้นแกน ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°) เทียบพื้นดวง ${bestNatal.key}`;
+          : `อาทิตย์จรราศี${sunHarm.signName} กระตุ้นแกน ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°) เทียบพื้นดวง ${bestNatal.key}`;
 
         return {
           month: `${monthName} (15)`,
@@ -557,7 +621,8 @@
       });
     }
 
-    function buildUranianMidpoints(natalTnp, ascHarmonic) {
+    // สมการศูนย์รังสีเปลี่ยนคำทำนายตามดาวหรือลัคนาที่อยู่ใกล้ศูนย์รังสีนั้นจริง
+    function buildUranianMidpoints(natalTnp, ascHarmonic, sunHarm) {
       const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
       return [
         ['คิวปิโด', 'โครโนส', 'แกนหุ้นส่วน / อำนาจ'],
@@ -566,10 +631,50 @@
         ['เซอุส', 'วัลคานุส', 'แกนพลังขับเคลื่อน / ความเข้มข้น']
       ].map(([a, b, label]) => {
         const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
+
+        // หาดาวกำเนิด (นอกคู่ a,b) หรือลัคนา/อาทิตย์ ที่เข้ามุมใกล้ศูนย์รังสีนี้ที่สุด
+        let triggerKey = null;
+        let minTriggerOrb = 999;
+        natalTnp.forEach((cand) => {
+          if (cand.key === a || cand.key === b) return;
+          const orb = getOrb22_5(mp.deg22_5, cand.deg22_5);
+          if (orb < minTriggerOrb) {
+            minTriggerOrb = orb;
+            triggerKey = cand.key;
+          }
+        });
+
+        const orbAsc = getOrb22_5(mp.deg22_5, ascHarmonic.deg22_5);
+        const orbSun = getOrb22_5(mp.deg22_5, sunHarm.deg22_5);
+        const elemRule = ELEM_RULE[mp.elem];
+
+        let reading = '';
+        let triggerMeta = '';
+        if (minTriggerOrb <= 2.0 && triggerKey) {
+          reading = `${getUranianPrediction(a, triggerKey)} โดยศูนย์รังสี ${a}/${b} ตกในราศี${mp.signName} (ธาตุ${mp.elem}) มี${triggerKey}เป็นตัวจุดชนวนหลัก`;
+          triggerMeta = `จุดชนวน: ${triggerKey} (ห่าง ${minTriggerOrb.toFixed(2)}°)`;
+        } else if (orbAsc <= 2.0) {
+          reading = `${getUranianPrediction(a, b)} โดยศูนย์รังสีนี้กระทบแกนลัคนาโดยตรงในราศี${mp.signName} ส่งผลเด่นต่อภาพลักษณ์และการตัดสินใจส่วนตัว`;
+          triggerMeta = `กระทบแกนลัคนา (ห่าง ${orbAsc.toFixed(2)}°)`;
+        } else if (orbSun <= 2.0) {
+          reading = `${getUranianPrediction(a, b)} โดยศูนย์รังสีนี้กระทบแกนอาทิตย์ในราศี${mp.signName} ขับเคลื่อนเป้าหมายชีวิตอย่างชัดเจน`;
+          triggerMeta = `กระทบแกนอาทิตย์ (ห่าง ${orbSun.toFixed(2)}°)`;
+        } else {
+          reading = `${getUranianPrediction(a, b)} ศูนย์รังสีตกในราศี${mp.signName} (ธาตุ${mp.elem}) จึงแสดงผลผ่านการ${elemRule.drive}`;
+          triggerMeta = `ใกล้${triggerKey} ${minTriggerOrb.toFixed(2)}° · ราศี${mp.signName}`;
+        }
+
         return {
-          label, pair: `${a} / ${b}`,
-          mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5),
-          ascRef: formatDeg(ascHarmonic.deg90), signPos: mp.signPos, elem: mp.elem
+          label,
+          pair: `${a} / ${b}`,
+          reading,
+          triggerMeta,
+          mid360: formatDeg(mp.deg360),
+          mid90: formatDeg(mp.deg90),
+          mid22_5: formatDeg(mp.deg22_5),
+          ascRef: formatDeg(ascHarmonic.deg90),
+          signPos: mp.signPos,
+          elem: mp.elem
         };
       });
     }
@@ -657,7 +762,6 @@
       const natalMap = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
 
       const sunHarm = getHarmonics(calcSunLonDeg(natalDate));
-      const sunIdx = sunHarm.signIdx;
       const sunSign = sunHarm.signName;
       const sunElem = sunHarm.elem;
       const sunMode = sunHarm.mode;
@@ -673,10 +777,10 @@
         ? `${elemBal.dominantList.join(' และ ')} (เท่ากัน ${elemBal.maxVal}/8)`
         : `${elemBal.dominant} (${elemBal.maxVal}/8)`;
 
-      const workData = synthesizeExactPairReading('โครโนส', 'เซอุส', natalMap, ascHarmonic);
-      const moneyData = synthesizeExactPairReading('อพอลลอน', 'แอดเมตอส', natalMap, ascHarmonic);
-      const loveData = synthesizeExactPairReading('คิวปิโด', 'โพไซดอน', natalMap, ascHarmonic);
-      const healthData = synthesizeExactPairReading('ฮาเดส', 'วัลคานุส', natalMap, ascHarmonic);
+      const workData = buildDynamicAxisReading(['โครโนส', 'เซอุส', 'อพอลลอน'], natalMap, ascHarmonic, sunHarm);
+      const moneyData = buildDynamicAxisReading(['อพอลลอน', 'แอดเมตอส', 'โครโนส'], natalMap, ascHarmonic, sunHarm);
+      const loveData = buildDynamicAxisReading(['คิวปิโด', 'โพไซดอน', 'วัลคานุส'], natalMap, ascHarmonic, sunHarm);
+      const healthData = buildDynamicAxisReading(['ฮาเดส', 'วัลคานุส', 'แอดเมตอส'], natalMap, ascHarmonic, sunHarm);
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
@@ -690,7 +794,7 @@
         <div class="sub-box"><strong>5. ความรักและหุ้นส่วน</strong>${loveData.text}<div class="tech-note">${loveData.meta}</div></div>
         <div class="sub-box"><strong>6. สุขภาพและพลังชีวิต</strong>${healthData.text}<div class="tech-note">${healthData.meta}</div></div>
         <div class="sub-box"><strong>7. จุดควรระวังและบทเรียนชีวิต</strong>ธาตุต่ำสุด ${weakLabel} — ควรระวัง${ELEM_RULE[elemBal.weakest].risk}</div>
-        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ธาตุเด่น ${domLabel} — ${getUranianPrediction('โครโนส', 'โพไซดอน')}</div>
+        <div class="sub-box"><strong>8. แนวทางเสริมดวงตามหลักยูเรเนียน</strong>ธาตุเด่น ${domLabel} — ${getUranianPrediction(nearestAries.key, elemBal.dominant === 'ไฟ' ? 'เซอุส' : elemBal.dominant === 'ดิน' ? 'แอดเมตอส' : elemBal.dominant === 'ลม' ? 'อพอลลอน' : 'โพไซดอน')}</div>
       `;
 
       const vipSec = document.getElementById('vipSection');
@@ -722,16 +826,13 @@
           `;
         }).join('');
 
-        const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic).map((mp) => {
-          const [a, b] = mp.pair.split(' / ');
-          return `
-            <div class="sub-box">
-              <strong>${mp.label} (${mp.pair})</strong>
-              ${getUranianPrediction(a, b)}
-              <div class="tech-note">พิกัดจริง ${mp.signPos} (${mp.mid360}°) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}° · เทียบลัคนา 90°: ${mp.ascRef}°</div>
-            </div>
-          `;
-        }).join('');
+        const midpointsHtml = buildUranianMidpoints(natalTnp, ascHarmonic, sunHarm).map((mp) => `
+          <div class="sub-box">
+            <strong>${mp.label} (${mp.pair})</strong>
+            ${mp.reading}
+            <div class="tech-note">พิกัดจริง ${mp.signPos} (${mp.mid360}°) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}° · ${mp.triggerMeta}</div>
+          </div>
+        `).join('');
 
         const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp, transitTnp).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
@@ -752,7 +853,7 @@
         const antisciaHtml = antisciaList.map((x) => `
           <div class="sub-box">
             <strong>${x.key}</strong>
-            ${getUranianPrediction(x.key, x.key)}
+            ${x.prediction}
             <div class="tech-note">สะท้อน: ${x.antisciaPos} · ตรงข้าม: ${x.contraPos} · ${x.linkText}</div>
           </div>
         `).join('');
@@ -763,17 +864,12 @@
 
         vipSec.innerHTML = `
           <section class="card" style="border-color:rgba(255,215,0,0.65);">
-            <div class="vip-highlight">
-              <strong style="color:#ffd700;font-size:1.05rem;"><i class="fa-solid fa-crosshairs"></i> จุดจรสำคัญประจำปี พ.ศ. ${tBE}</strong>
-              ${hitsHtml}
-            </div>
-
-            <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวง (VIP)</h3>
+            <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวงกำเนิด (VIP)</h3>
             <div class="grid-2">
-              <div class="sub-box"><strong>การงาน &amp; อำนาจ (โครโนส / เซอุส)</strong>${workData.text}<div class="tech-note">${workData.meta}</div></div>
-              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (อพอลลอน / แอดเมตอส)</strong>${moneyData.text}<div class="tech-note">${moneyData.meta}</div></div>
-              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (คิวปิโด / โพไซดอน)</strong>${loveData.text}<div class="tech-note">${loveData.meta}</div></div>
-              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (ฮาเดส / วัลคานุส)</strong>${healthData.text}<div class="tech-note">${healthData.meta}</div></div>
+              <div class="sub-box"><strong>การงาน &amp; อำนาจ (${workData.pairLabel})</strong>${workData.text}<div class="tech-note">${workData.meta}</div></div>
+              <div class="sub-box"><strong>การเงิน &amp; การขยายตัว (${moneyData.pairLabel})</strong>${moneyData.text}<div class="tech-note">${moneyData.meta}</div></div>
+              <div class="sub-box"><strong>ความรัก &amp; หุ้นส่วน (${loveData.pairLabel})</strong>${loveData.text}<div class="tech-note">${loveData.meta}</div></div>
+              <div class="sub-box"><strong>สุขภาพ &amp; การแก้เคล็ด (${healthData.pairLabel})</strong>${healthData.text}<div class="tech-note">${healthData.meta}</div></div>
             </div>
 
             <h3 class="section-label">สมดุล 4 ธาตุของ 8 ดาวทิพย์ (เด่น: ${domLabel} · อ่อน: ${weakLabel})</h3>
@@ -782,22 +878,7 @@
               เน้น${ELEM_RULE[elemBal.weakest].drive} และระวัง${ELEM_RULE[elemBal.weakest].risk}
             </div>
 
-            <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE}</h3>
-            <div class="month-grid">${monthsHtml}</div>
-
-            <h3 class="section-label">ตาราง 8 ดาวทิพย์ (กำเนิด vs จร พ.ศ. ${tBE})</h3>
-            <div class="table-wrap">
-              <table class="tnp-table">
-                <thead>
-                  <tr>
-                    <th>ดาวทิพย์</th><th>กำเนิด 360°</th><th>จาน 90°</th><th>จาน 22.5°</th><th>จร 360°</th><th>จร 22.5°</th><th>Orb / สถานะ</th>
-                  </tr>
-                </thead>
-                <tbody>${tableRows}</tbody>
-              </table>
-            </div>
-
-            <h3 class="section-label">สมการศูนย์รังสี (Midpoints)</h3>
+            <h3 class="section-label">สมการศูนย์รังสีในดวงกำเนิด (Midpoints)</h3>
             <div class="grid-2">${midpointsHtml}</div>
 
             <h3 class="section-label">มุมสัมพันธ์บนจาน 90° (Orb ≤ 2.5°)</h3>
@@ -806,8 +887,30 @@
             <h3 class="section-label">จุดสะท้อน (Antiscia &amp; Contra-Antiscia)</h3>
             <div class="grid-2">${antisciaHtml}</div>
 
-            <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
-            <div class="grid-2">${allTransitsHtml}</div>
+            <div class="transit-zone">
+              <div class="vip-highlight">
+                <strong style="color:#ffd700;font-size:1.05rem;"><i class="fa-solid fa-crosshairs"></i> จุดจรสำคัญประจำปี พ.ศ. ${tBE}</strong>
+                ${hitsHtml}
+              </div>
+
+              <h3 class="section-label">ปฏิทินจังหวะดวง 12 เดือน ประจำปีจร พ.ศ. ${tBE}</h3>
+              <div class="month-grid">${monthsHtml}</div>
+
+              <h3 class="section-label">ตาราง 8 ดาวทิพย์ (กำเนิด vs จร พ.ศ. ${tBE})</h3>
+              <div class="table-wrap">
+                <table class="tnp-table">
+                  <thead>
+                    <tr>
+                      <th>ดาวทิพย์</th><th>กำเนิด 360°</th><th>จาน 90°</th><th>จาน 22.5°</th><th>จร 360°</th><th>จร 22.5°</th><th>Orb / สถานะ</th>
+                    </tr>
+                  </thead>
+                  <tbody>${tableRows}</tbody>
+                </table>
+              </div>
+
+              <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
+              <div class="grid-2">${allTransitsHtml}</div>
+            </div>
           </section>
         `;
       } else {
