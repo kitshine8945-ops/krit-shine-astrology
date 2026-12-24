@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <style>
     :root {
       --bg-midnight: #040816;
@@ -189,8 +188,6 @@
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
       }
     }
-  .field-hint{display:block;color:var(--text-muted);font-size:.75rem;line-height:1.4;margin-top:5px}
-  .advanced-field{display:none}
   </style>
 </head>
 <body>
@@ -211,7 +208,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-yin-yang"></i> ห้องวิเคราะห์ปาจื่อ (BaZi) เจาะลึก 4 เสาหลัก & ปีชง</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        กรอกข้อมูลวันเกิด เวลาเกิด และจังหวัดที่เกิด จากนั้นกด “คำนวณดวง” เพื่อดูผลวิเคราะห์ (ระบบตั้งค่าเวลาและพิกัดให้อัตโนมัติ)
+        กรอกวันเดือนปีเกิดและเวลา (ชั่วโมง:นาที) เพื่อคำนวณ 4 เสาหลัก ตรวจปีชง/ชงร่วม คำทำนาย 10 ดิถีโหมดฟรี และรายงาน VIP ฉบับสมบูรณ์ (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
       </p>
 
       <div class="form-grid no-print">
@@ -246,23 +243,7 @@
           </div>
         </div>
         <div class="field">
-          <label>จังหวัดที่เกิด</label>
-          <select id="baziProvince" class="control">
-            <option value="">-- เลือกจังหวัด --</option>
-          </select>
-          <small class="field-hint">ใช้พิกัดโดยประมาณของตัวเมืองจังหวัดเพื่อปรับเวลาสุริยะให้อัตโนมัติ</small>
-        </div>
-        <input id="baziUtcOffset" type="hidden" value="7">
-        <input id="baziLongitude" type="hidden" value="">
-        <div class="field advanced-field">
-          <label>เกณฑ์เปลี่ยนวัน (ตัวเลือกขั้นสูง)</label>
-          <select id="baziDayBoundary" class="control">
-            <option value="0" selected>00:00 น. (เที่ยงคืน)</option>
-            <option value="23">23:00 น. (ต้นยามชวด)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>ปีจร (ปีสุริยคติที่เริ่มลี่ชุน) พ.ศ.</label>
+          <label>ปีจรที่ต้องการตรวจชง (พ.ศ.)</label>
           <select id="transitYearBE" class="control"></select>
         </div>
       </div>
@@ -270,13 +251,13 @@
       <div class="mode-bar no-print">
         <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">โหมดพื้นฐาน (ฟรี)</button>
         <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับสมบูรณ์</button>
-        <button type="button" id="btnCalc" class="btn btn-gold" onclick="handleManualCalculate()"><i class="fa-solid fa-calculator"></i> คำนวณดวง</button>
+        <button type="button" id="btnCalc" class="btn btn-gold" onclick="handleManualCalculate()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
         <button type="button" class="btn btn-ghost" onclick="clearFormAndStorage()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
       </div>
     </section>
 
     <div id="emptyNotice" class="notice-empty">
-      กรุณากรอกวันเดือนปีเกิด เวลาเกิด และจังหวัดที่เกิด จากนั้นกด <strong>คำนวณดวง</strong> เพื่อแสดงผลคำทำนาย
+      ยังไม่ได้เลือกวันเดือนปีเกิดและเวลาเกิด — กรุณาเลือกข้อมูลด้านบนแล้วกด <strong>คำนวณ</strong>
     </div>
 
     <div id="resultWrap" style="display:none;">
@@ -286,11 +267,6 @@
       <section class="card" id="freeReadingSection">
         <h3><i class="fa-solid fa-book-open"></i> คำทำนายพื้นดวงปาจื่อ (โหมดฟรี · 10 ดิถี)</h3>
         <div class="free-reading-grid" id="freeReadingGrid"></div>
-      </section>
-
-      <section class="card" id="transitReadingSection">
-        <h3><i class="fa-solid fa-calendar-star"></i> แนวโน้มปีจรตามวันเกิด (โหมดฟรี)</h3>
-        <div id="transitReadingGrid" class="free-reading-grid"></div>
       </section>
 
       <section class="panel-grid">
@@ -309,7 +285,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุทางโหราศาสตร์ & PDPA:</strong> เสาปีเปลี่ยน ณ เวลาที่ดวงอาทิตย์มีลองจิจูดปรากฏ 315° (ลี่ชุน) และเสาเดือนเปลี่ยนตาม 12 สารท Jie ที่ลองจิจูดทุก 30° ระบบใช้เขตเวลาที่เลือกเทียบเวลาเกิดกับเวลาสารท และใช้ลองจิจูดเพื่อปรับเวลาสุริยะสำหรับเสาวัน/เสายามเมื่อผู้ใช้ระบุพิกัด ระบบไม่มีการจัดเก็บดวงชะตาลงฐานข้อมูลภายนอก ทั้งนี้การตีความเป็นศาสตร์ความเชื่อและอาจต่างกันตามสำนัก
+      <strong>หมายเหตุทางโหราศาสตร์ & PDPA:</strong> หากเกิดก่อน 4 ก.พ. ตามจุดเปลี่ยนลี่ชุน (立春) ระบบจะปรับเสาปีถอยหลัง 1 ปีให้อัตโนมัติ ระบบไม่มีการจัดเก็บหรือบันทึกดวงชะตาลงฐานข้อมูลภายนอก
     </div>
   </main>
 
@@ -464,10 +440,6 @@
     const ELEM_TH = { wood: 'ไม้', fire: 'ไฟ', earth: 'ดิน', metal: 'ทอง', water: 'น้ำ' };
     const ELEM_COLORS = { wood: '#4ade80', fire: '#f87171', earth: '#facc15', metal: '#e2e8f0', water: '#38bdf8' };
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-    // ลองจิจูดโดยประมาณของตัวเมืองแต่ละจังหวัด (องศาตะวันออก)
-    const THAI_PROVINCES = {
-      'กรุงเทพมหานคร':100.5018,'กระบี่':98.9063,'กาญจนบุรี':99.5328,'กาฬสินธุ์':103.5061,'กำแพงเพชร':99.5227,'ขอนแก่น':102.8350,'จันทบุรี':102.1039,'ฉะเชิงเทรา':101.0779,'ชลบุรี':100.9847,'ชัยนาท':100.1235,'ชัยภูมิ':102.0316,'ชุมพร':99.1800,'เชียงราย':99.8325,'เชียงใหม่':98.9853,'ตรัง':99.6114,'ตราด':102.5151,'ตาก':99.1289,'นครนายก':101.2131,'นครปฐม':100.0600,'นครพนม':104.7690,'นครราชสีมา':102.0977,'นครศรีธรรมราช':99.9631,'นครสวรรค์':100.1372,'นนทบุรี':100.5144,'นราธิวาส':101.8230,'น่าน':100.7730,'บึงกาฬ':103.6460,'บุรีรัมย์':103.1029,'ปทุมธานี':100.5250,'ประจวบคีรีขันธ์':99.7973,'ปราจีนบุรี':101.3680,'ปัตตานี':101.2500,'พระนครศรีอยุธยา':100.5689,'พะเยา':99.8780,'พังงา':98.5290,'พัทลุง':100.0740,'พิจิตร':100.3488,'พิษณุโลก':100.2586,'เพชรบุรี':99.9447,'เพชรบูรณ์':101.1520,'แพร่':100.1400,'ภูเก็ต':98.3923,'มหาสารคาม':103.3000,'มุกดาหาร':104.7235,'แม่ฮ่องสอน':97.9650,'ยโสธร':104.1450,'ยะลา':101.2800,'ร้อยเอ็ด':103.6520,'ระนอง':98.6340,'ระยอง':101.2800,'ราชบุรี':99.8171,'ลพบุรี':100.6530,'ลำปาง':99.4928,'ลำพูน':99.0087,'เลย':101.7223,'ศรีสะเกษ':104.3290,'สกลนคร':104.1486,'สงขลา':100.5951,'สตูล':100.0660,'สมุทรปราการ':100.5990,'สมุทรสงคราม':99.9930,'สมุทรสาคร':100.2736,'สระแก้ว':102.0730,'สระบุรี':100.9100,'สิงห์บุรี':100.4040,'สุโขทัย':99.8250,'สุพรรณบุรี':100.1220,'สุราษฎร์ธานี':99.3330,'สุรินทร์':103.4930,'หนองคาย':102.7410,'หนองบัวลำภู':102.4400,'อ่างทอง':100.4550,'อำนาจเจริญ':104.6260,'อุดรธานี':102.7850,'อุตรดิตถ์':100.0990,'อุทัยธานี':100.0240,'อุบลราชธานี':104.8470
-    };
 
     let currentMode = 'free';
     let isVip = false;
@@ -495,19 +467,16 @@
       ySel.add(new Option('-- ปี พ.ศ. --', ''));
       hSel.add(new Option('-- ชม. --', ''));
       minSel.add(new Option('-- นาที --', ''));
-      const provinceSel = document.getElementById('baziProvince');
-      Object.keys(THAI_PROVINCES).sort((a,b)=>a.localeCompare(b,'th')).forEach(name => provinceSel.add(new Option(name, name)));
-      provinceSel.value = 'กรุงเทพมหานคร';
-      document.getElementById('baziLongitude').value = THAI_PROVINCES['กรุงเทพมหานคร'];
 
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
-      const nowBE = new Date().getFullYear() + 543;
-      for (let y = nowBE; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
       for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
       for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
-      for (let y = nowBE + 10; y >= nowBE - 10; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
-      tSel.value = String(nowBE);
+      for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
+
+      const nowBE = new Date().getFullYear() + 543;
+      tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : '2569';
     }
 
     function clearFormAndStorage() {
@@ -518,10 +487,6 @@
       document.getElementById('baziYearBE').value = '';
       document.getElementById('baziHour').value = '';
       document.getElementById('baziMinute').value = '';
-      document.getElementById('baziProvince').value = 'กรุงเทพมหานคร';
-      document.getElementById('baziLongitude').value = THAI_PROVINCES['กรุงเทพมหานคร'];
-      document.getElementById('baziUtcOffset').value = '7';
-      document.getElementById('baziDayBoundary').value = '0';
       lastComputed = null;
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       document.getElementById('vipSection').innerHTML = '';
@@ -634,92 +599,13 @@
       return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
     }
 
-    const JIE_TERMS = [
-      { month: 1, lon: 285, branch: 1, name: '小寒' },
-      { month: 2, lon: 315, branch: 2, name: '立春' },
-      { month: 3, lon: 345, branch: 3, name: '驚蟄' },
-      { month: 4, lon: 15, branch: 4, name: '清明' },
-      { month: 5, lon: 45, branch: 5, name: '立夏' },
-      { month: 6, lon: 75, branch: 6, name: '芒種' },
-      { month: 7, lon: 105, branch: 7, name: '小暑' },
-      { month: 8, lon: 135, branch: 8, name: '立秋' },
-      { month: 9, lon: 165, branch: 9, name: '白露' },
-      { month: 10, lon: 195, branch: 10, name: '寒露' },
-      { month: 11, lon: 225, branch: 11, name: '立冬' },
-      { month: 12, lon: 255, branch: 0, name: '大雪' }
-    ];
-
-    function getJieEventsAround(yearCE) {
-      if (!window.Astronomy || typeof Astronomy.SearchSunLongitude !== 'function') {
-        throw new Error('โหลดระบบดาราศาสตร์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วโหลดหน้าใหม่');
-      }
-      const events = [];
-      for (let y = yearCE - 1; y <= yearCE + 1; y++) {
-        for (const term of JIE_TERMS) {
-          const start = new Date(Date.UTC(y, term.month - 1, 1, 0, 0, 0));
-          const found = Astronomy.SearchSunLongitude(term.lon, start, 20);
-          if (!found || !found.date || Number.isNaN(found.date.getTime())) {
-            throw new Error(`คำนวณเวลาสารท ${term.name} ไม่สำเร็จ (${y})`);
-          }
-          events.push({ ...term, year: y, instant: found.date });
-        }
-      }
-      return events.sort((a, b) => a.instant - b.instant);
-    }
-
-    function getSolarYearAndMonth(birthInstant, birthYearCE) {
-      const events = getJieEventsAround(birthYearCE);
-      const liChunEvents = events.filter(e => e.lon === 315);
-      const currentLiChun = liChunEvents.filter(e => e.instant <= birthInstant).pop();
-      if (!currentLiChun) throw new Error('ไม่พบเวลาลี่ชุนก่อนเวลาเกิด');
-      const solarYearCE = currentLiChun.year;
-      const yearStemIdx = (((solarYearCE - 4) % 10) + 10) % 10;
-      const yearBranchIdx = (((solarYearCE - 4) % 12) + 12) % 12;
-
-      const previousJie = events.filter(e => e.instant <= birthInstant).pop();
-      if (!previousJie) throw new Error('ไม่พบจุดเปลี่ยนสารทก่อนเวลาเกิด');
-      const monthBranchIdx = previousJie.branch;
-      const tigerStart = [2, 4, 6, 8, 0][yearStemIdx % 5];
-      const monthStemIdx = (tigerStart + (((monthBranchIdx - 2) % 12) + 12) % 12) % 10;
-
-      return { yearStemIdx, yearBranchIdx, monthStemIdx, monthBranchIdx, solarYearCE, previousJie, events };
-    }
-
-    function calcStartLuckAge(birthInstant, dirForward, events) {
-      const candidates = events.filter(e => dirForward ? e.instant > birthInstant : e.instant < birthInstant);
-      if (!candidates.length) throw new Error('ไม่พบจุดสารทสำหรับคำนวณวัยจร');
-      const ref = dirForward ? candidates[0] : candidates[candidates.length - 1];
-      const days = Math.abs(ref.instant.getTime() - birthInstant.getTime()) / 86400000;
-      // Traditional conversion: 3 days = 1 year; retain one decimal for display.
-      return Math.max(0.1, Math.round((days / 3) * 10) / 10);
-    }
-
-    function equationOfTimeMinutes(date) {
-      const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-      const dayOfYear = Math.floor((date.getTime() - start) / 86400000);
-      const hour = date.getUTCHours() + date.getUTCMinutes() / 60;
-      const gamma = 2 * Math.PI / 365 * (dayOfYear - 1 + (hour - 12) / 24);
-      return 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
-        - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
-    }
-
-    function getBirthClockContext(yearCE, month, day, hour, minute, utcOffset) {
-      const localAsUtc = Date.UTC(yearCE, month - 1, day, hour, minute, 0);
-      const birthInstant = new Date(localAsUtc - utcOffset * 3600000);
-      const lonValue = document.getElementById('baziLongitude').value.trim();
-      let solarCorrectionMinutes = 0;
-      let correctionLabel = 'ใช้เวลาท้องถิ่นตามนาฬิกา (ยังไม่ได้ระบุลองจิจูด)';
-      if (lonValue !== '') {
-        const longitude = Number(lonValue);
-        if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-          throw new Error('ลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180 องศา');
-        }
-        const localDate = new Date(localAsUtc);
-        solarCorrectionMinutes = 4 * (longitude - 15 * utcOffset) + equationOfTimeMinutes(localDate);
-        correctionLabel = `ปรับเวลาสุริยะจริงโดยลองจิจูด ${longitude.toFixed(4)}° (แก้ ${solarCorrectionMinutes.toFixed(1)} นาที)`;
-      }
-      const solarClock = new Date(localAsUtc + solarCorrectionMinutes * 60000);
-      return { birthInstant, solarClock, solarCorrectionMinutes, correctionLabel };
+    function calcStartLuckAge(yearCE, month, day, dirForward) {
+      const birthDate = new Date(yearCE, month - 1, day);
+      const termDay = 5;
+      const refDate = dirForward
+        ? (day < termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month, termDay))
+        : (day >= termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month - 2, termDay));
+      return Math.max(1, Math.round(Math.max(1, Math.abs((birthDate - refDate) / 86400000)) / 3));
     }
 
     function calcFiveElementScores(pillars) {
@@ -793,56 +679,6 @@
       return { level: 'ไม่ชงตรง', cls: 'badge-safe', advice: 'กิ่งปีไม่ปะทะตรงกับปีจร เน้นดูสมดุล 5 ธาตุและสิบเทพในเสาเดือน/เสาวันเป็นหลัก' };
     }
 
-    function buildTransitForecast(dayStemIdx, birthBranchIdx, transitStemIdx, transitBranchIdx, scores, transitBE, pillars) {
-      const dm = STEMS[dayStemIdx];
-      const ts = STEMS[transitStemIdx];
-      const tb = BRANCHES[transitBranchIdx];
-      const tenGod = getTenGod(dayStemIdx, transitStemIdx);
-      const transitElem = ts.elem;
-      const elemNames = { wood: 'ไม้', fire: 'ไฟ', earth: 'ดิน', metal: 'ทอง', water: 'น้ำ' };
-      const elemAdvice = {
-        wood: 'เหมาะกับการเริ่มต้น เรียนรู้ วางแผนระยะยาว และสร้างเครือข่าย แต่ควรระวังการรับหลายเรื่องพร้อมกัน',
-        fire: 'เด่นเรื่องการสื่อสาร การเปิดตัวผลงาน และการทำให้คนเห็นความสามารถ ระวังใจร้อนและตัดสินใจเร็วเกินไป',
-        earth: 'เหมาะกับการจัดระบบ เก็บออม สร้างฐานะ และจัดการทรัพย์สิน ควรระวังความล่าช้าหรือภาระที่รับไว้มากเกินไป',
-        metal: 'เหมาะกับการตัดสินใจที่ต้องใช้หลักเกณฑ์ การเจรจา และการปรับโครงสร้าง ควรระวังคำพูดแข็งหรือความขัดแย้ง',
-        water: 'เด่นเรื่องข้อมูล การติดต่อ การเดินทาง และการปรับตัว ควรระวังความลังเลและกระแสเงินสดที่เปลี่ยนเร็ว'
-      };
-      const godAdvice = {
-        '比肩': 'ปีนี้เน้นพึ่งพาความสามารถตนเอง สร้างผลงานด้วยตัวเอง และเลือกการแข่งขันอย่างมีกลยุทธ์ ระวังความเห็นไม่ตรงกันกับคนระดับเดียวกัน',
-        '劫財': 'ปีนี้มีประเด็นเรื่องทีม หุ้นส่วน เครือข่าย และการแบ่งผลประโยชน์ ควรทำข้อตกลงให้ชัดและแยกเงินส่วนตัวออกจากเงินร่วม',
-        '食神': 'ปีนี้เหมาะกับการต่อยอดความรู้ งานสร้างสรรค์ การสื่อสาร และการสร้างรายได้จากทักษะ ควรรักษาวินัยและทำงานให้ต่อเนื่อง',
-        '傷官': 'ปีนี้เหมาะกับการนำเสนอแนวคิดใหม่และปรับวิธีทำงาน แต่ควรระวังการโต้แย้งกับผู้มีอำนาจหรือการสื่อสารที่ตรงเกินไป',
-        '偏財': 'ปีนี้ควรให้ความสำคัญกับโอกาสทางการค้า รายได้เสริม และเครือข่ายใหม่ ตรวจสอบต้นทุนและความเสี่ยงก่อนลงทุน',
-        '正財': 'ปีนี้เหมาะกับการสร้างรายได้จากงานประจำ การวางงบประมาณ และการสะสมทรัพย์ ควรเน้นความสม่ำเสมอมากกว่าการเสี่ยงสูง',
-        '七殺': 'ปีนี้อาจมีโจทย์เร่งด่วนหรือความรับผิดชอบเพิ่มขึ้น ใช้ความเด็ดขาดอย่างมีแผน และแบ่งเวลาพักเพื่อลดแรงกดดัน',
-        '正官': 'ปีนี้เหมาะกับการจัดระบบงาน รับผิดชอบบทบาทสำคัญ และสร้างความน่าเชื่อถือ ตรวจรายละเอียดเอกสารและกติกาให้ครบ',
-        '偏印': 'ปีนี้เหมาะกับการศึกษาเรื่องเฉพาะทาง ทบทวนแผน และทำงานเบื้องหลัง ระวังคิดวนหรือเปลี่ยนแผนบ่อยเกินไป',
-        '正印': 'ปีนี้เหมาะกับการเรียนรู้ ขอคำปรึกษาจากผู้มีประสบการณ์ และพัฒนาความมั่นคงระยะยาว ควรนำความรู้ไปลงมือทำให้เป็นรูปธรรม'
-      };
-      const godKey = extractGodKey(tenGod);
-      const reactions = pillars.map(p => {
-        const natal = BRANCHES[p.b];
-        if (DIRECT_CLASH[p.b] === transitBranchIdx) return `${p.label.split(' ')[0]} (${natal.th}) ถูกปีจร ${tb.th} ชงตรง`;
-        if (CO_CLASH_SIX_COMB[p.b] === transitBranchIdx) return `${p.label.split(' ')[0]} (${natal.th}) สัมพันธ์แบบ六合กับปีจร ${tb.th}`;
-        if (p.b === transitBranchIdx) return `${p.label.split(' ')[0]} มีปีจร ${tb.th} ทับกิ่งเดิม`;
-        return null;
-      }).filter(Boolean);
-      const clash = evaluateClash(birthBranchIdx, transitBranchIdx);
-      const highest = Object.entries(scores).sort((a,b) => b[1]-a[1])[0];
-      const lowest = Object.entries(scores).sort((a,b) => a[1]-b[1])[0];
-      return `
-        <div class="free-box" style="grid-column:1/-1;">
-          <strong>ภาพรวมปีจร พ.ศ. ${transitBE} · ${ts.ch}${tb.ch} (${tb.th})</strong>
-          ปีจรส่งดาวสิบเทพ ${tenGod} เข้ามาสัมพันธ์กับดิถี ${dm.ch} (${dm.th}) โดยมีธาตุ${elemNames[transitElem]}เป็นองค์ประกอบเด่น
-          สถานะเมื่อเทียบกับปีเกิด: <b>${clash.level}</b>
-        </div>
-        <div class="free-box"><strong>การงานและโอกาส</strong>${godAdvice[godKey] || godAdvice['比肩']} ${elemAdvice[transitElem]}</div>
-        <div class="free-box"><strong>การเงินและทรัพย์สิน</strong>พิจารณาดาวจร ${tenGod} ร่วมกับสมดุลธาตุเดิมของดวง (ธาตุเด่น ${elemNames[highest[0]]} / ธาตุน้อย ${elemNames[lowest[0]]}) ปีนี้ควรจัดงบประมาณให้สอดคล้องกับภาระจริง และตรวจสอบเงื่อนไขก่อนรับความเสี่ยงทางการเงิน</div>
-        <div class="free-box"><strong>ความสัมพันธ์และครอบครัว</strong>${reactions.length ? reactions.join('；') + ' ควรสื่อสารข้อตกลงและความคาดหวังให้ชัดเจน' : 'ไม่พบการทับหรือชงตรงกับกิ่งทั้ง 4 เสาในชุดกฎพื้นฐานนี้ ควรให้ความสำคัญกับการสื่อสารและการแบ่งเวลาให้สมดุล'}</div>
-        <div class="free-box"><strong>จุดที่ควรระวังและคำแนะนำ</strong>${clash.advice} ธาตุปีจรคือ${elemNames[transitElem]} ส่วนธาตุที่มีคะแนนน้อยสุดในพื้นดวงคือ${elemNames[lowest[0]]} (${lowest[1]} คะแนน) ใช้ข้อมูลนี้ประกอบการวางแผน ไม่ใช่ข้อสรุปตายตัว</div>
-      `;
-    }
-
     function renderBaZi() {
       const dayVal = document.getElementById('baziDay').value;
       const monthVal = document.getElementById('baziMonth').value;
@@ -851,58 +687,40 @@
       const minVal = document.getElementById('baziMinute').value;
       const transitBE = +document.getElementById('transitYearBE').value;
 
-      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !transitBE || !document.getElementById('baziProvince').value) {
+      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '') {
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
         return;
       }
 
       const day = +dayVal, month = +monthVal, yearBE = +yearBEVal, hour = +hourVal, minute = +minVal;
-      const dateCheck = new Date(yearBE - 543, month - 1, day);
-      if (dateCheck.getFullYear() !== yearBE - 543 || dateCheck.getMonth() !== month - 1 || dateCheck.getDate() !== day) {
-        document.getElementById('emptyNotice').style.display = 'block';
-        document.getElementById('emptyNotice').textContent = 'วันที่เลือกไม่มีอยู่จริงในปฏิทิน กรุณาตรวจสอบวันและเดือนเกิดอีกครั้ง';
-        document.getElementById('resultWrap').style.display = 'none';
-        return;
-      }
       const gender = document.getElementById('baziGender').value;
       const yearCE = yearBE - 543;
-      const utcOffset = Number(document.getElementById('baziUtcOffset').value || 7);
-      const dayBoundary = Number(document.getElementById('baziDayBoundary').value || 0);
-      let clockContext, solarPillars;
-      try {
-        clockContext = getBirthClockContext(yearCE, month, day, hour, minute, utcOffset);
-        solarPillars = getSolarYearAndMonth(clockContext.birthInstant, yearCE);
-      } catch (err) {
-        document.getElementById('emptyNotice').style.display = 'block';
-        document.getElementById('emptyNotice').textContent = err.message || 'คำนวณปฏิทินดาราศาสตร์ไม่สำเร็จ';
-        document.getElementById('resultWrap').style.display = 'none';
-        return;
-      }
+      const beforeLiChun = (month === 1) || (month === 2 && day < 4);
+      const baziYearCE = beforeLiChun ? yearCE - 1 : yearCE;
 
-      const { yearStemIdx, yearBranchIdx, monthStemIdx, monthBranchIdx } = solarPillars;
-      const solarClock = clockContext.solarClock;
-      let effectiveDayDate = new Date(Date.UTC(solarClock.getUTCFullYear(), solarClock.getUTCMonth(), solarClock.getUTCDate()));
-      if (dayBoundary === 23 && solarClock.getUTCHours() >= 23) {
-        effectiveDayDate = new Date(effectiveDayDate.getTime() + 86400000);
-      }
-      const jdn = jdnFromGregorian(effectiveDayDate.getUTCFullYear(), effectiveDayDate.getUTCMonth() + 1, effectiveDayDate.getUTCDate());
+      const yearStemIdx = (((baziYearCE - 4) % 10) + 10) % 10;
+      const yearBranchIdx = (((baziYearCE - 4) % 12) + 12) % 12;
+
+      const monthBranchMap = [1,2,3,4,5,6,7,8,9,10,11,0];
+      const monthBranchIdx = monthBranchMap[month - 1];
+      const tigerStart = [2,4,6,8,0][yearStemIdx % 5];
+      const monthStemIdx = (tigerStart + (((monthBranchIdx - 2) % 12) + 12) % 12) % 10;
+
+      const jdn = jdnFromGregorian(yearCE, month, day);
       const dayStemIdx = (((jdn + 9) % 10) + 10) % 10;
       const dayBranchIdx = (((jdn + 1) % 12) + 12) % 12;
 
-      const solarHour = solarClock.getUTCHours() + solarClock.getUTCMinutes() / 60;
-      const hourBranchIdx = Math.floor(((solarHour + 1) % 24) / 2);
+      const hourBranchIdx = Math.floor((((hour + minute / 60) + 1) % 24) / 2);
       const ratStart = [0,2,4,6,8][dayStemIdx % 5];
       const hourStemIdx = (ratStart + hourBranchIdx) % 10;
-      const nearBoundary = (solarClock.getUTCMinutes() <= 5 || solarClock.getUTCMinutes() >= 55) && (solarClock.getUTCHours() % 2 === 1);
+      const nearBoundary = (minute <= 5 || minute >= 55) && (hour % 2 === 1);
 
       const transitCE = transitBE - 543;
       const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
       const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
-      const birthLocalTerm = new Date(solarPillars.previousJie.instant.getTime() + utcOffset * 3600000);
-      const termLocalText = `${birthLocalTerm.getUTCDate()}/${birthLocalTerm.getUTCMonth()+1}/${birthLocalTerm.getUTCFullYear()} ${String(birthLocalTerm.getUTCHours()).padStart(2,'0')}:${String(birthLocalTerm.getUTCMinutes()).padStart(2,'0')} น.`;
       const pillars = [
         { label: 'เสาปี (บรรพบุรุษ)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
         { label: 'เสาเดือน (อาชีพ/ฐานะ)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
@@ -919,18 +737,16 @@
             <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง & ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].ch}${BRANCHES[tBranchIdx].ch} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
               เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
-              · ปี/เดือนตัดตามเวลาสารทจริง (${solarPillars.previousJie.name})
-              · ${clockContext.correctionLabel}
-              · เกณฑ์เปลี่ยนวัน ${dayBoundary === 23 ? '23:00 น.' : '00:00 น.'}
-              ${nearBoundary ? '· เวลาใกล้รอยต่อเปลี่ยนยาม ควรตรวจสอบเวลาเกิด' : ''}
+              ${beforeLiChun ? '· ปรับเสาปีตามเกณฑ์ก่อนลี่ชุน (4 ก.พ.)' : ''}
+              ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
             </div>
           </div>
           <span class="badge-clash ${clash.cls}">${clash.level}</span>
         </div>
         <div class="clash-grid">
           <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">กิ่งปีเกิดของคุณ</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[yearBranchIdx].ch} ${BRANCHES[yearBranchIdx].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[tBranchIdx]].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (六合)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[tBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (六合)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}</div></div>
         </div>
         <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice}</p>
       `;
@@ -963,9 +779,6 @@
         <div class="free-box"><strong>7. จุดควรระวัง</strong>${r.caution}</div>
         <div class="free-box"><strong>8. แนวทางเสริมดวง</strong>${r.remedy}</div>
       `;
-
-      document.getElementById('transitReadingGrid').innerHTML =
-        buildTransitForecast(dayStemIdx, yearBranchIdx, tStemIdx, tBranchIdx, scores, transitBE, pillars);
 
       const reactionsInChart = [];
       const seenSelfPunish = new Set();
@@ -1019,9 +832,9 @@
         const fsAvoid = FENGSHUI_BY_ELEM[yj.jiPrimary];
         const fsAvoidSec = FENGSHUI_BY_ELEM[yj.jiSecondary];
 
-        const dirForward = (gender === 'male' && STEMS[yearStemIdx].pol === 'yang') || (gender === 'female' && STEMS[yearStemIdx].pol === 'yin');
-        const startAge = calcStartLuckAge(clockContext.birthInstant, dirForward, solarPillars.events);
-        const currentAgeYang = Math.max(1, (transitBE - (solarPillars.solarYearCE + 543)) + 1);
+        const dirForward = (gender === 'male' && dm.pol === 'yang') || (gender === 'female' && dm.pol === 'yin');
+        const startAge = calcStartLuckAge(yearCE, month, day, dirForward);
+        const currentAgeYang = Math.max(1, (transitBE - yearBE) + 1);
 
         const luckList = Array.from({ length: 6 }, (_, i) => {
           const sIdx = dirForward ? (monthStemIdx + i + 1) % 10 : (monthStemIdx - i - 1 + 100) % 10;
@@ -1057,7 +870,7 @@
         const workAnalysis =
           `ในวัยจรปัจจุบัน (${STEMS[currentLuck.sIdx].ch}${BRANCHES[currentLuck.bIdx].ch}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในเสาเดือนมาใช้ร่วมกับธาตุเสริม ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
           `ช่วงนี้ควรเน้นงานที่วัดผลได้และสร้างความแตกต่างทางความคิด มากกว่าการยึดติดรูปแบบเดิมเพียงอย่างเดียว ` +
-          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[tBranchIdx]].th} เพื่อลดแรงต้านจากผู้ใหญ่และบริวาร`;
+          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th} เพื่อลดแรงต้านจากผู้ใหญ่และบริวาร`;
 
         let wealthAnalysis = `ฐานการเงินของดวงชะตาอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
@@ -1069,7 +882,7 @@
         } else {
           wealthAnalysis += `ไม่ปรากฏดาวทรัพย์เด่นบนเสาหลักโดยตรง จึงต้องสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
-        wealthAnalysis += `ควรแบ่งเงินเป็นสัดส่วนออมระยะยาวและทุนหมุนเวียน หลีกเลี่ยงการค้ำประกันหรือรับความเสี่ยงสูงในช่วงที่กิ่งปีปะทะกับ ${BRANCHES[DIRECT_CLASH[tBranchIdx]].th}`;
+        wealthAnalysis += `ควรแบ่งเงินเป็นสัดส่วนออมระยะยาวและทุนหมุนเวียน หลีกเลี่ยงการค้ำประกันหรือรับความเสี่ยงสูงในช่วงที่กิ่งปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}`;
 
         const loveAnalysis =
           `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
@@ -1091,13 +904,13 @@
 
         const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
           const mElem = BRANCHES[mObj.branch].elem;
-          const isDirectClashMonth = DIRECT_CLASH[tBranchIdx] === mObj.branch;
-          const isFuYinMonth = tBranchIdx === mObj.branch;
+          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch;
+          const isFuYinMonth = yearBranchIdx === mObj.branch;
           const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
           const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
           let cls = '', tag = '';
-          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังปะทะปีจร'; }
-          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีจร (伏吟) · ทบทวนแผน'; }
+          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังชงปีเกิด'; }
+          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีเกิด (伏吟) · ทบทวนแผน'; }
           else if (isWarn) { cls = 'warn'; tag = 'ประคองตัว / เลี่ยงเสี่ยง'; }
           else if (isGood) { cls = 'good'; tag = 'จังหวะลุย / เจรจา'; }
           else { tag = neutralLabels[neutralIdx % neutralLabels.length]; neutralIdx++; }
@@ -1199,7 +1012,7 @@
             </div>
             <div class="mobile-cards">${pillarCardsMobile}</div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. มหาจร 10 ปี (ทิศทาง: ${dirForward ? 'เดินหน้า' : 'ถอยหลัง'} · เริ่มประมาณอายุ ${startAge.toFixed(1)} ปี)</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. มหาจร 10 ปี (ทิศทาง: ${dirForward ? 'เดินหน้า' : 'ถอยหลัง'} · เริ่มประมาณอายุ ${startAge} ปี)</h4>
             <div class="luck-strip" style="margin-bottom:16px;">${cyclesHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">3. ปฏิกิริยาพิเศษในดวงเดิม (刑沖合害) & วิถีทำมาหากินจากเสาเดือน</h4>
@@ -1249,20 +1062,22 @@
 
     initSelects();
     checkVipAndSession();
-    document.getElementById('baziProvince').addEventListener('change', (e) => {
-      const province = e.target.value;
-      document.getElementById('baziLongitude').value = province ? THAI_PROVINCES[province] : '';
-    });
-    // เปลี่ยนข้อมูลแล้วไม่คำนวณเอง ต้องกดปุ่มคำนวณดวงเท่านั้น
-    ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE', 'baziProvince']
+    ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE']
       .forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('change', () => {
-          lastComputed = null;
-          document.getElementById('resultWrap').style.display = 'none';
-          document.getElementById('emptyNotice').style.display = 'block';
-          document.getElementById('emptyNotice').textContent = 'ข้อมูลมีการเปลี่ยนแปลง กรุณากด “คำนวณดวง” เพื่ออัปเดตผลคำทำนาย';
-        });
+        if (el) {
+          el.addEventListener('change', () => {
+            if (
+              document.getElementById('baziDay').value &&
+              document.getElementById('baziMonth').value &&
+              document.getElementById('baziYearBE').value &&
+              document.getElementById('baziHour').value !== '' &&
+              document.getElementById('baziMinute').value !== ''
+            ) {
+              handleManualCalculate();
+            }
+          });
+        }
       });
   </script>
 </body>
