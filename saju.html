@@ -740,6 +740,7 @@
     }
 
     function renderSaju() {
+      try {
       const dayVal = document.getElementById('sajuDay').value;
       const monthVal = document.getElementById('sajuMonth').value;
       const yearBEVal = document.getElementById('sajuYearBE').value;
@@ -754,9 +755,17 @@
       }
 
       const day = +dayVal, month = +monthVal, yearBE = +yearBEVal, hour = +hourVal, minute = +minVal;
+      const checkDate = new Date(yearBE - 543, month - 1, day);
+      if (checkDate.getFullYear() !== yearBE - 543 || checkDate.getMonth() !== month - 1 || checkDate.getDate() !== day) {
+        alert('วันเกิดไม่ถูกต้อง กรุณาตรวจสอบวันและเดือนอีกครั้งครับ');
+        invalidateSajuResult();
+        return;
+      }
       const gender = document.getElementById('sajuGender').value;
       const yearCE = yearBE - 543;
       const solar = getSajuSolarContext(yearCE, month, day, hour, minute);
+      // A birth before Li Chun belongs to the previous BaZi/Saju solar year.
+      const beforeIpChun = solar.solarYearCE < yearCE;
       const yearStemIdx = solar.yearStemIdx;
       const yearBranchIdx = solar.yearBranchIdx;
       const monthStemIdx = solar.monthStemIdx;
@@ -1118,6 +1127,13 @@ const sipsinLabel = {
       }
 
       lastComputed = { name: document.getElementById('sajuName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, transitBE };
+      } catch (error) {
+        console.error("Saju calculation/render error:", error);
+        document.getElementById("emptyNotice").style.display = "block";
+        document.getElementById("emptyNotice").textContent = "คำนวณไม่สำเร็จ: " + (error?.message || "เกิดข้อผิดพลาด") + " กรุณาตรวจสอบข้อมูลหรือการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่ครับ";
+        document.getElementById("resultWrap").style.display = "none";
+        lastComputed = null;
+      }
     }
 
     initSelects();
