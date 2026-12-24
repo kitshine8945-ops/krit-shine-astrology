@@ -271,6 +271,7 @@
 
     <div id="resultWrap" style="display:none;">
       <section class="clash-banner" id="clashBanner"></section>
+      <section class="card" id="transitForecastBox" style="margin-top:14px;"></section>
       <section class="pillars-grid" id="pillarsGrid"></section>
 
       <section class="card" id="freeReadingSection">
@@ -790,6 +791,10 @@
       const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
+      const transitGod = getSipSin(dayStemIdx, tStemIdx);
+      const transitElem = STEMS[tStemIdx].elem;
+      const transitBranchElem = BRANCHES[tBranchIdx].elem;
+      const transitRelationText = `${transitGod} · ธาตุ${ELEM_TH[transitElem]} / กิ่งปีธาตุ${ELEM_TH[transitBranchElem]}`;
       const pillars = [
         { label: 'ยอนจู (연주 · เสาปี)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
         { label: 'วอลจู (월주 · เสาเดือน)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
@@ -803,7 +808,7 @@
       document.getElementById('clashBanner').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
-            <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง &amp; ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].kr} · ${BRANCHES[tBranchIdx].th})</strong>
+            <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง &amp; วิเคราะห์ปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].kr} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
               เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
               ${beforeIpChun ? '· ปรับเสาปีตามเกณฑ์ก่อนอิปชุน (4 ก.พ.)' : ''}
@@ -818,6 +823,16 @@
           <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (육합)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}</div></div>
         </div>
         <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice}</p>
+      `;
+
+      document.getElementById('transitForecastBox').innerHTML = `
+        <h3 style="color:var(--gold-bright);margin:0 0 10px;">แนวโน้มปีจร พ.ศ. ${transitBE} · ${STEMS[tStemIdx].kr}${BRANCHES[tBranchIdx].kr} (${STEMS[tStemIdx].th}${BRANCHES[tBranchIdx].th})</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge-clash ${clash.cls}">${clash.level}</span>
+          <span class="badge-clash badge-safe">สิบเทพปีจร: ${transitGod}</span>
+          <span class="badge-clash badge-safe">${transitRelationText}</span>
+        </div>
+        <p style="margin:0;color:#e2e8f0;">ปีจรนี้นำพลังของธาตุ${ELEM_TH[transitElem]} เข้ามาสัมพันธ์กับอิลจูของคุณ (${STEMS[dayStemIdx].th}) ${clash.advice}</p>
       `;
 
       const scores = calcFiveElementScores(pillars);
@@ -944,10 +959,11 @@ const sipsinLabel = {
         const hasIndirectWealth = allGodKeys.includes('편재');
 
         const workAnalysis =
+          `ปีจร พ.ศ. ${transitBE} ให้พลังสิบเทพ ${transitGod} และธาตุ${ELEM_TH[transitElem]} เข้ามากระทบพื้นดวง ` +
           `ในแดอุนปัจจุบัน (${STEMS[currentLuck.sIdx].kr}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในวอลจูมาใช้ร่วมกับธาตุยงชิน ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
           `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}`;
 
-        let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
+        let wealthAnalysis = `ปีจร พ.ศ. ${transitBE} มีสิบเทพ ${transitGod} และพลังธาตุ${ELEM_TH[transitElem]} เป็นธีมสำคัญของปีนี้ ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
           wealthAnalysis += `มีทั้ง ${sipsinLabel['정재']} และ ${sipsinLabel['편재']} ในโครงสร้าง 4 เสา จึงมีโอกาสรับทั้งรายได้ประจำและเงินก้อนจากงานพิเศษ `;
         } else if (hasIndirectWealth) {
@@ -973,13 +989,13 @@ const sipsinLabel = {
 
         const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
           const mElem = BRANCHES[mObj.branch].elem;
-          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch;
-          const isFuYinMonth = yearBranchIdx === mObj.branch;
+          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch || DIRECT_CLASH[tBranchIdx] === mObj.branch;
+          const isFuYinMonth = yearBranchIdx === mObj.branch || tBranchIdx === mObj.branch;
           const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
           const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
           let cls = '', tag = '';
-          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังชงปีเกิด'; }
-          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีเกิด · ทบทวนแผน'; }
+          if (isDirectClashMonth) { cls = 'warn'; tag = 'เดือนปะทะปีจร/ปีเกิด'; }
+          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'เดือนทับกิ่งปี · ทบทวนแผน'; }
           else if (isWarn) { cls = 'warn'; tag = 'ประคองตัว / เลี่ยงเสี่ยง'; }
           else if (isGood) { cls = 'good'; tag = 'จังหวะลุย / เจรจา'; }
           else { tag = neutralLabels[neutralIdx % neutralLabels.length]; neutralIdx++; }
