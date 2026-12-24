@@ -548,73 +548,73 @@
       return dateObj.getTime() / 86400000 + 2440587.5;
     }
 
-    function calcAscendantTropical(dateObj, latDeg, lonDeg) {
-      if (window.Astronomy && typeof window.Astronomy.SiderealTime === 'function') {
-        try {
-          const t = window.Astronomy.MakeTime(dateObj);
-          const gmstHours = window.Astronomy.SiderealTime(t);
-          const lstRad = ((gmstHours * 15 + lonDeg) % 360) * Math.PI / 180;
-          const epsRad = (23.4392911 - 0.0130042 * (t.tt / 36525)) * Math.PI / 180;
-          const latRad = latDeg * Math.PI / 180;
-          return mod360(Math.atan2(
-            Math.cos(lstRad),
-            -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad))
-          ) * 180 / Math.PI);
-        } catch (e) {}
-      }
-      const jd = jdUtc(dateObj);
+    function calcAscendantFromJD(jd, latDeg, lonDeg) {
       const T = (jd - 2451545.0) / 36525.0;
-      const jd0 = Math.floor(jd - 0.5) + 0.5;
-      const T0 = (jd0 - 2451545.0) / 36525.0;
-      const utHours = (jd - jd0) * 24;
-      const gmst = mod360(100.46061837 + 36000.770053608 * T0 + 0.000387933 * T0 * T0 + 15.04106864 * utHours);
-      const lstRad = mod360(gmst + lonDeg) * Math.PI / 180;
-      const epsRad = (23.4392911 - 0.0130042 * T) * Math.PI / 180;
-      const latRad = latDeg * Math.PI / 180;
-      return mod360(Math.atan2(
-        Math.cos(lstRad),
-        -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad))
-      ) * 180 / Math.PI);
+      let gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0)
+               + 0.000387933 * T * T - (T * T * T) / 38710000.0;
+      gmst = mod360(gmst);
+      const lst = mod360(gmst + lonDeg);
+      const eps = 23.4392911 - 0.0130042 * T - 1.64e-7 * T * T + 5.04e-7 * T * T * T;
+      const rad = Math.PI / 180;
+      const lstRad = lst * rad;
+      const epsRad = eps * rad;
+      const latRad = latDeg * rad;
+      const y = Math.cos(lstRad);
+      const x = -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad));
+      return mod360(Math.atan2(y, x) / rad);
     }
 
-    function calcSunLonTropical(dateObj) {
+    function calcAscendantTropical(dateObj, latDeg, lonDeg) {
+      return calcAscendantFromJD(jdUtc(dateObj), latDeg, lonDeg);
+    }
+
+    function calcSunLonFromJD(jd) {
       if (window.Astronomy) {
         try {
+          const dateObj = new Date((jd - 2440587.5) * 86400000);
           const t = window.Astronomy.MakeTime(dateObj);
-          if (typeof window.Astronomy.SunPosition === 'function') return mod360(window.Astronomy.SunPosition(t).elon);
+          if (typeof window.Astronomy.SunPosition === 'function') {
+            return mod360(window.Astronomy.SunPosition(t).elon);
+          }
           if (typeof window.Astronomy.GeoVector === 'function' && typeof window.Astronomy.Ecliptic === 'function') {
             return mod360(window.Astronomy.Ecliptic(window.Astronomy.GeoVector(window.Astronomy.Body.Sun, t, true)).elon);
           }
         } catch (e) {}
       }
-      const jd = jdUtc(dateObj);
       const T = (jd - 2451545.0) / 36525.0;
-      const L0s = mod360(280.46646 + 36000.76983 * T);
-      const Ms = mod360(357.52911 + 35999.05029 * T) * Math.PI / 180;
-      const Cs = (1.914602 - 0.004817 * T) * Math.sin(Ms) + (0.019993 - 0.000101 * T) * Math.sin(2 * Ms);
-      return mod360(L0s + Cs);
+      const L0 = mod360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = mod360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+              + 0.000289 * Math.sin(3 * M);
+      const trueLon = L0 + C;
+      const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+      return mod360(trueLon - 0.00569 - 0.00478 * Math.sin(omega));
+    }
+
+    function calcSunLonTropical(dateObj) {
+      return calcSunLonFromJD(jdUtc(dateObj));
     }
 
     function calcExactSolarReturnDate(natalSunDeg, yearCE, birthDateObj) {
       const target = mod360(natalSunDeg);
-      const approx = new Date(Date.UTC(
+      const approxDate = new Date(Date.UTC(
         yearCE, birthDateObj.getUTCMonth(), birthDateObj.getUTCDate(),
         birthDateObj.getUTCHours(), birthDateObj.getUTCMinutes(), 0
       ));
-      let low = approx.getTime() - 3 * 86400000;
-      let high = approx.getTime() + 3 * 86400000;
-      const signedDiff = (ms) => ((mod360(calcSunLonTropical(new Date(ms))) - target + 540) % 360) - 180;
-      let fLow = signedDiff(low);
-      let fHigh = signedDiff(high);
-      if (fLow > 0 && fHigh < 0) { low -= 2 * 86400000; fLow = signedDiff(low); }
-      for (let i = 0; i < 45; i++) {
-        const mid = (low + high) / 2;
-        const fMid = signedDiff(mid);
-        if (Math.abs(fMid) < 1e-5) { low = high = mid; break; }
-        if ((fLow <= 0 && fMid >= 0) || (fLow >= 0 && fMid <= 0)) { high = mid; fHigh = fMid; }
-        else { low = mid; fLow = fMid; }
+      const approxJD = jdUtc(approxDate);
+      let lowJD = approxJD - 3.0;
+      let highJD = approxJD + 3.0;
+      const signedDiff = (jd) => ((calcSunLonFromJD(jd) - target + 540) % 360) - 180;
+      let fLow = signedDiff(lowJD);
+      for (let i = 0; i < 50; i++) {
+        const midJD = (lowJD + highJD) / 2;
+        const fMid = signedDiff(midJD);
+        if (Math.abs(fMid) < 0.00005) { lowJD = highJD = midJD; break; }
+        if ((fLow <= 0 && fMid >= 0) || (fLow >= 0 && fMid <= 0)) { highJD = midJD; }
+        else { lowJD = midJD; fLow = fMid; }
       }
-      return new Date((low + high) / 2);
+      return new Date(((lowJD + highJD) / 2 - 2440587.5) * 86400000);
     }
 
     function formatBkkDateTime(dateObj) {
@@ -813,7 +813,6 @@
 
     function buildDynamicDeepDive4(byKey, natal, transit, ascIdx, srAscIdx, transitYearBE) {
       const tMap = Object.fromEntries(transit.map((p) => [p.key, p]));
-
       const sunIdx = byKey.Sun.signIdx;
       const moonIdx = byKey.Moon.signIdx;
       const sunHouse = houseOfSign(sunIdx, ascIdx);
@@ -872,13 +871,11 @@
           majorAngles.forEach((ang) => {
             const orb = Math.abs(diff - ang);
             if (orb > 4.5) return;
-
             const exactKey = `${tr.key}|${na.key}|${ang}`;
             if (seenKeys.has(exactKey)) return;
 
             const hint = ASPECT_FOCUS_HINT[na.key] || na.key;
             let copy;
-
             if (exactKey === 'Sun|Sun|0') {
               copy = `รอบครบรอบวันเกิดในราศี${signName} ปลุกพลังหลักของปี เน้น${houseFlavor} แต่ระวังความมั่นใจเกินตัวจนไม่ฟังเสียงทักท้วง`;
             } else if (TRANSIT_TARGET_ANGLE_COPY[exactKey]) {
