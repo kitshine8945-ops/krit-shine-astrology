@@ -418,6 +418,13 @@
       return map[pair] || 'พลังสองด้านต้องปรับสมดุลกัน';
     }
 
+    function describeDecanPhase(deg360) {
+      const inSign = modAngle(deg360, 30);
+      if (inSign < 10) return 'ช่วงต้นราศี (เริ่มก่อตัวและเปิดประเด็น)';
+      if (inSign < 20) return 'ช่วงกลางราศี (กำลังออกแรงเต็มที่และทดสอบความนิ่ง)';
+      return 'ช่วงปลายราศี (รอยต่อเตรียมเปลี่ยนบทสรุปและส่งต่อ)';
+    }
+
     function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
       const jd = dateObj.getTime() / 86400000 + 2440587.5;
       const T = (jd - 2451545.0) / 36525.0;
@@ -531,10 +538,15 @@
             if (orb <= orbLimit) {
               const label = t === 0 ? 'กุม/ทับแกน' : t === 45 ? 'กึ่งฉาก 45°' : 'ฉาก 90°';
               const mp = calculateMidpoint(a.deg360, b.deg360);
+              const phase = describeDecanPhase(mp.deg360);
+              const strength = orb <= 0.6 ? 'จุดตัดเข้มข้นมาก' : orb <= 1.5 ? 'น้ำหนักชัดเจน' : 'แรงผลักรอง';
+              const core = getUranianPrediction(a.key, b.key).replace(/^[^\s]+\s/, '');
               aspects.push({
-                pair: `${a.key} — ${b.key}`, label, orb: Number(orb.toFixed(2)),
-                text: getUranianPrediction(a.key, b.key),
-                meta: `ศูนย์กลาง ${mp.signPos} · จาน 90°: ${a.deg90}° / ${b.deg90}°`
+                pair: `${a.key} — ${b.key}`,
+                label,
+                orb: Number(orb.toFixed(2)),
+                text: `${strength}ใน${phase} ศูนย์กลางอยู่${mp.signPos} (${mp.elem}) — ${core}`,
+                meta: `Orb ${orb.toFixed(2)}° · ศูนย์กลาง ${mp.signPos} · จาน 90°: ${a.deg90}° / ${b.deg90}°`
               });
               break;
             }
@@ -545,20 +557,11 @@
     }
 
     function calcAntisciaList(tnpList) {
-      const mirrorToneByElem = {
-        'ไฟ': 'ผลักให้เร่งเปิดตัวและตัดสินใจเร็วในฉากหลัง',
-        'ดิน': 'บีบให้ยึดหลักฐาน ตัวเลข และความมั่นคงก่อนขยับ',
-        'ลม': 'กระตุ้นการเจรจา ข้อมูล และการต่อรองที่ซ่อนอยู่',
-        'น้ำ': 'ปลุกอารมณ์ ความผูกพัน และเซนส์ที่เก็บไว้ลึกๆ'
-      };
-      const contraTensionByPair = {
-        'ดิน-ไฟ': 'ระวังความอึดอัดระหว่างกรอบกติกากับแรงอยากเปลี่ยน',
-        'ลม-ไฟ': 'ระวังคิดไวทำไวจนหลุดโฟกัสและใช้แรงเกินตัว',
-        'น้ำ-ไฟ': 'ระวังอารมณ์ขึ้นลงกระทบจังหวะการตัดสินใจ',
-        'ดิน-ลม': 'ระวังคุยกันคนละมุม ต้องสรุปเงื่อนไขให้เป็นลายลักษณ์อักษร',
-        'ดิน-น้ำ': 'ระวังยื้อภาระเก่าหรือความทรงจำจนไม่ยอมปล่อย',
-        'ลม-น้ำ': 'ระวังตีความคำพูดคนอื่นแรงเกินจริง'
-      };
+      const mirrorActionBySign = [
+        'เร่งเปิดเกมในที่ลับ', 'ยึดสินทรัพย์และต้นทุน', 'ต่อรองด้วยข้อมูล', 'ประคองใจและครอบครัว',
+        'สร้างตัวตนและบารมี', 'จัดระบบและคัดกรอง', 'ถ่วงดุลสัญญาและคน', 'รับมือแรงกดดันเชิงลึก',
+        'ขยายมุมมองและแผนยาว', 'คุมมาตรฐานและตำแหน่ง', 'เชื่อมเครือข่ายเฉพาะทาง', 'ปิดงานเก่าและฟื้นพลัง'
+      ];
 
       return tnpList.map((p) => {
         const deg = parseFloat(p.deg360);
@@ -566,6 +569,8 @@
         const contra = modAngle(antiscia + 180, 360);
         const antiHarm = getHarmonics(antiscia);
         const contraHarm = getHarmonics(contra);
+        const antiAction = mirrorActionBySign[antiHarm.signIdx];
+        const contraAction = mirrorActionBySign[contraHarm.signIdx];
 
         let bestMatch = null;
         let minOrb = 999;
@@ -581,13 +586,9 @@
           }
         });
 
-        const elemPairKey = [antiHarm.elem, contraHarm.elem].sort().join('-');
-        const tensionNote = contraTensionByPair[elemPairKey] || 'ควรรักษาสมดุลระหว่างสองฝั่งให้พอดี';
-        const mirrorNote = mirrorToneByElem[antiHarm.elem] || 'ทำงานอยู่เบื้องหลัง';
-
         const prediction = bestMatch
-          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°) — ${getUranianPrediction(p.key, bestMatch.target.key).replace(/^[^\s]+\s/, '')} (${tensionNote})`
-          : `เงาใน${antiHarm.signName} (ธาตุ${antiHarm.elem}) ${mirrorNote} ส่วนฝั่งตรงข้าม${contraHarm.signName} (ธาตุ${contraHarm.elem}) เตือนว่า${tensionNote}`;
+          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°) · ${describeDecanPhase(antiscia)} — ${antiAction} แต่ต้องระวัง${contraAction}`
+          : `${describeDecanPhase(antiscia)}ใน${antiHarm.signName} (${antiAction}) · ฝั่งตรงข้าม${contraHarm.signName} (${contraAction})`;
 
         return {
           key: p.key, prediction,
