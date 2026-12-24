@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <style>
     :root {
       --bg-midnight: #040816;
@@ -186,7 +187,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-atom"></i> ห้องวิเคราะห์โหราศาสตร์ยูเรเนียน (Uranian Astrology)</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        ถอดรหัสจังหวะชีวิตจาก 8 ดาวทิพย์ จุดสะท้อน ศูนย์รังสี และตารางเปรียบเทียบแบบครบทุกส่วน
+        พิกัดอ้างอิงกรุงเทพฯ (13.7563° N, 100.5018° E · UTC+7) · ถอดรหัสจังหวะชีวิตจาก 8 ดาวทิพย์ จุดสะท้อน ศูนย์รังสี และจุดจร 22.5°
       </p>
 
       <div class="form-grid no-print">
@@ -240,7 +241,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> ผลการคำนวณ 8 ดาวทิพย์อ้างอิงจุดตั้งต้น J2000.0 ตามมาตรฐานปฏิทินยูเรเนียนสากล ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> ตำแหน่งอาทิตย์จรอิง <code>astronomy-engine</code> เมื่อพร้อมใช้งาน ส่วน 8 ดาวทิพย์ (TNP) ใช้จุดตั้งต้น J2000.0 สำหรับการคำนวณเชิงฮาร์มอนิกภายในหน้าเว็บ ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -249,6 +250,8 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_MyJ0NWN85VCJp6rT9j3fjw_TngpqEhy';
     const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+    const BKK_LAT = 13.7563;
+    const BKK_LON = 100.5018;
     const MONTHS_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const ZODIAC_SHORT = ['เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุลย์','พิจิก','ธนู','มังกร','กุมภ์','มีน'];
     const ELEM_BY_SIGN = ['ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ','ไฟ','ดิน','ลม','น้ำ'];
@@ -265,7 +268,6 @@
       Cupido_Admetos: '🏛️ ผูกพันระยะยาวและสร้างรากฐานมั่นคง: เหมาะกับการทำสัญญาระยะยาว สร้างครอบครัว หรือวางระบบทีมงานให้แข็งแกร่งและยั่งยืน',
       Cupido_Vulkanus: '⚡ แรงดึงดูดสูงและพลังขับเคลื่อนในกลุ่ม: ความสัมพันธ์หรือการทำงานร่วมกับทีมมีความเข้มข้นสูงมาก มีพลังผลักดันงานให้สำเร็จ แต่ต้องระวังการใช้อารมณ์นำเหตุผล',
       Cupido_Poseidon: '💎 ความสัมพันธ์บนพื้นฐานของความเข้าใจและอุดมคติ: ได้ร่วมงานกับคนที่มีวิสัยทัศน์ตรงกัน หรือความรักมีความลึกซึ้งเข้าใจกันโดยไม่ต้องพูดมาก',
-
       Hades_Hades: '🔍 จังหวะทบทวนอดีตและปิดความเสี่ยง: เหมาะกับการเคลียร์งานค้าง ตรวจสอบเอกสารสัญญาอย่างละเอียด และดูแลสุขภาพเชิงป้องกัน',
       Hades_Zeus: '🛠️ แก้ปัญหาเฉพาะหน้าและพลิกวิกฤตเป็นโอกาส: มีเรื่องด่วนให้ต้องเข้าไปสะสางหรือปรับปรุงระบบงานเดิมให้เข้าที่ ควรใช้ความรอบคอบและไม่เร่งรีบเกินไป',
       Hades_Kronos: '⚖️ จัดระเบียบโครงสร้างและตรวจสอบความถูกต้อง: ต้องเข้าไปรับผิดชอบงานเบื้องหลังที่สำคัญ หรือแก้ไขข้อผิดพลาดระดับบริหารให้กลับมาสมบูรณ์',
@@ -273,85 +275,55 @@
       Hades_Admetos: '🧱 ปลดล็อกอุปสรรคที่ยืดเยื้อ: เรื่องที่ติดขัดมานานจะค่อยๆ คลี่คลายด้วยความอดทนและการวางแผนที่รัดกุม ระวังความเครียดสะสมจากการแบกรับภาระ',
       Hades_Vulkanus: '🌋 จัดการแรงกดดันและตัดสิ่งที่ไม่จำเป็นออก: มีพลังใจเข้มแข็งในการสะสางปัญหาหนักๆ ให้จบสิ้น แต่ต้องระวังการหักโหมจนร่างกายอ่อนล้า',
       Hades_Poseidon: '🔮 เปิดเผยความจริงและตกผลึกทางปัญญา: ปัญหาที่คลุมเครือจะกระจ่างแจ้ง มองเห็นต้นตอของปัญหาได้ทะลุปรุโปร่ง เหมาะกับการวางกลยุทธ์เชิงลึก',
-
       Zeus_Zeus: '🚀 จังหวะจุดประกายและเริ่มต้นสิ่งใหม่: มีไอเดียและไฟในการลงมือทำพุ่งสูง เหมาะกับการเปิดโปรเจกต์ใหม่ แต่ต้องคุมจังหวะไม่ให้ใจร้อนจนเกินงบ',
       Zeus_Kronos: '🎯 ผู้นำการเปลี่ยนแปลงและสร้างผลงานโดดเด่น: ได้รับมอบหมายให้คุมโปรเจกต์สำคัญ หรือก้าวขึ้นมาเป็นผู้นำในการผลักดันเป้าหมายใหญ่ให้เกิดขึ้นจริง',
       Zeus_Apollon: '📈 ขยายไอเดียสู่ความสำเร็จเชิงธุรกิจ: ความคิดสร้างสรรค์และการลงมือทำที่รวดเร็วจะช่วยขยายฐานรายได้และสร้างโอกาสทางธุรกิจใหม่ๆ อย่างต่อเนื่อง',
       Zeus_Admetos: '⚙️ ปรับปรุงระบบและลงลึกในรายละเอียด: เปลี่ยนจากความเร่งรีบมาเป็นการโฟกัสที่คุณภาพและความแม่นยำ เหมาะกับการพัฒนาระบบงานเฉพาะทาง',
       Zeus_Vulkanus: '💥 พลังงานสูงสุดและแรงปะทะจริง: จังหวะเร่งเครื่องเต็มกำลังเพื่อปิดงานใหญ่ ผลงานจะออกมาทรงพลังมาก แต่ต้องระวังความวู่วามและการใช้แรงเกินตัว',
       Zeus_Poseidon: '💡 วางวิสัยทัศน์และเปลี่ยนไอเดียให้เป็นจริง: ความคิดสร้างสรรค์ผสานกับหลักการที่ชัดเจน ทำให้สามารถออกแบบแผนงานหรือนโยบายใหม่ๆ ได้อย่างเฉียบคม',
-
       Kronos_Kronos: '🏆 ยกระดับบารมีและความเป็นมืออาชีพ: เป็นช่วงที่ผู้ใหญ่และสังคมจับตามองผลงาน เหมาะกับการสร้างมาตรฐานใหม่และรับผิดชอบบทบาทที่ใหญ่ขึ้น',
       Kronos_Apollon: '🌐 ความสำเร็จระดับองค์กรและชื่อเสียงกว้างไกล: ได้รับการสนับสนุนจากผู้มีอำนาจ มีเกณฑ์เลื่อนตำแหน่ง ขยายกิจการ หรือได้รับการยอมรับในวงกว้าง',
       Kronos_Admetos: '🏰 วางรากฐานอำนาจและตำแหน่งให้มั่นคง: ต้องใช้ความอดทนและวินัยสูงในการสร้างความน่าเชื่อถือ ผลลัพธ์อาจค่อยเป็นค่อยไปแต่มั่นคงในระยะยาว',
       Kronos_Vulkanus: '🦁 อำนาจการตัดสินใจที่เด็ดขาดและทรงพลัง: มีอิทธิพลและพลังในการผลักดันการตัดสินใจครั้งสำคัญ ควรใช้บารมีอย่างมีสติและรับฟังความเห็นรอบข้าง',
       Kronos_Poseidon: '🧭 ผู้นำทางความคิดและผู้วางนโยบาย: โดดเด่นด้านการให้คำปรึกษา การวางกลยุทธ์ระยะยาว และการสร้างความน่าเชื่อถือด้วยความรู้ความสามารถที่แท้จริง',
-
       Apollon_Apollon: '✨ จังหวะเปิดรับโอกาสและความอุดมสมบูรณ์: การงาน การเงิน และการเรียนรู้ขยายตัวไปในทิศทางที่ดี มีเกณฑ์ได้รับข่าวดีหรือความสำเร็จที่รอคอย',
       Apollon_Admetos: '🌱 เติบโตอย่างมั่นคงและต่อยอดจากฐานเดิม: เป็นช่วงเวลาของการเก็บเกี่ยวผลลัพธ์และขยายรากฐานที่มีอยู่ให้แข็งแรงขึ้น ไม่หวือหวาแต่ได้กำไรแน่นอน',
       Apollon_Vulkanus: '🔥 ความสำเร็จครั้งใหญ่จากความทุ่มเท: การลงมือทำอย่างเต็มกำลังจะสร้างผลตอบแทนและชื่อเสียงที่โดดเด่นเกินความคาดหมาย',
       Apollon_Poseidon: '🎓 ปัญญาเฉียบแหลมและโอกาสจากแดนไกล: เหมาะกับการศึกษาต่อ การเผยแพร่ความรู้ การทำสื่อ หรือการขยายธุรกิจที่ต้องใช้ความน่าเชื่อถือ',
-
       Admetos_Admetos: '⚓ ตรึงฐานและโฟกัสสิ่งที่สำคัญที่สุด: เป็นช่วงที่ต้องนิ่ง สุขุม และคัดกรองสิ่งที่ไม่จำเป็นออกไป เพื่อรักษาความมั่นคงของชีวิตและทรัพย์สิน',
       Admetos_Vulkanus: '🛡️ พลังความอึดและความแข็งแกร่งภายใน: แม้จะต้องเจองานหนักหรือความรับผิดชอบที่กดดัน แต่คุณมีพลังใจที่มั่นคงมากพอจะผ่านไปได้สบาย',
       Admetos_Poseidon: '🧘 ตกผลึกทางความคิดและสร้างกรอบคิดที่ชัดเจน: เหมาะกับการทบทวนเป้าหมายชีวิต การวางแผนการเงินระยะยาว และการยึดมั่นในหลักการที่ถูกต้อง',
-
       Vulkanus_Vulkanus: '⚡ พลังขับเคลื่อนพุ่งถึงขีดสุด: มีความมุ่งมั่นและแรงผลักดันสูงมากในการเปลี่ยนเป้าหมายให้เป็นความจริง ควรจัดสรรเวลาพักผ่อนให้สมดุล',
       Vulkanus_Poseidon: '🌊 พลังทางความคิดและอิทธิพลทางปัญญา: คำพูดและการตัดสินใจของคุณมีน้ำหนักและส่งผลกระทบต่อคนรอบข้างสูง ควรใช้ความสุขุมในการสื่อสาร',
-
       Poseidon_Poseidon: '🕯️ ความชัดเจนทางปัญญาและวิสัยทัศน์: มองเห็นภาพรวมของชีวิตและการงานได้ชัดเจนขึ้น ตัดสินใจเรื่องสำคัญได้ด้วยเหตุผลและสติที่มั่นคง'
     };
 
     const TNP_EN_KEY = {
-      'คิวปิโด': 'Cupido',
-      'ฮาเดส': 'Hades',
-      'เซอุส': 'Zeus',
-      'โครโนส': 'Kronos',
-      'อพอลลอน': 'Apollon',
-      'แอดเมตอส': 'Admetos',
-      'วัลคานุส': 'Vulkanus',
-      'โพไซดอน': 'Poseidon'
+      'คิวปิโด': 'Cupido', 'ฮาเดส': 'Hades', 'เซอุส': 'Zeus', 'โครโนส': 'Kronos',
+      'อพอลลอน': 'Apollon', 'แอดเมตอส': 'Admetos', 'วัลคานุส': 'Vulkanus', 'โพไซดอน': 'Poseidon'
     };
 
     const ELEM_RULE = {
-      'ไฟ':  { drive: 'เร่งความเร็วและเปิดประเด็น', risk: 'วู่วามและใช้แรงเกินงบ' },
-      'ดิน':  { drive: 'ตรึงฐานและเก็บผลลัพธ์', risk: 'ยืดเยื้อและเปลี่ยนช้า' },
-      'ลม':  { drive: 'เชื่อมข้อมูลและเจรจา', risk: 'ฟุ้งกระจายและขาดข้อสรุป' },
-      'น้ำ':  { drive: 'อ่านแรงกดดันและปรับตัว', risk: 'สะสมความเครียดในเงา' }
+      'ไฟ': { drive: 'เร่งความเร็วและเปิดประเด็น', risk: 'วู่วามและใช้แรงเกินงบ' },
+      'ดิน': { drive: 'ตรึงฐานและเก็บผลลัพธ์', risk: 'ยืดเยื้อและเปลี่ยนช้า' },
+      'ลม': { drive: 'เชื่อมข้อมูลและเจรจา', risk: 'ฟุ้งกระจายและขาดข้อสรุป' },
+      'น้ำ': { drive: 'อ่านแรงกดดันและปรับตัว', risk: 'สะสมความเครียดในเงา' }
     };
 
     const TRANSNEPTUNIANS = [
-      { key: 'คิวปิโด',  name: 'คิวปิโด (Cupido)',     base: 263.48, rate: 1.37142 },
-      { key: 'ฮาเดส',    name: 'ฮาเดส (Hades)',       base: 113.18, rate: 0.99824 },
-      { key: 'เซอุส',    name: 'เซอุส (Zeus)',        base: 175.45, rate: 0.78950 },
-      { key: 'โครโนส',  name: 'โครโนส (Kronos)',     base: 93.36,  rate: 0.69092 },
-      { key: 'อพอลลอน', name: 'อพอลลอน (Apollon)',   base: 215.27, rate: 0.62500 },
-      { key: 'แอดเมตอส',name: 'แอดเมตอส (Admetos)',  base: 56.83,  rate: 0.58350 },
-      { key: 'วัลคานุส',name: 'วัลคานุส (Vulkanus)', base: 109.12, rate: 0.54300 },
-      { key: 'โพไซดอน',name: 'โพไซดอน (Poseidon)',  base: 213.68, rate: 0.48650 }
+      { key: 'คิวปิโด',   name: 'คิวปิโด (Cupido)',     base: 263.48, rate: 1.37142 },
+      { key: 'ฮาเดส',     name: 'ฮาเดส (Hades)',       base: 113.18, rate: 0.99824 },
+      { key: 'เซอุส',     name: 'เซอุส (Zeus)',        base: 175.45, rate: 0.78950 },
+      { key: 'โครโนส',   name: 'โครโนส (Kronos)',     base: 93.36,  rate: 0.69092 },
+      { key: 'อพอลลอน',  name: 'อพอลลอน (Apollon)',   base: 215.27, rate: 0.62500 },
+      { key: 'แอดเมตอส', name: 'แอดเมตอส (Admetos)',  base: 56.83,  rate: 0.58350 },
+      { key: 'วัลคานุส', name: 'วัลคานุส (Vulkanus)', base: 109.12, rate: 0.54300 },
+      { key: 'โพไซดอน',  name: 'โพไซดอน (Poseidon)',  base: 213.68, rate: 0.48650 }
     ];
 
     let currentMode = 'free';
     let isVip = false;
     let lastInput = null;
-
-    function getUranianPrediction(planet1, planet2) {
-      const k1 = TNP_EN_KEY[planet1] || planet1;
-      const k2 = TNP_EN_KEY[planet2] || planet2;
-      const pair = [k1, k2].sort((a, b) => {
-        const ia = PLANET_ORDER.indexOf(a);
-        const ib = PLANET_ORDER.indexOf(b);
-        if (ia === -1 && ib === -1) return a.localeCompare(b);
-        if (ia === -1) return 1;
-        if (ib === -1) return -1;
-        return ia - ib;
-      });
-      const forwardKey = pair.join('_');
-      const reverseKey = [...pair].reverse().join('_');
-      return URANIAN_PAIR_PREDICTIONS[forwardKey]
-        || URANIAN_PAIR_PREDICTIONS[reverseKey]
-        || '✨ จังหวะกระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
-    }
 
     function modAngle(deg, period) {
       const r = Number(deg) % period;
@@ -403,25 +375,61 @@
       return (Object.is(rounded, -0) ? 0 : rounded).toFixed(2);
     }
 
+    function getUranianPrediction(planet1, planet2) {
+      const k1 = TNP_EN_KEY[planet1] || planet1;
+      const k2 = TNP_EN_KEY[planet2] || planet2;
+      const pair = [k1, k2].sort((a, b) => {
+        const ia = PLANET_ORDER.indexOf(a);
+        const ib = PLANET_ORDER.indexOf(b);
+        if (ia === -1 && ib === -1) return a.localeCompare(b);
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+      return URANIAN_PAIR_PREDICTIONS[pair.join('_')]
+        || URANIAN_PAIR_PREDICTIONS[[...pair].reverse().join('_')]
+        || '✨ จังหวะกระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
+    }
+
+    function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
+      const jd = dateObj.getTime() / 86400000 + 2440587.5;
+      const T = (jd - 2451545.0) / 36525.0;
+      const gmst = modAngle(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T, 360);
+      const lstRad = modAngle(gmst + lonDeg, 360) * Math.PI / 180;
+      const epsRad = (23.4392911 - 0.0130042 * T) * Math.PI / 180;
+      const latRad = latDeg * Math.PI / 180;
+      const y = Math.cos(lstRad);
+      const x = -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad));
+      return modAngle(Math.atan2(y, x) * 180 / Math.PI, 360);
+    }
+
+    function calcSunLonDeg(dateObj) {
+      if (window.Astronomy) {
+        try {
+          const t = window.Astronomy.MakeTime(dateObj);
+          if (typeof window.Astronomy.SunPosition === 'function') return modAngle(window.Astronomy.SunPosition(t).elon, 360);
+          if (typeof window.Astronomy.GeoVector === 'function' && typeof window.Astronomy.Ecliptic === 'function') {
+            return modAngle(window.Astronomy.Ecliptic(window.Astronomy.GeoVector(window.Astronomy.Body.Sun, t, true)).elon, 360);
+          }
+        } catch (e) {}
+      }
+      const d = (dateObj.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
+      const L = modAngle(280.460 + 0.9856474 * d, 360);
+      const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
+      return modAngle(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
+    }
+
     function calculateTNP360(dateObj) {
       const parsedDate = dateObj instanceof Date ? dateObj : new Date(dateObj);
       if (Number.isNaN(parsedDate.getTime())) throw new Error('Invalid dateObj');
-      const j2000UtcMs = Date.UTC(2000, 0, 1, 12, 0, 0);
-      const years = (parsedDate.getTime() - j2000UtcMs) / 86400000 / 365.25;
+      const years = (parsedDate.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000 / 365.25;
 
       return TRANSNEPTUNIANS.map((p) => {
         const h = getHarmonics(p.base + p.rate * years);
         return {
-          key: p.key,
-          name: p.name,
-          deg360: formatDeg(h.deg360),
-          deg90: formatDeg(h.deg90),
-          deg22_5: formatDeg(h.deg22_5),
-          signIdx: h.signIdx,
-          signName: h.signName,
-          elem: h.elem,
-          mode: h.mode,
-          signPos: h.signPos
+          key: p.key, name: p.name,
+          deg360: formatDeg(h.deg360), deg90: formatDeg(h.deg90), deg22_5: formatDeg(h.deg22_5),
+          signIdx: h.signIdx, signName: h.signName, elem: h.elem, mode: h.mode, signPos: h.signPos
         };
       });
     }
@@ -445,8 +453,7 @@
           if (orb <= orbLimit) {
             const tier = orb <= 0.5 ? 'ทับสนิท' : orb <= 1.0 ? 'แรง' : 'ประชิด';
             list.push({
-              tier,
-              orb,
+              tier, orb,
               title: `${transit.key}จร → ${natal.key}กำเนิด (ห่าง ${orb.toFixed(2)}°)`,
               text: getUranianPrediction(transit.key, natal.key),
               meta: `พิกัดจร ${transit.signPos} · กระตุ้นพิกัดกำเนิด ${natal.signPos} (จาน 22.5°)`
@@ -471,9 +478,7 @@
               const label = t === 0 ? 'กุม/ทับแกน' : t === 45 ? 'กึ่งฉาก 45°' : 'ฉาก 90°';
               const mp = calculateMidpoint(a.deg360, b.deg360);
               aspects.push({
-                pair: `${a.key} — ${b.key}`,
-                label,
-                orb: Number(orb.toFixed(2)),
+                pair: `${a.key} — ${b.key}`, label, orb: Number(orb.toFixed(2)),
                 text: getUranianPrediction(a.key, b.key),
                 meta: `ศูนย์กลาง ${mp.signPos} · จาน 90°: ${a.deg90}° / ${b.deg90}°`
               });
@@ -508,50 +513,46 @@
     function calcTnpElementBalance(tnpList, anchorElems = []) {
       const counts = { ไฟ: 0, ดิน: 0, ลม: 0, น้ำ: 0 };
       tnpList.forEach((p) => { counts[p.elem] += 1; });
-
       const entries = Object.entries(counts);
       const minVal = Math.min(...entries.map(([, v]) => v));
       const maxVal = Math.max(...entries.map(([, v]) => v));
-
       const weakestList = entries.filter(([, v]) => v === minVal).map(([k]) => k);
       const dominantList = entries.filter(([, v]) => v === maxVal).map(([k]) => k);
-
       const weakest = weakestList.find((elem) => anchorElems.includes(elem)) || weakestList[0];
       const dominant = dominantList.find((elem) => anchorElems.includes(elem)) || dominantList[0];
-
       return { counts, minVal, maxVal, dominant, dominantList, weakest, weakestList };
     }
 
-    function generateUranianMonthlyCalendar(transitYearCE, tnpResults) {
-      const monthNames = [
-        'มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน',
-        'กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'
-      ];
+    function generateUranianMonthlyCalendar(transitYearCE, natalTnp, transitTnp) {
       const orbLimit = 1.5;
-      const j2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
+      return MONTHS_TH.map((monthName, monthIndex) => {
+        const sunHarm = getHarmonics(calcSunLonDeg(new Date(Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0))));
 
-      return monthNames.map((monthName, monthIndex) => {
-        const d = (Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0) - j2000) / 86400000;
-        const L = modAngle(280.460 + 0.9856474 * d, 360);
-        const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
-        const sunHarm = getHarmonics(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
-
-        let closestTNP = tnpResults[0];
-        let minDiff = 999;
-        tnpResults.forEach((item) => {
+        let bestNatal = natalTnp[0];
+        let minNatalDiff = 999;
+        natalTnp.forEach((item) => {
           const diff = getOrb22_5(item.deg22_5, sunHarm.deg22_5);
-          if (diff < minDiff) { minDiff = diff; closestTNP = item; }
+          if (diff < minNatalDiff) { minNatalDiff = diff; bestNatal = item; }
         });
 
-        const shortName = closestTNP.key;
-        const inOrb = minDiff <= orbLimit;
+        let bestTransit = transitTnp[0];
+        let minTransitDiff = 999;
+        transitTnp.forEach((tr) => {
+          const diff = getOrb22_5(tr.deg22_5, sunHarm.deg22_5);
+          if (diff < minTransitDiff) { minTransitDiff = diff; bestTransit = tr; }
+        });
+
+        const inOrb = minNatalDiff <= orbLimit;
+        const advice = inOrb
+          ? getUranianPrediction(bestTransit.key, bestNatal.key)
+          : `อาทิตย์จรกระตุ้นแกน ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°) เทียบพื้นดวง ${bestNatal.key}`;
 
         return {
           month: `${monthName} (15)`,
           sun22_5: `${sunHarm.signPos} · 22.5°: ${formatDeg(sunHarm.deg22_5)}°`,
           inOrb,
-          planet: inOrb ? `${shortName} (ห่าง ${minDiff.toFixed(2)}°)` : `นอกระยะ Orb (ใกล้สุด ${shortName})`,
-          advice: inOrb ? getUranianPrediction(shortName, shortName) : 'จังหวะทรงตัว เน้นเดินตามแผนงานและดูแลสมดุลชีวิต'
+          planet: inOrb ? `${bestNatal.key}กำเนิด (ห่าง ${minNatalDiff.toFixed(2)}°)` : `ใกล้สุด ${bestNatal.key} (${minNatalDiff.toFixed(2)}°)`,
+          advice
         };
       });
     }
@@ -566,32 +567,11 @@
       ].map(([a, b, label]) => {
         const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
         return {
-          label,
-          pair: `${a} / ${b}`,
-          mid360: formatDeg(mp.deg360),
-          mid90: formatDeg(mp.deg90),
-          mid22_5: formatDeg(mp.deg22_5),
-          ascRef: formatDeg(ascHarmonic.deg90),
-          signPos: mp.signPos,
-          elem: mp.elem
+          label, pair: `${a} / ${b}`,
+          mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5),
+          ascRef: formatDeg(ascHarmonic.deg90), signPos: mp.signPos, elem: mp.elem
         };
       });
-    }
-
-    function getSolarSignIndex(day, month) {
-      const md = month * 100 + day;
-      if (md >= 321 && md <= 419) return 0;
-      if (md >= 420 && md <= 520) return 1;
-      if (md >= 521 && md <= 620) return 2;
-      if (md >= 621 && md <= 722) return 3;
-      if (md >= 723 && md <= 822) return 4;
-      if (md >= 823 && md <= 922) return 5;
-      if (md >= 923 && md <= 1022) return 6;
-      if (md >= 1023 && md <= 1121) return 7;
-      if (md >= 1122 && md <= 1221) return 8;
-      if (md >= 1222 || md <= 119) return 9;
-      if (md >= 120 && md <= 218) return 10;
-      return 11;
     }
 
     function exitPage() {
@@ -661,7 +641,7 @@
 
     function renderUranian() {
       const d = +document.getElementById('uranDay').value, m = +document.getElementById('uranMonth').value, yBE = +document.getElementById('uranYearBE').value;
-      const h = +document.getElementById('uranHour').value, min = +document.getElementById('uranMinute').value, tBE = +document.getElementById('transitYearBE').value;
+      const h = +document.getElementById('uranHour').value, min = +document.getElementById('uranMinute').value, tBE = +document.getElementById('transitYearBE').value || 2569;
       if (!d || !m || !yBE || Number.isNaN(h) || Number.isNaN(min)) {
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
@@ -669,16 +649,20 @@
       }
 
       const name = document.getElementById('uranName').value.trim() || 'เจ้าชะตา';
-      const natalTnp = calculateTNP360(new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0)));
-      const transitTnp = calculateTNP360(new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0)));
+      const natalDate = new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0));
+      const transitDate = new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0));
+
+      const natalTnp = calculateTNP360(natalDate);
+      const transitTnp = calculateTNP360(transitDate);
       const natalMap = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
 
-      const sunIdx = getSolarSignIndex(d, m);
-      const sunSign = ZODIAC_SHORT[sunIdx];
-      const sunElem = ELEM_BY_SIGN[sunIdx];
-      const sunMode = MODE_BY_SIGN[sunIdx];
+      const sunHarm = getHarmonics(calcSunLonDeg(natalDate));
+      const sunIdx = sunHarm.signIdx;
+      const sunSign = sunHarm.signName;
+      const sunElem = sunHarm.elem;
+      const sunMode = sunHarm.mode;
       const sunRule = ELEM_RULE[sunElem];
-      const ascHarmonic = getHarmonics(sunIdx * 30 + h * 15 + min * 0.25);
+      const ascHarmonic = getHarmonics(calcAscendantDeg(natalDate, BKK_LAT, BKK_LON));
 
       const nearestAries = [...natalTnp].sort((a, b) => getOrb22_5(a.deg22_5, 0) - getOrb22_5(b.deg22_5, 0))[0];
       const elemBal = calcTnpElementBalance(natalTnp, [sunElem, ascHarmonic.elem]);
@@ -699,7 +683,7 @@
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('freeEightGrid').innerHTML = `
-        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive}<div class="tech-note">ลัคนาฮาร์มอนิก 90°: ${ascHarmonic.deg90}° (${ascHarmonic.signPos})</div></div>
+        <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>อาทิตย์ราศี${sunSign} (${sunMode} · ธาตุ${sunElem}) เน้น${sunRule.drive}<div class="tech-note">ลัคนาจริง: ${ascHarmonic.signPos} · จาน 90°: ${ascHarmonic.deg90}°</div></div>
         <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>${getUranianPrediction(nearestAries.key, nearestAries.key)}<div class="tech-note">${nearestAries.key} · ${nearestAries.signPos} · ห่าง 0° จาน 22.5°: ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°</div></div>
         <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${workData.text}<div class="tech-note">${workData.meta}</div></div>
         <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${moneyData.text}<div class="tech-note">${moneyData.meta}</div></div>
@@ -713,7 +697,7 @@
       if (currentMode === 'vip' && isVip) {
         const allTransits = findAllUranianTransits(natalTnp, transitTnp, 1.5);
         const hitsHtml = allTransits.length
-          ? allTransits.slice(0, 3).map((hItem) => `
+          ? allTransits.slice(0, 4).map((hItem) => `
               <div class="hit-item">
                 <div>${hItem.text}</div>
                 <div class="tech-note">${hItem.title} · ${hItem.meta}</div>
@@ -749,7 +733,7 @@
           `;
         }).join('');
 
-        const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp).map((row) => `
+        const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp, transitTnp).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}">
             <strong>${row.month}</strong>
             <div style="color:#cbd5e1;margin-top:2px;"><strong style="color:${row.inOrb ? '#86efac' : '#ffd700'};">${row.planet}</strong></div>
