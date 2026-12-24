@@ -987,17 +987,62 @@
               ? 'ธาตุปีจรสัมพันธ์กับดาวทรัพย์ของดิถี เหมาะกับการจัดระบบรายรับรายจ่ายและต่อยอดโอกาสทางการค้า ควรคุมความเสี่ยง'
               : 'ธาตุปีจรสัมพันธ์กับดาวอำนาจของดิถี มีภาระ ความรับผิดชอบ และกติกาเพิ่มขึ้น ควรวางแผนและรักษาวินัย';
       const branchRelation = evaluateClash(yearBranchIdx, tBranchIdx);
+      // Build the annual forecast cards from this year's Ten-God and contacts
+      // with the relevant natal pillars (not static copy that only changes the year label).
+      const annualPair = (pairs, a, b) => pairs.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+      const annualSixComb = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+      const annualClashes = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+      const annualHarms = [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]];
+      const annualBreaks = [[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]];
+      const annualPunishments = [[2,5,8],[1,10,7],[0,3]];
+      const annualBranchContacts = pillars.map(p => {
+        let relation = 'ไม่พบคู่สัมพันธ์หลัก';
+        let kind = 'neutral';
+        if (p.b === tBranchIdx) { relation = 'ทับกิ่ง (伏吟)'; kind = 'repeat'; }
+        else if (annualPair(annualClashes,p.b,tBranchIdx)) { relation = 'ชง (沖)'; kind = 'clash'; }
+        else if (annualPair(annualSixComb,p.b,tBranchIdx)) { relation = '六合'; kind = 'combine'; }
+        else if (annualPair(annualHarms,p.b,tBranchIdx)) { relation = 'ไห่ (害)'; kind = 'harm'; }
+        else if (annualPair(annualBreaks,p.b,tBranchIdx)) { relation = 'ผั่ว (破)'; kind = 'break'; }
+        else if (annualPunishments.some(g=>g.includes(p.b)&&g.includes(tBranchIdx))) { relation = 'เฮ้ง (刑)'; kind = 'punish'; }
+        return { ...p, relation, kind };
+      });
+      const annualContactText = (labels) => {
+        const items = annualBranchContacts.filter(x=>labels.includes(x.label.split(' ')[0]) && x.kind!=='neutral');
+        return items.length
+          ? items.map(x=>`${x.label.split(' ')[0]} ${BRANCHES[x.b].th} พบ ${x.relation}`).join(' · ')
+          : 'ไม่พบคู่ชง/ฮะ/เฮ้ง/ผั่วโดยตรงในเสาที่เกี่ยวข้อง';
+      };
+      const annualGodKey = extractGodKey(transitGod);
+      const annualGodThemes = {
+        '比肩':'พลังตัวตนและการแข่งขัน เน้นยืนด้วยความสามารถและกำหนดขอบเขตกับคนรอบตัว',
+        '劫財':'การแข่งขันและการแบ่งผลประโยชน์ ต้องจัดการหุ้นส่วนและทรัพยากรให้ชัด',
+        '食神':'ผลงาน ความคิดสร้างสรรค์ และการต่อยอดทักษะให้เกิดผล',
+        '傷官':'การสื่อสารและเปลี่ยนวิธีทำงาน กล้าเสนอแนวคิดแต่ระวังการปะทะด้วยคำพูด',
+        '偏財':'โอกาสทางการค้า เครือข่าย และรายได้ที่ไม่ตายตัว ต้องคุมต้นทุน',
+        '正財':'รายได้ที่เป็นระบบ วินัยการเงิน และผลตอบแทนจากความรับผิดชอบ',
+        '七殺':'แรงกดดัน การแข่งขัน และการตัดสินใจ ต้องวางแผนรับมือความเร่งด่วน',
+        '正官':'ตำแหน่ง กฎระเบียบ และความรับผิดชอบ เหมาะกับการสร้างความน่าเชื่อถือ',
+        '偏印':'ความรู้เฉพาะทาง การปรับแผน และงานเบื้องหลังที่ต้องใช้ความคิด',
+        '正印':'การเรียนรู้ ผู้สนับสนุน และการสร้างรากฐานระยะยาว'
+      };
+      const annualTheme = annualGodThemes[annualGodKey] || `พลังของสิบเทพจร ${transitGod}`;
+      const annualWork = `${annualTheme}. เมื่อเทียบกับเสาปี เสาเดือน และเสายาม: ${annualContactText(['เสาปี','เสาเดือน','เสายาม'])}. ${annualBranchContacts.some(x=>['clash','harm','break','punish'].includes(x.kind)&&['เสาเดือน','เสายาม'].includes(x.label.split(' ')[0])) ? 'งานอาจมีการเปลี่ยนเงื่อนไขหรือแรงเสียดทาน ควรยืนยันหน้าที่และกำหนดส่งเป็นลายลักษณ์อักษร' : 'ใช้จังหวะนี้จัดลำดับงานและเลือกโอกาสที่สอดคล้องกับเป้าหมายระยะยาว'}`;
+      const annualWealth = `${['正財','偏財'].includes(annualGodKey) ? 'ดาวจรสัมพันธ์กับเรื่องทรัพย์โดยตรง ให้โฟกัสรายรับ ลูกค้า และผลตอบแทน' : ['比肩','劫財'].includes(annualGodKey) ? 'ดาวจรเน้นการแข่งขันและทรัพยากรร่วม ควรแยกเงินส่วนตัวกับเงินหุ้นส่วน' : 'ดาวจรไม่ได้เน้นทรัพย์โดยตรง ควรสร้างรายได้ผ่านผลงาน ความรู้ และการจัดระบบ'}. ความสัมพันธ์กับเสาเดือนและเสาวัน: ${annualContactText(['เสาเดือน','เสาวัน'])}. ${annualBranchContacts.some(x=>['clash','harm','break','punish','repeat'].includes(x.kind)&&['เสาเดือน','เสาวัน'].includes(x.label.split(' ')[0])) ? 'ตรวจต้นทุน หนี้สิน สัญญา และเงินที่ต้องรับผิดชอบร่วมให้ละเอียด' : 'เน้นรักษาสภาพคล่องและขยายรายได้ตามกำลัง ไม่เร่งเสี่ยงเกินข้อมูล'}`;
+      const annualLove = `${annualGodKey==='正財'||annualGodKey==='偏財' ? 'ปีนี้เน้นการจัดสมดุลระหว่างความมั่นคงและผลประโยชน์ร่วม' : annualGodKey==='比肩'||annualGodKey==='劫財' ? 'ปีนี้เน้นพื้นที่ส่วนตัว ความเป็นอิสระ และการตกลงเรื่องผลประโยชน์' : annualGodKey==='正官'||annualGodKey==='七殺' ? 'ปีนี้เน้นความรับผิดชอบและความคาดหวังที่มีต่อกัน' : 'ปีนี้เน้นการสื่อสาร การเรียนรู้ และการปรับความเข้าใจ'}. ความสัมพันธ์กับเสาวันและเสายาม: ${annualContactText(['เสาวัน','เสายาม'])}. ควรคุยเรื่องเวลา ภาระ และขอบเขตให้ตรงกัน ไม่ใช้การคาดเดาแทนการสื่อสาร`;
+      const annualCaution = `${branchRelation.level}: ${branchRelation.advice} ความสัมพันธ์ของปีจรกับเสาทั้ง 4: ${annualContactText(['เสาปี','เสาเดือน','เสาวัน','เสายาม'])}. จุดที่พบชง/ไห่/ผั่ว/เฮ้งควรใช้เป็นหัวข้อวางแผนและตรวจสอบ ไม่ใช่ข้อสรุปว่าจะเกิดเหตุร้ายแน่นอน`;
+
       document.getElementById('annualTransitReading').innerHTML = `
         <div class="free-box" style="grid-column:1/-1;">
           <strong>ภาพรวมปี พ.ศ. ${transitBE} · ${transitStem.ch}${transitBranch.ch} (${transitStem.th} · ${transitBranch.th})</strong>
-          <div>สิบเทพจรเมื่อเทียบกับดิถี ${dm.ch}: <b>${transitGod}</b> · ธาตุปีจร: <b>${ELEM_TH[transitElem]}</b></div>
+          <div>สิบเทพจรเมื่อเทียบกับดิถี ${dm.ch}: <b>${transitGod}</b> · ธาตุก้านฟ้า: <b>${ELEM_TH[transitElem]}</b> · ธาตุกิ่งปี: <b>${ELEM_TH[transitBranch.elem]}</b></div>
           <p style="margin-top:8px;">${annualTone}</p>
           <p style="margin-top:8px;"><b>ความสัมพันธ์กับปีเกิด:</b> ${branchRelation.level} — ${branchRelation.advice}</p>
+          <p style="margin-top:8px;"><b>ความสัมพันธ์กับเสาทั้ง 4:</b> ${annualContactText(['เสาปี','เสาเดือน','เสาวัน','เสายาม'])}</p>
         </div>
-        <div class="free-box"><strong>การงานและโอกาส</strong>${transitGod.includes('ตำแหน่ง') || transitGod.includes('อำนาจ') ? 'ปีนี้ควรเน้นความรับผิดชอบ การจัดระบบ และการทำงานตามข้อตกลงให้ชัดเจน' : transitGod.includes('อาหาร') || transitGod.includes('พรสวรรค์') ? 'เหมาะกับการนำเสนอผลงาน สื่อสาร สร้างชื่อจากความสามารถและแนวคิดใหม่' : transitGod.includes('ทรัพย์') ? 'เหมาะกับการต่อยอดรายได้ การค้า และการเจรจาผลประโยชน์ โดยตรวจเงื่อนไขให้รอบคอบ' : transitGod.includes('อุปถัมภ์') ? 'เหมาะกับการเรียนรู้ วางแผน ขอคำปรึกษา และใช้เครือข่ายผู้ใหญ่ให้เกิดประโยชน์' : 'เน้นการทำงานร่วมกับผู้อื่น สร้างพันธมิตร และรักษาความชัดเจนเรื่องหน้าที่'}</div>
-        <div class="free-box"><strong>การเงินและทรัพย์สิน</strong>${transitGod.includes('ทรัพย์') ? 'ให้ความสำคัญกับโอกาสสร้างรายได้และการบริหารเงินสด แต่ไม่ควรลงทุนจากข้อมูลไม่ครบ' : 'ควรจัดงบประมาณให้สอดคล้องกับภาระของปี และหลีกเลี่ยงการรับภาระทางการเงินแทนผู้อื่นโดยไม่จำเป็น'}</div>
-        <div class="free-box"><strong>ความสัมพันธ์และคนรอบตัว</strong>${transitBranch.elem === dm.elem ? 'ระวังการแข่งขันหรือความเห็นต่าง ควรแบ่งบทบาทและผลประโยชน์ให้ชัด' : transitBranch.elem === 'water' ? 'ให้ความสำคัญกับการสื่อสารและการรับฟัง ลดการคาดเดาความรู้สึกของกันและกัน' : 'รักษาสมดุลระหว่างงานกับเวลาส่วนตัว และพูดคุยข้อตกลงให้ตรงกัน'}</div>
-        <div class="free-box"><strong>จังหวะที่ควรระวัง</strong>${branchRelation.advice} ควรตรวจสอบรายละเอียดก่อนตัดสินใจเรื่องสำคัญ</div>
+        <div class="free-box"><strong>การงานและโอกาส</strong>${annualWork}</div>
+        <div class="free-box"><strong>การเงินและทรัพย์สิน</strong>${annualWealth}</div>
+        <div class="free-box"><strong>ความสัมพันธ์และคนรอบตัว</strong>${annualLove}</div>
+        <div class="free-box"><strong>จังหวะที่ควรระวัง</strong>${annualCaution}</div>
       `;
       document.getElementById('freeReadingGrid').innerHTML = `
         <div class="free-box" style="grid-column:1/-1;"><strong>1. พื้นดวง & ดิถี (${dm.th})</strong>${DAY_MASTER_TEN_STEMS[dm.ch]}</div>
@@ -1156,15 +1201,63 @@
               ? `กิ่งปีจร ${transitBranch.ch} มีความสัมพันธ์เกื้อหนุนกับกิ่งปีเกิด (${transitBranchRelation.level}) ใช้จังหวะนี้จัดระบบชีวิตและสร้างกิจวัตรสุขภาพที่ทำต่อเนื่องได้`
               : `กิ่งปีจร ${transitBranch.ch} ให้ความสัมพันธ์กับกิ่งปีเกิดในระดับ ${transitBranchRelation.level} ควรดูแลสุขภาพตามพื้นฐานธาตุเดิมและรักษาความสม่ำเสมอ`;
 
-        const workAnalysisFinal = `${workAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearWork}`;
-        const wealthAnalysisFinal = `${wealthAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearWealth}`;
-        const loveAnalysisFinal = `${loveAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearLove}`;
+        // Yearly transit interpretation: evaluate the annual branch against all four natal pillars,
+        // then combine those contacts with the annual stem's Ten-God role.
+        const sixCombPairs = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+        const branchClashPairs = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+        const branchHarmPairs = [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]];
+        const branchBreakPairs = [[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]];
+        const punishGroups = [[2,5,8],[1,10,7],[0,3]];
+        const hasPair = (pairs, a, b) => pairs.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+        const annualContacts = pillars.map(p => {
+          const b = p.b, t = tBranchIdx;
+          let relation = 'ไม่มีคู่สัมพันธ์หลักโดยตรง';
+          let weight = 'neutral';
+          if (b === t) { relation = 'ทับกิ่ง (伏吟)'; weight = 'repeat'; }
+          else if (hasPair(branchClashPairs,b,t)) { relation = 'ชง (沖)'; weight = 'clash'; }
+          else if (hasPair(sixCombPairs,b,t)) { relation = '六合'; weight = 'combine'; }
+          else if (hasPair(branchHarmPairs,b,t)) { relation = '害'; weight = 'harm'; }
+          else if (hasPair(branchBreakPairs,b,t)) { relation = '破'; weight = 'break'; }
+          else if (punishGroups.some(g => g.includes(b) && g.includes(t))) { relation = '刑'; weight = 'punish'; }
+          return { ...p, relation, weight, branchName: BRANCHES[b].th };
+        });
+        const contactText = annualContacts.filter(x=>x.weight!=='neutral')
+          .map(x=>`${x.label.replace(/\\s*\\([^)]*\\)/,'')} ${x.branchName} พบ ${x.relation}`).join(' · ');
+        const contactSummary = contactText || 'ปีจรไม่ทำมุมชง/ฮะ/เฮ้ง/ผั่ว/ทับโดยตรงกับกิ่งทั้ง 4 เสา จึงให้น้ำหนักกับสิบเทพและธาตุปีจรเป็นหลัก';
+        const contactFor = (labels) => annualContacts.filter(x=>labels.includes(x.label.split(' ')[0]) && x.weight!=='neutral');
+        const pillarNames = (items) => items.length ? items.map(x=>`${x.label.split(' ')[0]} ${x.relation}`).join(' · ') : 'ไม่พบคู่สัมพันธ์กิ่งโดยตรงในเสาที่เกี่ยวข้อง';
+        const stemMeaning = {
+          '比肩':'ดาวพี่น้อง: เน้นตัวตน ความเป็นอิสระ การแข่งขัน และการร่วมมือกับคนระดับเดียวกัน',
+          '劫財':'ดาวคู่แข่ง: เน้นการแข่งขัน การแบ่งผลประโยชน์ หุ้นส่วน และการจัดการทรัพยากรร่วม',
+          '食神':'ดาวอาหาร: เน้นผลงาน ความคิดสร้างสรรค์ การผลิต และการสร้างคุณค่าจากทักษะ',
+          '傷官':'ดาว伤官: เน้นการแสดงออก การเปลี่ยนวิธีทำงาน และการท้าทายกรอบเดิม ต้องระวังคำพูด',
+          '偏財':'ดาวทรัพย์นอก: เน้นโอกาส รายได้จากการค้า เครือข่าย และการหมุนเงิน ต้องคุมความเสี่ยง',
+          '正財':'ดาวทรัพย์หลัก: เน้นรายได้ประจำ วินัยการเงิน ลูกค้า และผลตอบแทนจากงานที่เป็นระบบ',
+          '七殺':'ดาวเจ็ดพิฆาต: เน้นแรงกดดัน การตัดสินใจเร็ว ความรับผิดชอบ และการแข่งขัน ต้องบริหารความเครียด',
+          '正官':'ดาว正官: เน้นตำแหน่ง กฎระเบียบ ความน่าเชื่อถือ และการรับผิดชอบต่อบทบาท',
+          '偏印':'ดาว印偏: เน้นความรู้เฉพาะทาง การคิดต่าง การทำงานเบื้องหลัง และการปรับแผน',
+          '正印':'ดาว印正: เน้นการเรียนรู้ ผู้สนับสนุน ใบรับรอง ความรู้ และการวางรากฐาน'
+        };
+        const godTheme = stemMeaning[transitGodKey] || `ดาวจร ${transitGod} กระตุ้นการปรับตัวตามธาตุปีจร`;
+        const clashPillars = annualContacts.filter(x=>x.weight==='clash');
+        const combinePillars = annualContacts.filter(x=>x.weight==='combine');
+        const pressurePillars = annualContacts.filter(x=>['harm','break','punish','repeat'].includes(x.weight));
+        const workContacts = pillarNames(contactFor(['เสาปี','เสาเดือน','เสายาม']));
+        const wealthContacts = pillarNames(contactFor(['เสาเดือน','เสาวัน']));
+        const loveContacts = pillarNames(contactFor(['เสาวัน','เสายาม']));
+        const workTransitText = `ปี ${transitYearLabel} มี ${godTheme} ธาตุก้านฟ้าปีจรคือ${ELEM_TH[transitElem]} และกิ่งปีคือ${transitBranch.th}. ความสัมพันธ์กับพื้นดวง: ${workContacts}. ${clashPillars.length ? 'เสาที่ถูกชงควรระวังการเปลี่ยนแปลง เงื่อนไขงาน และความขัดแย้ง' : combinePillars.length ? 'เสาที่เกิด六合เอื้อต่อการเจรจาและการร่วมมือ แต่ควรตกลงบทบาทให้ชัด' : 'ควรใช้จุดแข็งจากดาวจรสร้างผลงาน โดยไม่รับภาระเกินกำลัง'}`;
+        const wealthTransitText = `ดาวจร ${transitGod} ให้ธีมด้านการเงินแบบ${['正財','偏財'].includes(transitGodKey)?'รายได้และโอกาสทรัพย์':'การจัดการทรัพยากรและผลตอบแทนทางอ้อม'}. เมื่อเทียบกับเสาเดือนและเสาวันพบ ${wealthContacts}. ${pressurePillars.length ? 'มีจุดสัมพันธ์ที่ต้องตรวจสัญญา หนี้สิน ต้นทุน และเงินร่วมกับผู้อื่นอย่างละเอียด' : 'เน้นวางงบประมาณและต่อยอดรายได้จากทักษะที่มี โดยไม่คาดหวังผลตอบแทนเกินจริง'}`;
+        const loveTransitText = `ปีจร ${transitYearLabel} ส่งธีม ${transitGod} ต่อความสัมพันธ์. เสาวันและเสายามซึ่งเกี่ยวกับตัวตน คู่สัมพันธ์ และครอบครัวพบ ${loveContacts}. ${clashPillars.some(x=>['เสาวัน','เสายาม'].includes(x.label.split(' ')[0])) ? 'ควรคุยเรื่องขอบเขต เวลา และความคาดหวังให้ชัด เพราะมีสัญญาณเปลี่ยนแปลงในพื้นที่ความสัมพันธ์' : combinePillars.some(x=>['เสาวัน','เสายาม'].includes(x.label.split(' ')[0])) ? 'เหมาะกับการประสานความเข้าใจและวางแผนร่วมกัน แต่ไม่ควรปล่อยให้เรื่องค้างคา' : 'ให้ความสำคัญกับการสื่อสารและความสมดุลระหว่างงานกับชีวิตส่วนตัว'}`;
+        const healthTransitText = `กิ่งปี ${transitBranch.ch} (${transitBranch.th}) มีความสัมพันธ์กับเสาทั้ง 4 ดังนี้: ${contactSummary}. ธาตุก้านฟ้าปีจรคือ${ELEM_TH[transitElem]} ส่วนธาตุกิ่งปีคือ${ELEM_TH[transitBranchElem]}. ใช้เป็นสัญญาณให้จัดสมดุลการพักผ่อนและกิจวัตร ไม่ใช่ข้อวินิจฉัยโรค ${pressurePillars.length ? 'ปีนี้ควรเผื่อเวลาพักและลดการหักโหมในช่วงมีภาระเปลี่ยนแปลง' : 'รักษากิจวัตรให้สม่ำเสมอและติดตามสุขภาพตามปกติ'}`;
+        const workAnalysisFinal = `<b>พื้นดวง:</b> ${workAnalysis}<br><br><b>วิเคราะห์ปีจร ${transitBE}:</b> ${workTransitText}`;
+        const wealthAnalysisFinal = `<b>พื้นดวง:</b> ${wealthAnalysis}<br><br><b>วิเคราะห์ปีจร ${transitBE}:</b> ${wealthTransitText}`;
+        const loveAnalysisFinal = `<b>พื้นดวง:</b> ${loveAnalysis}<br><br><b>วิเคราะห์ปีจร ${transitBE}:</b> ${loveTransitText}`;
 
         const healthAnalysis =
           `ควรดูแลอวัยวะที่เกี่ยวข้องกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
           `พร้อมระวังภาวะเสียสมดุลจากธาตุที่มากเกินไป/จี้ซิ้ง (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
           `ในปีจร พ.ศ. ${transitBE} (${clash.level}) ควรจัดตารางนอนพักผ่อนให้สม่ำเสมอ เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ และทำบุญเสริมฐานะตามกำลัง` +
-          `<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearHealth}`;
+          `<br><br><b>วิเคราะห์ปีจร ${transitBE}:</b> ${healthTransitText}`;
 
         const careerByGod = getCareerByMonthGod(monthGod);
         const reactionText = reactionsInChart.length
