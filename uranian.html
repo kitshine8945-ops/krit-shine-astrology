@@ -309,17 +309,6 @@
       'อพอลลอน': 'Apollon', 'แอดเมตอส': 'Admetos', 'วัลคานุส': 'Vulkanus', 'โพไซดอน': 'Poseidon'
     };
 
-    const TNP_DOMAIN_TRAIT = {
-      'คิวปิโด': 'การรวมกลุ่ม เครือข่าย ครอบครัว และหุ้นส่วน',
-      'ฮาเดส': 'งานเบื้องหลัง การตรวจสอบเชิงลึก และการแก้ปัญหาเก่า',
-      'เซอุส': 'การริเริ่มโปรเจกต์ใหม่ เป้าหมายชัดเจน และแรงขับเคลื่อน',
-      'โครโนส': 'ความเป็นผู้นำ มาตรฐานงาน และการยอมรับจากผู้ใหญ่',
-      'อพอลลอน': 'การขยายตัว โอกาสทางธุรกิจ องค์ความรู้ และชื่อเสียง',
-      'แอดเมตอส': 'ความมั่นคงระยะยาว การตรึงฐานทรัพย์สิน และความอดทน',
-      'วัลคานุส': 'พลังใจเข้มแข็ง ความเด็ดขาด และการลงมือทำจริงจัง',
-      'โพไซดอน': 'วิสัยทัศน์ หลักการที่ชัดเจน และความเข้าใจภาพรวม'
-    };
-
     const ELEM_RULE = {
       'ไฟ': { drive: 'เร่งความเร็วและเปิดประเด็น', risk: 'วู่วามและใช้แรงเกินงบ' },
       'ดิน': { drive: 'ตรึงฐานและเก็บผลลัพธ์', risk: 'ยืดเยื้อและเปลี่ยนช้า' },
@@ -556,6 +545,21 @@
     }
 
     function calcAntisciaList(tnpList) {
+      const mirrorToneByElem = {
+        'ไฟ': 'ผลักให้เร่งเปิดตัวและตัดสินใจเร็วในฉากหลัง',
+        'ดิน': 'บีบให้ยึดหลักฐาน ตัวเลข และความมั่นคงก่อนขยับ',
+        'ลม': 'กระตุ้นการเจรจา ข้อมูล และการต่อรองที่ซ่อนอยู่',
+        'น้ำ': 'ปลุกอารมณ์ ความผูกพัน และเซนส์ที่เก็บไว้ลึกๆ'
+      };
+      const contraTensionByPair = {
+        'ดิน-ไฟ': 'ระวังความอึดอัดระหว่างกรอบกติกากับแรงอยากเปลี่ยน',
+        'ลม-ไฟ': 'ระวังคิดไวทำไวจนหลุดโฟกัสและใช้แรงเกินตัว',
+        'น้ำ-ไฟ': 'ระวังอารมณ์ขึ้นลงกระทบจังหวะการตัดสินใจ',
+        'ดิน-ลม': 'ระวังคุยกันคนละมุม ต้องสรุปเงื่อนไขให้เป็นลายลักษณ์อักษร',
+        'ดิน-น้ำ': 'ระวังยื้อภาระเก่าหรือความทรงจำจนไม่ยอมปล่อย',
+        'ลม-น้ำ': 'ระวังตีความคำพูดคนอื่นแรงเกินจริง'
+      };
+
       return tnpList.map((p) => {
         const deg = parseFloat(p.deg360);
         const antiscia = modAngle(180 - deg, 360);
@@ -577,18 +581,20 @@
           }
         });
 
+        const elemPairKey = [antiHarm.elem, contraHarm.elem].sort().join('-');
+        const tensionNote = contraTensionByPair[elemPairKey] || 'ควรรักษาสมดุลระหว่างสองฝั่งให้พอดี';
+        const mirrorNote = mirrorToneByElem[antiHarm.elem] || 'ทำงานอยู่เบื้องหลัง';
+
         const prediction = bestMatch
-          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (${describeOrbIntensity(bestMatch.orb)}) — ${describeElementRelation(antiHarm.elem, contraHarm.elem)}`
-          : `เงาสะท้อนอยู่${antiHarm.signName} (ธาตุ${antiHarm.elem}) ส่วนแรงต้านอยู่${contraHarm.signName} (ธาตุ${contraHarm.elem}) — เน้น${ELEM_RULE[antiHarm.elem].drive} โดยระวัง${ELEM_RULE[contraHarm.elem].risk}`;
+          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°) — ${getUranianPrediction(p.key, bestMatch.target.key).replace(/^[^\s]+\s/, '')} (${tensionNote})`
+          : `เงาใน${antiHarm.signName} (ธาตุ${antiHarm.elem}) ${mirrorNote} ส่วนฝั่งตรงข้าม${contraHarm.signName} (ธาตุ${contraHarm.elem}) เตือนว่า${tensionNote}`;
 
         return {
-          key: p.key,
-          prediction,
-          antisciaPos: antiHarm.signPos,
-          contraPos: contraHarm.signPos,
+          key: p.key, prediction,
+          antisciaPos: antiHarm.signPos, contraPos: contraHarm.signPos,
           linkText: bestMatch
             ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)`
-            : `สะท้อนอิสระในราศี${antiHarm.signName} / ตรงข้าม${contraHarm.signName}`
+            : `สะท้อนอิสระ ${antiHarm.signName} / ตรงข้าม ${contraHarm.signName}`
         };
       });
     }
@@ -655,10 +661,7 @@
         natalTnp.forEach((cand) => {
           if (cand.key === a || cand.key === b) return;
           const orb = getOrb22_5(mp.deg22_5, cand.deg22_5);
-          if (orb < minTriggerOrb) {
-            minTriggerOrb = orb;
-            triggerKey = cand.key;
-          }
+          if (orb < minTriggerOrb) { minTriggerOrb = orb; triggerKey = cand.key; }
         });
 
         const orbAsc = getOrb22_5(mp.deg22_5, ascHarmonic.deg22_5);
