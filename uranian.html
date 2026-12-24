@@ -254,19 +254,25 @@
     const MODE_BY_SIGN = ['คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล','คาร์ดินัล','ฟิกซ์','มิวเทเบิล'];
     const PLANET_ORDER = ['Cupido', 'Hades', 'Zeus', 'Kronos', 'Apollon', 'Admetos', 'Vulkanus', 'Poseidon'];
 
-    const HOUSE_FOCUS_TH = {
-      1: 'ตัวตน ภาพลักษณ์ และการเปิดเกมด้วยตัวเอง',
-      2: 'รายได้หลัก การตั้งราคา และความคุ้มค่าของสินทรัพย์',
-      3: 'การเจรจา คอนเทนต์ เอกสาร และคนใกล้ตัว',
-      4: 'บ้าน ครอบครัว ที่อยู่อาศัย และฐานรากชีวิต',
-      5: 'การปั้นโปรเจกต์ใหม่ การลงทุน และผลงานสร้างสรรค์',
-      6: 'ระบบงาน การแก้จุดอ่อน และสุขภาพประจำวัน',
-      7: 'คู่ครอง หุ้นส่วน คู่สัญญา และการร่วมทุน',
-      8: 'ทรัพย์สินร่วม ภาษี หนี้สิน และการเปลี่ยนผ่านเชิงลึก',
-      9: 'การศึกษาต่อ ต่างประเทศ มุมมองกว้าง และกฎหมาย',
-      10: 'ตำแหน่ง ชื่อเสียง ความรับผิดชอบหลัก และบารมี',
-      11: 'สังคม ทีมงาน เครือข่าย และเป้าหมายระยะยาว',
-      12: 'งานเบื้องหลัง การปิดงานเก่า และการฟื้นฟูพลังใจ'
+    const HOUSE_THEMES = {
+      1:  { area: 'ตัวตนและภาพลักษณ์', action: 'การเริ่มต้นสิ่งใหม่ด้วยตัวเอง การตัดสินใจเด็ดขาด และการสร้างจุดยืนให้คนยอมรับ' },
+      2:  { area: 'การเงินและทรัพย์สิน', action: 'การสร้างกระแสเงินสด การเจรจาต่อรองผลประโยชน์ และการบริหารความคุ้มค่า' },
+      3:  { area: 'การสื่อสารและคอนเนกชัน', action: 'การเจรจาปิดดีล งานเอกสาร การเดินทางระยะใกล้ และการขยายเครือข่ายคนรอบตัว' },
+      4:  { area: 'รากฐานและครอบครัว', action: 'การจัดการเรื่องบ้าน ที่อยู่อาศัย ทรัพย์สินในครอบครัว หรือการวางรากฐานธุรกิจระยะยาว' },
+      5:  { area: 'โปรเจกต์ใหม่และการลงทุน', action: 'การสร้างสรรค์ผลงานโดดเด่น การเสี่ยงโชคลงทุน หรือการปั้นไอเดียใหม่ให้เกิดผลลัพธ์' },
+      6:  { area: 'ระบบงานและการแก้ปัญหา', action: 'การสะสางงานค้าง การปรับปรุงโครงสร้างการทำงาน และการดูแลสุขภาพให้พร้อมลุย' },
+      7:  { area: 'คู่ครองและหุ้นส่วนธุรกิจ', action: 'การทำสัญญาร่วมทุน การดีลกับลูกค้ารายใหญ่ หรือการปรับความเข้าใจกับคนใกล้ชิด' },
+      8:  { area: 'ทรัพย์สินร่วมและจุดเปลี่ยนลึก', action: 'การจัดการภาษี มรดก เงินก้อนใหญ่ หรือการพลิกวิกฤตให้กลายเป็นโอกาสใหม่' },
+      9:  { area: 'วิสัยทัศน์และต่างประเทศ', action: 'การขยายธุรกิจไปต่างถิ่น การศึกษาต่อ งานวิชาการ หรือการยกระดับชื่อเสียง' },
+      10: { area: 'ตำแหน่งและเป้าหมายสูงสุด', action: 'การแบกรับความรับผิดชอบหลัก การเลื่อนขั้น และการสร้างผลงานระดับผู้บริหาร' },
+      11: { area: 'ทีมงานและโชคลาภจากสังคม', action: 'การรวมพลังกับกลุ่มคนที่มีอุดมการณ์เดียวกัน การขยายฐานลูกค้า และโอกาสจากผู้ใหญ่' },
+      12: { area: 'งานเบื้องหลังและการวางแผนลับ', action: 'การซุ่มพัฒนาโปรเจกต์ การทำงานที่ไม่เปิดเผยตัวตน และการทบทวนตัวเองก่อนเปิดตัว' }
+    };
+
+    const AXIS_TRIGGERS = {
+      Sun:  'ส่งผลตรงต่อเป้าหมายหลักและเกียรติยศของเจ้าชะตา ทำให้ต้องออกหน้าตัดสินใจเอง',
+      Moon: 'กระตุ้นอารมณ์และความรู้สึกภายใน ทำให้เซนส์แรงและตัดสินใจตามสัญชาตญาณเป็นหลัก',
+      ASC:  'ดึงดูดสถานการณ์และผู้คนให้เข้ามาปะทะโดยตรง เป็นจังหวะที่สิ่งแวดล้อมบีบให้ต้องขยับตัว'
     };
 
     const URANIAN_PAIR_PREDICTIONS = {
@@ -407,11 +413,47 @@
         || 'กระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
     }
 
-    function describeDecanDeep(deg360, planetKey) {
-      const inSign = modAngle(deg360, 30);
-      if (inSign < 10) return `ช่วงต้นราศี (0°–10°): เปิดหัวเรื่อง${planetKey}แบบตั้งต้นวางกรอบใหม่`;
-      if (inSign < 20) return `ช่วงกลางราศี (10°–20°): บททดสอบกำลังและเงื่อนไขจริงของ${planetKey}`;
-      return `ช่วงปลายราศี (20°–30°): รอยต่อสรุปผลและส่งต่อน้ำหนักของ${planetKey}`;
+    function getTnpPairCore(p1, p2) {
+      const k1 = TNP_EN_KEY[p1] || p1;
+      const k2 = TNP_EN_KEY[p2] || p2;
+      const key = [k1, k2].sort().join('_');
+      const shortCores = {
+        Admetos_Kronos: 'การสร้างอำนาจผ่านวินัยและฐานทรัพย์สินที่มั่นคง',
+        Cupido_Kronos: 'การสร้างอำนาจผ่านเครือข่ายและพันธมิตรระดับสูง',
+        Admetos_Apollon: 'การขยายฐานความสำเร็จที่มั่นคงและยั่งยืน',
+        Hades_Poseidon: 'การเจาะลึกข้อมูลเบื้องหลังและการวางแผนที่แยบยล',
+        Vulkanus_Zeus: 'การขับเคลื่อนเป้าหมายด้วยพลังงานและแรงผลักดันมหาศาล',
+        Poseidon_Zeus: 'การเปลี่ยนวิสัยทัศน์และไอเดียให้กลายเป็นแผนงานจริง',
+        Apollon_Zeus: 'การต่อยอดความคิดสร้างสรรค์สู่ความสำเร็จเชิงธุรกิจ',
+        Cupido_Vulkanus: 'แรงดึงดูดและพลังขับเคลื่อนในกลุ่มคนหมู่มาก',
+        Admetos_Hades: 'ความอดทนในการปลดล็อกอุปสรรคที่ยืดเยื้อมาานาน',
+        Apollon_Poseidon: 'ปัญญาเฉียบแหลมและการเผยแพร่องค์ความรู้'
+      };
+      return shortCores[key] || getUranianPrediction(p1, p2);
+    }
+
+    function buildDynamicMidpointText(tnp1, tnp2, houseNum, nearestAxis, orbDeg) {
+      const house = HOUSE_THEMES[houseNum] || HOUSE_THEMES[1];
+      const axisDesc = AXIS_TRIGGERS[nearestAxis] || 'ทำงานผ่านจังหวะแวดล้อมรอบตัว';
+      const intensity = orbDeg <= 1.0 ? 'อิทธิพลแรงชัดเจนมาก' : 'อิทธิพลค่อยๆ ก่อตัว';
+      const pairEssence = getTnpPairCore(tnp1, tnp2);
+      return `โฟกัสเรื่อง${house.area} (เรือนที่ ${houseNum}) โดยเน้น${house.action} • ${axisDesc} (${intensity} ห่าง ${orbDeg.toFixed(2)}°) เสริมพลังด้าน${pairEssence}`;
+    }
+
+    function buildDynamicAntisciaText(planetName, degreeInSign, antisciaSign, contraSign, houseNum, linkedPlanet) {
+      const house = HOUSE_THEMES[houseNum] || HOUSE_THEMES[1];
+      let phaseText = '';
+      if (degreeInSign < 10) {
+        phaseText = `จังหวะเริ่มต้น (${degreeInSign.toFixed(1)}°) เปิดฉากเรื่องใหม่`;
+      } else if (degreeInSign < 20) {
+        phaseText = `จังหวะพีคกลางราศี (${degreeInSign.toFixed(1)}°) ลงมือทำเต็มกำลัง`;
+      } else {
+        phaseText = `จังหวะปลายราศี (${degreeInSign.toFixed(1)}°) เร่งปิดจ๊อบและสรุปผล`;
+      }
+      const linkText = linkedPlanet
+        ? `และส่งแรงสะท้อนไปกระตุ้นดาว${linkedPlanet}โดยตรง`
+        : `ทำงานแบบซ่อนเร้นอยู่เบื้องหลังในราศี${antisciaSign}`;
+      return `${phaseText} ในเรื่อง${house.area} (เรือน ${houseNum}) ${linkText} โดยต้องระวังแรงต้านจากฝั่งราศี${contraSign} ที่อาจทำให้${house.action}ล่าช้ากว่าแผน`;
     }
 
     function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
@@ -451,9 +493,7 @@
         } catch (e) {}
       }
       const d = (dateObj.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
-      if (bodyName === 'Moon') {
-        return modAngle(218.316 + 13.176396 * d, 360);
-      }
+      if (bodyName === 'Moon') return modAngle(218.316 + 13.176396 * d, 360);
       const L = modAngle(280.460 + 0.9856474 * d, 360);
       const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
       return modAngle(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
@@ -472,7 +512,6 @@
       });
     }
 
-    // จับคู่ศูนย์รังสี (Midpoint) กับ อาทิตย์ / จันทร์ / ลัคนา กำเนิด + เรือนชะตา
     function findPersonalAxisMatch(candidateKeys, natalMap, anchors, ascDeg) {
       let best = { p1: candidateKeys[0], p2: candidateKeys[1], mp: null, anchor: 'Sun', orb: 999, house: 1 };
       for (let i = 0; i < candidateKeys.length; i++) {
@@ -487,14 +526,12 @@
           }
         }
       }
-      const anchorLabel = best.anchor === 'Sun' ? 'อาทิตย์กำเนิด (เป้าหมายชีวิต)' : best.anchor === 'Moon' ? 'จันทร์กำเนิด (อารมณ์/ฐานใจ)' : 'ลัคนากำเนิด (ตัวตน/สิ่งแวดล้อม)';
-      const pairText = getUranianPrediction(best.p1, best.p2);
-      const houseText = HOUSE_FOCUS_TH[best.house] || '';
+      const anchorLabel = best.anchor === 'Sun' ? 'อาทิตย์กำเนิด' : best.anchor === 'Moon' ? 'จันทร์กำเนิด' : 'ลัคนากำเนิด';
       return {
         ...best,
-        anchorLabel,
-        text: `เมื่อผูกกับ${anchorLabel} (ห่าง ${best.orb.toFixed(2)}°) · เรือนที่ ${best.house} (${houseText}): ${pairText}`,
-        meta: `แกน ${best.p1}/${best.p2} · ศูนย์กลาง ${best.mp.signPos} · เรือน ${best.house}`
+        pairLabel: `${best.p1} / ${best.p2}`,
+        text: buildDynamicMidpointText(best.p1, best.p2, best.house, best.anchor, best.orb),
+        meta: `แกน ${best.p1}/${best.p2} · ใกล้${anchorLabel} ${best.orb.toFixed(2)}° · ศูนย์กลาง ${best.mp.signPos}`
       };
     }
 
@@ -534,10 +571,13 @@
               const dSun = getOrb22_5(mp.deg22_5, anchors.Sun.deg22_5);
               const dMoon = getOrb22_5(mp.deg22_5, anchors.Moon.deg22_5);
               const dAsc = getOrb22_5(mp.deg22_5, anchors.ASC.deg22_5);
-              const closestAnchor = dSun <= dMoon && dSun <= dAsc ? `อาทิตย์ (${dSun.toFixed(2)}°)` : dMoon <= dAsc ? `จันทร์ (${dMoon.toFixed(2)}°)` : `ลัคนา (${dAsc.toFixed(2)}°)`;
+              const minOrb = Math.min(dSun, dMoon, dAsc);
+              const nearestAxis = minOrb === dSun ? 'Sun' : minOrb === dMoon ? 'Moon' : 'ASC';
               aspects.push({
-                pair: `${a.key} — ${b.key}`, label, orb: Number(orb.toFixed(2)),
-                text: `เรือนที่ ${hNo} (${HOUSE_FOCUS_TH[hNo]}) · ใกล้${closestAnchor}: ${getUranianPrediction(a.key, b.key)}`,
+                pair: `${a.key} — ${b.key}`,
+                label,
+                orb: Number(orb.toFixed(2)),
+                text: buildDynamicMidpointText(a.key, b.key, hNo, nearestAxis, minOrb),
                 meta: `Orb ${orb.toFixed(2)}° · ศูนย์กลาง ${mp.signPos} · จาน 90°: ${a.deg90}° / ${b.deg90}°`
               });
               break;
@@ -571,15 +611,24 @@
           }
         });
 
-        const decanNote = describeDecanDeep(antiscia, p.key);
-        const prediction = bestMatch
-          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°) ในเรือนที่ ${hNo} — ${getUranianPrediction(p.key, bestMatch.target.key)}`
-          : `${decanNote} · เรือนที่ ${hNo} (${HOUSE_FOCUS_TH[hNo]}) · ฝั่งตรงข้าม${contraHarm.signName}เตือนเรื่อง${ELEM_RULE[contraHarm.elem].risk}`;
+        const degInSign = modAngle(antiscia, 30);
+        const prediction = buildDynamicAntisciaText(
+          p.key,
+          degInSign,
+          antiHarm.signName,
+          contraHarm.signName,
+          hNo,
+          bestMatch ? bestMatch.target.key : null
+        );
 
         return {
-          key: p.key, prediction,
-          antisciaPos: antiHarm.signPos, contraPos: contraHarm.signPos,
-          linkText: bestMatch ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)` : `สะท้อนอิสระ ${antiHarm.signName} / ตรงข้าม ${contraHarm.signName}`
+          key: p.key,
+          prediction,
+          antisciaPos: antiHarm.signPos,
+          contraPos: contraHarm.signPos,
+          linkText: bestMatch
+            ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)`
+            : `สะท้อนอิสระ ${antiHarm.signName} / ตรงข้าม ${contraHarm.signName}`
         };
       });
     }
@@ -623,7 +672,7 @@
           planet: inOrb ? `${bestNatal.key}กำเนิด (ห่าง ${minNatalDiff.toFixed(2)}°)` : `ใกล้สุด ${bestNatal.key} (${minNatalDiff.toFixed(2)}°)`,
           advice: inOrb
             ? `เรือน ${hNo}: ${getUranianPrediction(bestTransit.key, bestNatal.key)}`
-            : `เรือน ${hNo} (${HOUSE_FOCUS_TH[hNo]}) · เทียบ ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°)`
+            : `เรือน ${hNo} (${HOUSE_THEMES[hNo].area}) · เทียบ ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°)`
         };
       });
     }
@@ -648,16 +697,19 @@
         const orbMoon = getOrb22_5(mp.deg22_5, anchors.Moon.deg22_5);
         const orbAsc = getOrb22_5(mp.deg22_5, anchors.ASC.deg22_5);
         const minPersonal = Math.min(orbSun, orbMoon, orbAsc);
-        const personalName = minPersonal === orbSun ? 'อาทิตย์' : minPersonal === orbMoon ? 'จันทร์' : 'ลัคนา';
-
-        const reading = minTriggerOrb <= 2.0 && triggerKey
-          ? `เรือน ${hNo} · จุดชนวน ${triggerKey} (${minTriggerOrb.toFixed(2)}°): ${getUranianPrediction(a, triggerKey)}`
-          : `เรือน ${hNo} · ใกล้${personalName}กำเนิด ${minPersonal.toFixed(2)}°: ${getUranianPrediction(a, b)}`;
+        const nearestAxis = minPersonal === orbSun ? 'Sun' : minPersonal === orbMoon ? 'Moon' : 'ASC';
+        const axisLabel = nearestAxis === 'Sun' ? 'อาทิตย์' : nearestAxis === 'Moon' ? 'จันทร์' : 'ลัคนา';
 
         return {
-          label, pair: `${a} / ${b}`, reading,
-          triggerMeta: `เรือน ${hNo} · ใกล้${personalName} ${minPersonal.toFixed(2)}°`,
-          mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5),
+          label,
+          pair: `${a} / ${b}`,
+          reading: buildDynamicMidpointText(a, b, hNo, nearestAxis, minTriggerOrb <= 2.0 ? minTriggerOrb : minPersonal),
+          triggerMeta: minTriggerOrb <= 2.0 && triggerKey
+            ? `เรือน ${hNo} · จุดชนวน ${triggerKey} (${minTriggerOrb.toFixed(2)}°)`
+            : `เรือน ${hNo} · ใกล้${axisLabel} ${minPersonal.toFixed(2)}°`,
+          mid360: formatDeg(mp.deg360),
+          mid90: formatDeg(mp.deg90),
+          mid22_5: formatDeg(mp.deg22_5),
           signPos: mp.signPos
         };
       });
@@ -772,7 +824,7 @@
 
       document.getElementById('freeEightGrid').innerHTML = `
         <div class="sub-box"><strong>1. บุคลิกภาพและแกนตัวตน</strong>ลัคนา${anchors.ASC.signName} · อาทิตย์เรือน ${sunHouse} (${anchors.Sun.signName}) · จันทร์เรือน ${moonHouse} (${anchors.Moon.signName}) เน้น${ELEM_RULE[anchors.Sun.elem].drive}<div class="tech-note">ลัคนา ${anchors.ASC.signPos} · อาทิตย์ ${anchors.Sun.signPos} · จันทร์ ${anchors.Moon.signPos}</div></div>
-        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>เรือนที่ ${nearestHouse} (${HOUSE_FOCUS_TH[nearestHouse]}): ${getUranianPrediction(nearestAries.key, nearestAries.key)}<div class="tech-note">${nearestAries.key} · ${nearestAries.signPos} · ห่าง 0° จาน 22.5°: ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°</div></div>
+        <div class="sub-box"><strong>2. จุดแข็งและศักยภาพเด่น</strong>เรือนที่ ${nearestHouse} (${HOUSE_THEMES[nearestHouse].area}): ${getUranianPrediction(nearestAries.key, nearestAries.key)}<div class="tech-note">${nearestAries.key} · ${nearestAries.signPos} · ห่าง 0° จาน 22.5°: ${getOrb22_5(nearestAries.deg22_5, 0).toFixed(2)}°</div></div>
         <div class="sub-box"><strong>3. การงานและบทบาททางสังคม</strong>${workData.text}<div class="tech-note">${workData.meta}</div></div>
         <div class="sub-box"><strong>4. การเงินและทรัพย์สิน</strong>${moneyData.text}<div class="tech-note">${moneyData.meta}</div></div>
         <div class="sub-box"><strong>5. ความรักและหุ้นส่วน</strong>${loveData.text}<div class="tech-note">${loveData.meta}</div></div>
