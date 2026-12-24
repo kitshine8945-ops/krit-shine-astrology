@@ -916,6 +916,76 @@
 
       const dm = STEMS[dayStemIdx];
       const r = FREE_READING_BY_ILJU[dm.ch] || FREE_READING_BY_ELEM[dm.elem];
+
+      // คำพยากรณ์รายวันแบบคำนวณจากสิบเทพของก้านฟ้าวันจร + ความสัมพันธ์กิ่งดินกับเสาเกิด
+      // ไม่มีการสุ่มข้อความ: วันจรเดียวกันและพื้นดวงเดียวกันจะให้ผลเดิมเสมอ
+      const dayGodKey = extractGodKey(transitDayGod);
+      const dayBranchRelations = pillars.map(p => {
+        const role = p.label.split(' ')[0];
+        if (p.b === transitDayBranchIdx) return { type: 'ทับ', role, branch: BRANCHES[p.b].th };
+        if (DIRECT_CLASH[p.b] === transitDayBranchIdx) return { type: 'ชง', role, branch: BRANCHES[p.b].th };
+        if (CO_CLASH_SIX_COMB[p.b] === transitDayBranchIdx) return { type: 'ฮะ', role, branch: BRANCHES[p.b].th };
+        return null;
+      }).filter(Boolean);
+      const hasDayClash = dayBranchRelations.some(x => x.type === 'ชง');
+      const hasDayCombine = dayBranchRelations.some(x => x.type === 'ฮะ');
+      const hasDayOverlap = dayBranchRelations.some(x => x.type === 'ทับ');
+      const dayRelationText = dayBranchRelations.length
+        ? dayBranchRelations.map(x => `${x.role} ${x.type} (${x.branch})`).join(' · ')
+        : 'กิ่งวันจรไม่เกิดคู่ชง ฮะ หรือทับโดยตรงกับเสาเกิด';
+
+      let dailyForecast;
+      if (dayGodKey === '비견' || dayGodKey === '겁재') {
+        dailyForecast = {
+          work: 'วันนี้เด่นเรื่องการทำงานร่วมกับคนอื่น การแบ่งหน้าที่ และการแข่งขัน ควรตกลงขอบเขตและผลประโยชน์ให้ชัดก่อนเริ่มงาน',
+          wealth: 'การเงินสัมพันธ์กับการแบ่งปันและค่าใช้จ่ายร่วม ตรวจยอดรับ–จ่ายให้ครบ ระวังการตัดสินใจใช้เงินตามคำชวนหรือแรงกดดัน',
+          love: 'ความสัมพันธ์ต้องให้พื้นที่และรับฟังกัน ระวังการยืนยันความคิดของตนมากเกินไป โดยเฉพาะเรื่องเวลาและภาระร่วมกัน',
+          health: 'ควรจัดสมดุลกิจกรรมกับเวลาพัก ระวังความตึงเครียดจากการแข่งขันหรือการรับภาระหลายด้าน'
+        };
+      } else if (dayGodKey === '식신' || dayGodKey === '상관') {
+        dailyForecast = {
+          work: 'เหมาะกับการนำเสนอ สื่อสาร สร้างผลงาน และแก้ปัญหาด้วยความคิดใหม่ ตรวจรายละเอียดก่อนส่งงาน และระวังถ้อยคำตรงเกินไป',
+          wealth: 'รายได้มีแนวโน้มเชื่อมกับทักษะ ผลงาน หรือการขาย ควรคำนวณต้นทุนและเวลาที่ใช้ ไม่ประเมินกำไรจากยอดรับเพียงอย่างเดียว',
+          love: 'การพูดคุยช่วยคลี่คลายเรื่องค้างใจได้ดี เลือกจังหวะและน้ำเสียงให้เหมาะ อย่าใช้คำพูดประชดเมื่อไม่พอใจ',
+          health: 'เหมาะกับการขยับร่างกายอย่างพอดีและทำกิจกรรมที่ผ่อนคลาย ระวังพักผ่อนไม่พอเพราะทำหลายอย่างต่อเนื่อง'
+        };
+      } else if (dayGodKey === '정재' || dayGodKey === '편재') {
+        dailyForecast = {
+          work: 'เด่นเรื่องการติดต่อซื้อขาย เจรจาเงื่อนไข และจัดการทรัพยากร ควรยืนยันราคา กำหนดส่ง และข้อตกลงเป็นลายลักษณ์อักษร',
+          wealth: 'เป็นวันที่ควรทบทวนกระแสเงินสดและโอกาสสร้างรายรับ แยกเงินที่คาดว่าจะได้ออกจากเงินที่ได้รับจริง และหลีกเลี่ยงความเสี่ยงที่ยังตรวจสอบไม่ได้',
+          love: 'ควรแสดงความใส่ใจผ่านการกระทำและการแบ่งเวลา ระวังให้เรื่องงานหรือผลประโยชน์เข้ามากระทบความสัมพันธ์',
+          health: 'ระวังใช้พลังไปกับภารกิจมากเกินไป จัดเวลารับประทานอาหารและพักให้เป็นเวลา'
+        };
+      } else if (dayGodKey === '정관' || dayGodKey === '편관') {
+        dailyForecast = {
+          work: 'เหมาะกับการจัดระบบ รับผิดชอบงานสำคัญ และตัดสินใจตามหลักเกณฑ์ ตรวจเอกสารและกำหนดเวลาให้รอบคอบ',
+          wealth: 'ควรให้ความสำคัญกับภาระผูกพัน ค่าใช้จ่ายประจำ และเงื่อนไขสัญญา วันนี้เหมาะกับการจัดระเบียบมากกว่าการเสี่ยงลงทุน',
+          love: 'ความสัมพันธ์ต้องการความชัดเจนและความรับผิดชอบ ระวังตั้งมาตรฐานกับอีกฝ่ายสูงเกินไป ควรพูดคุยด้วยเหตุผล',
+          health: 'ระวังความเครียดจากหน้าที่และความคาดหวัง แบ่งงานเป็นช่วงและหยุดพักเมื่อเริ่มล้า'
+        };
+      } else {
+        dailyForecast = {
+          work: 'เหมาะกับการศึกษา วางแผน ตรวจข้อมูล และขอคำแนะนำจากผู้มีประสบการณ์ อย่าเร่งสรุปเมื่อข้อมูลยังไม่ครบ',
+          wealth: 'เน้นตรวจสอบข้อมูล วางงบประมาณ และทบทวนเอกสารการเงิน เลื่อนการตัดสินใจที่ยังมีเงื่อนไขไม่ชัดเจน',
+          love: 'การรับฟังและทำความเข้าใจช่วยให้ความสัมพันธ์มั่นคงขึ้น ระวังเก็บความรู้สึกไว้โดยไม่สื่อสาร',
+          health: 'ให้ความสำคัญกับการพักผ่อนและการฟื้นตัว ลดการคิดวนด้วยการจัดลำดับสิ่งที่ต้องทำ'
+        };
+      }
+
+      const branchModifier = hasDayClash
+        ? 'กิ่งวันจรมีเกณฑ์ชงกับเสาเกิด จึงควรเผื่อเวลา ตรวจข้อมูลซ้ำ และหลีกเลี่ยงการปะทะโดยไม่จำเป็น'
+        : hasDayCombine
+          ? 'กิ่งวันจรมีเกณฑ์ฮะกับเสาเกิด เหมาะกับการประสานงาน ขอความร่วมมือ และเจรจาให้เกิดข้อตกลง'
+          : hasDayOverlap
+            ? 'กิ่งวันจรทับกิ่งเดิม เป็นจังหวะที่เรื่องเดิมหรือภาระเดิมกลับมาให้จัดการ ควรทบทวนก่อนเริ่มสิ่งใหม่'
+            : 'ไม่พบคู่ชง ฮะ หรือทับโดยตรงกับกิ่งทั้ง 4 เสา ให้ใช้สิบเทพวันจรเป็นแนวโน้มหลักและพิจารณาตามสถานการณ์จริง';
+
+      dailyForecast.work += ' ' + branchModifier;
+      dailyForecast.wealth += ' ' + branchModifier;
+      dailyForecast.love += ' ' + branchModifier;
+      dailyForecast.health += ' ' + branchModifier;
+      const dailyForecastTitle = `พยากรณ์วันจร ${transitDay}/${transitMonth}/${transitBE} · ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} · ${transitDayGod}`;
+
       document.getElementById('freeReadingGrid').innerHTML = `
         <div class="free-box" style="grid-column:1/-1;"><strong>1. พื้นดวง &amp; อิลจู (${dm.th})</strong>${ILJU_TEN_STEMS[dm.ch]}</div>
         <div class="free-box"><strong>2. จุดแข็งประจำตัว</strong>${r.strength}</div>
@@ -925,6 +995,14 @@
         <div class="free-box"><strong>6. สุขภาพ</strong>${r.health}</div>
         <div class="free-box"><strong>7. จุดควรระวัง</strong>${r.caution}</div>
         <div class="free-box"><strong>8. แนวทางเสริมดวง</strong>${r.remedy}</div>
+        <div class="free-box" style="grid-column:1/-1;border-color:rgba(245,196,105,0.65);">
+          <strong>${dailyForecastTitle}</strong>
+          <div style="margin-top:6px;color:#cbd5e1;">สิบเทพวันจรเทียบอิลจู: ${transitDayGod} · ความสัมพันธ์กับเสาเกิด: ${dayRelationText}</div>
+        </div>
+        <div class="free-box"><strong>แนวโน้มงานวันนี้</strong>${dailyForecast.work}</div>
+        <div class="free-box"><strong>แนวโน้มการเงินวันนี้</strong>${dailyForecast.wealth}</div>
+        <div class="free-box"><strong>แนวโน้มความรักวันนี้</strong>${dailyForecast.love}</div>
+        <div class="free-box"><strong>แนวโน้มสุขภาพวันนี้</strong>${dailyForecast.health}</div>
         <div class="free-box" style="grid-column:1/-1;border-color:rgba(245,196,105,0.55);">
           <strong>พลังวันจรที่เลือก (${transitDay}/${transitMonth}/${transitBE})</strong>
           ก้านฟ้าและกิ่งดินวันจร: <b>${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch}</b>
@@ -1032,7 +1110,7 @@ const sipsinLabel = {
         const transitMonthVipNote = `เดือนจร ${MONTHS_TH[transitMonth - 1]}: ${STEMS[transitMonthStemIdx].kr} ${BRANCHES[transitMonthBranchIdx].kr} · สิบเทพ ${transitMonthGod}`;
         const workAnalysis =
           `ในแดอุนปัจจุบัน (${STEMS[currentLuck.sIdx].kr}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในวอลจูมาใช้ร่วมกับธาตุยงชิน ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
-          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th} วัน/เดือนจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote}`;
+          `${getCareerByMonthGod(monthGod)} แนวโน้มเฉพาะวัน: ${dailyForecast.work} วัน/เดือนจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote}`;
 
         let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
@@ -1044,16 +1122,16 @@ const sipsinLabel = {
         } else {
           wealthAnalysis += `ควรสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
-        wealthAnalysis += `หลีกเลี่ยงการค้ำประกันหรือความเสี่ยงสูงในช่วงที่จีจีปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th} วันจรประกอบ: ${transitDayVipNote}`;
+        wealthAnalysis += ` แนวโน้มเฉพาะวัน: ${dailyForecast.wealth} วันจรประกอบ: ${transitDayVipNote}`;
 
         const loveAnalysis =
           `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
-          `วันจรประกอบความสัมพันธ์: ${transitDayVipNote} · ${transitMonthVipNote} หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
+          `แนวโน้มความสัมพันธ์เฉพาะวัน: ${dailyForecast.love} วันจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote} หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
 
         const healthAnalysis =
           `ควรดูแลอวัยวะที่เกี่ยวกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
           `พร้อมระวังธาตุกีชิน (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
-          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) เดือนจร ${transitMonthVipNote} วันจร ${transitDay}/${transitMonth}/${transitBE} เป็น ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) ควรใช้เป็นจังหวะพิจารณางานและการเงินเฉพาะวัน ไม่แทนภาพรวมทั้งปี · เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
+          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) แนวโน้มสุขภาพเฉพาะวัน: ${dailyForecast.health} เดือนจร ${transitMonthVipNote} วันจร ${transitDay}/${transitMonth}/${transitBE} เป็น ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) · เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
 
         const neutralLabels = ['ทบทวนแผนงาน', 'ทรงตัว / เก็บงาน', 'วางระบบภายใน', 'ประเมินความเสี่ยง'];
         let neutralIdx = 0;
