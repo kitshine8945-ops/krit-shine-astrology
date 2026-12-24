@@ -108,102 +108,26 @@
       border: 1px dashed rgba(248,113,113,0.35); border-radius: 12px; padding: 12px 16px; margin-top: 24px;
     }
     @media (max-width: 768px) {
-      .navbar {
-        padding: 10px 3.5%;
-        gap: 8px;
-      }
-      .brand {
-        font-size: 0.88rem;
-        line-height: 1.25;
-        flex: 1 1 100%;
-      }
-      .nav-actions {
-        width: 100%;
-        gap: 6px;
-      }
-      .nav-actions .btn {
-        padding: 6px 10px;
-        font-size: 0.76rem;
-        border-radius: 8px;
-        flex: 1 1 auto;
-        justify-content: center;
-      }
-      .btn-exit-x {
-        width: 30px;
-        height: 30px;
-        font-size: 0.88rem;
-      }
-      .container {
-        margin: 14px auto 40px;
-        padding: 0 3.5%;
-      }
-      .hero-box, .card {
-        padding: 15px 13px;
-        border-radius: 16px;
-        margin-bottom: 14px;
-      }
-      .hero-box h1 {
-        font-size: 1.22rem;
-        line-height: 1.35;
-      }
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .form-grid .field:first-child,
-      .form-grid .field:nth-child(5) {
-        grid-column: 1 / -1;
-      }
-      .control {
-        padding: 8px 9px;
-        font-size: 0.86rem;
-      }
-      .mode-bar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 7px;
-      }
-      .mode-bar .btn {
-        font-size: 0.78rem;
-        padding: 8px 8px;
-        justify-content: center;
-        text-align: center;
-      }
-      .big3-grid,
-      .grid-2,
-      .month-grid {
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-      .sub-box,
-      .month-cell {
-        padding: 12px 11px;
-        border-radius: 12px;
-        font-size: 0.84rem;
-        line-height: 1.62;
-      }
-      .sub-box strong {
-        font-size: 0.9rem;
-        line-height: 1.4;
-      }
-      .badge-active {
-        font-size: 0.68rem;
-        padding: 1px 7px;
-        margin-left: 4px;
-      }
-      .house-planet-row {
-        font-size: 0.81rem;
-        padding-left: 8px;
-      }
-      .tech-note {
-        font-size: 0.7rem;
-        text-align: left;
-      }
-      .section-label {
-        font-size: 0.96rem;
-        margin: 14px 0 6px;
-      }
+      .navbar { padding: 10px 3.5%; gap: 8px; }
+      .brand { font-size: 0.88rem; line-height: 1.25; flex: 1 1 100%; }
+      .nav-actions { width: 100%; gap: 6px; }
+      .nav-actions .btn { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; flex: 1 1 auto; justify-content: center; }
+      .btn-exit-x { width: 30px; height: 30px; font-size: 0.88rem; }
+      .container { margin: 14px auto 40px; padding: 0 3.5%; }
+      .hero-box, .card { padding: 15px 13px; border-radius: 16px; margin-bottom: 14px; }
+      .hero-box h1 { font-size: 1.22rem; line-height: 1.35; }
+      .form-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+      .form-grid .field:first-child, .form-grid .field:nth-child(5) { grid-column: 1 / -1; }
+      .control { padding: 8px 9px; font-size: 0.86rem; }
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .mode-bar .btn { font-size: 0.78rem; padding: 8px 8px; justify-content: center; text-align: center; }
+      .big3-grid, .grid-2, .month-grid { grid-template-columns: 1fr; gap: 9px; }
+      .sub-box, .month-cell { padding: 12px 11px; border-radius: 12px; font-size: 0.84rem; line-height: 1.62; }
+      .sub-box strong { font-size: 0.9rem; line-height: 1.4; }
+      .badge-active { font-size: 0.68rem; padding: 1px 7px; margin-left: 4px; }
+      .house-planet-row { font-size: 0.81rem; padding-left: 8px; }
+      .tech-note { font-size: 0.7rem; text-align: left; }
+      .section-label { font-size: 0.96rem; margin: 14px 0 6px; }
     }
     @media print {
       .navbar, .mode-bar, .no-print, #techTableCollapse { display: none !important; }
@@ -286,7 +210,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุ &amp; PDPA:</strong> คำนวณระบบ Tropical Zodiac อิง UTC+7 และใช้ <code>astronomy-engine</code> (GeoVector + Ecliptic) หากพร้อมใช้งาน พร้อมสมการ Kepler Geocentric สำรอง ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
+      <strong>หมายเหตุ &amp; PDPA:</strong> คำนวณระบบ Tropical Zodiac อิง UTC+7 และใช้ <code>astronomy-engine</code> (GeoVector + Ecliptic) พร้อมสมการ Kepler Geocentric สำรอง ไม่มีการบันทึกข้อมูลลงเซิร์ฟเวอร์ภายนอก
     </div>
   </main>
 
@@ -685,22 +609,12 @@
     }
 
     function formatAspectCopy(a) {
-      const isSunSaturn =
-        (a.a === 'Sun' && a.b === 'Saturn') ||
-        (a.a === 'Saturn' && a.b === 'Sun');
-
+      const isSunSaturn = (a.a === 'Sun' && a.b === 'Saturn') || (a.a === 'Saturn' && a.b === 'Sun');
       if (isSunSaturn) {
-        if (a.angle === 60 || a.angle === 120) {
-          return 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากขึ้นฐานะและความน่าเชื่อถือยิ่งมั่นคง';
-        }
-        if (a.angle === 90 || a.angle === 180) {
-          return 'บททดสอบความอดทนและวินัย ต้องพิสูจน์ตัวเองผ่านงานหนักและความรับผิดชอบสูง ยิ่งผ่านอุปสรรคยิ่งแกร่งและมั่นคง';
-        }
-        if (a.angle === 0) {
-          return 'มีความจริงจังและรับผิดชอบต่อเป้าหมายชีวิตสูงมาก พึ่งพาตัวเองได้เต็มร้อย แต่ควรระวังความเครียดสะสมจากการกดดันตัวเอง';
-        }
+        if (a.angle === 60 || a.angle === 120) return 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากขึ้นฐานะและความน่าเชื่อถือยิ่งมั่นคง';
+        if (a.angle === 90 || a.angle === 180) return 'บททดสอบความอดทนและวินัย ต้องพิสูจน์ตัวเองผ่านงานหนักและความรับผิดชอบสูง ยิ่งผ่านอุปสรรคยิ่งแกร่งและมั่นคง';
+        if (a.angle === 0) return 'มีความจริงจังและรับผิดชอบต่อเป้าหมายชีวิตสูงมาก พึ่งพาตัวเองได้เต็มร้อย แต่ควรระวังความเครียดสะสมจากการกดดันตัวเอง';
       }
-
       const key = ASPECT_PAIR_NOTES[a.pair] ? a.pair : `${a.b} — ${a.a}`;
       if (ASPECT_PAIR_NOTES[key]) return ASPECT_PAIR_NOTES[key];
       const base = ASPECT_TYPE_NOTES[a.angle] || 'มุมสัมพันธ์ส่งเสริมการเรียนรู้และปรับสมดุลชีวิต';
@@ -849,7 +763,7 @@
 
     function renderWestern() {
       const d = +document.getElementById('westDay').value, m = +document.getElementById('westMonth').value, yBE = +document.getElementById('westYearBE').value;
-      const h = +document.getElementById('westHour').value, min = +document.getElementById('westMinute').value, tBE = +document.getElementById('transitYearBE').value;
+      const h = +document.getElementById('westHour').value, min = +document.getElementById('westMinute').value, tBE = +document.getElementById('transitYearBE').value || 2569;
       if (!d || !m || !yBE || Number.isNaN(h) || Number.isNaN(min)) {
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
@@ -857,8 +771,10 @@
       }
 
       const name = document.getElementById('westName').value.trim() || 'เจ้าชะตา';
-      const natalDate = new Date(Date.UTC(yBE - 543, m - 1, d, h - 7, min, 0));
-      const transitDate = new Date(Date.UTC(tBE - 543, m - 1, d, h - 7, min, 0));
+      const natalYearCE = yBE - 543;
+      const transitYearCE = tBE - 543;
+      const natalDate = new Date(Date.UTC(natalYearCE, m - 1, d, h - 7, min, 0));
+      const transitDate = new Date(Date.UTC(transitYearCE, m - 1, d, h - 7, min, 0));
       const natal = calcWesternPlanets(natalDate);
       const transit = calcWesternPlanets(transitDate);
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
@@ -908,10 +824,38 @@
           return `<div class="sub-box ${occupants.length ? 'active-house' : ''}"><strong>เรือนที่ ${houseNo} · ${SIGNS_TH[signIdx]}${occupants.length ? '<span class="badge-active">เรือนเด่น</span>' : ''}</strong><div style="color:#9bb0d3;font-size:0.8rem;">${topic}</div>${bodyHtml}</div>`;
         }).join('');
 
+        const solarReturnDate = new Date(Date.UTC(transitYearCE, m - 1, d, h - 7, min, 0));
+        const solarReturnAscDeg = calcAscendantTropical(solarReturnDate, BKK_LAT, BKK_LON);
+        const solarReturnAscIdx = Math.floor(mod360(solarReturnAscDeg) / 30) % 12;
+        const cycleNum = ((tBE - yBE) % 12 + 12) % 12 + 1;
+        const yearCycleLabel = `รอบปีที่ ${cycleNum} จากดวงกำเนิด · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]}`;
+
         const monthsHtml = MONTHS_TH.map((mName, idx) => {
-          const sunDeg = calcWesternPlanets(new Date(Date.UTC(tBE - 543, idx, 15, 12, 0, 0)))[0].deg;
-          const hIdx = houseOfSign(Math.floor(sunDeg / 30) % 12, ascIdx) - 1;
-          return `<div class="month-cell"><strong>${mName} (วันที่ 15)</strong><div style="color:#e2e8f0;margin-top:4px;">${TRANSIT_SUN_HOUSE_NOTES[hIdx]}</div><div class="tech-note">${formatSignDeg(sunDeg)} · เรือน ${hIdx + 1}</div></div>`;
+          const sunDeg = calcWesternPlanets(new Date(Date.UTC(transitYearCE, idx, 15, 12, 0, 0)))[0].deg;
+          const sunSignIdx = Math.floor(mod360(sunDeg) / 30) % 12;
+          const baseHIdx = houseOfSign(sunSignIdx, ascIdx) - 1;
+          const srHIdx = houseOfSign(sunSignIdx, solarReturnAscIdx) - 1;
+          const deltaDeg = ((mod360(sunDeg) - mod360(byKey.Sun.deg) + 540) % 360) - 180;
+          const angleTag = Math.abs(deltaDeg) <= 15
+            ? 'ใกล้จุดครบรอบวันเกิด (Solar Return)'
+            : deltaDeg > 0
+              ? `ห่างอาทิตย์กำเนิด +${deltaDeg.toFixed(0)}°`
+              : `ห่างอาทิตย์กำเนิด ${deltaDeg.toFixed(0)}°`;
+
+          const baseCopy = TRANSIT_SUN_HOUSE_NOTES[baseHIdx] || '';
+          const srCopy = TRANSIT_SUN_HOUSE_NOTES[srHIdx] || '';
+          const monthlyAngleText = srHIdx === baseHIdx
+            ? `${baseCopy} (${angleTag})`
+            : `${baseCopy} · มุมรับรอบปี ${tBE} (เรือน ${srHIdx + 1}): ${srCopy}`;
+
+          return `
+            <div class="month-cell">
+              <strong>${mName} (วันที่ 15)</strong>
+              <div style="color:#e2e8f0;margin-top:4px;">${monthlyAngleText}</div>
+              <div style="color:#f5c469;font-size:0.74rem;margin-top:4px;">${yearCycleLabel}</div>
+              <div class="tech-note">${formatSignDeg(sunDeg)} · กำเนิดเรือน ${baseHIdx + 1} · SR เรือน ${srHIdx + 1}</div>
+            </div>
+          `;
         }).join('');
 
         const rowsHtml = natal.map((p, i) => `
@@ -937,7 +881,7 @@
             <h3 class="section-label">โครงสร้าง 12 เรือนชะตา (Whole Sign Houses)</h3>
             <div class="grid-2">${housesHtml}</div>
 
-            <h3 class="section-label">ปฏิทินอาทิตย์จร 12 เดือน (พ.ศ. ${tBE})</h3>
+            <h3 class="section-label">ปฏิทินอาทิตย์จร 12 เดือน (พ.ศ. ${tBE} · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]})</h3>
             <div class="month-grid">${monthsHtml}</div>
 
             <div id="techTableCollapse" style="margin-top:20px;">
