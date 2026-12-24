@@ -12350,23 +12350,119 @@ function printReportBox() {
   (function ksProtectCategoryHub() {
     if (window.__ksHubGuardInstalled) return;
     window.__ksHubGuardInstalled = true;
+
     var origAlert = window.alert;
     window.__ksSuppressBirthAlert = false;
+    window.__ksHubSuppressUntil = 0;
+
+    function isCategoryEvent(ev) {
+      var t = ev && ev.target;
+      if (!t || !t.closest) return false;
+      return Boolean(t.closest('#category-bar, [data-cat-jump], [data-cat-card], .ks-tool-card'));
+    }
+
     window.alert = function(msg) {
-      if (window.__ksSuppressBirthAlert && typeof msg === 'string' && msg.indexOf('หมอดู AI') !== -1) {
+      var now = Date.now();
+      var text = (msg == null) ? '' : String(msg);
+      if ((window.__ksSuppressBirthAlert || now < window.__ksHubSuppressUntil) &&
+          (text.indexOf('หมอดู AI') !== -1 || text.indexOf('วัน/เดือน/ปีเกิด') !== -1)) {
         return;
       }
       return origAlert.apply(window, arguments);
     };
-    document.addEventListener('pointerdown', function(ev) {
-      var target = ev.target && ev.target.closest && ev.target.closest('#category-bar, [data-cat-jump], [data-cat-card], .ks-tool-card');
-      if (target) {
-        window.__ksSuppressBirthAlert = true;
-        setTimeout(function() { window.__ksSuppressBirthAlert = false; }, 400);
-      }
-    }, true);
+
+    ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach(function(evtName) {
+      document.addEventListener(evtName, function(ev) {
+        if (isCategoryEvent(ev)) {
+          window.__ksSuppressBirthAlert = true;
+          window.__ksHubSuppressUntil = Date.now() + 1200;
+          setTimeout(function() { window.__ksSuppressBirthAlert = false; }, 1300);
+        }
+      }, true);
+    });
   })();
 </script>
+
+<style id="ks-mobile-hub-polish">
+  @media (max-width: 768px) {
+    #category-bar {
+      padding: 0 3% !important;
+      margin: 18px auto 28px !important;
+    }
+    #category-bar .ks-hub-jump {
+      top: 56px !important;
+      border-radius: 12px !important;
+      padding: 6px 8px !important;
+      gap: 5px !important;
+    }
+    #category-bar .ks-hub-jump-btn {
+      font-size: 0.72rem !important;
+      padding: 5px 10px !important;
+    }
+    #category-bar .ks-poster-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    #category-bar .ks-poster-card {
+      border-radius: 14px !important;
+    }
+    #category-bar .ks-poster-body {
+      padding: 10px 10px 12px !important;
+    }
+    #category-bar .ks-poster-title {
+      font-size: 0.82rem !important;
+      line-height: 1.25 !important;
+    }
+    #category-bar .ks-poster-desc {
+      font-size: 0.68rem !important;
+      line-height: 1.35 !important;
+      margin-bottom: 8px !important;
+    }
+    #category-bar .ks-poster-cta {
+      font-size: 0.7rem !important;
+      padding: 5px 10px !important;
+    }
+    #category-bar .ks-category-drawer {
+      margin-top: 14px !important;
+      padding: 14px 10px 16px !important;
+      border-radius: 16px !important;
+      scroll-margin-top: 112px !important;
+    }
+    #category-bar .ks-drawer-title {
+      font-size: 0.92rem !important;
+    }
+    #category-bar .ks-drawer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    #category-bar .ks-tool-card {
+      padding: 10px 8px !important;
+      border-radius: 12px !important;
+      gap: 5px !important;
+    }
+    #category-bar .cat-name {
+      white-space: normal !important;
+      font-size: 0.76rem !important;
+      line-height: 1.25 !important;
+    }
+    #category-bar .cat-sub {
+      font-size: 0.64rem !important;
+      line-height: 1.25 !important;
+    }
+    .main-grid {
+      padding: 0 3% !important;
+      gap: 14px !important;
+    }
+    .card-form-astro {
+      padding: 20px 14px !important;
+      border-radius: 16px !important;
+    }
+    #vip-consult-panel .ai-chat-msg {
+      max-width: 92% !important;
+      font-size: 0.82rem !important;
+    }
+  }
+</style>
 
 </body></html>');
     
