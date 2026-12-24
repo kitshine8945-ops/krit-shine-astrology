@@ -986,6 +986,26 @@
       dailyForecast.health += ' ' + branchModifier;
       const dailyForecastTitle = `พยากรณ์วันจร ${transitDay}/${transitMonth}/${transitBE} · ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} · ${transitDayGod}`;
 
+      // แยกผลวันจรตามเรือนที่ถูกกระทบ เพื่อให้บทวิเคราะห์ VIP แต่ละด้านเปลี่ยนตามหลักคำนวณจริง
+      const pillarDayEffect = (isDayPillar, roleName) => {
+        const pillar = pillars.find(p => p.isDay === isDayPillar && p.label.includes(roleName)) ||
+          pillars.find(p => p.label.includes(roleName));
+        if (!pillar) return 'ไม่มีข้อมูลเสาที่เกี่ยวข้อง';
+        const relation = dayBranchRelations.find(x => x.role === pillar.label.split(' ')[0]);
+        if (!relation) return `${pillar.label.split(' ')[0]} (${BRANCHES[pillar.b].th}) ไม่พบคู่ชง/ฮะ/ทับกับกิ่งวันจร`;
+        const effectText = relation.type === 'ชง'
+          ? 'มีแรงปะทะหรือการเปลี่ยนแปลง ต้องตรวจเงื่อนไขและเผื่อแผนสำรอง'
+          : relation.type === 'ฮะ'
+            ? 'มีแรงประสานหรือความร่วมมือ เหมาะกับการเจรจาและขอแรงสนับสนุน'
+            : 'เกิดการทับกิ่งเดิม เรื่องหรือภาระเดิมอาจกลับมาให้สะสาง';
+        return `${pillar.label.split(' ')[0]} (${BRANCHES[pillar.b].th}) ${relation.type}: ${effectText}`;
+      };
+      const dayStemNature = `${STEMS[transitDayStemIdx].th} ธาตุ${ELEM_TH[STEMS[transitDayStemIdx].elem]} · ${transitDayGod}`;
+      const workDayDetail = `ผลต่อการงาน: ${dayStemNature}. ${pillarDayEffect(false, 'วอลจู')} และ ${pillarDayEffect(false, 'ชีจู')}. ${dailyForecast.work}`;
+      const wealthDayDetail = `ผลต่อการเงิน: ${dayStemNature}. ${pillarDayEffect(false, 'ชีจู')} และ ${pillarDayEffect(true, 'อิลจู')}. ${dailyForecast.wealth}`;
+      const loveDayDetail = `ผลต่อคู่ครอง: ${dayStemNature}. ${pillarDayEffect(true, 'อิลจู')} ซึ่งเป็นเรือนคู่ครองโดยตรง. ${dailyForecast.love}`;
+      const healthDayDetail = `ผลต่อสุขภาพ: ${dayStemNature}. ${dayRelationText}. ${dailyForecast.health}`;
+
       document.getElementById('freeReadingGrid').innerHTML = `
         <div class="free-box" style="grid-column:1/-1;"><strong>1. พื้นดวง &amp; อิลจู (${dm.th})</strong>${ILJU_TEN_STEMS[dm.ch]}</div>
         <div class="free-box"><strong>2. จุดแข็งประจำตัว</strong>${r.strength}</div>
@@ -1110,7 +1130,7 @@ const sipsinLabel = {
         const transitMonthVipNote = `เดือนจร ${MONTHS_TH[transitMonth - 1]}: ${STEMS[transitMonthStemIdx].kr} ${BRANCHES[transitMonthBranchIdx].kr} · สิบเทพ ${transitMonthGod}`;
         const workAnalysis =
           `ในแดอุนปัจจุบัน (${STEMS[currentLuck.sIdx].kr}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในวอลจูมาใช้ร่วมกับธาตุยงชิน ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
-          `${getCareerByMonthGod(monthGod)} แนวโน้มเฉพาะวัน: ${dailyForecast.work} วัน/เดือนจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote}`;
+          `${getCareerByMonthGod(monthGod)} <br><strong>ผลวันจรที่เลือก:</strong> ${workDayDetail} <br><strong>ข้อมูลจร:</strong> ${transitDayVipNote} · ${transitMonthVipNote}`;
 
         let wealthAnalysis = `ฐานการเงินอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
@@ -1122,16 +1142,16 @@ const sipsinLabel = {
         } else {
           wealthAnalysis += `ควรสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
-        wealthAnalysis += ` แนวโน้มเฉพาะวัน: ${dailyForecast.wealth} วันจรประกอบ: ${transitDayVipNote}`;
+        wealthAnalysis += ` <br><strong>ผลวันจรที่เลือก:</strong> ${wealthDayDetail} <br><strong>ข้อมูลจร:</strong> ${transitDayVipNote}`;
 
         const loveAnalysis =
           `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
-          `แนวโน้มความสัมพันธ์เฉพาะวัน: ${dailyForecast.love} วันจรประกอบ: ${transitDayVipNote} · ${transitMonthVipNote} หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
+          `<br><strong>ผลวันจรที่เลือก:</strong> ${loveDayDetail} <br><strong>ข้อมูลจร:</strong> ${transitDayVipNote} · ${transitMonthVipNote} หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดี`;
 
         const healthAnalysis =
           `ควรดูแลอวัยวะที่เกี่ยวกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
           `พร้อมระวังธาตุกีชิน (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
-          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) แนวโน้มสุขภาพเฉพาะวัน: ${dailyForecast.health} เดือนจร ${transitMonthVipNote} วันจร ${transitDay}/${transitMonth}/${transitBE} เป็น ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) · เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
+          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) <br><strong>ผลวันจรที่เลือก:</strong> ${healthDayDetail} เดือนจร ${transitMonthVipNote} วันจร ${transitDay}/${transitMonth}/${transitBE} เป็น ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) · เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ`;
 
         const neutralLabels = ['ทบทวนแผนงาน', 'ทรงตัว / เก็บงาน', 'วางระบบภายใน', 'ประเมินความเสี่ยง'];
         let neutralIdx = 0;
