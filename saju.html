@@ -1158,8 +1158,9 @@ const sipsinLabel = {
 
         const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
           const mElem = BRANCHES[mObj.branch].elem;
-          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch;
-          const isFuYinMonth = yearBranchIdx === mObj.branch;
+          // ปฏิทิน 12 เดือนต้องเทียบกับกิ่งปีจรที่ผู้ใช้เลือก ไม่ใช่กิ่งปีเกิด
+          const isDirectClashMonth = DIRECT_CLASH[tBranchIdx] === mObj.branch;
+          const isFuYinMonth = tBranchIdx === mObj.branch;
           const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
           const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
           let cls = '', tag = '';
