@@ -201,8 +201,8 @@
       <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
       <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
       <a class="btn btn-ghost" href="bazi.html"><i class="fa-solid fa-yin-yang"></i> ปาจื่อ (BaZi)</a>
-      <button type="button" class="btn btn-ghost no-print" data-action="print-saju"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
-      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" data-action="exit-saju"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
+      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" onclick="exitSajuPage()"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </header>
 
@@ -258,10 +258,10 @@
       </div>
 
       <div class="mode-bar no-print">
-        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active">อิลจู &amp; พื้นฐาน (ฟรี)</button>
-        <button type="button" id="btnVip" class="btn btn-gold mode-btn"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</button>
-        <button type="button" id="btnCalculateSaju" class="btn btn-gold"><i class="fa-solid fa-calculator"></i> คำนวณดวง</button>
-        <button type="button" id="btnClearSaju" class="btn btn-ghost"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
+        <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">อิลจู &amp; พื้นฐาน (ฟรี)</button>
+        <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP &amp; อุนเซ 4 ฤดู</button>
+        <button type="button" class="btn btn-gold" onclick="renderSaju()"><i class="fa-solid fa-calculator"></i> คำนวณดวง</button>
+        <button type="button" class="btn btn-ghost" onclick="clearFormAndStorage()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
       </div>
     </section>
 
@@ -1187,7 +1187,7 @@ const sipsinLabel = {
             <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
               ต้องเข้าสู่ระบบและสมัครสมาชิก VIP ก่อนจึงจะเปิดดูแดอุนปัจจุบัน ยงชิน/กีชิน ตาราง 5 ปี และบทวิเคราะห์ 4 ด้านได้
             </p>
-            <button type="button" class="btn btn-gold" data-action="vip-membership">
+            <button type="button" class="btn btn-gold" onclick="goToVipMembership()">
               <i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP
             </button>
           </div>
@@ -1204,62 +1204,11 @@ const sipsinLabel = {
       }
     }
 
-    // Bind all page actions before any data initialization.
-    // Delegated listeners also handle buttons rendered later in the VIP report.
-    window.renderSaju = renderSaju;
-    window.setMode = setMode;
-    window.clearFormAndStorage = clearFormAndStorage;
-    window.goToVipMembership = goToVipMembership;
-    window.exitSajuPage = exitSajuPage;
-
-    document.addEventListener('click', function (event) {
-      const button = event.target.closest('button');
-      if (!button) return;
-
-      if (button.id === 'btnCalculateSaju') {
-        event.preventDefault();
-        renderSaju();
-      } else if (button.id === 'btnClearSaju') {
-        event.preventDefault();
-        clearFormAndStorage();
-      } else if (button.id === 'btnFree') {
-        event.preventDefault();
-        setMode('free');
-      } else if (button.id === 'btnVip') {
-        event.preventDefault();
-        setMode('vip');
-      } else if (button.dataset.action === 'print-saju') {
-        event.preventDefault();
-        window.print();
-      } else if (button.dataset.action === 'vip-membership') {
-        event.preventDefault();
-        goToVipMembership();
-      } else if (button.dataset.action === 'exit-saju') {
-        event.preventDefault();
-        exitSajuPage();
-      }
-    }, true);
-
-    try {
-      initSelects();
-    } catch (error) {
-      console.error('Saju form initialization error:', error);
-      const notice = document.getElementById('emptyNotice');
-      if (notice) {
-        notice.style.display = 'block';
-        notice.textContent = 'เตรียมแบบฟอร์มไม่สำเร็จ: ' + (error?.message || 'เกิดข้อผิดพลาด');
-      }
-    }
-
+    initSelects();
     ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
-      const field = document.getElementById(id);
-      if (field) field.addEventListener('change', invalidateSajuResult);
+      document.getElementById(id).addEventListener('change', invalidateSajuResult);
     });
-
-    // VIP status is optional for basic calculation; never let it block the free tools.
-    Promise.resolve().then(() => checkVipAndSession()).catch(error => {
-      console.warn('VIP status check failed; free mode remains available:', error);
-    });
+    checkVipAndSession();
   </script>
 </body>
 </html>
