@@ -933,7 +933,7 @@ header.navbar {
 
 /* ปรับแต่งสำหรับจอมือถือและจอพับ */
 @media (max-width: 900px) {
-  /* 1. สำหรับจอคอมพิวเตอร์: ดึงเมนูทั้งหมดให้อยู่แถวเดียวกันพอดี ไม่ล้นไปแถว 3 */
+  .na/* 1. สำหรับจอคอมพิวเตอร์: ดึงเมนูทั้งหมดให้อยู่แถวเดียวกันพอดี ไม่ล้นไปแถว 3 */
 .nav-links {
   order: 3 !important;
   width: 100% !important;
@@ -1064,133 +1064,6 @@ header.navbar {
   }
 }
   </style>
-
-<style id="ks-mobile-universal-fix">
-/* Universal Mobile Layout Fix (iPhone / Android / Foldables) */
-html, body {
-  max-width: 100vw !important;
-  overflow-x: hidden !important;
-}
-
-@media (max-width: 768px) {
-  body {
-    padding-top: 76px !important;
-  }
-
-  /* Header / Navbar: compact 2-row flex so logo and action pills never overlap */
-  header.navbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    padding: 8px 10px !important;
-    height: auto !important;
-    min-height: 64px !important;
-  }
-
-  header.navbar .brand {
-    flex: 1 1 140px !important;
-    min-width: 0 !important;
-    gap: 6px !important;
-  }
-
-  header.navbar .brand-icon {
-    font-size: 1.35rem !important;
-    flex-shrink: 0 !important;
-  }
-
-  header.navbar .brand-info h1 {
-    font-size: 0.82rem !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
-  header.navbar .brand-info span {
-    font-size: 0.56rem !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
-  header.navbar .nav-actions {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    gap: 3px !important;
-    flex-shrink: 0 !important;
-  }
-
-  header.navbar .vip-active-badge {
-    font-size: 0.58rem !important;
-    padding: 2px 6px !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-  }
-
-  header.navbar #main-auth-btn,
-  header.navbar #logout-btn {
-    font-size: 0.62rem !important;
-    padding: 3px 8px !important;
-    height: auto !important;
-  }
-
-  /* Fix any floating/fixed badges injected inside category section on mobile */
-  #category-bar [style*="position: fixed"],
-  #category-bar [style*="position:fixed"],
-  #category-bar [style*="position: absolute"],
-  #category-bar [style*="position:absolute"] {
-    position: static !important;
-    width: auto !important;
-    max-width: 100% !important;
-    margin: 4px 0 !important;
-    z-index: auto !important;
-  }
-
-  /* Sticky category jump bar */
-  .ks-hub-jump {
-    top: 72px !important;
-    z-index: 40 !important;
-  }
-
-  /* Poster grid: clean 1-col on narrow phones, 2-col on wide phones */
-  .ks-poster-grid {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
-  }
-
-  .ks-poster-body {
-    padding: 12px 12px 14px !important;
-  }
-
-  .ks-poster-title {
-    font-size: 0.96rem !important;
-  }
-
-  .ks-poster-desc {
-    font-size: 0.76rem !important;
-  }
-
-  /* Prevent horizontal overflow on cards, tables, modals */
-  .main-grid,
-  .card-form-astro,
-  .ks-category-drawer,
-  .modal-content {
-    max-width: 100% !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-
-  .be-dob-flex {
-    grid-template-columns: 1fr 1.2fr 1fr !important;
-    gap: 6px !important;
-  }
-}
-</style>
-
 </head>
 <body>
 
@@ -1590,21 +1463,42 @@ html, body {
       .ks-t-soon { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.45); }
     </style>
 
+    <style id="ks-poster-mobile-2col">
+      @media (max-width: 768px) {
+        .ks-poster-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+        }
+        .ks-poster-img {
+          aspect-ratio: 4 / 3 !important;
+        }
+        .ks-poster-body {
+          padding: 10px 8px 12px !important;
+        }
+        .ks-poster-title {
+          font-size: 0.78rem !important;
+          line-height: 1.25 !important;
+        }
+        .ks-poster-desc {
+          font-size: 0.64rem !important;
+          line-height: 1.35 !important;
+          margin-bottom: 8px !important;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .ks-poster-cta {
+          font-size: 0.68rem !important;
+          padding: 5px 10px !important;
+        }
+      }
+</style>
     <div class="ks-hub-wrap">
       <div class="ks-hub-head">
         <div class="ks-hub-kicker"><i class="fa-solid fa-sparkles"></i> KRIT SHINE ASTROLOGY · ศูนย์รวมศาสตร์พยากรณ์ 6 หมวด</div>
         <h3 class="category-section-title" style="margin-bottom: 4px;"><i class="fa-solid fa-wand-magic-sparkles"></i> เลือกหมวดเพื่อเปิดดูศาสตร์ย่อยภายใน</h3>
       </div>
-
-      <!-- แถบเลือกหมวดหมู่ด้านบน -->
-      <nav class="ks-hub-jump" aria-label="เลือกหมวดศาสตร์">
-        <button type="button" class="ks-hub-jump-btn is-active" data-cat-jump="1" onclick="selectCategoryHub(1, true)">① ผูกดวง</button>
-        <button type="button" class="ks-hub-jump-btn" data-cat-jump="2" onclick="selectCategoryHub(2, true)">② ดาวจร</button>
-        <button type="button" class="ks-hub-jump-btn" data-cat-jump="3" onclick="selectCategoryHub(3, true)">③ ความรัก</button>
-        <button type="button" class="ks-hub-jump-btn" data-cat-jump="4" onclick="selectCategoryHub(4, true)">④ เลขศาสตร์</button>
-        <button type="button" class="ks-hub-jump-btn" data-cat-jump="5" onclick="selectCategoryHub(5, true)">⑤ เสริมดวง</button>
-        <button type="button" class="ks-hub-jump-btn" data-cat-jump="6" onclick="selectCategoryHub(6, true)">⑥ จิตวิญญาณ</button>
-      </nav>
 
       <!-- การ์ดโปสเตอร์ 6 หมวด (ใช้ชื่อไฟล์ .png ที่อัปโหลดแล้ว) -->
       <div class="ks-poster-grid">
