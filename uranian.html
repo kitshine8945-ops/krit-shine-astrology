@@ -392,6 +392,11 @@
       return Number(Math.min(diff, 22.5 - diff).toFixed(2));
     }
 
+    function foldOrb22_5(degA, degB) {
+      const diff = modAngle(degA - degB, 22.5);
+      return Math.min(diff, 22.5 - diff);
+    }
+
     function formatDeg(angle) {
       const rounded = Number(Number(angle).toFixed(2));
       return (Object.is(rounded, -0) ? 0 : rounded).toFixed(2);
@@ -441,15 +446,8 @@
     }
 
     function buildDynamicAntisciaText(
-      planetName,
-      degreeInSign,
-      antisciaSign,
-      contraSign,
-      houseNum,
-      linkedPlanet,
-      natalSunSign,
-      natalMoonSign,
-      natalAscSign
+      planetName, degreeInSign, antisciaSign, contraSign, houseNum, linkedPlanet,
+      natalSunSign, natalMoonSign, natalAscSign
     ) {
       const coreMeaning = {
         'คิวปิโด':   'ดึงดูดมิตรภาพ หุ้นส่วน และโอกาสจากคนรอบตัว',
@@ -521,6 +519,8 @@
       }
       const d = (dateObj.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
       if (bodyName === 'Moon') return modAngle(218.316 + 13.176396 * d, 360);
+      if (bodyName === 'Jupiter') return modAngle(34.35 + 0.08309 * d, 360);
+      if (bodyName === 'Saturn') return modAngle(50.08 + 0.03346 * d, 360);
       const L = modAngle(280.460 + 0.9856474 * d, 360);
       const g = modAngle(357.528 + 0.9856003 * d, 360) * (Math.PI / 180);
       return modAngle(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360);
@@ -601,9 +601,7 @@
               const minOrb = Math.min(dSun, dMoon, dAsc);
               const nearestAxis = minOrb === dSun ? 'Sun' : minOrb === dMoon ? 'Moon' : 'ASC';
               aspects.push({
-                pair: `${a.key} — ${b.key}`,
-                label,
-                orb: Number(orb.toFixed(2)),
+                pair: `${a.key} — ${b.key}`, label, orb: Number(orb.toFixed(2)),
                 text: buildDynamicMidpointText(a.key, b.key, hNo, nearestAxis, minOrb),
                 meta: `Orb ${orb.toFixed(2)}° · ศูนย์กลาง ${mp.signPos} · จาน 90°: ${a.deg90}° / ${b.deg90}°`
               });
@@ -640,22 +638,14 @@
 
         const degInSign = modAngle(antiscia, 30);
         const prediction = buildDynamicAntisciaText(
-          p.key,
-          degInSign,
-          antiHarm.signName,
-          contraHarm.signName,
-          hNo,
+          p.key, degInSign, antiHarm.signName, contraHarm.signName, hNo,
           bestMatch ? bestMatch.target.key : null,
-          anchors.Sun.signName,
-          anchors.Moon.signName,
-          anchors.ASC.signName
+          anchors.Sun.signName, anchors.Moon.signName, anchors.ASC.signName
         );
 
         return {
-          key: p.key,
-          prediction,
-          antisciaPos: antiHarm.signPos,
-          contraPos: contraHarm.signPos,
+          key: p.key, prediction,
+          antisciaPos: antiHarm.signPos, contraPos: contraHarm.signPos,
           linkText: bestMatch
             ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)`
             : `สะท้อนอิสระ ${antiHarm.signName} / ตรงข้าม ${contraHarm.signName}`
@@ -676,11 +666,42 @@
       return { counts, minVal, maxVal, dominant, dominantList, weakest, weakestList };
     }
 
-    function generateUranianMonthlyCalendar(transitYearCE, natalTnp, transitTnp, ascDeg) {
+    function buildMonthly225Text(monthIdx, sunDeg, transitYearBE, houseNum, matchedTnp, transitJupDeg, transitSatDeg) {
+      const area = (HOUSE_THEMES[houseNum] || HOUSE_THEMES[1]).area;
+      const orbJup = foldOrb22_5(sunDeg, transitJupDeg);
+      const orbSat = foldOrb22_5(sunDeg, transitSatDeg);
+
+      let yearlyTrigger = '';
+      if (orbJup <= 1.2) {
+        yearlyTrigger = ` • พฤหัสจรปี ${transitYearBE} (ห่าง ${orbJup.toFixed(2)}°) หนุนโอกาสและการขยายตัวด้าน${area}`;
+      } else if (orbSat <= 1.2) {
+        yearlyTrigger = ` • เสาร์จรปี ${transitYearBE} (ห่าง ${orbSat.toFixed(2)}°) บีบให้จัดระเบียบและรับผิดชอบด้าน${area}`;
+      } else {
+        const yearCycle = (transitYearBE + monthIdx) % 3;
+        const cycleNotes = [
+          ` • รอบปี ${transitYearBE}: เน้นวางแผน เก็บข้อมูล และคัดกรองจังหวะด้าน${area}`,
+          ` • รอบปี ${transitYearBE}: เร่งลงมือทำ ปิดงาน และตัดสินใจให้ขาดด้าน${area}`,
+          ` • รอบปี ${transitYearBE}: เก็บเกี่ยวผลลัพธ์ ต่อยอด และปรับสมดุลด้าน${area}`
+        ];
+        yearlyTrigger = cycleNotes[yearCycle];
+      }
+
+      if (matchedTnp) {
+        const core = getTnpPairCore(matchedTnp.key, matchedTnp.key);
+        return `เรือน ${houseNum} (${area}): อาทิตย์จรเข้ามุม 22.5° กับ${matchedTnp.key}กำเนิด (${core})${yearlyTrigger}`;
+      }
+      return `เรือน ${houseNum} (${area}): ปรับจังหวะพื้นฐานของเรือนชะตา${yearlyTrigger}`;
+    }
+
+    function generateUranianMonthlyCalendar(transitYearCE, transitYearBE, natalTnp, transitTnp, ascDeg) {
       const orbLimit = 1.5;
       return MONTHS_TH.map((monthName, monthIndex) => {
-        const sunHarm = getHarmonics(calcBodyLonDeg(new Date(Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0)), 'Sun'));
-        const hNo = houseOfDeg(sunHarm.deg360, ascDeg);
+        const mDate = new Date(Date.UTC(transitYearCE, monthIndex, 15, 12, 0, 0));
+        const sunDeg = calcBodyLonDeg(mDate, 'Sun');
+        const sunHarm = getHarmonics(sunDeg);
+        const hNo = houseOfDeg(sunDeg, ascDeg);
+        const jupDeg = calcBodyLonDeg(mDate, 'Jupiter');
+        const satDeg = calcBodyLonDeg(mDate, 'Saturn');
 
         let bestNatal = natalTnp[0], minNatalDiff = 999;
         natalTnp.forEach((item) => {
@@ -695,14 +716,14 @@
         });
 
         const inOrb = minNatalDiff <= orbLimit;
+        const advice = buildMonthly225Text(monthIndex, sunDeg, transitYearBE, hNo, inOrb ? bestNatal : null, jupDeg, satDeg);
+
         return {
           month: `${monthName} (15)`,
           sun22_5: `${sunHarm.signPos} · เรือน ${hNo} · 22.5°: ${formatDeg(sunHarm.deg22_5)}°`,
           inOrb,
-          planet: inOrb ? `${bestNatal.key}กำเนิด (ห่าง ${minNatalDiff.toFixed(2)}°)` : `ใกล้สุด ${bestNatal.key} (${minNatalDiff.toFixed(2)}°)`,
-          advice: inOrb
-            ? `เรือน ${hNo}: ${getUranianPrediction(bestTransit.key, bestNatal.key)}`
-            : `เรือน ${hNo} (${HOUSE_THEMES[hNo].area}) · เทียบ ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°)`
+          planet: inOrb ? `${bestNatal.key}กำเนิด (ห่าง ${minNatalDiff.toFixed(2)}°)` : `ใกล้สุด ${bestTransit.key}จร (ห่าง ${minTransitDiff.toFixed(2)}°)`,
+          advice
         };
       });
     }
@@ -731,15 +752,12 @@
         const axisLabel = nearestAxis === 'Sun' ? 'อาทิตย์' : nearestAxis === 'Moon' ? 'จันทร์' : 'ลัคนา';
 
         return {
-          label,
-          pair: `${a} / ${b}`,
+          label, pair: `${a} / ${b}`,
           reading: buildDynamicMidpointText(a, b, hNo, nearestAxis, minTriggerOrb <= 2.0 ? minTriggerOrb : minPersonal),
           triggerMeta: minTriggerOrb <= 2.0 && triggerKey
             ? `เรือน ${hNo} · จุดชนวน ${triggerKey} (${minTriggerOrb.toFixed(2)}°)`
             : `เรือน ${hNo} · ใกล้${axisLabel} ${minPersonal.toFixed(2)}°`,
-          mid360: formatDeg(mp.deg360),
-          mid90: formatDeg(mp.deg90),
-          mid22_5: formatDeg(mp.deg22_5),
+          mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5),
           signPos: mp.signPos
         };
       });
@@ -881,7 +899,7 @@
           <div class="sub-box"><strong>${mp.label} (${mp.pair})</strong>${mp.reading}<div class="tech-note">พิกัดจริง ${mp.signPos} (${mp.mid360}°) · จาน 90°: ${mp.mid90}° · จาน 22.5°: ${mp.mid22_5}° · ${mp.triggerMeta}</div></div>
         `).join('');
 
-        const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, natalTnp, transitTnp, ascDeg).map((row) => `
+        const monthsHtml = generateUranianMonthlyCalendar(tBE - 543, tBE, natalTnp, transitTnp, ascDeg).map((row) => `
           <div class="month-cell ${row.inOrb ? 'peak' : 'focus'}"><strong>${row.month}</strong><div style="color:#cbd5e1;margin-top:2px;"><strong style="color:${row.inOrb ? '#86efac' : '#ffd700'};">${row.planet}</strong></div><div style="color:#e2e8f0;font-size:0.78rem;margin-top:4px;">${row.advice}</div><div class="tech-note">อาทิตย์จร ${row.sun22_5}</div></div>
         `).join('');
 
