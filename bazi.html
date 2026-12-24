@@ -1062,23 +1062,6 @@
 
     initSelects();
     checkVipAndSession();
-    ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE']
-      .forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('change', () => {
-            if (
-              document.getElementById('baziDay').value &&
-              document.getElementById('baziMonth').value &&
-              document.getElementById('baziYearBE').value &&
-              document.getElementById('baziHour').value !== '' &&
-              document.getElementById('baziMinute').value !== ''
-            ) {
-              handleManualCalculate();
-            }
-          });
-        }
-      });
   </script>
 </body>
 </html>
