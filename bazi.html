@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <style>
     :root {
       --bg-midnight: #040816;
@@ -208,7 +209,7 @@
     <section class="hero-box">
       <h1><i class="fa-solid fa-yin-yang"></i> ห้องวิเคราะห์ปาจื่อ (BaZi) เจาะลึก 4 เสาหลัก & ปีชง</h1>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        กรอกวันเดือนปีเกิดและเวลา (ชั่วโมง:นาที) เพื่อคำนวณ 4 เสาหลัก ตรวจปีชง/ชงร่วม คำทำนาย 10 ดิถีโหมดฟรี และรายงาน VIP ฉบับสมบูรณ์ (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
+        กรอกวันเดือนปีเกิด เวลาเกิด เขตเวลา และลองจิจูด (ถ้าทราบ) เพื่อคำนวณ 4 เสาหลักตามจุดเปลี่ยนสุริยคติจริง ตรวจปีจรและรายงาน VIP (ไม่มีการบันทึกข้อมูลดวงลงเซิร์ฟเวอร์)
       </p>
 
       <div class="form-grid no-print">
@@ -243,7 +244,37 @@
           </div>
         </div>
         <div class="field">
-          <label>ปีจรที่ต้องการตรวจชง (พ.ศ.)</label>
+          <label>เขตเวลา ณ สถานที่เกิด (UTC)</label>
+          <select id="baziUtcOffset" class="control">
+            <option value="7" selected>UTC+7 (ประเทศไทย)</option>
+            <option value="8">UTC+8</option><option value="9">UTC+9</option>
+            <option value="6">UTC+6</option><option value="5">UTC+5</option>
+            <option value="4">UTC+4</option><option value="3">UTC+3</option>
+            <option value="2">UTC+2</option><option value="1">UTC+1</option>
+            <option value="0">UTC+0</option><option value="-1">UTC-1</option>
+            <option value="-2">UTC-2</option><option value="-3">UTC-3</option>
+            <option value="-4">UTC-4</option><option value="-5">UTC-5</option>
+            <option value="-6">UTC-6</option><option value="-7">UTC-7</option>
+            <option value="-8">UTC-8</option><option value="-9">UTC-9</option>
+            <option value="-10">UTC-10</option><option value="-11">UTC-11</option>
+            <option value="-12">UTC-12</option><option value="10">UTC+10</option>
+            <option value="11">UTC+11</option><option value="12">UTC+12</option>
+            <option value="13">UTC+13</option><option value="14">UTC+14</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ลองจิจูดสถานที่เกิด (ถ้าทราบ)</label>
+          <input id="baziLongitude" class="control" type="number" min="-180" max="180" step="0.0001" placeholder="เช่น กรุงเทพฯ 100.5018">
+        </div>
+        <div class="field">
+          <label>เกณฑ์เปลี่ยนวันยามชวด</label>
+          <select id="baziDayBoundary" class="control">
+            <option value="0" selected>00:00 น. (เที่ยงคืน)</option>
+            <option value="23">23:00 น. (ต้นยามชวด)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ปีจร (ปีสุริยคติที่เริ่มลี่ชุน) พ.ศ.</label>
           <select id="transitYearBE" class="control"></select>
         </div>
       </div>
@@ -290,7 +321,7 @@
     </div>
 
     <div class="pdpa">
-      <strong>หมายเหตุทางโหราศาสตร์ & PDPA:</strong> หากเกิดก่อน 4 ก.พ. ตามจุดเปลี่ยนลี่ชุน (立春) ระบบจะปรับเสาปีถอยหลัง 1 ปีให้อัตโนมัติ ระบบไม่มีการจัดเก็บหรือบันทึกดวงชะตาลงฐานข้อมูลภายนอก
+      <strong>หมายเหตุทางโหราศาสตร์ & PDPA:</strong> เสาปีเปลี่ยน ณ เวลาที่ดวงอาทิตย์มีลองจิจูดปรากฏ 315° (ลี่ชุน) และเสาเดือนเปลี่ยนตาม 12 สารท Jie ที่ลองจิจูดทุก 30° ระบบใช้เขตเวลาที่เลือกเทียบเวลาเกิดกับเวลาสารท และใช้ลองจิจูดเพื่อปรับเวลาสุริยะสำหรับเสาวัน/เสายามเมื่อผู้ใช้ระบุพิกัด ระบบไม่มีการจัดเก็บดวงชะตาลงฐานข้อมูลภายนอก ทั้งนี้การตีความเป็นศาสตร์ความเชื่อและอาจต่างกันตามสำนัก
     </div>
   </main>
 
@@ -491,6 +522,9 @@
       document.getElementById('baziYearBE').value = '';
       document.getElementById('baziHour').value = '';
       document.getElementById('baziMinute').value = '';
+      document.getElementById('baziLongitude').value = '';
+      document.getElementById('baziUtcOffset').value = '7';
+      document.getElementById('baziDayBoundary').value = '0';
       lastComputed = null;
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       document.getElementById('vipSection').innerHTML = '';
@@ -603,13 +637,92 @@
       return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
     }
 
-    function calcStartLuckAge(yearCE, month, day, dirForward) {
-      const birthDate = new Date(yearCE, month - 1, day);
-      const termDay = 5;
-      const refDate = dirForward
-        ? (day < termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month, termDay))
-        : (day >= termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month - 2, termDay));
-      return Math.max(1, Math.round(Math.max(1, Math.abs((birthDate - refDate) / 86400000)) / 3));
+    const JIE_TERMS = [
+      { month: 1, lon: 285, branch: 1, name: '小寒' },
+      { month: 2, lon: 315, branch: 2, name: '立春' },
+      { month: 3, lon: 345, branch: 3, name: '驚蟄' },
+      { month: 4, lon: 15, branch: 4, name: '清明' },
+      { month: 5, lon: 45, branch: 5, name: '立夏' },
+      { month: 6, lon: 75, branch: 6, name: '芒種' },
+      { month: 7, lon: 105, branch: 7, name: '小暑' },
+      { month: 8, lon: 135, branch: 8, name: '立秋' },
+      { month: 9, lon: 165, branch: 9, name: '白露' },
+      { month: 10, lon: 195, branch: 10, name: '寒露' },
+      { month: 11, lon: 225, branch: 11, name: '立冬' },
+      { month: 12, lon: 255, branch: 0, name: '大雪' }
+    ];
+
+    function getJieEventsAround(yearCE) {
+      if (!window.Astronomy || typeof Astronomy.SearchSunLongitude !== 'function') {
+        throw new Error('โหลดระบบดาราศาสตร์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วโหลดหน้าใหม่');
+      }
+      const events = [];
+      for (let y = yearCE - 1; y <= yearCE + 1; y++) {
+        for (const term of JIE_TERMS) {
+          const start = new Date(Date.UTC(y, term.month - 1, 1, 0, 0, 0));
+          const found = Astronomy.SearchSunLongitude(term.lon, start, 20);
+          if (!found || !found.date || Number.isNaN(found.date.getTime())) {
+            throw new Error(`คำนวณเวลาสารท ${term.name} ไม่สำเร็จ (${y})`);
+          }
+          events.push({ ...term, year: y, instant: found.date });
+        }
+      }
+      return events.sort((a, b) => a.instant - b.instant);
+    }
+
+    function getSolarYearAndMonth(birthInstant, birthYearCE) {
+      const events = getJieEventsAround(birthYearCE);
+      const liChunEvents = events.filter(e => e.lon === 315);
+      const currentLiChun = liChunEvents.filter(e => e.instant <= birthInstant).pop();
+      if (!currentLiChun) throw new Error('ไม่พบเวลาลี่ชุนก่อนเวลาเกิด');
+      const solarYearCE = currentLiChun.year;
+      const yearStemIdx = (((solarYearCE - 4) % 10) + 10) % 10;
+      const yearBranchIdx = (((solarYearCE - 4) % 12) + 12) % 12;
+
+      const previousJie = events.filter(e => e.instant <= birthInstant).pop();
+      if (!previousJie) throw new Error('ไม่พบจุดเปลี่ยนสารทก่อนเวลาเกิด');
+      const monthBranchIdx = previousJie.branch;
+      const tigerStart = [2, 4, 6, 8, 0][yearStemIdx % 5];
+      const monthStemIdx = (tigerStart + (((monthBranchIdx - 2) % 12) + 12) % 12) % 10;
+
+      return { yearStemIdx, yearBranchIdx, monthStemIdx, monthBranchIdx, solarYearCE, previousJie, events };
+    }
+
+    function calcStartLuckAge(birthInstant, dirForward, events) {
+      const candidates = events.filter(e => dirForward ? e.instant > birthInstant : e.instant < birthInstant);
+      if (!candidates.length) throw new Error('ไม่พบจุดสารทสำหรับคำนวณวัยจร');
+      const ref = dirForward ? candidates[0] : candidates[candidates.length - 1];
+      const days = Math.abs(ref.instant.getTime() - birthInstant.getTime()) / 86400000;
+      // Traditional conversion: 3 days = 1 year; retain one decimal for display.
+      return Math.max(0.1, Math.round((days / 3) * 10) / 10);
+    }
+
+    function equationOfTimeMinutes(date) {
+      const start = Date.UTC(date.getUTCFullYear(), 0, 0);
+      const dayOfYear = Math.floor((date.getTime() - start) / 86400000);
+      const hour = date.getUTCHours() + date.getUTCMinutes() / 60;
+      const gamma = 2 * Math.PI / 365 * (dayOfYear - 1 + (hour - 12) / 24);
+      return 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+        - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+    }
+
+    function getBirthClockContext(yearCE, month, day, hour, minute, utcOffset) {
+      const localAsUtc = Date.UTC(yearCE, month - 1, day, hour, minute, 0);
+      const birthInstant = new Date(localAsUtc - utcOffset * 3600000);
+      const lonValue = document.getElementById('baziLongitude').value.trim();
+      let solarCorrectionMinutes = 0;
+      let correctionLabel = 'ใช้เวลาท้องถิ่นตามนาฬิกา (ยังไม่ได้ระบุลองจิจูด)';
+      if (lonValue !== '') {
+        const longitude = Number(lonValue);
+        if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+          throw new Error('ลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180 องศา');
+        }
+        const localDate = new Date(localAsUtc);
+        solarCorrectionMinutes = 4 * (longitude - 15 * utcOffset) + equationOfTimeMinutes(localDate);
+        correctionLabel = `ปรับเวลาสุริยะจริงโดยลองจิจูด ${longitude.toFixed(4)}° (แก้ ${solarCorrectionMinutes.toFixed(1)} นาที)`;
+      }
+      const solarClock = new Date(localAsUtc + solarCorrectionMinutes * 60000);
+      return { birthInstant, solarClock, solarCorrectionMinutes, correctionLabel };
     }
 
     function calcFiveElementScores(pillars) {
@@ -757,31 +870,42 @@
       }
       const gender = document.getElementById('baziGender').value;
       const yearCE = yearBE - 543;
-      const beforeLiChun = (month === 1) || (month === 2 && day < 4);
-      const baziYearCE = beforeLiChun ? yearCE - 1 : yearCE;
+      const utcOffset = Number(document.getElementById('baziUtcOffset').value || 7);
+      const dayBoundary = Number(document.getElementById('baziDayBoundary').value || 0);
+      let clockContext, solarPillars;
+      try {
+        clockContext = getBirthClockContext(yearCE, month, day, hour, minute, utcOffset);
+        solarPillars = getSolarYearAndMonth(clockContext.birthInstant, yearCE);
+      } catch (err) {
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('emptyNotice').textContent = err.message || 'คำนวณปฏิทินดาราศาสตร์ไม่สำเร็จ';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
 
-      const yearStemIdx = (((baziYearCE - 4) % 10) + 10) % 10;
-      const yearBranchIdx = (((baziYearCE - 4) % 12) + 12) % 12;
-
-      const monthBranchMap = [1,2,3,4,5,6,7,8,9,10,11,0];
-      const monthBranchIdx = monthBranchMap[month - 1];
-      const tigerStart = [2,4,6,8,0][yearStemIdx % 5];
-      const monthStemIdx = (tigerStart + (((monthBranchIdx - 2) % 12) + 12) % 12) % 10;
-
-      const jdn = jdnFromGregorian(yearCE, month, day);
+      const { yearStemIdx, yearBranchIdx, monthStemIdx, monthBranchIdx } = solarPillars;
+      const solarClock = clockContext.solarClock;
+      let effectiveDayDate = new Date(Date.UTC(solarClock.getUTCFullYear(), solarClock.getUTCMonth(), solarClock.getUTCDate()));
+      if (dayBoundary === 23 && solarClock.getUTCHours() >= 23) {
+        effectiveDayDate = new Date(effectiveDayDate.getTime() + 86400000);
+      }
+      const jdn = jdnFromGregorian(effectiveDayDate.getUTCFullYear(), effectiveDayDate.getUTCMonth() + 1, effectiveDayDate.getUTCDate());
       const dayStemIdx = (((jdn + 9) % 10) + 10) % 10;
       const dayBranchIdx = (((jdn + 1) % 12) + 12) % 12;
 
-      const hourBranchIdx = Math.floor((((hour + minute / 60) + 1) % 24) / 2);
+      const solarHour = solarClock.getUTCHours() + solarClock.getUTCMinutes() / 60;
+      const hourBranchIdx = Math.floor(((solarHour + 1) % 24) / 2);
       const ratStart = [0,2,4,6,8][dayStemIdx % 5];
       const hourStemIdx = (ratStart + hourBranchIdx) % 10;
-      const nearBoundary = (minute <= 5 || minute >= 55) && (hour % 2 === 1);
+      const nearBoundary = (solarClock.getUTCMinutes() <= 5 || solarClock.getUTCMinutes() >= 55) && (solarClock.getUTCHours() % 2 === 1);
 
       const transitCE = transitBE - 543;
       const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
       const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
+      const birthLocalTerm = new Date(solarPillars.previousJie.instant.getTime() + utcOffset * 3600000);
+      const termLocalText = `${birthLocalTerm.getUTCDate()}/${birthLocalTerm.getUTCMonth()+1}/${birthLocalTerm.getUTCFullYear()} ${String(birthLocalTerm.getUTCHours()).padStart(2,'0')}:${String(birthLocalTerm.getUTCMinutes()).padStart(2,'0')} น.`;
       const pillars = [
         { label: 'เสาปี (บรรพบุรุษ)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
         { label: 'เสาเดือน (อาชีพ/ฐานะ)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
@@ -798,8 +922,10 @@
             <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง & ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].ch}${BRANCHES[tBranchIdx].ch} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
               เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
-              ${beforeLiChun ? '· ปรับเสาปีตามเกณฑ์ก่อนลี่ชุน (4 ก.พ.)' : ''}
-              ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
+              · ปี/เดือนตัดตามเวลาสารทจริง (${solarPillars.previousJie.name})
+              · ${clockContext.correctionLabel}
+              · เกณฑ์เปลี่ยนวัน ${dayBoundary === 23 ? '23:00 น.' : '00:00 น.'}
+              ${nearBoundary ? '· เวลาใกล้รอยต่อเปลี่ยนยาม ควรตรวจสอบเวลาเกิด' : ''}
             </div>
           </div>
           <span class="badge-clash ${clash.cls}">${clash.level}</span>
@@ -896,9 +1022,9 @@
         const fsAvoid = FENGSHUI_BY_ELEM[yj.jiPrimary];
         const fsAvoidSec = FENGSHUI_BY_ELEM[yj.jiSecondary];
 
-        const dirForward = (gender === 'male' && dm.pol === 'yang') || (gender === 'female' && dm.pol === 'yin');
-        const startAge = calcStartLuckAge(yearCE, month, day, dirForward);
-        const currentAgeYang = Math.max(1, (transitBE - yearBE) + 1);
+        const dirForward = (gender === 'male' && STEMS[yearStemIdx].pol === 'yang') || (gender === 'female' && STEMS[yearStemIdx].pol === 'yin');
+        const startAge = calcStartLuckAge(clockContext.birthInstant, dirForward, solarPillars.events);
+        const currentAgeYang = Math.max(1, (transitBE - (solarPillars.solarYearCE + 543)) + 1);
 
         const luckList = Array.from({ length: 6 }, (_, i) => {
           const sIdx = dirForward ? (monthStemIdx + i + 1) % 10 : (monthStemIdx - i - 1 + 100) % 10;
@@ -1076,7 +1202,7 @@
             </div>
             <div class="mobile-cards">${pillarCardsMobile}</div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. มหาจร 10 ปี (ทิศทาง: ${dirForward ? 'เดินหน้า' : 'ถอยหลัง'} · เริ่มประมาณอายุ ${startAge} ปี)</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. มหาจร 10 ปี (ทิศทาง: ${dirForward ? 'เดินหน้า' : 'ถอยหลัง'} · เริ่มประมาณอายุ ${startAge.toFixed(1)} ปี)</h4>
             <div class="luck-strip" style="margin-bottom:16px;">${cyclesHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">3. ปฏิกิริยาพิเศษในดวงเดิม (刑沖合害) & วิถีทำมาหากินจากเสาเดือน</h4>
@@ -1126,7 +1252,7 @@
 
     initSelects();
     checkVipAndSession();
-    ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE']
+    ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE', 'baziUtcOffset', 'baziLongitude', 'baziDayBoundary']
       .forEach(id => {
         const el = document.getElementById(id);
         if (el) {
