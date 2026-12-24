@@ -12622,6 +12622,77 @@ function printReportBox() {
 })();
 </script>
 
+
+<script id="ks-clean-recovery-patch">
+(function() {
+  if (typeof window.scrollToSection !== 'function') {
+    window.scrollToSection = function(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+  if (typeof window.scrollToForm !== 'function') {
+    window.scrollToForm = function() {
+      var el = document.getElementById('birth-form') || document.getElementById('birthDay');
+      if (el) {
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    };
+  }
+  if (typeof window.scrollToFormVip !== 'function') {
+    window.scrollToFormVip = function() {
+      if (typeof window.switchTierMode === 'function') window.switchTierMode('vip');
+      window.scrollToForm();
+    };
+  }
+  if (typeof window.switchTierMode !== 'function') {
+    window.switchTierMode = function(mode) {
+      if (typeof AppState !== 'undefined') AppState.currentTierMode = mode;
+      var btnFree = document.getElementById('btn-mode-free');
+      var btnVip = document.getElementById('btn-mode-vip');
+      if (btnFree) btnFree.classList.toggle('active', mode === 'free');
+      if (btnVip) btnVip.classList.toggle('active', mode === 'vip');
+      var vipSec = document.getElementById('vip-transit-input-section');
+      if (vipSec) vipSec.style.display = (mode === 'vip') ? 'block' : 'none';
+    };
+  }
+  if (typeof window.closeModal !== 'function') {
+    window.closeModal = function(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    };
+  }
+  if (typeof window.openFeatureModal !== 'function') {
+    window.openFeatureModal = function(name) {
+      var el = document.getElementById('modal-' + name);
+      if (el) el.style.display = 'flex';
+    };
+  }
+  if (typeof window.renderLottoVipContent !== 'function') {
+    window.renderLottoVipContent = function() {
+      var container = document.getElementById('lottoVipContent');
+      if (!container) return;
+      var isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
+      if (!isVip) {
+        container.innerHTML = '<div style="padding:14px;color:#ffd700;">กรุณาสมัครสมาชิก VIP เพื่อดูเลขเด่นเฉพาะบุคคล</div>';
+        return;
+      }
+      var tD = parseInt(document.getElementById('transitDay') && document.getElementById('transitDay').value, 10) || 16;
+      var tM = parseInt(document.getElementById('transitMonth') && document.getElementById('transitMonth').value, 10) || 10;
+      var tY = parseInt(document.getElementById('transitYearBE') && document.getElementById('transitYearBE').value, 10) || 2569;
+      var asc = (typeof AppState !== 'undefined' && AppState.currentCalculatedAscIndex != null) ? AppState.currentCalculatedAscIndex : 1;
+      var vipSeed = 10000 + tM * 100 + tD;
+      var v1 = (vipSeed + asc) % 10;
+      var v2 = ((vipSeed * 5 + asc) % 9) + 1;
+      var v3 = ((vipSeed * 9 + tD) % 8) + 2;
+      container.innerHTML = '<div style="font-size:1.5rem;font-weight:700;color:#ffd700;">เลขเด่น VIP: ' + v3 + v1 + v2 + '</div>' +
+        '<div style="font-size:0.85rem;color:#cfd8dc;margin-top:6px;">อิงวันจร ' + tD + '/' + tM + '/' + tY + '</div>';
+    };
+  }
+})();
+</script>
+
 </body></html>');
     
     printWindow.document.close();
