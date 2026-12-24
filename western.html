@@ -257,6 +257,17 @@
       9: 'ดูจริงจังและมีวุฒิภาวะ', 10: 'ดูล้ำสมัยและแตกต่าง', 11: 'ดูนุ่มนวลและรับฟังเก่ง'
     };
 
+    const SIGN_RULER = {
+      0: 'Mars',    1: 'Venus',   2: 'Mercury', 3: 'Moon',
+      4: 'Sun',     5: 'Mercury', 6: 'Venus',   7: 'Mars',
+      8: 'Jupiter', 9: 'Saturn',  10: 'Saturn', 11: 'Jupiter'
+    };
+
+    const PLANET_TH_LABEL = {
+      Sun: 'อาทิตย์', Moon: 'จันทร์', Mercury: 'พุธ', Venus: 'ศุกร์',
+      Mars: 'อังคาร', Jupiter: 'พฤหัสฯ', Saturn: 'เสาร์', ASC: 'ลัคนา'
+    };
+
     const ELEM_CAREER_RULE = {
       ไฟ: 'เน้นงานสร้างกระแส การบุกเบิก และคุมงบไม่ให้บาน',
       ดิน: 'เน้นงานวางระบบ สินทรัพย์ และความสม่ำเสมอระยะยาว',
@@ -379,42 +390,42 @@
     };
 
     const TRANSIT_PAIR_COPY = {
-      'Sun|Sun|0': 'รอบปีที่เปิดหน้าตัวตนเต็มที่ เหมาะเริ่มงานใหม่ที่อยากให้คนจำ แต่ต้องระวังความมั่นใจเกินตัวจนไม่ฟังเสียงทักท้วง',
-      'Sun|Venus|0': 'เสน่ห์และการเจรจาโดดเด่นเป็นพิเศษ ได้รับความเอ็นดูในงานขายหรือความสัมพันธ์ ระวังใช้จ่ายตามใจเพราะอยากให้รางวัลตัวเอง',
-      'Jupiter|Moon|0': 'อารมณ์เบิกบานและมีผู้ใหญ่หนุนเรื่องครอบครัว/ที่อยู่อาศัย เหมาะขยับขยายฐานชีวิต แต่ระวังอุ่นใจเกินไปจนประมาทงบประมาณ',
-      'Jupiter|Mars|90': 'ไฟทำงานพุ่งสูงและอยากขยายงานเร็ว แต่ระวังรับงานซ้อนหลายทางจนเหนื่อยล้าหรือปะทะกับคนรอบข้าง',
-      'Saturn|Venus|0': 'บทเรียนเรื่องความรักและการเงินที่ต้องพิสูจน์ความจริงจัง อาจตึงตัวเรื่องงบหรือระยะห่าง แต่ถ้าประคองได้จะมั่นคงยาว',
-      'Saturn|Venus|60': 'จังหวะวางรากฐานรายได้และสัญญาอย่างเป็นขั้นเป็นตอน ผู้ใหญ่ไว้ใจเรื่องความรับผิดชอบ เหมาะเก็บออมและคัดกรองคน'
+      'Sun|Sun|0': 'เปิดหน้าตัวตนเต็มที่ เหมาะเริ่มงานใหม่ที่อยากให้คนจำ แต่ระวังความมั่นใจเกินตัวจนไม่ฟังเสียงทักท้วง',
+      'Sun|Venus|0': 'เสน่ห์และการเจรจาโดดเด่นเป็นพิเศษ ได้รับความเอ็นดูในงานขายหรือความสัมพันธ์ ระวังใช้จ่ายตามใจ',
+      'Jupiter|Moon|0': 'อารมณ์เบิกบานและมีผู้ใหญ่หนุนเรื่องครอบครัวหรือที่อยู่อาศัย เหมาะขยับขยายฐานชีวิต',
+      'Jupiter|Mars|90': 'ไฟทำงานพุ่งสูงและอยากขยายงานเร็ว แต่ระวังรับงานซ้อนหลายทางจนเหนื่อยล้าหรือปะทะกัน',
+      'Saturn|Venus|0': 'พิสูจน์ความจริงจังในความรักและการเงิน อาจตึงตัวเรื่องงบหรือระยะห่าง แต่ถ้าประคองได้จะมั่นคงยาว',
+      'Saturn|Venus|60': 'วางรากฐานรายได้และสัญญาอย่างเป็นขั้นเป็นตอน ผู้ใหญ่ไว้ใจเรื่องความรับผิดชอบ'
     };
 
     const TRANSIT_ASPECT_VIP = {
       Sun: {
-        0: 'จังหวะสปอตไลต์ส่องตรงจุด เหมาะกับการเปิดตัวผลงานและตัดสินใจเรื่องสำคัญ แต่ต้องระวังการเร่งจนลืมฟังคนรอบข้าง',
-        60: 'จังหวะเปิดทางสะดวก ผู้ใหญ่หรือคนใกล้ตัวช่วยต่อยอดงานและบทสนทนาให้ลื่นขึ้น',
-        90: 'จังหวะเร่งเครื่องและบททดสอบ ต้องคุมอารมณ์ไม่ให้ใจร้อนและแยกงานเร่งด่วนออกจากงานสำคัญ',
-        120: 'จังหวะไหลลื่นและลงตัว แผนที่วางไว้เริ่มเห็นผลเป็นรูปธรรมโดยไม่ต้องฝืน',
-        180: 'จังหวะชั่งน้ำหนักและปรับสมดุล ต้องตกลงเงื่อนไขกับคนรอบข้างหรือหุ้นส่วนให้ชัด'
+        0: 'สปอตไลต์ส่องตรงจุด เหมาะเปิดตัวผลงานและตัดสินใจเรื่องสำคัญ แต่ระวังการเร่งจนลืมฟังคนรอบข้าง',
+        60: 'เปิดทางสะดวก ผู้ใหญ่หรือคนใกล้ตัวช่วยต่อยอดงานและบทสนทนาให้ลื่นขึ้น',
+        90: 'เร่งเครื่องและบททดสอบ ต้องคุมอารมณ์ไม่ให้ใจร้อนและแยกงานเร่งด่วนออกจากงานสำคัญ',
+        120: 'ไหลลื่นและลงตัว แผนที่วางไว้เริ่มเห็นผลเป็นรูปธรรมโดยไม่ต้องฝืน',
+        180: 'ชั่งน้ำหนักและปรับสมดุล ต้องตกลงเงื่อนไขกับคนรอบข้างหรือหุ้นส่วนให้ชัด'
       },
       Mars: {
-        0: 'พลังลุยสูงมาก เหมาะกับงานบุกเบิก แต่ต้องคุมงบและไม่ใช้แรงจนหมดก่อนปิดงาน',
+        0: 'พลังลุยสูงมาก เหมาะกับงานบุกเบิก แต่คุมงบและไม่ใช้แรงจนหมดก่อนปิดงาน',
         60: 'ลงมือทำแล้วเห็นผลไว การเจรจาและปิดดีลเดินหน้าได้คล่องตัว',
         90: 'ระวังแรงปะทะและงานซ้อนหลายทาง ควรลดความเร็วคำพูดและเลี่ยงการโต้เถียง',
         120: 'พลังงานเข้าที่ แก้ปัญหาหน้างานได้เร็วและได้แรงหนุนจากทีม',
         180: 'บททดสอบแรงกดดันจากภายนอก ควรตั้งรับด้วยข้อมูลและเหตุผล'
       },
       Jupiter: {
-        0: 'จังหวะขยายตัวและรับโอกาสใหม่ ผู้ใหญ่พร้อมหนุนเรื่องตำแหน่งหรือกิจการ',
+        0: 'ขยายตัวและรับโอกาสใหม่ ผู้ใหญ่พร้อมหนุนเรื่องตำแหน่งหรือกิจการ',
         60: 'โชคจากเครือข่าย การเรียน และการติดต่อสื่อสารพาคนดีๆ เข้ามา',
-        90: 'ขยายตัวไวแต่ต้องคุมงบและเวลา ระวังรับงานเกินตัวหรือขยายทุนเร็วเกินไป',
+        90: 'ขยายตัวไวแต่คุมงบและเวลา ระวังรับงานเกินตัวหรือขยายทุนเร็วเกินไป',
         120: 'ช่วงเวลาแห่งความสำเร็จและราบรื่น สิ่งที่ลงแรงไว้เริ่มออกดอกออกผล',
-        180: 'จังหวะทบทวนทิศทางการเติบโต เลือกโฟกัสเฉพาะเป้าหมายที่คุ้มค่าที่สุด'
+        180: 'ทบทวนทิศทางการเติบโต เลือกโฟกัสเฉพาะเป้าหมายที่คุ้มค่าที่สุด'
       },
       Saturn: {
-        0: 'จังหวะวางรากฐานสำคัญของชีวิต ต้องรับผิดชอบงานใหญ่และสร้างมาตรฐานใหม่',
+        0: 'วางรากฐานสำคัญของชีวิต ต้องรับผิดชอบงานใหญ่และสร้างมาตรฐานใหม่',
         60: 'ความพยายามเริ่มเห็นผลมั่นคง วินัยและความสม่ำเสมอสร้างความน่าเชื่อถือ',
         90: 'บททดสอบความอดทนและระบบงาน งานอาจเดินช้าหรือมีเงื่อนไขจุกจิกมากขึ้น',
         120: 'รางวัลของคนมีวินัย โครงสร้างชีวิตและการงานเข้าที่เหมาะกับสัญญาระยะยาว',
-        180: 'จังหวะคัดกรองสิ่งที่ไม่จำเป็น ปรับปรุงคุณภาพงานและงบค้างคา'
+        180: 'คัดกรองสิ่งที่ไม่จำเป็น ปรับปรุงคุณภาพงานและงบค้างคา'
       }
     };
 
@@ -444,14 +455,9 @@
     };
 
     const ASPECT_FOCUS_HINT = {
-      Sun: 'ตัวตนและเป้าหมายหลัก',
-      Moon: 'อารมณ์และการใช้จ่าย',
-      Mercury: 'การสื่อสารและการตัดสินใจ',
-      Venus: 'ความรักและมูลค่าทรัพย์สิน',
-      Mars: 'แรงลุยและการรับมือความขัดแย้ง',
-      Jupiter: 'การขยายตัวและความมั่นใจ',
-      Saturn: 'วินัยและภาระรับผิดชอบ',
-      ASC: 'ภาพลักษณ์และจังหวะชีวิต'
+      Sun: 'ตัวตนและเป้าหมายหลัก', Moon: 'อารมณ์และการใช้จ่าย', Mercury: 'การสื่อสารและการตัดสินใจ',
+      Venus: 'ความรักและมูลค่าทรัพย์สิน', Mars: 'แรงลุยและการรับมือความขัดแย้ง',
+      Jupiter: 'การขยายตัวและความมั่นใจ', Saturn: 'วินัยและภาระรับผิดชอบ', ASC: 'ภาพลักษณ์และจังหวะชีวิต'
     };
 
     const ASPECT_TYPE_NOTES = {
@@ -561,22 +567,15 @@
     function calcExactSolarReturnDate(natalSunDeg, yearCE, birthDateObj) {
       const target = mod360(natalSunDeg);
       const approx = new Date(Date.UTC(
-        yearCE,
-        birthDateObj.getUTCMonth(),
-        birthDateObj.getUTCDate(),
-        birthDateObj.getUTCHours(),
-        birthDateObj.getUTCMinutes(),
-        0
+        yearCE, birthDateObj.getUTCMonth(), birthDateObj.getUTCDate(),
+        birthDateObj.getUTCHours(), birthDateObj.getUTCMinutes(), 0
       ));
       let low = approx.getTime() - 3 * 86400000;
       let high = approx.getTime() + 3 * 86400000;
       const signedDiff = (ms) => ((mod360(calcSunLonTropical(new Date(ms))) - target + 540) % 360) - 180;
       let fLow = signedDiff(low);
       let fHigh = signedDiff(high);
-      if (fLow > 0 && fHigh < 0) {
-        low -= 2 * 86400000;
-        fLow = signedDiff(low);
-      }
+      if (fLow > 0 && fHigh < 0) { low -= 2 * 86400000; fLow = signedDiff(low); }
       for (let i = 0; i < 45; i++) {
         const mid = (low + high) / 2;
         const fMid = signedDiff(mid);
@@ -731,8 +730,28 @@
       const tHouse = houseOfSign(tr.signIdx, ascIdx);
       const copy = TRANSIT_PAIR_COPY[`${tr.key}|${best.target}|${best.angle}`]
         || TRANSIT_ASPECT_VIP[tr.key]?.[best.angle]
-        || 'จังหวะดาวจรขยับเปลี่ยนน้ำหนักชีวิต';
+        || `ส่งอิทธิพลต่อเรือนที่ ${tHouse} (${SIGNS_TH[tr.signIdx]})`;
       return { ...best, tHouse, copy };
+    }
+
+    function getHouseRulerSummary(signIdx, byKey, ascIdx) {
+      const rulerKey = SIGN_RULER[signIdx] || 'Jupiter';
+      const rulerPlanet = byKey[rulerKey];
+      const rulerLabel = PLANET_TH_LABEL[rulerKey] || rulerKey;
+      if (!rulerPlanet) return `เจ้าเรือน${SIGNS_TH[signIdx]} (${rulerLabel})`;
+      const rHouse = houseOfSign(rulerPlanet.signIdx, ascIdx);
+      const note = PLANET_IN_HOUSE_VIP[rulerKey]?.[rHouse] || 'ส่งอิทธิพลตามจังหวะของเรือนที่สถิต';
+      return `เจ้าเรือน${rulerLabel}สถิตเรือนที่ ${rHouse} (${SIGNS_TH[rulerPlanet.signIdx]}) — ${note}`;
+    }
+
+    function getTransitInHouseSummary(houseNo, transit, natal, ascIdx) {
+      const hits = transit.filter((tr) => tr.key !== 'ASC' && houseOfSign(tr.signIdx, ascIdx) === houseNo);
+      if (!hits.length) return null;
+      return hits.map((tr) => {
+        const label = PLANET_TH_LABEL[tr.key] || tr.key;
+        const dom = pickDominantTransit(tr, natal, ascIdx);
+        return `ดาว${label}จรเข้าเรือนที่ ${houseNo} (${SIGNS_TH[tr.signIdx]}) ส่งผลให้${dom.copy}`;
+      }).join(' และ');
     }
 
     function buildFreeCardsData(byKey, ascIdx) {
@@ -761,31 +780,46 @@
 
     function buildDynamicDeepDive4(byKey, natal, transit, ascIdx, srAscIdx, transitYearBE) {
       const tMap = Object.fromEntries(transit.map((p) => [p.key, p]));
-      const h2House = houseOfSign((ascIdx + 1) % 12, ascIdx);
-      const h7House = houseOfSign((ascIdx + 6) % 12, ascIdx);
-      const h8House = houseOfSign((ascIdx + 7) % 12, ascIdx);
-      const jup = pickDominantTransit(tMap.Jupiter, natal, ascIdx);
-      const sat = pickDominantTransit(tMap.Saturn, natal, ascIdx);
-      const ven = pickDominantTransit(tMap.Venus, natal, ascIdx);
-      const sun = pickDominantTransit(tMap.Sun, natal, ascIdx);
+
+      const sunIdx = byKey.Sun.signIdx;
+      const moonIdx = byKey.Moon.signIdx;
+      const sunHouse = houseOfSign(sunIdx, ascIdx);
+      const moonHouse = houseOfSign(moonIdx, ascIdx);
+      const identityText =
+        `พื้นดวงกำเนิดวางลัคนา${SIGNS_TH[ascIdx]} (${RISING_TRAIT[ascIdx]}) ` +
+        `ผสานแก่นอาทิตย์ที่เรือน ${sunHouse} ${SIGNS_TH[sunIdx]} (${SUN_TRAIT[sunIdx]}) ` +
+        `และอารมณ์จันทร์ที่เรือน ${moonHouse} ${SIGNS_TH[moonIdx]} (${MOON_TRAIT[moonIdx]})`;
+
+      const h2Sign = (ascIdx + 1) % 12;
+      const h8Sign = (ascIdx + 7) % 12;
+      const h2Ruler = getHouseRulerSummary(h2Sign, byKey, ascIdx);
+      const h2Transit = getTransitInHouseSummary(2, transit, natal, ascIdx) || getTransitInHouseSummary(8, transit, natal, ascIdx);
+      const wealthText = h2Transit
+        ? `ฐานรายได้หลักอิงเรือนที่ 2 (${SIGNS_TH[h2Sign]}) โดยมี${h2Ruler} · จังหวะปี ${transitYearBE} ${h2Transit}`
+        : `ฐานรายได้หลักอิงเรือนที่ 2 (${SIGNS_TH[h2Sign]}) โดยมี${h2Ruler} · จังหวะปี ${transitYearBE} ควรตามดูแรงหนุนจาก${getHouseRulerSummary(h8Sign, byKey, ascIdx)}`;
+
+      const h7Sign = (ascIdx + 6) % 12;
+      const venusHouse = houseOfSign(byKey.Venus.signIdx, ascIdx);
+      const h7Ruler = getHouseRulerSummary(h7Sign, byKey, ascIdx);
+      const h7Transit = getTransitInHouseSummary(7, transit, natal, ascIdx);
+      const loveText = h7Transit
+        ? `พื้นดวงความรักอิงเรือนที่ 7 (${SIGNS_TH[h7Sign]}) และศุกร์เรือน ${venusHouse} (${SIGNS_TH[byKey.Venus.signIdx]}) โดยมี${h7Ruler} · ปี ${transitYearBE} ${h7Transit}`
+        : `พื้นดวงความรักอิงเรือนที่ 7 (${SIGNS_TH[h7Sign]}) และศุกร์เรือน ${venusHouse} (${SIGNS_TH[byKey.Venus.signIdx]}) โดยมี${h7Ruler} · ปี ${transitYearBE} เน้นการรักษาสมดุลความสัมพันธ์ตามจังหวะเดิม`;
+
+      const srSign = SIGNS_TH[srAscIdx];
+      const jupNatalHouse = houseOfSign(tMap.Jupiter.signIdx, ascIdx);
+      const satNatalHouse = houseOfSign(tMap.Saturn.signIdx, ascIdx);
+      const jupDom = pickDominantTransit(tMap.Jupiter, natal, ascIdx);
+      const satDom = pickDominantTransit(tMap.Saturn, natal, ascIdx);
+      const yearOverviewText =
+        `ปี พ.ศ. ${transitYearBE} รับลัคนา SR ที่ราศี${srSign} · พฤหัสฯ จรตกเรือนกำเนิดที่ ${jupNatalHouse} (${SIGNS_TH[tMap.Jupiter.signIdx]}) ช่วยให้${jupDom.copy} ` +
+        `ส่วนเสาร์จรตกเรือนกำเนิดที่ ${satNatalHouse} (${SIGNS_TH[tMap.Saturn.signIdx]}) กำกับให้${satDom.copy}`;
 
       return [
-        {
-          title: '1. เจาะลึกนิสัยใจคอและตัวตนที่แท้จริง',
-          text: `รอบปีนี้ (รับลัคนาปี ${SIGNS_TH[srAscIdx]}) จังหวะตัวตนขยับตามแรงสนับสนุนในเรือนที่ ${jup.tHouse}: ${jup.copy}`
-        },
-        {
-          title: '2. เส้นทางความร่ำรวย โชคลาภ และวิธีหาเงิน',
-          text: `เมื่อเทียบฐานการเงินเรือนที่ ${h2House} และ ${h8House} ในรอบปีนี้ ${sat.copy} ควบคู่กับแรงหนุนเรื่องมูลค่าจาก ${ven.copy}`
-        },
-        {
-          title: '3. ดวงความรัก คู่ครอง และลักษณะเนื้อคู่',
-          text: `มุมสัมพันธ์รอบเรือนคู่ที่ ${h7House} ในรอบปีนี้เอนไปทาง ${ven.copy} ควรสื่อสารความคาดหวังให้ชัดก่อนผูกมัด`
-        },
-        {
-          title: `4. ดวงชะตาภาพรวมประจำปี พ.ศ. ${transitYearBE}`,
-          text: `${sun.copy} และต้องประคองจังหวะไม่ให้หลุดกรอบตาม ${sat.copy}`
-        }
+        { title: '1. เจาะลึกนิสัยใจคอและตัวตนที่แท้จริง', text: identityText },
+        { title: '2. เส้นทางความร่ำรวย โชคลาภ และวิธีหาเงิน', text: wealthText },
+        { title: '3. ดวงความรัก คู่ครอง และลักษณะเนื้อคู่', text: loveText },
+        { title: `4. ดวงชะตาภาพรวมประจำปี พ.ศ. ${transitYearBE}`, text: yearOverviewText }
       ];
     }
 
