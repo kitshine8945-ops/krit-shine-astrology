@@ -408,6 +408,27 @@
         || '✨ จังหวะกระตุ้นพลังงานสำคัญในดวงชะตา ควรวางแผนอย่างมีสติและลงมือทำตามเป้าหมาย';
     }
 
+    function describeOrbIntensity(orb) {
+      if (orb <= 0.5) return 'แรงปะทะ/จุดตัดสนิทมาก (ออกผลชัดเจนและเร็ว)';
+      if (orb <= 1.5) return 'มีน้ำหนักชัดเจน (เห็นผลในจังหวะสำคัญของชีวิต)';
+      if (orb <= 3.5) return 'เป็นแรงผลักรอง (ค่อยๆ ก่อตัวตามสถานการณ์)';
+      return 'อยู่ห่างจากจุดศูนย์กลาง (เน้นการประคองตัวมากกว่าการหักล้าง)';
+    }
+
+    function describeElementRelation(elemA, elemB) {
+      if (elemA === elemB) return `ธาตุสอดคล้องกัน (${elemA}) พลังงานไปในทางเดียวกัน`;
+      const pair = [elemA, elemB].sort().join('-');
+      const map = {
+        'ดิน-ไฟ': 'ดินคุมไฟ (ต้องระวังความอึดอัดจากการถูกจำกัดกรอบ)',
+        'ลม-ไฟ': 'ลมโหมไฟ (ไอเดียไวแต่ระวังวู่วามและหมดแรงเร็ว)',
+        'น้ำ-ไฟ': 'น้ำข่มไฟ (อารมณ์แทรกการตัดสินใจ ควรพักก่อนลงมือ)',
+        'ดิน-ลม': 'ดินกับลมต่างทิศ (ต้องแปลงทฤษฎีเป็นขั้นตอนที่จับต้องได้)',
+        'ดิน-น้ำ': 'ดินอุ้มน้ำ (เหมาะกับการวางฐานระยะยาวแต่ระวังจมกับความหลัง)',
+        'ลม-น้ำ': 'ลมกับน้ำผสานกัน (อ่านคนเก่งแต่ระวังอ่อนไหวเกินเหตุ)'
+      };
+      return map[pair] || 'พลังสองด้านต้องปรับสมดุลกัน';
+    }
+
     function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
       const jd = dateObj.getTime() / 86400000 + 2440587.5;
       const T = (jd - 2451545.0) / 36525.0;
@@ -451,7 +472,6 @@
       });
     }
 
-    // คำนวณแกนชะตาตามดวงจริง (เลือกดาวในกลุ่มที่เข้ามุมใกล้แกนลัคนา/อาทิตย์กำเนิดของเจ้าชะตาที่สุด)
     function buildDynamicAxisReading(candidateKeys, natalMap, ascHarmonic, sunHarm) {
       let bestPair = [candidateKeys[0], candidateKeys[1]];
       let bestMid = calculateMidpoint(natalMap[bestPair[0]].deg360, natalMap[bestPair[1]].deg360);
@@ -459,6 +479,7 @@
         getOrb22_5(bestMid.deg22_5, ascHarmonic.deg22_5),
         getOrb22_5(bestMid.deg22_5, sunHarm.deg22_5)
       );
+      let anchorName = 'แกนอาทิตย์';
 
       for (let i = 0; i < candidateKeys.length; i++) {
         for (let j = i + 1; j < candidateKeys.length; j++) {
@@ -472,19 +493,19 @@
             bestOrb = minOrb;
             bestPair = [kA, kB];
             bestMid = mp;
+            anchorName = orbAsc <= orbSun ? 'แกนลัคนา' : 'แกนอาทิตย์';
           }
         }
       }
 
       const [p1, p2] = bestPair;
-      const anchorName = getOrb22_5(bestMid.deg22_5, ascHarmonic.deg22_5) <= getOrb22_5(bestMid.deg22_5, sunHarm.deg22_5)
-        ? 'แกนลัคนา'
-        : 'แกนอาทิตย์';
-      const elemNote = ELEM_RULE[bestMid.elem];
+      const intensity = describeOrbIntensity(bestOrb);
+      const relation = describeElementRelation(bestMid.elem, sunHarm.elem);
+      const baseNote = getUranianPrediction(p1, p2).replace(/^[^\s]+\s/, '');
 
       return {
         pairLabel: `${p1} / ${p2}`,
-        text: `${getUranianPrediction(p1, p2)} (ศูนย์รังสีอยู่ราศี${bestMid.signName} ธาตุ${bestMid.elem}: เน้น${elemNote.drive})`,
+        text: `${intensity} — ${relation} · ภาพรวมแกนนี้: ${baseNote}`,
         meta: `คู่เด่น ${p1}/${p2} · ศูนย์กลาง ${bestMid.signPos} · ใกล้${anchorName} ${bestOrb.toFixed(2)}°`
       };
     }
@@ -534,7 +555,6 @@
       return aspects.sort((x, y) => x.orb - y.orb);
     }
 
-    // จุดสะท้อนเปลี่ยนคำทำนายจริงตามดาวที่สะท้อนถึง หรือราศี/ธาตุที่จุดสะท้อนตกอยู่
     function calcAntisciaList(tnpList) {
       return tnpList.map((p) => {
         const deg = parseFloat(p.deg360);
@@ -557,10 +577,9 @@
           }
         });
 
-        const elemRule = ELEM_RULE[antiHarm.elem];
         const prediction = bestMatch
-          ? `${getUranianPrediction(p.key, bestMatch.target.key)} (สะท้อนเชื่อมถึง${bestMatch.target.key}ในราศี${antiHarm.signName})`
-          : `เงาสะท้อนของ${p.key}ตกในราศี${antiHarm.signName} (ธาตุ${antiHarm.elem}) ส่งผลให้เบื้องหลังเรื่อง${TNP_DOMAIN_TRAIT[p.key]}ต้องอาศัยการ${elemRule.drive}`;
+          ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (${describeOrbIntensity(bestMatch.orb)}) — ${describeElementRelation(antiHarm.elem, contraHarm.elem)}`
+          : `เงาสะท้อนอยู่${antiHarm.signName} (ธาตุ${antiHarm.elem}) ส่วนแรงต้านอยู่${contraHarm.signName} (ธาตุ${contraHarm.elem}) — เน้น${ELEM_RULE[antiHarm.elem].drive} โดยระวัง${ELEM_RULE[contraHarm.elem].risk}`;
 
         return {
           key: p.key,
@@ -569,7 +588,7 @@
           contraPos: contraHarm.signPos,
           linkText: bestMatch
             ? `${bestMatch.type}เชื่อม ${bestMatch.target.key} (ห่าง ${bestMatch.orb.toFixed(2)}°)`
-            : `สะท้อนอิสระในราศี${antiHarm.signName} (ธาตุ${antiHarm.elem})`
+            : `สะท้อนอิสระในราศี${antiHarm.signName} / ตรงข้าม${contraHarm.signName}`
         };
       });
     }
@@ -621,7 +640,6 @@
       });
     }
 
-    // สมการศูนย์รังสีเปลี่ยนคำทำนายตามดาวหรือลัคนาที่อยู่ใกล้ศูนย์รังสีนั้นจริง
     function buildUranianMidpoints(natalTnp, ascHarmonic, sunHarm) {
       const byKey = Object.fromEntries(natalTnp.map((p) => [p.key, p]));
       return [
@@ -632,7 +650,6 @@
       ].map(([a, b, label]) => {
         const mp = calculateMidpoint(byKey[a].deg360, byKey[b].deg360);
 
-        // หาดาวกำเนิด (นอกคู่ a,b) หรือลัคนา/อาทิตย์ ที่เข้ามุมใกล้ศูนย์รังสีนี้ที่สุด
         let triggerKey = null;
         let minTriggerOrb = 999;
         natalTnp.forEach((cand) => {
@@ -646,35 +663,28 @@
 
         const orbAsc = getOrb22_5(mp.deg22_5, ascHarmonic.deg22_5);
         const orbSun = getOrb22_5(mp.deg22_5, sunHarm.deg22_5);
-        const elemRule = ELEM_RULE[mp.elem];
+        const rel = describeElementRelation(mp.elem, ascHarmonic.elem);
 
         let reading = '';
         let triggerMeta = '';
         if (minTriggerOrb <= 2.0 && triggerKey) {
-          reading = `${getUranianPrediction(a, triggerKey)} โดยศูนย์รังสี ${a}/${b} ตกในราศี${mp.signName} (ธาตุ${mp.elem}) มี${triggerKey}เป็นตัวจุดชนวนหลัก`;
+          const trigNote = getUranianPrediction(a, triggerKey).replace(/^[^\s]+\s/, '');
+          reading = `ถูกจุดชนวนโดย ${triggerKey} (${describeOrbIntensity(minTriggerOrb)}) — ${rel} · ${trigNote}`;
           triggerMeta = `จุดชนวน: ${triggerKey} (ห่าง ${minTriggerOrb.toFixed(2)}°)`;
-        } else if (orbAsc <= 2.0) {
-          reading = `${getUranianPrediction(a, b)} โดยศูนย์รังสีนี้กระทบแกนลัคนาโดยตรงในราศี${mp.signName} ส่งผลเด่นต่อภาพลักษณ์และการตัดสินใจส่วนตัว`;
-          triggerMeta = `กระทบแกนลัคนา (ห่าง ${orbAsc.toFixed(2)}°)`;
-        } else if (orbSun <= 2.0) {
-          reading = `${getUranianPrediction(a, b)} โดยศูนย์รังสีนี้กระทบแกนอาทิตย์ในราศี${mp.signName} ขับเคลื่อนเป้าหมายชีวิตอย่างชัดเจน`;
-          triggerMeta = `กระทบแกนอาทิตย์ (ห่าง ${orbSun.toFixed(2)}°)`;
+        } else if (orbAsc <= 2.0 || orbSun <= 2.0) {
+          const targetLabel = orbAsc <= orbSun ? 'แกนลัคนา' : 'แกนอาทิตย์';
+          const dOrb = Math.min(orbAsc, orbSun);
+          reading = `กระทบ${targetLabel}โดยตรง (${describeOrbIntensity(dOrb)}) — ${rel}`;
+          triggerMeta = `กระทบ${targetLabel} (ห่าง ${dOrb.toFixed(2)}°)`;
         } else {
-          reading = `${getUranianPrediction(a, b)} ศูนย์รังสีตกในราศี${mp.signName} (ธาตุ${mp.elem}) จึงแสดงผลผ่านการ${elemRule.drive}`;
+          reading = `ศูนย์รังสีในราศี${mp.signName} · ${rel} · ควรใช้${ELEM_RULE[mp.elem].drive}เป็นหลัก`;
           triggerMeta = `ใกล้${triggerKey} ${minTriggerOrb.toFixed(2)}° · ราศี${mp.signName}`;
         }
 
         return {
-          label,
-          pair: `${a} / ${b}`,
-          reading,
-          triggerMeta,
-          mid360: formatDeg(mp.deg360),
-          mid90: formatDeg(mp.deg90),
-          mid22_5: formatDeg(mp.deg22_5),
-          ascRef: formatDeg(ascHarmonic.deg90),
-          signPos: mp.signPos,
-          elem: mp.elem
+          label, pair: `${a} / ${b}`, reading, triggerMeta,
+          mid360: formatDeg(mp.deg360), mid90: formatDeg(mp.deg90), mid22_5: formatDeg(mp.deg22_5),
+          ascRef: formatDeg(ascHarmonic.deg90), signPos: mp.signPos, elem: mp.elem
         };
       });
     }
