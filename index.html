@@ -1448,7 +1448,7 @@ header.navbar {
           <img class="ks-poster-img" src="cat-1-natal.png" alt="หมวด 1 ผูกดวงและวิเคราะห์พื้นชะตา">
           <div class="ks-poster-body">
             <div class="ks-poster-title">① ผูกดวงและวิเคราะห์พื้นชะตา</div>
-            <div class="ks-poster-desc">ลัคนาไทย สากล เลข 7 ตัว กราฟชีวิต มหาทักษา ฉัตรสามชั้น ยูเรเนียน ปาจื่อ ซาจู</div>
+            <div class="ks-poster-desc">ลัคนาไทย สากล เลข 7 ตัว กราฟชีวิต ลัคนาไทย สากล เลข 7 ตัว กราฟชีวิต มหาทักษา</div>
             <span class="ks-poster-cta">เข้าดู 9 ศาสตร์ <i class="fa-solid fa-chevron-down"></i></span>
           </div>
         </div>
@@ -12560,6 +12560,34 @@ function printReportBox() {
     #category-bar .ks-tool-card {
       padding: 10px 6px !important;
       border-radius: 12px !important;
+    }
+  }
+</style>
+
+
+<style id="ks-floating-mobile-bottom">
+  @media (max-width: 768px) {
+    #ks-ai-top-left-badge,
+    [id*="ks-ai"][id*="badge"],
+    .ks-ai-floating-badge {
+      top: auto !important;
+      left: 10px !important;
+      bottom: 64px !important;
+      right: auto !important;
+      z-index: 99990 !important;
+      transform: scale(0.88);
+      transform-origin: bottom left;
+    }
+    #planetTransitPopup,
+    [id*="planetTransit"][id*="Popup"],
+    .planet-transit-popup {
+      top: auto !important;
+      left: 10px !important;
+      bottom: 16px !important;
+      right: auto !important;
+      z-index: 99990 !important;
+      transform: scale(0.88);
+      transform-origin: bottom left;
     }
   }
 </style>
