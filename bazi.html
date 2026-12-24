@@ -809,6 +809,11 @@
       const transitCE = transitBE - 543;
       const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
       const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
+      const transitStem = STEMS[tStemIdx];
+      const transitBranch = BRANCHES[tBranchIdx];
+      const transitGod = getTenGod(dayStemIdx, tStemIdx);
+      const transitBranchRelation = evaluateClash(yearBranchIdx, tBranchIdx);
+      const transitYearLabel = `พ.ศ. ${transitBE} (${transitStem.ch}${transitBranch.ch} · ${transitStem.th}/${transitBranch.th})`;
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
       const pillars = [
@@ -859,9 +864,6 @@
 
       const dm = STEMS[dayStemIdx];
       const r = FREE_READING_BY_ELEM[dm.elem];
-      const transitStem = STEMS[tStemIdx];
-      const transitBranch = BRANCHES[tBranchIdx];
-      const transitGod = getTenGod(dayStemIdx, tStemIdx);
       const transitElem = transitStem.elem;
       const annualTone = transitElem === dm.elem
         ? 'ธาตุปีจรเป็นธาตุเดียวกับดิถี ส่งเสริมความเป็นตัวเองและการแข่งขัน ควรวางขอบเขตกับคนรอบตัวให้ชัด'
@@ -1005,10 +1007,52 @@
           `ความสัมพันธ์ระยะยาวขึ้นอยู่กับการสื่อสารเรื่องภาระงานและพื้นที่ส่วนตัวไม่ให้สะสมจนกลายเป็นความเย็นชา ` +
           `หากคู่ครองหรือคนรักมีพลังธาตุ ${ELEM_TH[yj.yongPrimary]} หรือธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} จะช่วยประคองบรรยากาศครอบครัวและเกื้อหนุนฐานะร่วมกันได้ดียิ่งขึ้น`;
 
+        const transitGodKey = extractGodKey(transitGod);
+        const transitElem = transitStem.elem;
+        const transitBranchElem = transitBranch.elem;
+        const transitYearWork =
+          transitGodKey === '正官' || transitGodKey === '七殺'
+            ? `ปีจร ${transitYearLabel} ส่งดาวอำนาจ (${transitGod}) เข้ามาเด่น งานมีแนวโน้มเพิ่มความรับผิดชอบ การประเมินผลงาน และกฎระเบียบ ควรตกลงขอบเขตหน้าที่ให้ชัดก่อนรับงานหรือขยับตำแหน่ง`
+            : transitGodKey === '正印' || transitGodKey === '偏印'
+              ? `ปีจร ${transitYearLabel} ส่งดาว印 (${transitGod}) เด่น เหมาะกับการเรียนรู้ วางระบบ ขอคำแนะนำ และเตรียมความเชี่ยวชาญก่อนขยายงาน`
+              : transitGodKey === '食神' || transitGodKey === '傷官'
+                ? `ปีจร ${transitYearLabel} ส่งดาวผลงาน (${transitGod}) เด่น เหมาะกับการนำเสนอ สร้างผลงาน และใช้ความคิดใหม่ แต่ควรระวังการสื่อสารตรงเกินไปกับผู้มีอำนาจ`
+                : transitGodKey === '正財' || transitGodKey === '偏財'
+                  ? `ปีจร ${transitYearLabel} ส่งดาวทรัพย์ (${transitGod}) เด่น มีจังหวะจัดการรายได้ ลูกค้า หรือผลตอบแทนจากงาน ควรตรวจสัญญาและต้นทุนก่อนขยายกิจการ`
+                  : `ปีจร ${transitYearLabel} ส่งดาว ${transitGod} เข้ามากระตุ้นการทำงานร่วมกับคนอื่น ควรแบ่งหน้าที่ ผลประโยชน์ และความรับผิดชอบให้ชัด`;
+
+        const transitYearWealth =
+          transitGodKey === '正財' || transitGodKey === '偏財'
+            ? `ปีจรนี้ดาวทรัพย์ (${transitGod}) เข้ามาเกี่ยวข้องโดยตรง เหมาะกับการวางเป้ารายได้และติดตามกระแสเงินสด แต่ไม่ควรลงทุนหรือให้กู้เพราะความเกรงใจ`
+            : transitGodKey === '比肩' || transitGodKey === '劫財'
+              ? `ปีจรนี้เน้นการแข่งขันและการแบ่งปันทรัพยากร ควรแยกเงินส่วนตัวกับเงินร่วมลงทุน และทำข้อตกลงเรื่องผลประโยชน์เป็นลายลักษณ์อักษร`
+              : `ปีจรนี้ไม่ได้เน้นดาวทรัพย์โดยตรง ควรเน้นรักษารายได้หลัก คุมรายจ่าย และใช้ทักษะจากพื้นดวงสร้างรายได้เสริมอย่างเป็นขั้นตอน`;
+
+        const transitYearLove =
+          transitGodKey === '正財' || transitGodKey === '偏財'
+            ? `ปีจรนี้กระตุ้นเรื่องความมั่นคงและความรับผิดชอบต่อความสัมพันธ์ ควรคุยกันเรื่องเงิน ภาระ และแผนอนาคตให้ตรงไปตรงมา`
+            : transitGodKey === '比肩' || transitGodKey === '劫財'
+              ? `ปีจรนี้มีธีมการแข่งขัน ความเป็นตัวของตัวเอง และพื้นที่ส่วนตัว ควรระวังการเอาชนะกันหรือให้บุคคลอื่นเข้ามาแทรกการตัดสินใจของคู่`
+              : transitGodKey === '正官' || transitGodKey === '七殺'
+                ? `ปีจรนี้เพิ่มภาระและความคาดหวังต่อกัน ความสัมพันธ์จะราบรื่นขึ้นเมื่อแบ่งหน้าที่และกำหนดเวลาส่วนตัวให้สมดุล`
+                : `ปีจรนี้เน้นการสื่อสารและการปรับความเข้าใจ ควรพูดถึงความต้องการจริงแทนการคาดเดา`;
+
+        const transitYearHealth =
+          transitBranchRelation.level.includes('ชง') || transitBranchRelation.level.includes('ปะทะ')
+            ? `กิ่งปีจร ${transitBranch.ch} มีความสัมพันธ์แบบปะทะกับกิ่งปีเกิด (${transitBranchRelation.level}) ปีนี้ควรเผื่อเวลาและพลังงานสำหรับการเปลี่ยนแปลง ลดการหักโหม และระมัดระวังการเดินทาง`
+            : transitBranchRelation.level.includes('合') || transitBranchRelation.level.includes('สมพงศ์')
+              ? `กิ่งปีจร ${transitBranch.ch} มีความสัมพันธ์เกื้อหนุนกับกิ่งปีเกิด (${transitBranchRelation.level}) ใช้จังหวะนี้จัดระบบชีวิตและสร้างกิจวัตรสุขภาพที่ทำต่อเนื่องได้`
+              : `กิ่งปีจร ${transitBranch.ch} ให้ความสัมพันธ์กับกิ่งปีเกิดในระดับ ${transitBranchRelation.level} ควรดูแลสุขภาพตามพื้นฐานธาตุเดิมและรักษาความสม่ำเสมอ`;
+
+        const workAnalysisFinal = `${workAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearWork}`;
+        const wealthAnalysisFinal = `${wealthAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearWealth}`;
+        const loveAnalysisFinal = `${loveAnalysis}<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearLove}`;
+
         const healthAnalysis =
           `ควรดูแลอวัยวะที่เกี่ยวข้องกับธาตุที่อ่อนที่สุด (${ELEM_TH[lowestElem]} · ${scores[lowestElem]} คะแนน) ได้แก่ ${HEALTH_BY_ELEMENT[lowestElem]} ` +
           `พร้อมระวังภาวะเสียสมดุลจากธาตุที่มากเกินไป/จี้ซิ้ง (${ELEM_TH[yj.jiPrimary]} · ${scores[yj.jiPrimary]} คะแนน) เช่น ${HEALTH_BY_ELEMENT[yj.jiPrimary]} ` +
-          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) ควรจัดตารางนอนพักผ่อนให้สม่ำเสมอ เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ และทำบุญเสริมฐานะตามกำลัง`;
+          `ในปีจร พ.ศ. ${transitBE} (${clash.level}) ควรจัดตารางนอนพักผ่อนให้สม่ำเสมอ เลี่ยงสีต้องห้าม (${fsAvoid.avoidColor}) ในวันสำคัญ และทำบุญเสริมฐานะตามกำลัง` +
+          `<br><br><b>อิทธิพลปีจร ${transitBE}:</b> ${transitYearHealth}`;
 
         const careerByGod = getCareerByMonthGod(monthGod);
         const reactionText = reactionsInChart.length
@@ -1152,9 +1196,9 @@
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">6. บทวิเคราะห์เจาะลึก 4 ด้าน (VIP Synthesis)</h4>
             <div class="free-reading-grid">
-              <div class="free-box"><strong>การงาน & ตำแหน่ง</strong>${workAnalysis}</div>
-              <div class="free-box"><strong>การเงิน & โชคลาภ</strong>${wealthAnalysis}</div>
-              <div class="free-box"><strong>ความรัก & คู่ครอง</strong>${loveAnalysis}</div>
+              <div class="free-box"><strong>การงาน & ตำแหน่ง</strong>${workAnalysisFinal}</div>
+              <div class="free-box"><strong>การเงิน & โชคลาภ</strong>${wealthAnalysisFinal}</div>
+              <div class="free-box"><strong>ความรัก & คู่ครอง</strong>${loveAnalysisFinal}</div>
               <div class="free-box"><strong>สุขภาพ & การแก้เคล็ด</strong>${healthAnalysis}</div>
             </div>
           </div>
