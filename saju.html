@@ -201,8 +201,8 @@
       <span id="vipBadge" class="vip-pill"><i class="fa-solid fa-crown"></i> สมาชิก VIP</span>
       <a class="btn btn-ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก</a>
       <a class="btn btn-ghost" href="bazi.html"><i class="fa-solid fa-yin-yang"></i> ปาจื่อ (BaZi)</a>
-      <button type="button" class="btn btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
-      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" onclick="exitSajuPage()"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="btn btn-ghost no-print" data-action="print-saju"><i class="fa-solid fa-file-pdf"></i> พิมพ์ / บันทึก PDF</button>
+      <button type="button" class="btn-exit-x no-print" title="ออกจากหน้านี้" aria-label="ออกจากหน้านี้" data-action="exit-saju"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </header>
 
@@ -1259,7 +1259,7 @@ const sipsinLabel = {
             <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:14px;">
               ต้องเข้าสู่ระบบและสมัครสมาชิก VIP ก่อนจึงจะเปิดดูแดอุนปัจจุบัน ยงชิน/กีชิน ตาราง 5 ปี และบทวิเคราะห์ 4 ด้านได้
             </p>
-            <button type="button" class="btn btn-gold" onclick="goToVipMembership()">
+            <button type="button" class="btn btn-gold" data-action="vip-membership">
               <i class="fa-solid fa-crown"></i> สมัครสมาชิก VIP
             </button>
           </div>
@@ -1276,31 +1276,77 @@ const sipsinLabel = {
       }
     }
 
-    // Bind controls explicitly rather than relying on inline onclick attributes.
-    // This remains functional when the hosting site blocks inline event handlers.
-    initSelects();
+    // Robust startup: register click delegation before populating selects.
+    // This ensures a select initialization issue cannot leave every button inert.
+    function bindSajuPageControls() {
+      window.renderSaju = renderSaju;
+      window.setMode = setMode;
+      window.clearFormAndStorage = clearFormAndStorage;
+      window.exitSajuPage = exitSajuPage;
+      window.goToVipMembership = goToVipMembership;
 
-    const calculateButton = document.getElementById('btnCalculateSaju');
-    const clearButton = document.getElementById('btnClearSaju');
-    const freeButton = document.getElementById('btnFree');
-    const vipButton = document.getElementById('btnVip');
+      document.addEventListener('click', function (event) {
+        const button = event.target.closest('button');
+        if (!button) return;
 
-    if (calculateButton) calculateButton.addEventListener('click', renderSaju);
-    if (clearButton) clearButton.addEventListener('click', clearFormAndStorage);
-    if (freeButton) freeButton.addEventListener('click', () => setMode('free'));
-    if (vipButton) vipButton.addEventListener('click', () => setMode('vip'));
+        switch (button.id) {
+          case 'btnCalculateSaju':
+            event.preventDefault();
+            renderSaju();
+            break;
+          case 'btnClearSaju':
+            event.preventDefault();
+            clearFormAndStorage();
+            break;
+          case 'btnFree':
+            event.preventDefault();
+            setMode('free');
+            break;
+          case 'btnVip':
+            event.preventDefault();
+            setMode('vip');
+            break;
+          default:
+            if (button.matches('[data-action="exit-saju"]')) {
+              event.preventDefault();
+              exitSajuPage();
+            } else if (button.matches('[data-action="print-saju"]')) {
+              event.preventDefault();
+              window.print();
+            } else if (button.matches('[data-action="vip-membership"]')) {
+              event.preventDefault();
+              goToVipMembership();
+            }
+        }
+      }, true);
 
-    window.renderSaju = renderSaju;
-    window.setMode = setMode;
-    window.clearFormAndStorage = clearFormAndStorage;
-    window.exitSajuPage = exitSajuPage;
-    window.goToVipMembership = goToVipMembership;
+      try {
+        initSelects();
+      } catch (error) {
+        console.error('Saju select initialization failed:', error);
+        const notice = document.getElementById('emptyNotice');
+        if (notice) {
+          notice.style.display = 'block';
+          notice.textContent = 'เตรียมแบบฟอร์มไม่สำเร็จ: ' + (error?.message || 'เกิดข้อผิดพลาด');
+        }
+      }
 
-    ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
-      const field = document.getElementById(id);
-      if (field) field.addEventListener('change', invalidateSajuResult);
-    });
-    checkVipAndSession();
+      ['sajuDay','sajuMonth','sajuYearBE','sajuHour','sajuMinute','sajuProvince','transitYearBE'].forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.addEventListener('change', invalidateSajuResult);
+      });
+
+      // VIP lookup is non-blocking; failures must not disable the page.
+      Promise.resolve().then(() => checkVipAndSession()).catch(error => {
+        console.warn('Saju VIP initialization skipped:', error);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindSajuPageControls, { once: true });
+    } else {
+      bindSajuPageControls();
+    }
   </script>
 </body>
 </html>
