@@ -1573,8 +1573,8 @@ header.navbar {
           1: {
             title: 'หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา',
             items: [
-              { name: 'ผูกดวงลัคนา (โหราศาสตร์ไทย)', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();} } },
-              { name: 'โหราศาสตร์สากล (Natal Chart Big 3)', sub: 'Sun · Moon · Rising', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
+              { name: 'ผูกดวงลัคนา (โหราศาสตร์ไทย)', twoLine: 'ผูกดวงลัคนา<br>(โหราศาสตร์ไทย)', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();} } },
+              { name: 'โหราศาสตร์สากล (Natal Chart Big 3)', twoLine: 'โหราศาสตร์สากล<br>(Natal Chart Big 3)', sub: 'Sun · Moon · Rising', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
               { name: 'เลข 7 ตัว 4/9 ฐาน', sub: 'ฟรี vs VIP คลังทำนาย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-table-cells', href: 'num7base.html' },
               { name: 'กราฟชีวิต', sub: 'พยากรณ์ชะตา 1–84 ปี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-chart-line', href: 'life-graph.html' },
               { name: 'มหาทักษาเสวยอายุ', sub: 'เทวดาเสวยอายุ & แทรก', badge: 'FREE', cls: 'ks-t-free', icon: 'fa-ring', href: 'mahataksa.html' },
@@ -1662,10 +1662,21 @@ header.navbar {
               ? '<div class="cat-icon-circle">' + item.emoji + '</div>'
               : '<div class="cat-icon-circle"><i class="fa-solid ' + item.icon + '"></i></div>';
 
+            var displayName = item.name;
+            if (item.twoLine) {
+              displayName = item.twoLine;
+            } else if (item.name.indexOf(' (') > -1) {
+              displayName = item.name.replace(' (', '<br>(');
+            } else if (item.name.length > 18) {
+              var sp = item.name.lastIndexOf(' ', 18);
+              if (sp > 6) {
+                displayName = item.name.slice(0, sp) + '<br>' + item.name.slice(sp + 1);
+              }
+            }
             card.innerHTML =
               '<span class="ks-tool-badge ' + item.cls + '">' + item.badge + '</span>' +
               iconHtml +
-              '<div class="cat-name">' + item.name + '</div>' +
+              '<div class="cat-name">' + displayName + '</div>' +
               '<div class="cat-sub">' + item.sub + '</div>';
 
             if (item.action) {
@@ -12538,16 +12549,17 @@ function printReportBox() {
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
     printWindow.document.write('
-    <style id="ks-desktop-6cat-text-fix">
+    <style id="ks-desktop-6cat-2line-fix">
       @media (min-width: 769px) {
         .ks-drawer-grid {
           display: grid !important;
-          grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)) !important;
+          grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important;
           gap: 14px !important;
+          align-items: stretch !important;
         }
         .ks-tool-card {
           min-width: 0 !important;
-          overflow: hidden !important;
+          height: 100% !important;
           padding: 16px 12px !important;
           justify-content: flex-start !important;
         }
@@ -12556,7 +12568,12 @@ function printReportBox() {
           word-break: break-word !important;
           overflow-wrap: anywhere !important;
           font-size: 0.84rem !important;
-          line-height: 1.35 !important;
+          line-height: 1.32 !important;
+          min-height: 2.64em !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          text-align: center !important;
         }
         .ks-tool-card .cat-sub {
           white-space: normal !important;
@@ -12564,6 +12581,7 @@ function printReportBox() {
           overflow-wrap: anywhere !important;
           font-size: 0.72rem !important;
           line-height: 1.35 !important;
+          margin-top: auto !important;
         }
       }
     </style>
