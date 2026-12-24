@@ -264,6 +264,19 @@
       น้ำ: 'เน้นความเข้าใจบริบท งานบริการ การดูแล และจังหวะปรับตัว'
     };
 
+    const ELEMENT_PAIR_ADVICE = {
+      'ไฟ|ไฟ': 'พลังปะทะและไฟแรงสูงมาก ต้องคุมจังหวะไม่ให้หักโหม',
+      'ไฟ|ดิน': 'ได้แรงลุยจากไฟมาผลักดินให้เกิดชิ้นงานจริง',
+      'ไฟ|ลม': 'ไอเดียแล่นไวและกระจายตัวเร็ว ต้องสรุปให้จบทีละเรื่อง',
+      'ไฟ|น้ำ': 'อารมณ์กับแรงขับเคลื่อนสลับกันแรง ควรพักใจก่อนตัดสินใจ',
+      'ดิน|ดิน': 'มั่นคงและอดทนสูงมาก เหมาะสร้างฐานระยะยาวแต่ระวังตื้อตัน',
+      'ดิน|ลม': 'ต้องเชื่อมตรรกะกับความยืดหยุ่นถึงจะปิดดีลลื่น',
+      'ดิน|น้ำ': 'ประคองทั้งฐานะและใจได้ดี เหมาะกับงานดูแลและอสังหาฯ',
+      'ลม|ลม': 'เด่นด้านข้อมูลและการเจรจา ระวังคิดฟุ้งจนไม่ลงมือ',
+      'ลม|น้ำ': 'อ่านคนเก่งและสื่อสารลึก ระวังอ่อนไหวกับคำวิจารณ์',
+      'น้ำ|น้ำ': 'เซนส์แรงและผูกพันลึก ต้องระวังจมกับอารมณ์เก่า'
+    };
+
     const PLANET_IN_HOUSE_VIP = {
       Sun: {
         1: 'ตัวตนโดดเด่น มีความเป็นผู้นำสูง ชอบพึ่งพาตัวเองและกล้าตัดสินใจด้วยตัวเองเป็นหลัก ชีวิตมักต้องเป็นคนเริ่มต้นหรือถือหางเสือเองเสมอ',
@@ -365,46 +378,54 @@
       }
     };
 
+    const TRANSIT_PAIR_COPY = {
+      'Sun|Sun|0': 'รอบปีที่เปิดหน้าตัวตนเต็มที่ เหมาะเริ่มงานใหม่ที่อยากให้คนจำ แต่ต้องระวังความมั่นใจเกินตัวจนไม่ฟังเสียงทักท้วง',
+      'Sun|Venus|0': 'เสน่ห์และการเจรจาโดดเด่นเป็นพิเศษ ได้รับความเอ็นดูในงานขายหรือความสัมพันธ์ ระวังใช้จ่ายตามใจเพราะอยากให้รางวัลตัวเอง',
+      'Jupiter|Moon|0': 'อารมณ์เบิกบานและมีผู้ใหญ่หนุนเรื่องครอบครัว/ที่อยู่อาศัย เหมาะขยับขยายฐานชีวิต แต่ระวังอุ่นใจเกินไปจนประมาทงบประมาณ',
+      'Jupiter|Mars|90': 'ไฟทำงานพุ่งสูงและอยากขยายงานเร็ว แต่ระวังรับงานซ้อนหลายทางจนเหนื่อยล้าหรือปะทะกับคนรอบข้าง',
+      'Saturn|Venus|0': 'บทเรียนเรื่องความรักและการเงินที่ต้องพิสูจน์ความจริงจัง อาจตึงตัวเรื่องงบหรือระยะห่าง แต่ถ้าประคองได้จะมั่นคงยาว',
+      'Saturn|Venus|60': 'จังหวะวางรากฐานรายได้และสัญญาอย่างเป็นขั้นเป็นตอน ผู้ใหญ่ไว้ใจเรื่องความรับผิดชอบ เหมาะเก็บออมและคัดกรองคน'
+    };
+
     const TRANSIT_ASPECT_VIP = {
       Sun: {
-        0: '🔥 จังหวะสปอตไลต์ส่องตรงจุด: พลังงานชีวิตและโอกาสใหม่ถูกปลุกให้ตื่นตัวเต็มที่ เหมาะกับการเปิดตัวผลงาน ตัดสินใจเรื่องสำคัญ และแสดงศักยภาพ',
-        60: '✨ จังหวะเปิดทางสะดวก: มีผู้ใหญ่หรือคนรอบข้างหยิบยื่นโอกาสและความช่วยเหลือให้ การเจรจาติดต่อประสานงานราบรื่นกว่าปกติ',
-        90: '⚡ จังหวะเร่งเครื่องและบททดสอบ: มีเรื่องให้ต้องเร่งตัดสินใจหรือแก้ปัญหาเฉพาะหน้า ควรคุมอารมณ์ไม่ให้ใจร้อนและจัดลำดับความสำคัญ',
-        120: '🌟 จังหวะไหลลื่นและลงตัว: สิ่งที่วางแผนไว้เริ่มเห็นผลลัพธ์เป็นรูปธรรม การงานและการเงินเดินหน้าได้โดยไม่ต้องออกแรงฝืน',
-        180: '⚖️ จังหวะชั่งน้ำหนักและปรับสมดุล: ต้องบริหารความต้องการของตัวเองกับความคาดหวังของคนรอบข้างหรือหุ้นส่วนให้ลงตัว'
+        0: 'จังหวะสปอตไลต์ส่องตรงจุด เหมาะกับการเปิดตัวผลงานและตัดสินใจเรื่องสำคัญ แต่ต้องระวังการเร่งจนลืมฟังคนรอบข้าง',
+        60: 'จังหวะเปิดทางสะดวก ผู้ใหญ่หรือคนใกล้ตัวช่วยต่อยอดงานและบทสนทนาให้ลื่นขึ้น',
+        90: 'จังหวะเร่งเครื่องและบททดสอบ ต้องคุมอารมณ์ไม่ให้ใจร้อนและแยกงานเร่งด่วนออกจากงานสำคัญ',
+        120: 'จังหวะไหลลื่นและลงตัว แผนที่วางไว้เริ่มเห็นผลเป็นรูปธรรมโดยไม่ต้องฝืน',
+        180: 'จังหวะชั่งน้ำหนักและปรับสมดุล ต้องตกลงเงื่อนไขกับคนรอบข้างหรือหุ้นส่วนให้ชัด'
       },
       Mars: {
-        0: '🚀 พลังลุยเกินร้อย: ไฟในการทำงานและแรงขับเคลื่อนพุ่งสูงสุด เหมาะกับการบุกเบิกโปรเจกต์ใหม่ แต่ต้องคุมความใจร้อนและงบประมาณ',
-        60: '💪 จังหวะลงมือทำแล้วเห็นผลไว: ความกล้าตัดสินใจช่วยเปิดโอกาสใหม่ การเจรจาธุรกิจและการปิดดีลคล่องตัวสูง',
-        90: '⚠️ ระวังแรงปะทะและความเร่งรีบ: มีเกณฑ์งานล้นมือหรือความขัดแย้งทางความคิด ควรใจเย็นและหลีกเลี่ยงการปะทะอารมณ์',
-        120: '🎯 พลังงานเข้าที่และเฉียบคม: ลงมือทำอะไรก็เข้าเป้า แก้ปัญหาได้รวดเร็ว และได้รับการสนับสนุนจากทีมงาน',
-        180: '🛡️ บททดสอบความอดทน: อาจเจอแรงกดดันจากภายนอกหรือคู่แข่ง ควรตั้งรับอย่างมีสติและใช้เหตุผลนำอารมณ์'
+        0: 'พลังลุยสูงมาก เหมาะกับงานบุกเบิก แต่ต้องคุมงบและไม่ใช้แรงจนหมดก่อนปิดงาน',
+        60: 'ลงมือทำแล้วเห็นผลไว การเจรจาและปิดดีลเดินหน้าได้คล่องตัว',
+        90: 'ระวังแรงปะทะและงานซ้อนหลายทาง ควรลดความเร็วคำพูดและเลี่ยงการโต้เถียง',
+        120: 'พลังงานเข้าที่ แก้ปัญหาหน้างานได้เร็วและได้แรงหนุนจากทีม',
+        180: 'บททดสอบแรงกดดันจากภายนอก ควรตั้งรับด้วยข้อมูลและเหตุผล'
       },
       Jupiter: {
-        0: '👑 จังหวะขยายตัวครั้งใหญ่: โอกาสทองในการเริ่มต้นสิ่งใหม่ ขยายธุรกิจ เลื่อนตำแหน่ง หรือได้รับการสนับสนุนจากผู้ใหญ่',
-        60: '🍀 โชคลาภและข่าวดีจากเครือข่าย: การติดต่อสื่อสาร การเรียน และการเดินทางนำพาโอกาสใหม่และคนดีๆ มาให้',
-        90: '📈 ขยายตัวไวแต่ต้องคุมงบและเวลา: มีโปรเจกต์เข้ามาพร้อมกันหลายทาง ระวังการรับงานเกินตัวหรือขยายทุนเร็วเกินไป',
-        120: '💎 ช่วงเวลาแห่งความสำเร็จและราบรื่น: สิ่งที่ลงทุนลงแรงไว้ผลิดอกออกผล การเงินคล่องตัวและมีเกณฑ์ได้รับข่าวดี',
-        180: '🧭 จังหวะทบทวนทิศทางการเติบโต: เลือกโฟกัสเฉพาะเป้าหมายที่คุ้มค่าที่สุด หลีกเลี่ยงการกระจายแรงหลายทาง'
+        0: 'จังหวะขยายตัวและรับโอกาสใหม่ ผู้ใหญ่พร้อมหนุนเรื่องตำแหน่งหรือกิจการ',
+        60: 'โชคจากเครือข่าย การเรียน และการติดต่อสื่อสารพาคนดีๆ เข้ามา',
+        90: 'ขยายตัวไวแต่ต้องคุมงบและเวลา ระวังรับงานเกินตัวหรือขยายทุนเร็วเกินไป',
+        120: 'ช่วงเวลาแห่งความสำเร็จและราบรื่น สิ่งที่ลงแรงไว้เริ่มออกดอกออกผล',
+        180: 'จังหวะทบทวนทิศทางการเติบโต เลือกโฟกัสเฉพาะเป้าหมายที่คุ้มค่าที่สุด'
       },
       Saturn: {
-        0: '🏛️ จังหวะวางรากฐานสำคัญของชีวิต: ต้องรับผิดชอบงานใหญ่และสร้างมาตรฐานใหม่ ผลลัพธ์จะมั่นคงระยะยาว',
-        60: '🧱 ความพยายามเริ่มเห็นผลมั่นคง: วินัยและความสม่ำเสมอช่วยสร้างความน่าเชื่อถือ ผู้ใหญ่ไว้วางใจ',
-        90: '⏳ บททดสอบความอดทนและระบบงาน: งานอาจเดินช้าหรือมีกฎเกณฑ์จุกจิกมากขึ้น ควรแก้ทีละจุดไม่ข้ามขั้นตอน',
-        120: '🏆 รางวัลของคนมีวินัย: โครงสร้างชีวิตและการงานเข้าที่ เหมาะกับสัญญาระยะยาวหรือทรัพย์สินถาวร',
-        180: '🔍 จังหวะคัดกรองสิ่งที่ไม่จำเป็น: อะไรที่ไม่มั่นคงจะถูกทดสอบเพื่อให้ปรับปรุงใหม่ เน้นคุณภาพและความถูกต้อง'
+        0: 'จังหวะวางรากฐานสำคัญของชีวิต ต้องรับผิดชอบงานใหญ่และสร้างมาตรฐานใหม่',
+        60: 'ความพยายามเริ่มเห็นผลมั่นคง วินัยและความสม่ำเสมอสร้างความน่าเชื่อถือ',
+        90: 'บททดสอบความอดทนและระบบงาน งานอาจเดินช้าหรือมีเงื่อนไขจุกจิกมากขึ้น',
+        120: 'รางวัลของคนมีวินัย โครงสร้างชีวิตและการงานเข้าที่เหมาะกับสัญญาระยะยาว',
+        180: 'จังหวะคัดกรองสิ่งที่ไม่จำเป็น ปรับปรุงคุณภาพงานและงบค้างคา'
       }
     };
 
     const ASPECT_PAIR_NOTES = {
-      'Mercury — Venus': 'พรสวรรค์ด้านการพูดและเสน่ห์ในการสื่อสาร: พูดจาน่าฟัง โน้มน้าวใจคนเก่ง มีหัวด้านศิลปะ การออกแบบ หรือการค้าขายเจรจา',
-      'Mercury — Mars': 'สมองไว คิดเร็วทำเร็ว และกล้าพูดตรงไปตรงมา: แก้ปัญหาเฉพาะหน้าเก่งมาก แต่เวลาโกรธหรือรีบร้อนคำพูดอาจแรงเกินไป',
+      'Mercury — Venus': 'พรสวรรค์ด้านการพูดและเสน่ห์ในการสื่อสาร พูดจาน่าฟัง โน้มน้าวใจคนเก่ง มีหัวด้านศิลปะ การออกแบบ หรือการค้าขาย',
+      'Mercury — Mars': 'สมองไว คิดเร็วทำเร็ว และกล้าพูดตรงไปตรงมา แก้ปัญหาเฉพาะหน้าเก่งแต่คำพูดอาจแรงเกินไปในยามรีบ',
       'Venus — Saturn': 'บทเรียนเรื่องความรักและการเงิน ต้องสร้างความมั่นคงทีละขั้น ไม่เร่งรัดและให้ค่ากับความซื่อสัตย์ระยะยาว',
       'Mars — Jupiter': 'พลังลุยเกินร้อย ขยายงานไว แต่ต้องคุมงบประมาณและจังหวะไม่ให้หักโหมจนหมดแรง',
       'Mercury — ASC': 'ความคิดไว สื่อสารตรงไปตรงมา ควรระวังคำพูดที่เร็วกว่าความคิดในวงสนทนาสำคัญ',
-      'Moon — Venus': 'ผสานความอ่อนโยนเข้ากับเสน่ห์เฉพาะตัว มีรสนิยม เข้าใจความรู้สึกผู้อื่นได้ดี และมักมีโชคจากความเมตตาเอ็นดู',
-      'Sun — Saturn': 'พรสวรรค์ด้านความรับผิดชอบและการสร้างความสำเร็จที่ยั่งยืน ยิ่งอายุมากขึ้นฐานะและความน่าเชื่อถือยิ่งมั่นคง',
-      'Saturn — ASC': 'บทเรียนเรื่องการสร้างสมดุลระหว่างตัวตนกับความคาดหวังของสังคม พึ่งพาตัวเองได้สูงและเติบโตจากประสบการณ์จริง'
+      'Moon — Venus': 'ผสานความอ่อนโยนเข้ากับเสน่ห์เฉพาะตัว มีรสนิยม เข้าใจความรู้สึกผู้อื่นได้ดี',
+      'Saturn — ASC': 'บทเรียนเรื่องการสร้างสมดุลระหว่างตัวตนกับความคาดหวังของสังคม พึ่งพาตัวเองได้สูง'
     };
 
     const ASPECT_FOCUS_HINT = {
@@ -419,11 +440,11 @@
     };
 
     const ASPECT_TYPE_NOTES = {
-      0: 'รวมพลังเข้มข้นและชัดเจนที่สุดในดวง แต่ควรระวังมุมอับที่มองไม่เห็นจุดบอดของอีกฝ่าย',
-      60: 'เปิดโอกาสและทักษะเสริมเมื่อลงมือขยับ หากไม่ลงมือทำโอกาสมักผ่านไปเฉยๆ',
-      90: 'เป็นพลังขับเคลื่อนให้ไม่หยุดนิ่ง ชอบความท้าทาย แต่ต้องระวังการตัดสินใจเร็วเกินไปหรือทุ่มเทเกินกำลัง',
+      0: 'รวมพลังเข้มข้นและชัดเจนที่สุดในดวง แต่ควรระวังมุมอับที่มองไม่เห็นจุดบอด',
+      60: 'เปิดโอกาสและทักษะเสริมเมื่อลงมือขยับ หากไม่ลงมือทำโอกาสมักผ่านไป',
+      90: 'เป็นพลังขับเคลื่อนให้ไม่หยุดนิ่ง แต่ต้องระวังการตัดสินใจเร็วเกินไปหรือทุ่มเทเกินกำลัง',
       120: 'ไหลลื่น เป็นธรรมชาติ และมีแต้มต่อในระยะยาว ระวังประมาทจนไม่อัปเกรดระบบ',
-      180: 'มองเห็นสองด้านของสถานการณ์และเติบโตจากบททดสอบ ระวังดึงเช็งกับคนรอบข้างจนเสียจังหวะ'
+      180: 'มองเห็นสองด้านของสถานการณ์และเติบโตจากบททดสอบ ระวังดึงเช็งกับคนรอบข้าง'
     };
 
     const TRANSIT_SUN_HOUSE_NOTES = {
@@ -458,6 +479,10 @@
     function calcAngularDiff(degA, degB) {
       const raw = Math.abs(mod360(degA) - mod360(degB));
       return raw > 180 ? 360 - raw : raw;
+    }
+
+    function elemPairNote(e1, e2) {
+      return ELEMENT_PAIR_ADVICE[`${e1}|${e2}`] || ELEMENT_PAIR_ADVICE[`${e2}|${e1}`] || 'ต้องปรับสมดุลพลังสองด้านให้สอดคล้องกัน';
     }
 
     function formatSignDeg(deg360) {
@@ -640,31 +665,26 @@
       return `เชื่อม ${hA} เข้ากับ ${hB}: ${base}`;
     }
 
-    function describeTransitImpact(tr, natal, ascIdx) {
-      const tHouse = houseOfSign(tr.signIdx, ascIdx);
+    function pickDominantTransit(tr, natal, ascIdx) {
       const majorAngles = [0, 60, 90, 120, 180];
-      let best = null;
+      let best = { target: 'Sun', angle: 0, orb: 999 };
       natal.forEach((na) => {
         const diff = calcAngularDiff(tr.deg, na.deg);
         majorAngles.forEach((ang) => {
           const orb = Math.abs(diff - ang);
-          if (orb <= 6 && (!best || orb < best.orb)) best = { target: na.key, angle: ang, orb };
+          if (orb < best.orb) best = { target: na.key, angle: ang, orb };
         });
       });
-      const tone = !best
-        ? `เน้นงานประจำเรือน ${tHouse}`
-        : best.angle === 120 || best.angle === 60
-          ? `หนุน ${best.target} (${best.angle}°)`
-          : best.angle === 0
-            ? `กุม ${best.target} (0°)`
-            : `ปะทะ ${best.target} (${best.angle}°)`;
-      return `${tr.key} จร ${SIGNS_TH[tr.signIdx]} ${tr.deg.toFixed(1)}° (เรือน ${tHouse}) · ${tone}`;
+      const tHouse = houseOfSign(tr.signIdx, ascIdx);
+      const copy = TRANSIT_PAIR_COPY[`${tr.key}|${best.target}|${best.angle}`]
+        || TRANSIT_ASPECT_VIP[tr.key]?.[best.angle]
+        || 'จังหวะดาวจรขยับเปลี่ยนน้ำหนักชีวิต';
+      return { ...best, tHouse, copy };
     }
 
     function buildFreeCardsData(byKey, ascIdx) {
       const sIdx = byKey.Sun.signIdx;
       const mIdx = byKey.Moon.signIdx;
-      const rIdx = ascIdx;
       const mcIdx = (ascIdx + 9) % 12;
       const h7Idx = (ascIdx + 6) % 12;
       const satHouse = houseOfSign(byKey.Saturn.signIdx, ascIdx);
@@ -674,53 +694,44 @@
 
       return {
         big3GridHtml: `
-          <div class="sub-box"><strong>แก่นตัวตน (Sun)</strong>${SIGNS_TH[sIdx]} · ธาตุ${ELEMS_TH[sIdx]} (${byKey.Sun.deg.toFixed(1)}°) — ${SUN_TRAIT[sIdx]} อยู่ในเรือนที่ ${houseOfSign(sIdx, ascIdx)}</div>
-          <div class="sub-box"><strong>โลกภายใน &amp; อารมณ์ (Moon)</strong>${SIGNS_TH[mIdx]} · ธาตุ${ELEMS_TH[mIdx]} (${byKey.Moon.deg.toFixed(1)}°) — ${MOON_TRAIT[mIdx]} อยู่ในเรือนที่ ${houseOfSign(mIdx, ascIdx)}</div>
-          <div class="sub-box"><strong>ภาพลักษณ์ภายนอก (Rising)</strong>${SIGNS_TH[rIdx]} · ธาตุ${ELEMS_TH[rIdx]} (${byKey.ASC.deg.toFixed(1)}°) — ${RISING_TRAIT[rIdx]} (คงที่)</div>
+          <div class="sub-box"><strong>แก่นตัวตน (Sun)</strong>${SUN_TRAIT[sIdx]} และยืนหลักในเรือนที่ ${houseOfSign(sIdx, ascIdx)} (${elemPairNote(ELEMS_TH[sIdx], ELEMS_TH[ascIdx])})<div class="tech-note">${formatSignDeg(byKey.Sun.deg)}</div></div>
+          <div class="sub-box"><strong>โลกภายใน &amp; อารมณ์ (Moon)</strong>${MOON_TRAIT[mIdx]} ผ่านเรือนที่ ${houseOfSign(mIdx, ascIdx)} ทำให้รับมือความกดดันด้วยวิธีเฉพาะตัว<div class="tech-note">${formatSignDeg(byKey.Moon.deg)}</div></div>
+          <div class="sub-box"><strong>ภาพลักษณ์ภายนอก (Rising)</strong>${RISING_TRAIT[ascIdx]} เมื่อเจอกับตัวตนจริงจึงสร้างแรงดึงดูดแบบ${elemPairNote(ELEMS_TH[ascIdx], ELEMS_TH[sIdx])}<div class="tech-note">${formatSignDeg(byKey.ASC.deg)} · คงที่</div></div>
         `,
-        synthesisHtml: `<strong>ภาพรวม Big 3 Synthesis:</strong> ตัวตนหลักแบบ${SIGNS_TH[sIdx]} (${SUN_TRAIT[sIdx]}) ผสานอารมณ์แบบ${SIGNS_TH[mIdx]} (${MOON_TRAIT[mIdx]}) และภาพลักษณ์ลัคนา${SIGNS_TH[rIdx]} (${RISING_TRAIT[rIdx]})`,
+        synthesisHtml: `<strong>ภาพรวม Big 3 Synthesis:</strong> คนที่รวม ${SIGNS_TH[sIdx]} + ${SIGNS_TH[mIdx]} + ลัคนา${SIGNS_TH[ascIdx]} จะเด่นตรง${SUN_TRAIT[sIdx]} แต่ข้างใน${MOON_TRAIT[mIdx]} และเปิดหน้างานแบบ${RISING_TRAIT[ascIdx]}`,
         freeSummaryGridHtml: `
-          <div class="sub-box"><strong>แกนการงาน &amp; บทบาททางสังคม</strong>MC ราศี${SIGNS_TH[mcIdx]} (${ELEM_CAREER_RULE[ELEMS_TH[mcIdx]]}) · เสาร์เรือน ${satHouse} ${SIGNS_TH[byKey.Saturn.signIdx]} คุมกรอบคู่กับศุกร์เรือน ${venHouse} ${SIGNS_TH[byKey.Venus.signIdx]}</div>
-          <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>เรือน 7 ราศี${SIGNS_TH[h7Idx]} · อังคารเรือน ${marsHouse} ${SIGNS_TH[byKey.Mars.signIdx]} (ธาตุ${byKey.Mars.elem}) ขับเคลื่อนร่วมกับพฤหัสฯเรือน ${jupHouse} ${SIGNS_TH[byKey.Jupiter.signIdx]} (ธาตุ${byKey.Jupiter.elem})</div>
+          <div class="sub-box"><strong>แกนการงาน &amp; บทบาททางสังคม</strong>ฐานงานอิง MC ${SIGNS_TH[mcIdx]} (${ELEM_CAREER_RULE[ELEMS_TH[mcIdx]]}) · เสาร์เรือน ${satHouse} กับศุกร์เรือน ${venHouse} (${elemPairNote(byKey.Saturn.elem, byKey.Venus.elem)})<div class="tech-note">MC ${SIGNS_TH[mcIdx]} · เสาร์/ศุกร์</div></div>
+          <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>เรือนคู่ ${SIGNS_TH[h7Idx]} · อังคารเรือน ${marsHouse} กับพฤหัสฯเรือน ${jupHouse} (${elemPairNote(byKey.Mars.elem, byKey.Jupiter.elem)})<div class="tech-note">H7 ${SIGNS_TH[h7Idx]} · อังคาร/พฤหัสฯ</div></div>
         `
       };
     }
 
     function buildDynamicDeepDive4(byKey, natal, transit, ascIdx, srAscIdx, transitYearBE) {
       const tMap = Object.fromEntries(transit.map((p) => [p.key, p]));
-      const h2Sign = (ascIdx + 1) % 12;
-      const h7Sign = (ascIdx + 6) % 12;
-      const h8Sign = (ascIdx + 7) % 12;
-      const h2House = houseOfSign(h2Sign, ascIdx);
-      const h7House = houseOfSign(h7Sign, ascIdx);
-      const h8House = houseOfSign(h8Sign, ascIdx);
-      const sunHouse = houseOfSign(byKey.Sun.signIdx, ascIdx);
-      const moonHouse = houseOfSign(byKey.Moon.signIdx, ascIdx);
-
-      const srSunDiff = calcAngularDiff(tMap.Sun.deg, byKey.Sun.deg).toFixed(1);
-      const jupImpact = describeTransitImpact(tMap.Jupiter, natal, ascIdx);
-      const satImpact = describeTransitImpact(tMap.Saturn, natal, ascIdx);
-      const venImpact = describeTransitImpact(tMap.Venus, natal, ascIdx);
-      const marsImpact = describeTransitImpact(tMap.Mars, natal, ascIdx);
-      const srHouseSun = houseOfSign(tMap.Sun.signIdx, srAscIdx);
-      const srHouseJup = houseOfSign(tMap.Jupiter.signIdx, srAscIdx);
+      const h2House = houseOfSign((ascIdx + 1) % 12, ascIdx);
+      const h7House = houseOfSign((ascIdx + 6) % 12, ascIdx);
+      const h8House = houseOfSign((ascIdx + 7) % 12, ascIdx);
+      const jup = pickDominantTransit(tMap.Jupiter, natal, ascIdx);
+      const sat = pickDominantTransit(tMap.Saturn, natal, ascIdx);
+      const ven = pickDominantTransit(tMap.Venus, natal, ascIdx);
+      const sun = pickDominantTransit(tMap.Sun, natal, ascIdx);
 
       return [
         {
           title: '1. เจาะลึกนิสัยใจคอและตัวตนที่แท้จริง',
-          text: `ฐานกำเนิด Sun เรือน ${sunHouse} (${SIGNS_TH[byKey.Sun.signIdx]}) + Moon เรือน ${moonHouse} (${SIGNS_TH[byKey.Moon.signIdx]}) · ในปี ${transitYearBE} (SR ลัคนา ${SIGNS_TH[srAscIdx]}) จังหวะตัวตนเปลี่ยนตาม ${jupImpact}`
+          text: `รอบปีนี้ (รับลัคนาปี ${SIGNS_TH[srAscIdx]}) จังหวะตัวตนขยับตามแรงสนับสนุนในเรือนที่ ${jup.tHouse}: ${jup.copy}`
         },
         {
           title: '2. เส้นทางความร่ำรวย โชคลาภ และวิธีหาเงิน',
-          text: `เรือนการเงินกำเนิด ${h2House} (${SIGNS_TH[h2Sign]}) และ ${h8House} (${SIGNS_TH[h8Sign]}) · ปี ${transitYearBE} พฤหัสฯ อยู่ SR เรือน ${srHouseJup} (${venImpact}) ส่วนเสาร์จรวางกรอบงบด้วย ${satImpact}`
+          text: `เมื่อเทียบฐานการเงินเรือนที่ ${h2House} และ ${h8House} ในรอบปีนี้ ${sat.copy} ควบคู่กับแรงหนุนเรื่องมูลค่าจาก ${ven.copy}`
         },
         {
           title: '3. ดวงความรัก คู่ครอง และลักษณะเนื้อคู่',
-          text: `เรือนคู่ครองกำเนิด ${h7House} (${SIGNS_TH[h7Sign]}) · ปี ${transitYearBE} ความสัมพันธ์และแรงดึงดูดขยับตาม ${venImpact} และจังหวะลุย ${marsImpact}`
+          text: `มุมสัมพันธ์รอบเรือนคู่ที่ ${h7House} ในรอบปีนี้เอนไปทาง ${ven.copy} ควรสื่อสารความคาดหวังให้ชัดก่อนผูกมัด`
         },
         {
           title: `4. ดวงชะตาภาพรวมประจำปี พ.ศ. ${transitYearBE}`,
-          text: `อาทิตย์จรห่างจากอาทิตย์กำเนิด ${srSunDiff}° (SR เรือน ${srHouseSun}) · ภาพรวมปีนี้ขับเคลื่อนด้วย ${jupImpact} และต้องคุมวินัยตาม ${satImpact}`
+          text: `${sun.copy} และต้องประคองจังหวะไม่ให้หลุดกรอบตาม ${sat.copy}`
         }
       ];
     }
@@ -735,12 +746,15 @@
           const diff = calcAngularDiff(tr.deg, na.deg);
           majorAngles.forEach((ang) => {
             const orb = Math.abs(diff - ang);
-            if (orb <= 4.5 && TRANSIT_ASPECT_VIP[tr.key][ang]) {
+            if (orb <= 4.5) {
+              const pairCopy = TRANSIT_PAIR_COPY[`${tr.key}|${na.key}|${ang}`];
+              const baseCopy = pairCopy || TRANSIT_ASPECT_VIP[tr.key]?.[ang];
+              if (!baseCopy) return;
               const hint = ASPECT_FOCUS_HINT[na.key] || na.key;
               cards.push({
                 orb,
-                copy: `${TRANSIT_ASPECT_VIP[tr.key][ang]} (จุดกระตุ้น: ${hint})`,
-                tech: `${tr.key} จร ${formatSignDeg(tr.deg)} · เรือนที่ ${tHouse} · ${ang}° กับ ${na.key} · Orb ${orb.toFixed(1)}° · ปี ${transitYearBE}`
+                copy: `${baseCopy} (จุดกระทบ: ${hint})`,
+                tech: `${tr.key} จร ${formatSignDeg(tr.deg)} · เรือน ${tHouse} · ${ang}° กับ ${na.key} · Orb ${orb.toFixed(1)}° · ปี ${transitYearBE}`
               });
             }
           });
@@ -750,8 +764,8 @@
         const jup = transit.find((p) => p.key === 'Jupiter');
         const sat = transit.find((p) => p.key === 'Saturn');
         return [
-          { copy: TRANSIT_ASPECT_VIP.Jupiter[120], tech: `Jupiter จร ${formatSignDeg(jup.deg)} · เรือนที่ ${houseOfSign(jup.signIdx, ascIdx)}` },
-          { copy: TRANSIT_ASPECT_VIP.Saturn[60], tech: `Saturn จร ${formatSignDeg(sat.deg)} · เรือนที่ ${houseOfSign(sat.signIdx, ascIdx)}` }
+          { copy: pickDominantTransit(jup, natal, ascIdx).copy, tech: `Jupiter จร ${formatSignDeg(jup.deg)} · เรือน ${houseOfSign(jup.signIdx, ascIdx)}` },
+          { copy: pickDominantTransit(sat, natal, ascIdx).copy, tech: `Saturn จร ${formatSignDeg(sat.deg)} · เรือน ${houseOfSign(sat.signIdx, ascIdx)}` }
         ];
       }
       return cards.sort((a, b) => a.orb - b.orb).slice(0, 6);
@@ -896,29 +910,23 @@
         const yearCycleLabel = `รอบปีที่ ${cycleNum} จากดวงกำเนิด · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]}`;
 
         const monthsHtml = MONTHS_TH.map((mName, idx) => {
-          const sunDeg = calcWesternPlanets(new Date(Date.UTC(transitYearCE, idx, 15, 12, 0, 0)))[0].deg;
-          const sunSignIdx = Math.floor(mod360(sunDeg) / 30) % 12;
-          const baseHIdx = houseOfSign(sunSignIdx, ascIdx) - 1;
-          const srHIdx = houseOfSign(sunSignIdx, solarReturnAscIdx) - 1;
-          const deltaDeg = ((mod360(sunDeg) - mod360(byKey.Sun.deg) + 540) % 360) - 180;
-          const angleTag = Math.abs(deltaDeg) <= 15
-            ? 'ใกล้จุดครบรอบวันเกิด (Solar Return)'
-            : deltaDeg > 0
-              ? `ห่างอาทิตย์กำเนิด +${deltaDeg.toFixed(0)}°`
-              : `ห่างอาทิตย์กำเนิด ${deltaDeg.toFixed(0)}°`;
-
+          const mDate = new Date(Date.UTC(transitYearCE, idx, 15, 12, 0, 0));
+          const mPlanets = calcWesternPlanets(mDate);
+          const sunP = mPlanets[0];
+          const baseHIdx = houseOfSign(sunP.signIdx, ascIdx) - 1;
+          const srHIdx = houseOfSign(sunP.signIdx, solarReturnAscIdx) - 1;
+          const mDom = pickDominantTransit(sunP, natal, ascIdx);
           const baseCopy = TRANSIT_SUN_HOUSE_NOTES[baseHIdx] || '';
-          const srCopy = TRANSIT_SUN_HOUSE_NOTES[srHIdx] || '';
           const monthlyAngleText = srHIdx === baseHIdx
-            ? `${baseCopy} (${angleTag})`
-            : `${baseCopy} · มุมรับรอบปี ${tBE} (เรือน ${srHIdx + 1}): ${srCopy}`;
+            ? `${baseCopy} · ${mDom.copy}`
+            : `${baseCopy} · จังหวะปี ${tBE}: ${mDom.copy}`;
 
           return `
             <div class="month-cell">
               <strong>${mName} (วันที่ 15)</strong>
               <div style="color:#e2e8f0;margin-top:4px;">${monthlyAngleText}</div>
               <div style="color:#f5c469;font-size:0.74rem;margin-top:4px;">${yearCycleLabel}</div>
-              <div class="tech-note">${formatSignDeg(sunDeg)} · กำเนิดเรือน ${baseHIdx + 1} · SR เรือน ${srHIdx + 1}</div>
+              <div class="tech-note">${formatSignDeg(sunP.deg)} · กำเนิดเรือน ${baseHIdx + 1} · SR เรือน ${srHIdx + 1}</div>
             </div>
           `;
         }).join('');
