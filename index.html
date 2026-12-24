@@ -2951,39 +2951,66 @@ header.navbar {
   <!-- MODAL: ไพ่ทาโรต์ -->
   <style id="ks-mobile-tarot-polish">
 @media (max-width: 768px) {
+  #modal-tarot {
+    padding: 10px !important;
+  }
   #modal-tarot .modal-content {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 14px 10px 18px !important;
-    border-radius: 16px !important;
+    padding: 16px 12px 20px !important;
+    border-radius: 18px !important;
     max-height: 88vh !important;
     overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  #modal-tarot .modal-close-btn {
+    top: 10px !important;
+    right: 12px !important;
+    z-index: 20 !important;
+    font-size: 1.25rem !important;
+  }
+  #modal-tarot .profile-astro-badge.dynamic-user-badge {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 28px 6px 4px !important;
+    margin-bottom: 8px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+  }
+  #modal-tarot .profile-astro-badge .mobile-rotate-tip {
+    display: none !important;
   }
   #modal-tarot .tier-switcher {
     flex-wrap: nowrap !important;
     gap: 6px !important;
     padding: 4px !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 12px !important;
   }
   #modal-tarot .tier-btn {
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
     padding: 7px 6px !important;
     white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   #tarot-modal-title {
-    font-size: 1.02rem !important;
+    font-size: 1.05rem !important;
     line-height: 1.25 !important;
-    padding-right: 22px;
+    margin-bottom: 4px !important;
   }
   #tarot-modal-desc {
-    font-size: 0.74rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.4 !important;
+    margin-bottom: 8px !important;
   }
   #tarot-slots-wrapper.tarot-celtic-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    margin: 10px 0 !important;
+    gap: 10px !important;
+    margin: 12px 0 !important;
     width: 100% !important;
   }
   #tarot-slots-wrapper .tarot-card,
@@ -3007,8 +3034,8 @@ header.navbar {
     gap: 8px !important;
   }
   #modal-tarot .btn-tarot-shuffle {
-    font-size: 0.82rem !important;
-    padding: 10px 12px !important;
+    font-size: 0.84rem !important;
+    padding: 11px 12px !important;
   }
 }
 </style>
