@@ -2304,7 +2304,7 @@ header.navbar {
     </a>
 
     <!-- 2. ดูดวงตามลัคนา (แถว 1 ช่อง 2) -->
-    <div class="popular-card" onclick="var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();}">
+    <div class="popular-card" onclick="scrollToFormVip()">
       <img class="popular-card-img" src="2.png?v=2" alt="ดูดวงตามลัคนา">
       <div class="popular-card-body">
         <h4 class="popular-card-title">ดูดวงตามลัคนา</h4>
@@ -2323,14 +2323,14 @@ header.navbar {
       </div>
     </div> 
     <!-- 3. ไพ่ทาโรต์ (แถว 1 ช่อง 3) -->
-    <div class="popular-card" onclick="openFeatureModal('tarot')">
+    <a class="popular-card" href="tarot.html">
       <img class="popular-card-img" src="3.png?v=2" alt="ไพ่ทาโรต์">
       <div class="popular-card-body">
         <h4 class="popular-card-title">ไพ่ทาโรต์</h4>
         <p class="popular-card-desc">เปิดไพ่สื่อสารกับจักรวาล ถอดรหัสคำตอบที่คุณอาจยังไม่เคยรู้</p>
         <span class="btn-popular-view">ดูเพิ่มเติม</span>
       </div>
-    </div>
+    </a>
 
    <!-- 4. ปาจื่อ BaZi (แถว 1 ช่อง 4) -->
     <div class="popular-card" onclick="window.location.href='bazi.html';">
