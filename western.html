@@ -79,6 +79,11 @@
       background: rgba(255,255,255,0.03); border: 1px solid rgba(245,196,105,0.25);
       border-radius: 14px; padding: 16px; font-size: 0.9rem;
     }
+    .transit-zone {
+      margin-top: 18px; padding: 18px; border-radius: 16px;
+      border: 1px solid rgba(245,196,105,0.45);
+      background: linear-gradient(180deg, rgba(245,196,105,0.06), rgba(8,14,28,0.75));
+    }
     .sub-box.active-house {
       border-color: rgba(255, 215, 0, 0.72);
       background: linear-gradient(160deg, rgba(245,196,105,0.12), rgba(15,23,42,0.78));
@@ -101,6 +106,7 @@
     }
     table.west-table th { color: var(--gold-bright); background: rgba(15,23,42,0.95); }
     .section-label { color: #ffd700; font-size: 1.05rem; margin: 20px 0 8px; }
+    .section-label:first-child { margin-top: 0; }
     .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
     .month-cell { border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); font-size: 0.82rem; }
     .pdpa {
@@ -122,7 +128,7 @@
       .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
       .mode-bar .btn { font-size: 0.78rem; padding: 8px 8px; justify-content: center; text-align: center; }
       .big3-grid, .grid-2, .month-grid { grid-template-columns: 1fr; gap: 9px; }
-      .sub-box, .month-cell { padding: 12px 11px; border-radius: 12px; font-size: 0.84rem; line-height: 1.62; }
+      .sub-box, .month-cell, .transit-zone { padding: 12px 11px; border-radius: 12px; font-size: 0.84rem; line-height: 1.62; }
       .sub-box strong { font-size: 0.9rem; line-height: 1.4; }
       .badge-active { font-size: 0.68rem; padding: 1px 7px; margin-left: 4px; }
       .house-planet-row { font-size: 0.81rem; padding-left: 8px; }
@@ -132,7 +138,7 @@
     @media print {
       .navbar, .mode-bar, .no-print, #techTableCollapse { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .sub-box, .month-cell, .table-wrap { break-inside: avoid; background: #fff !important; color: #111 !important; }
+      .card, .sub-box, .month-cell, .table-wrap, .transit-zone { break-inside: avoid; background: #fff !important; color: #111 !important; }
     }
   </style>
 </head>
@@ -249,6 +255,13 @@
       3: 'ดูอบอุ่นและระมัดระวังตัว', 4: 'ดูสง่างามและเป็นที่จดจำ', 5: 'ดูสุภาพและเป็นมืออาชีพ',
       6: 'มีเสน่ห์ทางวาจาและนุ่มนวล', 7: 'ดูนิ่ง สุขุม และน่าค้นหา', 8: 'ดูเปิดเผยและชวนคนร่วมทาง',
       9: 'ดูจริงจังและมีวุฒิภาวะ', 10: 'ดูล้ำสมัยและแตกต่าง', 11: 'ดูนุ่มนวลและรับฟังเก่ง'
+    };
+
+    const ELEM_CAREER_RULE = {
+      ไฟ: 'เน้นงานสร้างกระแส การบุกเบิก และคุมงบไม่ให้บาน',
+      ดิน: 'เน้นงานวางระบบ สินทรัพย์ และความสม่ำเสมอระยะยาว',
+      ลม: 'เน้นการสื่อสาร ข้อมูล เครือข่าย และเจรจาต่อรอง',
+      น้ำ: 'เน้นความเข้าใจบริบท งานบริการ การดูแล และจังหวะปรับตัว'
     };
 
     const PLANET_IN_HOUSE_VIP = {
@@ -442,6 +455,11 @@
       return ((signIdx - ascIdx + 12) % 12) + 1;
     }
 
+    function calcAngularDiff(degA, degB) {
+      const raw = Math.abs(mod360(degA) - mod360(degB));
+      return raw > 180 ? 360 - raw : raw;
+    }
+
     function formatSignDeg(deg360) {
       const d = mod360(deg360);
       const idx = Math.floor(d / 30) % 12;
@@ -594,8 +612,7 @@
       for (let i = 0; i < planets.length; i++) {
         for (let j = i + 1; j < planets.length; j++) {
           const a = planets[i], b = planets[j];
-          const raw = Math.abs(a.deg - b.deg);
-          const diff = raw > 180 ? 360 - raw : raw;
+          const diff = calcAngularDiff(a.deg, b.deg);
           for (const m of major) {
             const delta = Math.abs(diff - m.angle);
             if (delta <= m.orb) {
@@ -623,14 +640,54 @@
       return `เชื่อม ${hA} เข้ากับ ${hB}: ${base}`;
     }
 
-    function buildBig3FreeSynthesis(byKey, ascIdx) {
-      const s = SIGNS_TH[byKey.Sun.signIdx];
-      const m = SIGNS_TH[byKey.Moon.signIdx];
-      const r = SIGNS_TH[ascIdx];
-      return `<strong>ภาพรวม Big 3 Synthesis:</strong> ตัวตนหลักแบบ${s} (${SUN_TRAIT[byKey.Sun.signIdx]}) ผสานอารมณ์แบบ${m} (${MOON_TRAIT[byKey.Moon.signIdx]}) และภาพลักษณ์ลัคนา${r} (${RISING_TRAIT[ascIdx]})`;
+    function describeTransitImpact(tr, natal, ascIdx) {
+      const tHouse = houseOfSign(tr.signIdx, ascIdx);
+      const majorAngles = [0, 60, 90, 120, 180];
+      let best = null;
+      natal.forEach((na) => {
+        const diff = calcAngularDiff(tr.deg, na.deg);
+        majorAngles.forEach((ang) => {
+          const orb = Math.abs(diff - ang);
+          if (orb <= 6 && (!best || orb < best.orb)) best = { target: na.key, angle: ang, orb };
+        });
+      });
+      const tone = !best
+        ? `เน้นงานประจำเรือน ${tHouse}`
+        : best.angle === 120 || best.angle === 60
+          ? `หนุน ${best.target} (${best.angle}°)`
+          : best.angle === 0
+            ? `กุม ${best.target} (0°)`
+            : `ปะทะ ${best.target} (${best.angle}°)`;
+      return `${tr.key} จร ${SIGNS_TH[tr.signIdx]} ${tr.deg.toFixed(1)}° (เรือน ${tHouse}) · ${tone}`;
     }
 
-    function buildDeepDive4(byKey, ascIdx, transitYearBE) {
+    function buildFreeCardsData(byKey, ascIdx) {
+      const sIdx = byKey.Sun.signIdx;
+      const mIdx = byKey.Moon.signIdx;
+      const rIdx = ascIdx;
+      const mcIdx = (ascIdx + 9) % 12;
+      const h7Idx = (ascIdx + 6) % 12;
+      const satHouse = houseOfSign(byKey.Saturn.signIdx, ascIdx);
+      const venHouse = houseOfSign(byKey.Venus.signIdx, ascIdx);
+      const marsHouse = houseOfSign(byKey.Mars.signIdx, ascIdx);
+      const jupHouse = houseOfSign(byKey.Jupiter.signIdx, ascIdx);
+
+      return {
+        big3GridHtml: `
+          <div class="sub-box"><strong>แก่นตัวตน (Sun)</strong>${SIGNS_TH[sIdx]} · ธาตุ${ELEMS_TH[sIdx]} (${byKey.Sun.deg.toFixed(1)}°) — ${SUN_TRAIT[sIdx]} อยู่ในเรือนที่ ${houseOfSign(sIdx, ascIdx)}</div>
+          <div class="sub-box"><strong>โลกภายใน &amp; อารมณ์ (Moon)</strong>${SIGNS_TH[mIdx]} · ธาตุ${ELEMS_TH[mIdx]} (${byKey.Moon.deg.toFixed(1)}°) — ${MOON_TRAIT[mIdx]} อยู่ในเรือนที่ ${houseOfSign(mIdx, ascIdx)}</div>
+          <div class="sub-box"><strong>ภาพลักษณ์ภายนอก (Rising)</strong>${SIGNS_TH[rIdx]} · ธาตุ${ELEMS_TH[rIdx]} (${byKey.ASC.deg.toFixed(1)}°) — ${RISING_TRAIT[rIdx]} (คงที่)</div>
+        `,
+        synthesisHtml: `<strong>ภาพรวม Big 3 Synthesis:</strong> ตัวตนหลักแบบ${SIGNS_TH[sIdx]} (${SUN_TRAIT[sIdx]}) ผสานอารมณ์แบบ${SIGNS_TH[mIdx]} (${MOON_TRAIT[mIdx]}) และภาพลักษณ์ลัคนา${SIGNS_TH[rIdx]} (${RISING_TRAIT[rIdx]})`,
+        freeSummaryGridHtml: `
+          <div class="sub-box"><strong>แกนการงาน &amp; บทบาททางสังคม</strong>MC ราศี${SIGNS_TH[mcIdx]} (${ELEM_CAREER_RULE[ELEMS_TH[mcIdx]]}) · เสาร์เรือน ${satHouse} ${SIGNS_TH[byKey.Saturn.signIdx]} คุมกรอบคู่กับศุกร์เรือน ${venHouse} ${SIGNS_TH[byKey.Venus.signIdx]}</div>
+          <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>เรือน 7 ราศี${SIGNS_TH[h7Idx]} · อังคารเรือน ${marsHouse} ${SIGNS_TH[byKey.Mars.signIdx]} (ธาตุ${byKey.Mars.elem}) ขับเคลื่อนร่วมกับพฤหัสฯเรือน ${jupHouse} ${SIGNS_TH[byKey.Jupiter.signIdx]} (ธาตุ${byKey.Jupiter.elem})</div>
+        `
+      };
+    }
+
+    function buildDynamicDeepDive4(byKey, natal, transit, ascIdx, srAscIdx, transitYearBE) {
+      const tMap = Object.fromEntries(transit.map((p) => [p.key, p]));
       const h2Sign = (ascIdx + 1) % 12;
       const h7Sign = (ascIdx + 6) % 12;
       const h8Sign = (ascIdx + 7) % 12;
@@ -640,15 +697,31 @@
       const sunHouse = houseOfSign(byKey.Sun.signIdx, ascIdx);
       const moonHouse = houseOfSign(byKey.Moon.signIdx, ascIdx);
 
-      const identity = `แกนตัวตนทำงานผ่านเรือนที่ ${sunHouse} (${SIGNS_TH[byKey.Sun.signIdx]}) และโลกอารมณ์ในเรือนที่ ${moonHouse} (${SIGNS_TH[byKey.Moon.signIdx]}) โดยมีลัคนา${SIGNS_TH[ascIdx]}เป็นกรอบรับหน้างาน ทำให้ตัดสินใจเรื่องสำคัญด้วยความละเอียดและรักษาจุดยืนของตัวเองได้ดีเมื่อเข้าสู่จังหวะเปลี่ยนผ่าน`;
-      const wealth = `เส้นทางการเงินอิงเรือนที่ ${h2House} (${SIGNS_TH[h2Sign]}) และเรือนที่ ${h8House} (${SIGNS_TH[h8Sign]}) เน้นการสร้างระบบ การเจรจา และการบริหารทรัพย์สินร่วม ช่วงครึ่งปีหลังของปี ${transitYearBE} มีเกณฑ์ได้รับข่าวดีเรื่องรายได้หรือผู้ใหญ่สนับสนุนโปรเจกต์สำคัญ`;
-      const love = `ดวงความรักและหุ้นส่วนอิงเรือนที่ ${h7House} (${SIGNS_TH[h7Sign]}) ร่วมกับศุกร์ (${SIGNS_TH[byKey.Venus.signIdx]}) และจันทร์ (${SIGNS_TH[byKey.Moon.signIdx]}) ให้ความสำคัญกับการให้เกียรติ ความสม่ำเสมอ และการเติบโตไปด้วยกันในระยะยาว`;
-      const yearOverview = `ปี พ.ศ. ${transitYearBE} เป็นปีแห่งการขยับขยายและเริ่มต้นสิ่งใหม่ คุณจะมีแรงผลักดันในการลุยโปรเจกต์ที่คิดไว้มานาน สิ่งที่ต้องระวังคือความใจร้อนและการทุ่มเททำงานหนักเกินกำลังจนพักผ่อนไม่เพียงพอ`;
+      const srSunDiff = calcAngularDiff(tMap.Sun.deg, byKey.Sun.deg).toFixed(1);
+      const jupImpact = describeTransitImpact(tMap.Jupiter, natal, ascIdx);
+      const satImpact = describeTransitImpact(tMap.Saturn, natal, ascIdx);
+      const venImpact = describeTransitImpact(tMap.Venus, natal, ascIdx);
+      const marsImpact = describeTransitImpact(tMap.Mars, natal, ascIdx);
+      const srHouseSun = houseOfSign(tMap.Sun.signIdx, srAscIdx);
+      const srHouseJup = houseOfSign(tMap.Jupiter.signIdx, srAscIdx);
+
       return [
-        { title: '1. เจาะลึกนิสัยใจคอและตัวตนที่แท้จริง', text: identity },
-        { title: '2. เส้นทางความร่ำรวย โชคลาภ และวิธีหาเงิน', text: wealth },
-        { title: '3. ดวงความรัก คู่ครอง และลักษณะเนื้อคู่', text: love },
-        { title: `4. ดวงชะตาภาพรวมประจำปี พ.ศ. ${transitYearBE}`, text: yearOverview }
+        {
+          title: '1. เจาะลึกนิสัยใจคอและตัวตนที่แท้จริง',
+          text: `ฐานกำเนิด Sun เรือน ${sunHouse} (${SIGNS_TH[byKey.Sun.signIdx]}) + Moon เรือน ${moonHouse} (${SIGNS_TH[byKey.Moon.signIdx]}) · ในปี ${transitYearBE} (SR ลัคนา ${SIGNS_TH[srAscIdx]}) จังหวะตัวตนเปลี่ยนตาม ${jupImpact}`
+        },
+        {
+          title: '2. เส้นทางความร่ำรวย โชคลาภ และวิธีหาเงิน',
+          text: `เรือนการเงินกำเนิด ${h2House} (${SIGNS_TH[h2Sign]}) และ ${h8House} (${SIGNS_TH[h8Sign]}) · ปี ${transitYearBE} พฤหัสฯ อยู่ SR เรือน ${srHouseJup} (${venImpact}) ส่วนเสาร์จรวางกรอบงบด้วย ${satImpact}`
+        },
+        {
+          title: '3. ดวงความรัก คู่ครอง และลักษณะเนื้อคู่',
+          text: `เรือนคู่ครองกำเนิด ${h7House} (${SIGNS_TH[h7Sign]}) · ปี ${transitYearBE} ความสัมพันธ์และแรงดึงดูดขยับตาม ${venImpact} และจังหวะลุย ${marsImpact}`
+        },
+        {
+          title: `4. ดวงชะตาภาพรวมประจำปี พ.ศ. ${transitYearBE}`,
+          text: `อาทิตย์จรห่างจากอาทิตย์กำเนิด ${srSunDiff}° (SR เรือน ${srHouseSun}) · ภาพรวมปีนี้ขับเคลื่อนด้วย ${jupImpact} และต้องคุมวินัยตาม ${satImpact}`
+        }
       ];
     }
 
@@ -659,9 +732,8 @@
         if (!TRANSIT_ASPECT_VIP[tr.key]) return;
         const tHouse = houseOfSign(tr.signIdx, ascIdx);
         natal.forEach((na) => {
-          const raw = Math.abs(tr.deg - na.deg);
-          const diff = raw > 180 ? 360 - raw : raw;
-          for (const ang of majorAngles) {
+          const diff = calcAngularDiff(tr.deg, na.deg);
+          majorAngles.forEach((ang) => {
             const orb = Math.abs(diff - ang);
             if (orb <= 4.5 && TRANSIT_ASPECT_VIP[tr.key][ang]) {
               const hint = ASPECT_FOCUS_HINT[na.key] || na.key;
@@ -670,9 +742,8 @@
                 copy: `${TRANSIT_ASPECT_VIP[tr.key][ang]} (จุดกระตุ้น: ${hint})`,
                 tech: `${tr.key} จร ${formatSignDeg(tr.deg)} · เรือนที่ ${tHouse} · ${ang}° กับ ${na.key} · Orb ${orb.toFixed(1)}° · ปี ${transitYearBE}`
               });
-              break;
             }
-          }
+          });
         });
       });
       if (!cards.length) {
@@ -779,29 +850,26 @@
       const transit = calcWesternPlanets(transitDate);
       const byKey = Object.fromEntries(natal.map((p) => [p.key, p]));
       const ascIdx = byKey.ASC.signIdx;
-      const mcIdx = (ascIdx + 9) % 12;
-      const h7Idx = (ascIdx + 6) % 12;
+      const freeCards = buildFreeCardsData(byKey, ascIdx);
+
+      const solarReturnDate = new Date(Date.UTC(transitYearCE, m - 1, d, h - 7, min, 0));
+      const solarReturnAscDeg = calcAscendantTropical(solarReturnDate, BKK_LAT, BKK_LON);
+      const solarReturnAscIdx = Math.floor(mod360(solarReturnAscDeg) / 30) % 12;
 
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
-      document.getElementById('big3Grid').innerHTML = `
-        <div class="sub-box"><strong>แก่นตัวตน (Sun)</strong>${PLANET_IN_HOUSE_VIP.Sun[houseOfSign(byKey.Sun.signIdx, ascIdx)]}<div class="tech-note">${formatSignDeg(byKey.Sun.deg)}</div></div>
-        <div class="sub-box"><strong>โลกภายใน &amp; อารมณ์ (Moon)</strong>${PLANET_IN_HOUSE_VIP.Moon[houseOfSign(byKey.Moon.signIdx, ascIdx)]}<div class="tech-note">${formatSignDeg(byKey.Moon.deg)}</div></div>
-        <div class="sub-box"><strong>ภาพลักษณ์ภายนอก (Rising)</strong>${PLANET_IN_HOUSE_VIP.Sun[1]}<div class="tech-note">${formatSignDeg(byKey.ASC.deg)} · คงที่</div></div>
-      `;
-
-      document.getElementById('big3SynthesisBox').innerHTML = buildBig3FreeSynthesis(byKey, ascIdx);
-      document.getElementById('freeSummaryGrid').innerHTML = `
-        <div class="sub-box"><strong>แกนการงาน &amp; บทบาททางสังคม</strong>${PLANET_IN_HOUSE_VIP.Saturn[houseOfSign(byKey.Saturn.signIdx, ascIdx)]} · ${PLANET_IN_HOUSE_VIP.Venus[houseOfSign(byKey.Venus.signIdx, ascIdx)]}<div class="tech-note">MC: ${SIGNS_TH[mcIdx]}</div></div>
-        <div class="sub-box"><strong>แกนการขับเคลื่อน &amp; ความสัมพันธ์</strong>${PLANET_IN_HOUSE_VIP.Mars[houseOfSign(byKey.Mars.signIdx, ascIdx)]} · ${PLANET_IN_HOUSE_VIP.Jupiter[houseOfSign(byKey.Jupiter.signIdx, ascIdx)]}<div class="tech-note">เรือน 7: ${SIGNS_TH[h7Idx]}</div></div>
-      `;
+      document.getElementById('big3Grid').innerHTML = freeCards.big3GridHtml;
+      document.getElementById('big3SynthesisBox').innerHTML = freeCards.synthesisHtml;
+      document.getElementById('freeSummaryGrid').innerHTML = freeCards.freeSummaryGridHtml;
 
       const vipSec = document.getElementById('vipSection');
       if (currentMode === 'vip' && isVip) {
-        const deepDiveHtml = buildDeepDive4(byKey, ascIdx, tBE).map((box) => `<div class="sub-box"><strong>${box.title}</strong>${box.text}</div>`).join('');
-        const transitCardsHtml = buildTransitCards(natal, transit, ascIdx, tBE).map((c) => `<div class="sub-box">${c.copy}<div class="tech-note">${c.tech}</div></div>`).join('');
+        const deepDiveHtml = buildDynamicDeepDive4(byKey, natal, transit, ascIdx, solarReturnAscIdx, tBE)
+          .map((box) => `<div class="sub-box"><strong>${box.title}</strong>${box.text}</div>`).join('');
+        const transitCardsHtml = buildTransitCards(natal, transit, ascIdx, tBE)
+          .map((c) => `<div class="sub-box">${c.copy}<div class="tech-note">${c.tech}</div></div>`).join('');
 
         const aspectsHtml = findMajorAspects(natal).map((a) => (
           `<div class="sub-box"><strong>${a.pair}</strong>${formatAspectCopy(a)}<div class="tech-note">${a.aspect} · Orb ${a.orb}°</div></div>`
@@ -824,9 +892,6 @@
           return `<div class="sub-box ${occupants.length ? 'active-house' : ''}"><strong>เรือนที่ ${houseNo} · ${SIGNS_TH[signIdx]}${occupants.length ? '<span class="badge-active">เรือนเด่น</span>' : ''}</strong><div style="color:#9bb0d3;font-size:0.8rem;">${topic}</div>${bodyHtml}</div>`;
         }).join('');
 
-        const solarReturnDate = new Date(Date.UTC(transitYearCE, m - 1, d, h - 7, min, 0));
-        const solarReturnAscDeg = calcAscendantTropical(solarReturnDate, BKK_LAT, BKK_LON);
-        const solarReturnAscIdx = Math.floor(mod360(solarReturnAscDeg) / 30) % 12;
         const cycleNum = ((tBE - yBE) % 12 + 12) % 12 + 1;
         const yearCycleLabel = `รอบปีที่ ${cycleNum} จากดวงกำเนิด · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]}`;
 
@@ -872,17 +937,19 @@
             <h3 class="section-label">บทสรุปชะตาชีวิต &amp; คำทำนายเจาะลึก 4 ด้าน (VIP Deep Dive)</h3>
             <div class="grid-2">${deepDiveHtml}</div>
 
-            <h3 class="section-label">ไฮไลต์จุดจรสำคัญประจำปี พ.ศ. ${tBE}</h3>
-            <div class="grid-2">${transitCardsHtml}</div>
+            <div class="transit-zone">
+              <h3 class="section-label">หมวดวันจรประจำปี พ.ศ. ${tBE} · ไฮไลต์จุดจรสำคัญ</h3>
+              <div class="grid-2">${transitCardsHtml}</div>
+
+              <h3 class="section-label" style="margin-top:18px;">ปฏิทินอาทิตย์จร 12 เดือน (พ.ศ. ${tBE} · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]})</h3>
+              <div class="month-grid">${monthsHtml}</div>
+            </div>
 
             <h3 class="section-label">มุมสัมพันธ์หลัก (Major Natal Aspects)</h3>
             <div class="grid-2">${aspectsHtml || '<div class="sub-box">ไม่พบมุมหลักในเกณฑ์ Orb ที่กำหนด</div>'}</div>
 
             <h3 class="section-label">โครงสร้าง 12 เรือนชะตา (Whole Sign Houses)</h3>
             <div class="grid-2">${housesHtml}</div>
-
-            <h3 class="section-label">ปฏิทินอาทิตย์จร 12 เดือน (พ.ศ. ${tBE} · SR ลัคนา ${SIGNS_TH[solarReturnAscIdx]})</h3>
-            <div class="month-grid">${monthsHtml}</div>
 
             <div id="techTableCollapse" style="margin-top:20px;">
               <button type="button" id="toggleTechBtn" class="btn btn-ghost" onclick="toggleTechTable()"><i class="fa-solid fa-eye"></i> ดูข้อมูลเชิงเทคนิค (องศา/ตารางดาว)</button>
