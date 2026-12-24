@@ -12693,6 +12693,56 @@ function printReportBox() {
 })();
 </script>
 
+
+<script id="ks-lotto-syntax-fix">
+(function() {
+  window.switchLottoMode = function(mode) {
+    if (typeof AppState !== 'undefined') AppState.currentLottoMode = mode;
+    var btnFree = document.getElementById('btn-lotto-free');
+    var btnVip = document.getElementById('btn-lotto-vip');
+    if (btnFree) btnFree.classList.toggle('active', mode === 'free');
+    if (btnVip) btnVip.classList.toggle('active', mode === 'vip');
+    var freeBox = document.getElementById('lottoFreeBox');
+    var vipBox = document.getElementById('lottoVipBox');
+    if (freeBox) freeBox.style.display = (mode === 'free') ? 'block' : 'none';
+    if (vipBox) vipBox.style.display = (mode === 'vip') ? 'block' : 'none';
+    if (mode === 'vip' && typeof window.renderLottoVipContent === 'function') {
+      window.renderLottoVipContent();
+    }
+  };
+  window.renderLottoVipContent = function() {
+    var container = document.getElementById('lottoVipContent');
+    if (!container) return;
+    var isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
+    if (!isVip) {
+      container.innerHTML = '<div style="padding:14px;color:#ffd700;">กรุณาสมัครสมาชิก VIP เพื่อปลดล็อกเลขเด่นเฉพาะบุคคล</div>';
+      return;
+    }
+    var tD = parseInt((document.getElementById('transitDay') && document.getElementById('transitDay').value) || '16', 10) || 16;
+    var tM = parseInt((document.getElementById('transitMonth') && document.getElementById('transitMonth').value) || '10', 10) || 10;
+    var tY = parseInt((document.getElementById('transitYearBE') && document.getElementById('transitYearBE').value) || '2569', 10) || 2569;
+    var asc = (typeof AppState !== 'undefined' && AppState.currentCalculatedAscIndex !== null && AppState.currentCalculatedAscIndex !== undefined)
+      ? AppState.currentCalculatedAscIndex : 1;
+    var vipSeed = tY * 10000 + tM * 100 + tD;
+    var v1 = (vipSeed % 8) + 1;
+    var v2 = ((vipSeed * 5 + asc) % 9) + 1;
+    var v3 = ((vipSeed * 9 + tD) % 8) + 2;
+    var v2Digit = '' + v1 + v2;
+    var v3Digit = '' + v3 + v1 + v2;
+    var avoidDigit = (v3 + 3) % 10;
+    var ascInfo = (typeof ZODIAC_DATA !== 'undefined' && ZODIAC_DATA[asc]) ? ZODIAC_DATA[asc] : { name: 'ราศีเมษ' };
+    container.innerHTML =
+      '<div style="text-align:left;line-height:1.8;color:#f8fafc;">' +
+      '<div><strong>งวดวันที่เลือกพยากรณ์:</strong> ' + tD + '/' + tM + '/' + tY + ' (ลัคนา' + ascInfo.name + ')</div>' +
+      '<div><strong>เลขเด่นวันจร:</strong> ' + v1 + ' - ' + v2 + ' - ' + v3 + '</div>' +
+      '<div><strong>ชุดเลขท้าย 2 ตัวเน้นๆ:</strong> ' + v2Digit + ', ' + (((v2 + 1) % 10) + '' + v1) + '</div>' +
+      '<div><strong>ชุดเลขท้าย 3 ตัวมงคล:</strong> ' + v3Digit + '</div>' +
+      '<div style="color:#fca5a5;"><strong>เลขที่ควรระวัง:</strong> ' + avoidDigit + '</div>' +
+      '</div>';
+  };
+})();
+</script>
+
 </body></html>');
     
     printWindow.document.close();
