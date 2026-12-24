@@ -1573,7 +1573,7 @@ header.navbar {
           1: {
             title: 'หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา',
             items: [
-              { name: 'ผูกดวงลัคนาไทย', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ scrollToForm(); } },
+             { name: 'ผูกดวงลัคนาไทย', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();} } },
               { name: 'โหราศาสตร์สากล', sub: 'Natal Chart Big 3', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
               { name: 'เลข 7 ตัว 4/9 ฐาน', sub: 'ฟรี vs VIP คลังทำนาย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-table-cells', href: 'num7base.html' },
               { name: 'กราฟชีวิต', sub: 'พยากรณ์ชะตา 1–84 ปี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-chart-line', href: 'life-graph.html' },
