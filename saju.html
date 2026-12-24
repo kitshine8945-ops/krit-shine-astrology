@@ -618,13 +618,63 @@
       return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
     }
 
-    function calcStartDaewoonAge(yearCE, month, day, dirForward) {
-      const birthDate = new Date(yearCE, month - 1, day);
-      const termDay = 5;
-      const refDate = dirForward
-        ? (day < termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month, termDay))
-        : (day >= termDay ? new Date(yearCE, month - 1, termDay) : new Date(yearCE, month - 2, termDay));
-      return Math.max(1, Math.round(Math.max(1, Math.abs((birthDate - refDate) / 86400000)) / 3));
+    // Traditional Daewoon start age: distance to the next/previous Jie divided by 3 days.
+    // Approximation of the classical conversion; schools may differ in day-boundary conventions.
+    function calcStartDaewoonAge(birthInstant, dirForward) {
+      const events = getJieEventsAround(birthInstant.getUTCFullYear());
+      const ref = dirForward
+        ? events.find(e => e.instant > birthInstant)
+        : [...events].reverse().find(e => e.instant < birthInstant);
+      if (!ref) throw new Error('ไม่พบจุดสารทสำหรับคำนวณอายุเริ่มแดอุน');
+      const distanceDays = Math.abs(ref.instant.getTime() - birthInstant.getTime()) / 86400000;
+      return Math.max(0.1, Math.round((distanceDays / 3) * 10) / 10);
+    }
+
+    function getSolarYearPillar(yearBE) {
+      const solarYearCE = Number(yearBE) - 543;
+      return {
+        yearCE: solarYearCE,
+        stemIdx: (((solarYearCE - 4) % 10) + 10) % 10,
+        branchIdx: (((solarYearCE - 4) % 12) + 12) % 12
+      };
+    }
+
+    function formatThaiSolarDate(instant) {
+      const local = new Date(instant.getTime() + 7 * 3600000);
+      return `${String(local.getUTCDate()).padStart(2,'0')}/${String(local.getUTCMonth()+1).padStart(2,'0')}`;
+    }
+
+    // Twelve Saju month pillars run from one Jie boundary to the next, beginning at Li Chun.
+    function buildTransitSolarMonths(transitBE, dayStemIdx, natalBranches, yongPrimary, yongSecondary, jiPrimary) {
+      const solarYear = getSolarYearPillar(transitBE);
+      const events = getJieEventsAround(solarYear.yearCE);
+      const startIndex = events.findIndex(e => e.lon === 315 && e.year === solarYear.yearCE);
+      if (startIndex < 0 || events.length < startIndex + 13) {
+        throw new Error('ไม่สามารถสร้างปฏิทินเดือนจรตามจุดสารทได้');
+      }
+      const boundaries = events.slice(startIndex, startIndex + 13);
+      return boundaries.slice(0, 12).map((start, i) => {
+        const end = boundaries[i + 1];
+        const branchIdx = start.branch;
+        const tigerStart = [2,4,6,8,0][solarYear.stemIdx % 5];
+        const stemIdx = (tigerStart + (((branchIdx - 2) % 12) + 12) % 12) % 10;
+        const elem = BRANCHES[branchIdx].elem;
+        const isClash = natalBranches.some(b => DIRECT_CLASH[b] === branchIdx);
+        const isSame = natalBranches.some(b => b === branchIdx);
+        const helpful = elem === yongPrimary || elem === yongSecondary;
+        const unfavorable = elem === jiPrimary;
+        let cls = '', tag = 'ช่วงทบทวนและจัดสมดุล';
+        if (isClash) { cls = 'warn'; tag = 'กิ่งเดือนปะทะกิ่งในพื้นดวง'; }
+        else if (isSame) { cls = 'fuyin'; tag = 'กิ่งเดือนซ้ำกับพื้นดวง'; }
+        else if (helpful && !unfavorable) { cls = 'good'; tag = 'ธาตุเดือนเกื้อหนุนยงชิน'; }
+        else if (unfavorable) { cls = 'warn'; tag = 'ธาตุเดือนสัมพันธ์กีชิน'; }
+        return {
+          branchIdx, stemIdx, god: getSipSin(dayStemIdx, stemIdx),
+          label: `${BRANCHES[branchIdx].kr} · ${BRANCHES[branchIdx].th}`,
+          range: `${formatThaiSolarDate(start.instant)}–${formatThaiSolarDate(end.instant)}`,
+          cls, tag
+        };
+      });
     }
 
     function calcFiveElementScores(pillars) {
@@ -786,9 +836,11 @@
       const hourStemIdx = (ratStart + hourBranchIdx) % 10;
       const nearBoundary = (minute <= 5 || minute >= 55) && (hour % 2 === 1);
 
-      const transitCE = transitBE - 543;
-      const tStemIdx = (((transitCE - 4) % 10) + 10) % 10;
-      const tBranchIdx = (((transitCE - 4) % 12) + 12) % 12;
+      // The selected BE year denotes the Saju solar year beginning at Li Chun.
+      const transitPillar = getSolarYearPillar(transitBE);
+      const transitCE = transitPillar.yearCE;
+      const tStemIdx = transitPillar.stemIdx;
+      const tBranchIdx = transitPillar.branchIdx;
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
       const transitGod = getSipSin(dayStemIdx, tStemIdx);
@@ -916,9 +968,12 @@
         const fsAvoid = FENGSHUI_BY_ELEM[yj.jiPrimary];
         const fsAvoidSec = FENGSHUI_BY_ELEM[yj.jiSecondary];
 
-        const dirForward = (gender === 'male' && dm.pol === 'yang') || (gender === 'female' && dm.pol === 'yin');
-        const startAge = calcStartDaewoonAge(yearCE, month, day, dirForward);
-        const currentAgeYang = Math.max(1, (transitBE - yearBE) + 1);
+        // Korean Daewoon direction is determined by gender + polarity of the natal year stem (not the day master).
+        const yearStemPolarity = STEMS[yearStemIdx].pol;
+        const dirForward = (gender === 'male' && yearStemPolarity === 'yang') ||
+                           (gender === 'female' && yearStemPolarity === 'yin');
+        const startAge = calcStartDaewoonAge(solar.birthInstant, dirForward);
+        const currentAgeYang = Math.max(1, transitCE - solar.solarYearCE + 1);
 
         const luckList = Array.from({ length: 6 }, (_, i) => {
           const sIdx = dirForward ? (monthStemIdx + i + 1) % 10 : (monthStemIdx - i - 1 + 100) % 10;
@@ -932,7 +987,7 @@
 
         const cyclesHtml = luckList.map(x => `
           <div class="luck-item ${x.isCurrent ? 'current-luck' : ''}">
-            <div style="font-size:0.75rem;color:#9bb0d3;">อายุ ${x.ageStart}–${x.ageEnd} ปี${x.isCurrent ? ' · ปัจจุบัน' : ''}</div>
+            <div style="font-size:0.75rem;color:#9bb0d3;">อายุ ${x.ageStart.toFixed(1)}–${x.ageEnd.toFixed(1)} ปี${x.isCurrent ? ' · ปัจจุบัน' : ''}</div>
             <div style="font-size:1.35rem;color:#ffd700;font-weight:700;">${STEMS[x.sIdx].ch}${BRANCHES[x.bIdx].ch}</div>
             <div style="font-size:0.75rem;color:#cbd5e1;">${x.god.split(' ')[0]}</div>
             <div style="font-size:0.7rem;color:#81c784;">${ELEM_TH[STEMS[x.sIdx].elem]}</div>
@@ -987,26 +1042,23 @@ const sipsinLabel = {
         const neutralLabels = ['ทบทวนแผนงาน', 'ทรงตัว / เก็บงาน', 'วางระบบภายใน', 'ประเมินความเสี่ยง'];
         let neutralIdx = 0;
 
-        const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
-          const mElem = BRANCHES[mObj.branch].elem;
-          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch || DIRECT_CLASH[tBranchIdx] === mObj.branch;
-          const isFuYinMonth = yearBranchIdx === mObj.branch || tBranchIdx === mObj.branch;
-          const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
-          const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
-          let cls = '', tag = '';
-          if (isDirectClashMonth) { cls = 'warn'; tag = 'เดือนปะทะปีจร/ปีเกิด'; }
-          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'เดือนทับกิ่งปี · ทบทวนแผน'; }
-          else if (isWarn) { cls = 'warn'; tag = 'ประคองตัว / เลี่ยงเสี่ยง'; }
-          else if (isGood) { cls = 'good'; tag = 'จังหวะลุย / เจรจา'; }
-          else { tag = neutralLabels[neutralIdx % neutralLabels.length]; neutralIdx++; }
-          return `<div class="month-cell ${cls}"><strong>${mObj.m}</strong><div style="color:#cbd5e1;">${tag}</div></div>`;
-        }).join('');
+        const natalBranches = pillars.map(p => p.b);
+        const solarMonths = buildTransitSolarMonths(
+          transitBE, dayStemIdx, natalBranches, yj.yongPrimary, yj.yongSecondary, yj.jiPrimary
+        );
+        const monthlyCalendarHtml = solarMonths.map((mObj, idx) => `
+          <div class="month-cell ${mObj.cls}">
+            <strong>เดือนสารทที่ ${idx + 1} · ${mObj.label}</strong>
+            <div style="color:#9bb0d3;font-size:.74rem;">${mObj.range} · ${STEMS[mObj.stemIdx].kr}</div>
+            <div style="color:#cbd5e1;">${mObj.god}</div>
+            <div style="color:#cbd5e1;">${mObj.tag}</div>
+          </div>
+        `).join('');
 
         const yearlyItems = Array.from({ length: 5 }, (_, idx) => {
           const yBE = transitBE + idx;
-          const sI = ((((yBE - 543) - 4) % 10) + 10) % 10;
-          const bI = ((((yBE - 543) - 4) % 12) + 12) % 12;
-          return { yBE, sI, bI, god: getSipSin(dayStemIdx, sI), rel: evaluateClash(yearBranchIdx, bI) };
+          const yp = getSolarYearPillar(yBE);
+          return { yBE, sI: yp.stemIdx, bI: yp.branchIdx, god: getSipSin(dayStemIdx, yp.stemIdx), rel: evaluateClash(yearBranchIdx, yp.branchIdx) };
         });
 
         const yearlyRows = yearlyItems.map(item => `
@@ -1097,7 +1149,7 @@ const sipsinLabel = {
             </div>
             <div class="mobile-cards">${pillarCardsMobile}</div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. แดอุน 10 ปี (ทิศทาง: ${dirForward ? '순행 · เดินหน้า' : '역행 · ถอยหลัง'} · เริ่มประมาณอายุ ${startAge} ปี)</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">2. แดอุน 10 ปี (ทิศทาง: ${dirForward ? '순행 · เดินหน้า' : '역행 · ถอยหลัง'} · เริ่มประมาณอายุ ${startAge.toFixed(1)} ปี)</h4>
             <div class="luck-strip" style="margin-bottom:16px;">${cyclesHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">3. ปฏิกิริยาในดวงเดิม &amp; วิถีทำมาหากินจากวอลจู</h4>
@@ -1106,7 +1158,7 @@ const sipsinLabel = {
               <div class="free-box"><strong>วิถีธุรกิจตามวอลจู (${monthGod})</strong>${getCareerByMonthGod(monthGod)}</div>
             </div>
 
-            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">4. ปฏิทิน 12 เดือน ประจำปีจร พ.ศ. ${transitBE}</h4>
+            <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">4. ปฏิทิน 12 เดือนตามสารท (절기) ประจำปีจร พ.ศ. ${transitBE}</h4>
             <div class="month-grid" style="margin-bottom:16px;">${monthlyCalendarHtml}</div>
 
             <h4 style="color:#ffd700;font-size:0.98rem;margin:12px 0 8px;">5. ตารางปีจร 5 ปี &amp; เกณฑ์ชง/ชงร่วม (เทียบปีเกิด ${BRANCHES[yearBranchIdx].th})</h4>
