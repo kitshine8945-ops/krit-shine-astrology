@@ -1246,56 +1246,8 @@ header.navbar {
         font-weight: 600;
         margin-bottom: 8px;
       }
-      .ks-hub-jump {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin: 0 auto 22px;
-        padding: 10px 12px;
-        border-radius: 16px;
-        background: rgba(10, 16, 35, 0.92);
-        border: 1px solid rgba(234, 179, 8, 0.35);
-        position: sticky;
-        top: 104px;
-        z-index: 45;
-        backdrop-filter: blur(10px);
-      }
       @media (max-width: 768px) {
-        .ks-hub-jump {
-          top: 58px;
-          justify-content: flex-start;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
-          gap: 6px;
-          padding: 8px 10px;
         }
-        .ks-hub-jump::-webkit-scrollbar { display: none; }
-      }
-      .ks-hub-jump-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(234, 179, 8, 0.42);
-        background: rgba(15, 23, 42, 0.95);
-        color: #f8fafc;
-        font-size: 0.78rem;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-      .ks-hub-jump-btn:hover,
-      .ks-hub-jump-btn.is-active {
-        border-color: #ffd700;
-        color: #0b0f19;
-        background: linear-gradient(135deg, #ffd700, #d97706);
-      }
       .ks-poster-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1573,7 +1525,7 @@ header.navbar {
           1: {
             title: 'หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา',
             items: [
-              { name: 'ผูกดวงลัคนาไทย', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ scrollToForm(); } },
+              { name: 'ผูกดวงลัคนาไทย', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ window.scrollToForm(); } },
               { name: 'โหราศาสตร์สากล', sub: 'Natal Chart Big 3', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
               { name: 'เลข 7 ตัว 4/9 ฐาน', sub: 'ฟรี vs VIP คลังทำนาย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-table-cells', href: 'num7base.html' },
               { name: 'กราฟชีวิต', sub: 'พยากรณ์ชะตา 1–84 ปี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-chart-line', href: 'life-graph.html' },
@@ -12368,7 +12320,41 @@ function printReportBox() {
     
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('</body></html>');
+    printWindow.document.write('
+<script id="ks-scroll-fix">
+(function() {
+  function scrollToBirthFormInput(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var target = document.getElementById('birth-form') || document.getElementById('birthDay');
+    if (!target) return;
+    var header = document.querySelector('header.navbar');
+    var offset = (header ? header.offsetHeight : 80) + 16;
+    var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    setTimeout(function() {
+      var firstField = document.getElementById('userName') || document.getElementById('birthDay');
+      if (firstField && firstField.focus) {
+        try { firstField.focus({ preventScroll: true }); } catch (_) {}
+      }
+    }, 350);
+  }
+  window.scrollToForm = scrollToBirthFormInput;
+  window.scrollToFormVip = function(e) {
+    if (typeof switchTierMode === 'function') {
+      try { switchTierMode('vip'); } catch (_) {}
+    }
+    scrollToBirthFormInput(e);
+  };
+  document.addEventListener('click', function(ev) {
+    var link = ev.target.closest('a[href="#birth-form"]');
+    if (link) {
+      scrollToBirthFormInput(ev);
+    }
+  });
+})();
+</script>
+
+</body></html>');
     
     printWindow.document.close();
     printWindow.focus();
