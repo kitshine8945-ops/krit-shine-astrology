@@ -808,8 +808,10 @@
       const transitDay = +document.getElementById('transitDay').value;
       const transitMonth = +document.getElementById('transitMonth').value;
       const province = document.getElementById('sajuProvince').value;
+      const district = document.getElementById('sajuDistrict').value;
 
-      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '') {
+      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !province || !district) {
+        document.getElementById('emptyNotice').textContent = 'กรุณาเลือกวันเดือนปีเกิด เวลาเกิด จังหวัด และเขต/อำเภอให้ครบ แล้วกดคำนวณ';
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
         return;
@@ -852,6 +854,12 @@
       const transitDayStemIdx = (((transitJdn + 9) % 10) + 10) % 10;
       const transitDayBranchIdx = (((transitJdn + 1) % 12) + 12) % 12;
       const transitDayGod = getSipSin(dayStemIdx, transitDayStemIdx);
+      const pillars = [
+        { label: 'ยอนจู (연주 · เสาปี)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
+        { label: 'วอลจู (월주 · เสาเดือน)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
+        { label: 'อิลจู (일주 · เสาวัน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
+        { label: 'ชีจู (시주 · เสายาม)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
+      ];
       const transitMonthBranchIdx = [1,2,3,4,5,6,7,8,9,10,11,0][transitMonth - 1];
       const transitTigerStart = [2,4,6,8,0][tStemIdx % 5];
       const transitMonthStemIdx = (transitTigerStart + (((transitMonthBranchIdx - 2) % 12) + 12) % 12) % 10;
@@ -865,13 +873,6 @@
       const dayContactSummary = dayContacts.length ? dayContacts.join(' · ') : 'วันจรไม่พบคู่ชง/ฮะตรงกับกิ่งทั้ง 4 เสา';
 
       const clash = evaluateClash(yearBranchIdx, tBranchIdx);
-      const pillars = [
-        { label: 'ยอนจู (연주 · เสาปี)', s: yearStemIdx, b: yearBranchIdx, isDay: false },
-        { label: 'วอลจู (월주 · เสาเดือน)', s: monthStemIdx, b: monthBranchIdx, isDay: false },
-        { label: 'อิลจู (일주 · เสาวัน)', s: dayStemIdx, b: dayBranchIdx, isDay: true },
-        { label: 'ชีจู (시주 · เสายาม)', s: hourStemIdx, b: hourBranchIdx, isDay: false }
-      ];
-
       document.getElementById('emptyNotice').style.display = 'none';
       document.getElementById('resultWrap').style.display = 'block';
 
@@ -881,7 +882,7 @@
             <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง &amp; ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].kr} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
               เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น.
-              · สถานที่เกิด ${province || 'ไม่ได้ระบุจังหวัด'}
+              · สถานที่เกิด ${province} ${district}
               · วันจร ${transitDay}/${transitMonth}/${transitBE} = ${STEMS[transitDayStemIdx].ch}${BRANCHES[transitDayBranchIdx].ch} (${transitDayGod}) · เสาเดือนจร ${STEMS[transitMonthStemIdx].ch}${BRANCHES[transitMonthBranchIdx].ch} (${transitMonthGod}) · ${dayContactSummary}
               ${beforeIpChun ? '· ปรับเสาปีตามเกณฑ์ก่อนอิปชุน (4 ก.พ.)' : ''}
               ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
@@ -1215,7 +1216,34 @@ const sipsinLabel = {
       lastComputed = { name: document.getElementById('sajuName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, transitBE };
     }
 
+    async function initDistrictSelect() {
+      const provinceSel = document.getElementById('sajuProvince');
+      const districtSel = document.getElementById('sajuDistrict');
+      const provinceUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/province.json';
+      const districtUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/district.json';
+      try {
+        const [provinceRes, districtRes] = await Promise.all([fetch(provinceUrl), fetch(districtUrl)]);
+        if (!provinceRes.ok || !districtRes.ok) throw new Error('โหลดข้อมูลจังหวัด/อำเภอไม่สำเร็จ');
+        const [provinceData, districtData] = await Promise.all([provinceRes.json(), districtRes.json()]);
+        const provinceIdByName = new Map(provinceData.filter(p => !p.deleted_at).map(p => [p.name.th, p.id]));
+        function refreshDistricts() {
+          const provinceId = provinceIdByName.get(provinceSel.value);
+          districtSel.innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
+          const matches = districtData.filter(d => !d.deleted_at && d.province_id === provinceId);
+          matches.forEach(d => districtSel.add(new Option(`${d.prefix?.th || ''}${d.name.th}`, d.name.th)));
+          districtSel.disabled = matches.length === 0;
+        }
+        provinceSel.addEventListener('change', refreshDistricts);
+        refreshDistricts();
+      } catch (err) {
+        districtSel.innerHTML = '<option value="">โหลดรายชื่อเขต/อำเภอไม่สำเร็จ</option>';
+        districtSel.disabled = true;
+        console.warn('District list unavailable:', err);
+      }
+    }
+
     initSelects();
+    initDistrictSelect();
     checkVipAndSession();
   </script>
 </body>
