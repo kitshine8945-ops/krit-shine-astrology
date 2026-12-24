@@ -12345,7 +12345,30 @@ function printReportBox() {
     
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('</body></html>');
+    printWindow.document.write('
+<script>
+  (function ksProtectCategoryHub() {
+    if (window.__ksHubGuardInstalled) return;
+    window.__ksHubGuardInstalled = true;
+    var origAlert = window.alert;
+    window.__ksSuppressBirthAlert = false;
+    window.alert = function(msg) {
+      if (window.__ksSuppressBirthAlert && typeof msg === 'string' && msg.indexOf('หมอดู AI') !== -1) {
+        return;
+      }
+      return origAlert.apply(window, arguments);
+    };
+    document.addEventListener('pointerdown', function(ev) {
+      var target = ev.target && ev.target.closest && ev.target.closest('#category-bar, [data-cat-jump], [data-cat-card], .ks-tool-card');
+      if (target) {
+        window.__ksSuppressBirthAlert = true;
+        setTimeout(function() { window.__ksSuppressBirthAlert = false; }, 400);
+      }
+    }, true);
+  })();
+</script>
+
+</body></html>');
     
     printWindow.document.close();
     printWindow.focus();
