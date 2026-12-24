@@ -188,7 +188,14 @@
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
       }
     }
-  </style>
+  \n    /* Form layout aligned with the BaZi page; Saju-specific calculation IDs remain unchanged. */
+    .date-pair { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 6px; }
+    .field-wide { grid-column: span 2; }
+    @media (max-width: 640px) {
+      .field-wide { grid-column: 1 / -1; }
+      .date-pair { grid-template-columns: 0.8fr 1.2fr 1fr; }
+    }
+</style>
 </head>
 <body>
   <header class="navbar">
@@ -224,27 +231,23 @@
             <option value="female">หญิง (음 · หยิน)</option>
           </select>
         </div>
-        <div class="field">
-          <label>วันเกิด</label>
-          <select id="sajuDay" class="control"></select>
+        <div class="field field-wide">
+          <label>วัน / วันที่เกิด (พ.ศ.)</label>
+          <div class="date-pair">
+            <select id="sajuDay" class="control" aria-label="วันเกิด"></select>
+            <select id="sajuMonth" class="control" aria-label="เดือนเกิด"></select>
+            <select id="sajuYearBE" class="control" aria-label="ปีเกิด พ.ศ."></select>
+          </div>
         </div>
-        <div class="field">
-          <label>เดือนเกิด</label>
-          <select id="sajuMonth" class="control"></select>
-        </div>
-        <div class="field">
-          <label>ปีเกิด (พ.ศ.)</label>
-          <select id="sajuYearBE" class="control"></select>
-        </div>
-        <div class="field">
-          <label>เวลาเกิด (ชม. : นาที)</label>
+        <div class="field field-wide">
+          <label>เวลาเกิด (ระบบ 24 ชั่วโมง)</label>
           <div class="time-pair">
             <select id="sajuHour" class="control" aria-label="ชั่วโมงเกิด"></select>
             <select id="sajuMinute" class="control" aria-label="นาทีเกิด"></select>
           </div>
         </div>
-        <div class="field">
-          <label>จังหวัดที่เกิด</label>
+        <div class="field field-wide">
+          <label>สถานที่เกิด (จังหวัด ณ วันเกิด)</label>
           <select id="sajuProvince" class="control" aria-label="จังหวัดที่เกิด">
             <option value="">-- เลือกจังหวัดเกิด --</option>
             <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
@@ -328,11 +331,20 @@
           <small style="color:var(--text-muted);font-size:.72rem;">ใช้ระบุสถานที่เกิดประกอบการอ่านดวง</small>
         </div>
         <div class="field field-wide transit-date-panel">
-          <label>เลือกวัน / เดือน / ปีจร — ตั้งต้นเป็นวันปัจจุบัน</label>
+          <label>เลือกวัน / เดือน / ปีจรสำหรับเจาะลึก (VIP) — ไม่บังคับ</label>
           <div class="transit-date-grid">
-            <div class="field"><label for="transitDay">วันจร</label><select id="transitDay" class="control"><option value="">-- วัน --</option></select></div>
-            <div class="field"><label for="transitMonth">เดือนจร</label><select id="transitMonth" class="control"><option value="">-- เดือน --</option></select></div>
-            <div class="field"><label for="transitYearBE">ปีจร (พ.ศ.)</label><select id="transitYearBE" class="control"></select></div>
+            <div class="field">
+              <label for="transitDay">วันจร</label>
+              <select id="transitDay" class="control" aria-label="วันจร"><option value="">-- วัน --</option></select>
+            </div>
+            <div class="field">
+              <label for="transitMonth">เดือนจร</label>
+              <select id="transitMonth" class="control" aria-label="เดือนจร"><option value="">-- เดือน --</option></select>
+            </div>
+            <div class="field">
+              <label for="transitYearBE">ปีจร (พ.ศ.)</label>
+              <select id="transitYearBE" class="control" aria-label="ปีจร พ.ศ."></select>
+            </div>
           </div>
           <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันที่ต้องการตรวจเพื่อคำนวณก้านฟ้าและกิ่งดินของวันจรตามปฏิทินซาจู</small>
         </div>
