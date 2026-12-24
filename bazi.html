@@ -251,7 +251,7 @@
       <div class="mode-bar no-print">
         <button type="button" id="btnFree" class="btn btn-ghost mode-btn active" onclick="setMode('free')">โหมดพื้นฐาน (ฟรี)</button>
         <button type="button" id="btnVip" class="btn btn-gold mode-btn" onclick="setMode('vip')"><i class="fa-solid fa-crown"></i> รายงาน VIP ฉบับสมบูรณ์</button>
-        <button type="button" class="btn btn-gold" onclick="renderBaZi()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
+        <button type="button" id="btnCalc" class="btn btn-gold" onclick="handleManualCalculate()"><i class="fa-solid fa-calculator"></i> คำนวณ</button>
         <button type="button" class="btn btn-ghost" onclick="clearFormAndStorage()"><i class="fa-solid fa-rotate-left"></i> ล้างค่า</button>
       </div>
     </section>
@@ -267,6 +267,11 @@
       <section class="card" id="freeReadingSection">
         <h3><i class="fa-solid fa-book-open"></i> คำทำนายพื้นดวงปาจื่อ (โหมดฟรี · 10 ดิถี)</h3>
         <div class="free-reading-grid" id="freeReadingGrid"></div>
+      </section>
+
+      <section class="card" id="transitReadingSection">
+        <h3><i class="fa-solid fa-calendar-star"></i> แนวโน้มปีจรตามวันเกิด (โหมดฟรี)</h3>
+        <div id="transitReadingGrid" class="free-reading-grid"></div>
       </section>
 
       <section class="panel-grid">
@@ -470,13 +475,12 @@
 
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
-      for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
+      const nowBE = new Date().getFullYear() + 543;
+      for (let y = nowBE; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
       for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
       for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
-      for (let y = 2575; y >= 2565; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
-
-      const nowBE = new Date().getFullYear() + 543;
-      tSel.value = tSel.querySelector(`option[value="${nowBE}"]`) ? String(nowBE) : '2569';
+      for (let y = nowBE + 10; y >= nowBE - 10; y--) tSel.add(new Option(`ปีจร พ.ศ. ${y}`, y));
+      tSel.value = String(nowBE);
     }
 
     function clearFormAndStorage() {
@@ -488,6 +492,8 @@
       document.getElementById('baziHour').value = '';
       document.getElementById('baziMinute').value = '';
       lastComputed = null;
+      if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+      document.getElementById('vipSection').innerHTML = '';
       document.getElementById('emptyNotice').style.display = 'block';
       document.getElementById('resultWrap').style.display = 'none';
     }
@@ -546,6 +552,15 @@
       currentMode = mode;
       updateVipUi();
       if (lastComputed) renderBaZi();
+    }
+
+    function handleManualCalculate() {
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
+      document.getElementById('vipSection').innerHTML = '';
+      renderBaZi();
     }
 
     function getTenGod(dayStemIdx, targetStemIdx) {
@@ -668,6 +683,56 @@
       return { level: 'ไม่ชงตรง', cls: 'badge-safe', advice: 'กิ่งปีไม่ปะทะตรงกับปีจร เน้นดูสมดุล 5 ธาตุและสิบเทพในเสาเดือน/เสาวันเป็นหลัก' };
     }
 
+    function buildTransitForecast(dayStemIdx, birthBranchIdx, transitStemIdx, transitBranchIdx, scores, transitBE, pillars) {
+      const dm = STEMS[dayStemIdx];
+      const ts = STEMS[transitStemIdx];
+      const tb = BRANCHES[transitBranchIdx];
+      const tenGod = getTenGod(dayStemIdx, transitStemIdx);
+      const transitElem = ts.elem;
+      const elemNames = { wood: 'ไม้', fire: 'ไฟ', earth: 'ดิน', metal: 'ทอง', water: 'น้ำ' };
+      const elemAdvice = {
+        wood: 'เหมาะกับการเริ่มต้น เรียนรู้ วางแผนระยะยาว และสร้างเครือข่าย แต่ควรระวังการรับหลายเรื่องพร้อมกัน',
+        fire: 'เด่นเรื่องการสื่อสาร การเปิดตัวผลงาน และการทำให้คนเห็นความสามารถ ระวังใจร้อนและตัดสินใจเร็วเกินไป',
+        earth: 'เหมาะกับการจัดระบบ เก็บออม สร้างฐานะ และจัดการทรัพย์สิน ควรระวังความล่าช้าหรือภาระที่รับไว้มากเกินไป',
+        metal: 'เหมาะกับการตัดสินใจที่ต้องใช้หลักเกณฑ์ การเจรจา และการปรับโครงสร้าง ควรระวังคำพูดแข็งหรือความขัดแย้ง',
+        water: 'เด่นเรื่องข้อมูล การติดต่อ การเดินทาง และการปรับตัว ควรระวังความลังเลและกระแสเงินสดที่เปลี่ยนเร็ว'
+      };
+      const godAdvice = {
+        '比肩': 'ปีนี้เน้นพึ่งพาความสามารถตนเอง สร้างผลงานด้วยตัวเอง และเลือกการแข่งขันอย่างมีกลยุทธ์ ระวังความเห็นไม่ตรงกันกับคนระดับเดียวกัน',
+        '劫財': 'ปีนี้มีประเด็นเรื่องทีม หุ้นส่วน เครือข่าย และการแบ่งผลประโยชน์ ควรทำข้อตกลงให้ชัดและแยกเงินส่วนตัวออกจากเงินร่วม',
+        '食神': 'ปีนี้เหมาะกับการต่อยอดความรู้ งานสร้างสรรค์ การสื่อสาร และการสร้างรายได้จากทักษะ ควรรักษาวินัยและทำงานให้ต่อเนื่อง',
+        '傷官': 'ปีนี้เหมาะกับการนำเสนอแนวคิดใหม่และปรับวิธีทำงาน แต่ควรระวังการโต้แย้งกับผู้มีอำนาจหรือการสื่อสารที่ตรงเกินไป',
+        '偏財': 'ปีนี้ควรให้ความสำคัญกับโอกาสทางการค้า รายได้เสริม และเครือข่ายใหม่ ตรวจสอบต้นทุนและความเสี่ยงก่อนลงทุน',
+        '正財': 'ปีนี้เหมาะกับการสร้างรายได้จากงานประจำ การวางงบประมาณ และการสะสมทรัพย์ ควรเน้นความสม่ำเสมอมากกว่าการเสี่ยงสูง',
+        '七殺': 'ปีนี้อาจมีโจทย์เร่งด่วนหรือความรับผิดชอบเพิ่มขึ้น ใช้ความเด็ดขาดอย่างมีแผน และแบ่งเวลาพักเพื่อลดแรงกดดัน',
+        '正官': 'ปีนี้เหมาะกับการจัดระบบงาน รับผิดชอบบทบาทสำคัญ และสร้างความน่าเชื่อถือ ตรวจรายละเอียดเอกสารและกติกาให้ครบ',
+        '偏印': 'ปีนี้เหมาะกับการศึกษาเรื่องเฉพาะทาง ทบทวนแผน และทำงานเบื้องหลัง ระวังคิดวนหรือเปลี่ยนแผนบ่อยเกินไป',
+        '正印': 'ปีนี้เหมาะกับการเรียนรู้ ขอคำปรึกษาจากผู้มีประสบการณ์ และพัฒนาความมั่นคงระยะยาว ควรนำความรู้ไปลงมือทำให้เป็นรูปธรรม'
+      };
+      const godKey = extractGodKey(tenGod);
+      const reactions = pillars.map(p => {
+        const natal = BRANCHES[p.b];
+        if (DIRECT_CLASH[p.b] === transitBranchIdx) return `${p.label.split(' ')[0]} (${natal.th}) ถูกปีจร ${tb.th} ชงตรง`;
+        if (CO_CLASH_SIX_COMB[p.b] === transitBranchIdx) return `${p.label.split(' ')[0]} (${natal.th}) สัมพันธ์แบบ六合กับปีจร ${tb.th}`;
+        if (p.b === transitBranchIdx) return `${p.label.split(' ')[0]} มีปีจร ${tb.th} ทับกิ่งเดิม`;
+        return null;
+      }).filter(Boolean);
+      const clash = evaluateClash(birthBranchIdx, transitBranchIdx);
+      const highest = Object.entries(scores).sort((a,b) => b[1]-a[1])[0];
+      const lowest = Object.entries(scores).sort((a,b) => a[1]-b[1])[0];
+      return `
+        <div class="free-box" style="grid-column:1/-1;">
+          <strong>ภาพรวมปีจร พ.ศ. ${transitBE} · ${ts.ch}${tb.ch} (${tb.th})</strong>
+          ปีจรส่งดาวสิบเทพ ${tenGod} เข้ามาสัมพันธ์กับดิถี ${dm.ch} (${dm.th}) โดยมีธาตุ${elemNames[transitElem]}เป็นองค์ประกอบเด่น
+          สถานะเมื่อเทียบกับปีเกิด: <b>${clash.level}</b>
+        </div>
+        <div class="free-box"><strong>การงานและโอกาส</strong>${godAdvice[godKey] || godAdvice['比肩']} ${elemAdvice[transitElem]}</div>
+        <div class="free-box"><strong>การเงินและทรัพย์สิน</strong>พิจารณาดาวจร ${tenGod} ร่วมกับสมดุลธาตุเดิมของดวง (ธาตุเด่น ${elemNames[highest[0]]} / ธาตุน้อย ${elemNames[lowest[0]]}) ปีนี้ควรจัดงบประมาณให้สอดคล้องกับภาระจริง และตรวจสอบเงื่อนไขก่อนรับความเสี่ยงทางการเงิน</div>
+        <div class="free-box"><strong>ความสัมพันธ์และครอบครัว</strong>${reactions.length ? reactions.join('；') + ' ควรสื่อสารข้อตกลงและความคาดหวังให้ชัดเจน' : 'ไม่พบการทับหรือชงตรงกับกิ่งทั้ง 4 เสาในชุดกฎพื้นฐานนี้ ควรให้ความสำคัญกับการสื่อสารและการแบ่งเวลาให้สมดุล'}</div>
+        <div class="free-box"><strong>จุดที่ควรระวังและคำแนะนำ</strong>${clash.advice} ธาตุปีจรคือ${elemNames[transitElem]} ส่วนธาตุที่มีคะแนนน้อยสุดในพื้นดวงคือ${elemNames[lowest[0]]} (${lowest[1]} คะแนน) ใช้ข้อมูลนี้ประกอบการวางแผน ไม่ใช่ข้อสรุปตายตัว</div>
+      `;
+    }
+
     function renderBaZi() {
       const dayVal = document.getElementById('baziDay').value;
       const monthVal = document.getElementById('baziMonth').value;
@@ -676,13 +741,20 @@
       const minVal = document.getElementById('baziMinute').value;
       const transitBE = +document.getElementById('transitYearBE').value;
 
-      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '') {
+      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !transitBE) {
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
         return;
       }
 
       const day = +dayVal, month = +monthVal, yearBE = +yearBEVal, hour = +hourVal, minute = +minVal;
+      const dateCheck = new Date(yearBE - 543, month - 1, day);
+      if (dateCheck.getFullYear() !== yearBE - 543 || dateCheck.getMonth() !== month - 1 || dateCheck.getDate() !== day) {
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('emptyNotice').textContent = 'วันที่เลือกไม่มีอยู่จริงในปฏิทิน กรุณาตรวจสอบวันและเดือนเกิดอีกครั้ง';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
       const gender = document.getElementById('baziGender').value;
       const yearCE = yearBE - 543;
       const beforeLiChun = (month === 1) || (month === 2 && day < 4);
@@ -734,8 +806,8 @@
         </div>
         <div class="clash-grid">
           <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">กิ่งปีเกิดของคุณ</div><div style="font-size:1.1rem;font-weight:700;color:#fff;">${BRANCHES[yearBranchIdx].ch} ${BRANCHES[yearBranchIdx].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}</div></div>
-          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (六合)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงตรง</div><div style="font-size:1.1rem;font-weight:700;color:#fca5a5;">${BRANCHES[DIRECT_CLASH[tBranchIdx]].th}</div></div>
+          <div class="clash-card"><div style="font-size:0.78rem;color:var(--text-muted);">คู่ชงร่วม / ผสาน (六合)</div><div style="font-size:1.1rem;font-weight:700;color:#fde047;">${BRANCHES[CO_CLASH_SIX_COMB[tBranchIdx]].th}</div></div>
         </div>
         <p style="margin-top:10px;font-size:0.88rem;color:#e2e8f0;"><strong>คำแนะนำ:</strong> ${clash.advice}</p>
       `;
@@ -768,6 +840,9 @@
         <div class="free-box"><strong>7. จุดควรระวัง</strong>${r.caution}</div>
         <div class="free-box"><strong>8. แนวทางเสริมดวง</strong>${r.remedy}</div>
       `;
+
+      document.getElementById('transitReadingGrid').innerHTML =
+        buildTransitForecast(dayStemIdx, yearBranchIdx, tStemIdx, tBranchIdx, scores, transitBE, pillars);
 
       const reactionsInChart = [];
       const seenSelfPunish = new Set();
@@ -803,7 +878,7 @@
       document.getElementById('elemSummary').innerHTML =
         `คะแนนธาตุ: ${Object.keys(scores).map(k => `<strong>${ELEM_TH[k]}</strong> ${scores[k]}`).join(' · ')} (สูงสุด: ${ELEM_TH[sortedScores[0][0]]} / ต่ำสุด: ${ELEM_TH[lowestElem]})`;
 
-      if (chartInstance) chartInstance.destroy();
+      if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       chartInstance = new Chart(document.getElementById('elemChart'), {
         type: 'bar',
         data: {
@@ -859,7 +934,7 @@
         const workAnalysis =
           `ในวัยจรปัจจุบัน (${STEMS[currentLuck.sIdx].ch}${BRANCHES[currentLuck.bIdx].ch}) ที่เด่นเรื่อง ${currentLuck.god} เมื่อนำจุดแข็งด้าน ${monthGod} ในเสาเดือนมาใช้ร่วมกับธาตุเสริม ${ELEM_TH[yj.yongPrimary]} และ ${ELEM_TH[yj.yongSecondary]} จะช่วยเปิดช่องทางความก้าวหน้าในสายงานได้อย่างเป็นรูปธรรม ` +
           `ช่วงนี้ควรเน้นงานที่วัดผลได้และสร้างความแตกต่างทางความคิด มากกว่าการยึดติดรูปแบบเดิมเพียงอย่างเดียว ` +
-          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[yearBranchIdx]].th} เพื่อลดแรงต้านจากผู้ใหญ่และบริวาร`;
+          `${getCareerByMonthGod(monthGod)} หากต้องเจรจาตำแหน่งหรือขยายทีม ควรใช้จังหวะที่ปีจรผสานกับ ${BRANCHES[CO_CLASH_SIX_COMB[tBranchIdx]].th} เพื่อลดแรงต้านจากผู้ใหญ่และบริวาร`;
 
         let wealthAnalysis = `ฐานการเงินของดวงชะตาอิงธาตุทรัพย์ ${ELEM_TH[yj.rel.wealth]} (${scores[yj.rel.wealth]} คะแนน) `;
         if (hasDirectWealth && hasIndirectWealth) {
@@ -871,7 +946,7 @@
         } else {
           wealthAnalysis += `ไม่ปรากฏดาวทรัพย์เด่นบนเสาหลักโดยตรง จึงต้องสร้างกระแสเงินสดผ่านทักษะเฉพาะทางหรือการต่อยอดธาตุ ${ELEM_TH[yj.yongPrimary]} `;
         }
-        wealthAnalysis += `ควรแบ่งเงินเป็นสัดส่วนออมระยะยาวและทุนหมุนเวียน หลีกเลี่ยงการค้ำประกันหรือรับความเสี่ยงสูงในช่วงที่กิ่งปีปะทะกับ ${BRANCHES[DIRECT_CLASH[yearBranchIdx]].th}`;
+        wealthAnalysis += `ควรแบ่งเงินเป็นสัดส่วนออมระยะยาวและทุนหมุนเวียน หลีกเลี่ยงการค้ำประกันหรือรับความเสี่ยงสูงในช่วงที่กิ่งปีปะทะกับ ${BRANCHES[DIRECT_CLASH[tBranchIdx]].th}`;
 
         const loveAnalysis =
           `${SPOUSE_BY_DAY_BRANCH[BRANCHES[dayBranchIdx].ch]} ` +
@@ -893,13 +968,13 @@
 
         const monthlyCalendarHtml = MONTH_PICTURE_TH.map(mObj => {
           const mElem = BRANCHES[mObj.branch].elem;
-          const isDirectClashMonth = DIRECT_CLASH[yearBranchIdx] === mObj.branch;
-          const isFuYinMonth = yearBranchIdx === mObj.branch;
+          const isDirectClashMonth = DIRECT_CLASH[tBranchIdx] === mObj.branch;
+          const isFuYinMonth = tBranchIdx === mObj.branch;
           const isGood = (mElem === yj.yongPrimary || mElem === yj.yongSecondary) && !isDirectClashMonth && !isFuYinMonth;
           const isWarn = isDirectClashMonth || mElem === yj.jiPrimary;
           let cls = '', tag = '';
-          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังชงปีเกิด'; }
-          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีเกิด (伏吟) · ทบทวนแผน'; }
+          if (isDirectClashMonth) { cls = 'warn'; tag = 'ระวังปะทะปีจร'; }
+          else if (isFuYinMonth) { cls = 'fuyin'; tag = 'ทับปีจร (伏吟) · ทบทวนแผน'; }
           else if (isWarn) { cls = 'warn'; tag = 'ประคองตัว / เลี่ยงเสี่ยง'; }
           else if (isGood) { cls = 'good'; tag = 'จังหวะลุย / เจรจา'; }
           else { tag = neutralLabels[neutralIdx % neutralLabels.length]; neutralIdx++; }
@@ -1052,18 +1127,22 @@
     initSelects();
     checkVipAndSession();
     ['baziGender', 'baziDay', 'baziMonth', 'baziYearBE', 'baziHour', 'baziMinute', 'transitYearBE']
-  .forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('change', () => {
-      if (document.getElementById('baziDay').value &&
-          document.getElementById('baziMonth').value &&
-          document.getElementById('baziYearBE').value &&
-          document.getElementById('baziHour').value !== '' &&
-          document.getElementById('baziMinute').value !== '') {
-        renderBaZi();
-      }
-    });
-  });
+      .forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', () => {
+            if (
+              document.getElementById('baziDay').value &&
+              document.getElementById('baziMonth').value &&
+              document.getElementById('baziYearBE').value &&
+              document.getElementById('baziHour').value !== '' &&
+              document.getElementById('baziMinute').value !== ''
+            ) {
+              handleManualCalculate();
+            }
+          });
+        }
+      });
   </script>
 </body>
 </html>
