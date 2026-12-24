@@ -268,6 +268,37 @@
       Mars: 'อังคาร', Jupiter: 'พฤหัสฯ', Saturn: 'เสาร์', ASC: 'ลัคนา'
     };
 
+    const HOUSE_TRANSIT_FLAVOR = {
+      1: 'การเปิดหน้าตัวตนและภาพลักษณ์',
+      2: 'กระแสเงินสดและมูลค่าทรัพย์สิน',
+      3: 'การสื่อสาร การเจรจา และงานเอกสาร',
+      4: 'บ้าน ครอบครัว และฐานรากชีวิต',
+      5: 'ความคิดสร้างสรรค์ โปรเจกต์ใหม่ และความรัก',
+      6: 'งานประจำ ระบบงาน และสุขภาพ',
+      7: 'คู่ครอง หุ้นส่วน และข้อตกลง',
+      8: 'ทรัพย์สินร่วม ภาษี และจุดเปลี่ยน',
+      9: 'การศึกษา การเดินทางไกล และมุมมองกว้าง',
+      10: 'ตำแหน่ง ชื่อเสียง และความรับผิดชอบหลัก',
+      11: 'เครือข่าย ทีมงาน และเป้าหมายระยะยาว',
+      12: 'งานเบื้องหลัง การปิดงานเก่า และการพักฟื้น'
+    };
+
+    const TRANSIT_TARGET_ANGLE_COPY = {
+      'Sun|Sun|0': 'รอบครบรอบวันเกิดปลุกพลังหลักของปี เน้นเรื่อง',
+      'Sun|Mercury|0': 'จังหวะคิดไวพูดชัด เหมาะนำเสนอและเจรจา แต่ระวังคำพูดตรงเกินไปในเรื่อง',
+      'Sun|Venus|0': 'เสน่ห์และแรงดึงดูดเด่นเป็นพิเศษ ได้แรงหนุนด้านมูลค่าและ',
+      'Sun|Mars|0': 'ไฟทำงานพุ่งแรง กล้าเปิดเกม แต่ต้องคุมความใจร้อนในเรื่อง',
+      'Sun|Jupiter|60': 'มีผู้ใหญ่หรือโอกาสเปิดทางให้เติบโต ด้าน',
+      'Sun|Saturn|120': 'วางโครงสร้างได้นิ่งและน่าเชื่อถือ เหมาะต่อยอดระยะยาวในเรื่อง',
+      'Mars|Mars|0': 'แรงกายและใจพร้อมลุยเต็มที่ แต่ระวังปะทะหรือหักโหมในเรื่อง',
+      'Mars|Mercury|0': 'ฝีปากและไหวพริบเฉียบคม ปิดงานไว แต่ระวังถกเถียงรุนแรงเรื่อง',
+      'Mars|Mercury|60': 'ลงมือสื่อสารแล้วเห็นผลไว เจรจาคล่องตัวในเรื่อง',
+      'Mars|Jupiter|120': 'ขยายงานได้เร็วและมีแรงหนุนจากทีม เหมาะเร่งสปีดเรื่อง',
+      'Jupiter|Mars|90': 'อยากขยายใหญ่พร้อมกันหลายทาง ระวังงบบานหรือรับงานเกินตัวเรื่อง',
+      'Jupiter|Jupiter|90': 'จังหวะขยายตัวเร็วเกินกรอบ ต้องคุมวินัยและระยะเวลาในเรื่อง',
+      'Saturn|Venus|0': 'บทเรียนความจริงจังเรื่องเงินและสัญญา ต้องพิสูจน์ความนิ่งในเรื่อง'
+    };
+
     const ELEM_CAREER_RULE = {
       ไฟ: 'เน้นงานสร้างกระแส การบุกเบิก และคุมงบไม่ให้บาน',
       ดิน: 'เน้นงานวางระบบ สินทรัพย์ และความสม่ำเสมอระยะยาว',
@@ -728,9 +759,11 @@
         });
       });
       const tHouse = houseOfSign(tr.signIdx, ascIdx);
-      const copy = TRANSIT_PAIR_COPY[`${tr.key}|${best.target}|${best.angle}`]
-        || TRANSIT_ASPECT_VIP[tr.key]?.[best.angle]
-        || `ส่งอิทธิพลต่อเรือนที่ ${tHouse} (${SIGNS_TH[tr.signIdx]})`;
+      const exactKey = `${tr.key}|${best.target}|${best.angle}`;
+      const flavor = HOUSE_TRANSIT_FLAVOR[tHouse] || `เรือนที่ ${tHouse}`;
+      const copy = TRANSIT_TARGET_ANGLE_COPY[exactKey]
+        ? `${TRANSIT_TARGET_ANGLE_COPY[exactKey]}${flavor}`
+        : (TRANSIT_PAIR_COPY[exactKey] || TRANSIT_ASPECT_VIP[tr.key]?.[best.angle] || `ส่งอิทธิพลต่อ${flavor}`);
       return { ...best, tHouse, copy };
     }
 
@@ -826,27 +859,46 @@
     function buildTransitCards(natal, transit, ascIdx, transitYearBE) {
       const majorAngles = [0, 60, 90, 120, 180];
       const cards = [];
+      const seenKeys = new Set();
+
       transit.forEach((tr) => {
         if (!TRANSIT_ASPECT_VIP[tr.key]) return;
         const tHouse = houseOfSign(tr.signIdx, ascIdx);
+        const signName = SIGNS_TH[tr.signIdx];
+        const houseFlavor = HOUSE_TRANSIT_FLAVOR[tHouse] || `เรือนที่ ${tHouse}`;
+
         natal.forEach((na) => {
           const diff = calcAngularDiff(tr.deg, na.deg);
           majorAngles.forEach((ang) => {
             const orb = Math.abs(diff - ang);
-            if (orb <= 4.5) {
-              const pairCopy = TRANSIT_PAIR_COPY[`${tr.key}|${na.key}|${ang}`];
-              const baseCopy = pairCopy || TRANSIT_ASPECT_VIP[tr.key]?.[ang];
-              if (!baseCopy) return;
-              const hint = ASPECT_FOCUS_HINT[na.key] || na.key;
-              cards.push({
-                orb,
-                copy: `${baseCopy} (จุดกระทบ: ${hint})`,
-                tech: `${tr.key} จร ${formatSignDeg(tr.deg)} · เรือน ${tHouse} · ${ang}° กับ ${na.key} · Orb ${orb.toFixed(1)}° · ปี ${transitYearBE}`
-              });
+            if (orb > 4.5) return;
+
+            const exactKey = `${tr.key}|${na.key}|${ang}`;
+            if (seenKeys.has(exactKey)) return;
+
+            const hint = ASPECT_FOCUS_HINT[na.key] || na.key;
+            let copy;
+
+            if (exactKey === 'Sun|Sun|0') {
+              copy = `รอบครบรอบวันเกิดในราศี${signName} ปลุกพลังหลักของปี เน้น${houseFlavor} แต่ระวังความมั่นใจเกินตัวจนไม่ฟังเสียงทักท้วง`;
+            } else if (TRANSIT_TARGET_ANGLE_COPY[exactKey]) {
+              copy = `${TRANSIT_TARGET_ANGLE_COPY[exactKey]}${houseFlavor} (จุดกระทบ: ${hint})`;
+            } else {
+              const fallback = TRANSIT_PAIR_COPY[exactKey] || TRANSIT_ASPECT_VIP[tr.key]?.[ang];
+              if (!fallback) return;
+              copy = `${fallback} · ราศี${signName}เน้น${houseFlavor} (จุดกระทบ: ${hint})`;
             }
+
+            seenKeys.add(exactKey);
+            cards.push({
+              orb,
+              copy,
+              tech: `${tr.key} จร ${formatSignDeg(tr.deg)} · เรือน ${tHouse} · ${ang}° กับ ${na.key} · Orb ${orb.toFixed(1)}° · ปี ${transitYearBE}`
+            });
           });
         });
       });
+
       if (!cards.length) {
         const jup = transit.find((p) => p.key === 'Jupiter');
         const sat = transit.find((p) => p.key === 'Saturn');
