@@ -440,20 +440,47 @@
       return `โฟกัสเรื่อง${house.area} (เรือนที่ ${houseNum}) โดยเน้น${house.action} • ${axisDesc} (${intensity} ห่าง ${orbDeg.toFixed(2)}°) เสริมพลังด้าน${pairEssence}`;
     }
 
-    function buildDynamicAntisciaText(planetName, degreeInSign, antisciaSign, contraSign, houseNum, linkedPlanet) {
-      const house = HOUSE_THEMES[houseNum] || HOUSE_THEMES[1];
-      let phaseText = '';
-      if (degreeInSign < 10) {
-        phaseText = `จังหวะเริ่มต้น (${degreeInSign.toFixed(1)}°) เปิดฉากเรื่องใหม่`;
-      } else if (degreeInSign < 20) {
-        phaseText = `จังหวะพีคกลางราศี (${degreeInSign.toFixed(1)}°) ลงมือทำเต็มกำลัง`;
-      } else {
-        phaseText = `จังหวะปลายราศี (${degreeInSign.toFixed(1)}°) เร่งปิดจ๊อบและสรุปผล`;
+    function buildDynamicAntisciaText(
+      planetName,
+      degreeInSign,
+      antisciaSign,
+      contraSign,
+      houseNum,
+      linkedPlanet,
+      natalSunSign,
+      natalMoonSign,
+      natalAscSign
+    ) {
+      const coreMeaning = {
+        'คิวปิโด':   'ดึงดูดมิตรภาพ หุ้นส่วน และโอกาสจากคนรอบตัว',
+        'ฮาเดส':     'ขุดคุ้ยและจัดการปัญหาที่ซ่อนอยู่ให้จบสิ้น',
+        'เซอุส':     'เร่งสร้างผลงาน เปิดโปรเจกต์ใหม่ และตัดสินใจเด็ดขาด',
+        'โครโนส':    'ยกระดับมาตรฐาน อำนาจการตัดสินใจ และความเป็นผู้นำ',
+        'อพอลลอน':  'ขยายขอบเขตความสำเร็จ ชื่อเสียง และโอกาสทางธุรกิจ',
+        'แอดเมตอส': 'วางรากฐานระยะยาว สร้างความมั่นคงด้วยความอดทน',
+        'วัลคานุส':  'ทุ่มเทพลังงานเต็มกำลังเพื่อผลักดันเป้าหมายให้สำเร็จ',
+        'โพไซดอน':  'ใช้ปัญญา วิสัยทัศน์ และเซนส์หยั่งรู้วางแผนเบื้องหลัง'
+      }[planetName] || 'ขับเคลื่อนจังหวะชีวิต';
+
+      const houseShort = [
+        '', 'ตัวตนและภาพลักษณ์', 'การเงินและรายได้', 'การเจรจาและคอนเนกชัน',
+        'บ้านและครอบครัว', 'โปรเจกต์และการลงทุน', 'ระบบงานและสุขภาพ',
+        'คู่ครองและหุ้นส่วน', 'เงินก้อนและจุดเปลี่ยน', 'ต่างประเทศและวิสัยทัศน์',
+        'ตำแหน่งและชื่อเสียง', 'ทีมงานและโชคลาภ', 'งานเบื้องหลังและความลับ'
+      ][houseNum] || 'ชีวิตประจำวัน';
+
+      let personalHit = '';
+      if (antisciaSign === natalSunSign) {
+        personalHit = ' • จุดเด่น: สะท้อนเข้าหา "อาทิตย์กำเนิด" โดยตรง ส่งผลต่อเป้าหมายหลักและเกียรติยศ';
+      } else if (antisciaSign === natalMoonSign) {
+        personalHit = ' • จุดเด่น: สะท้อนเข้าหา "จันทร์กำเนิด" กระตุ้นอารมณ์และสัญชาตญาณ';
+      } else if (antisciaSign === natalAscSign) {
+        personalHit = ' • จุดเด่น: สะท้อนเข้าหา "ลัคนากำเนิด" ดึงดูดเหตุการณ์และผู้คนเข้ามาเกี่ยวข้อง';
+      } else if (linkedPlanet) {
+        personalHit = ` • เชื่อมโยงตรงกับดาว${linkedPlanet} เสริมพลังซึ่งกันและกัน`;
       }
-      const linkText = linkedPlanet
-        ? `และส่งแรงสะท้อนไปกระตุ้นดาว${linkedPlanet}โดยตรง`
-        : `ทำงานแบบซ่อนเร้นอยู่เบื้องหลังในราศี${antisciaSign}`;
-      return `${phaseText} ในเรื่อง${house.area} (เรือน ${houseNum}) ${linkText} โดยต้องระวังแรงต้านจากฝั่งราศี${contraSign} ที่อาจทำให้${house.action}ล่าช้ากว่าแผน`;
+
+      return `${planetName} (${degreeInSign.toFixed(1)}°) ทำหน้าที่${coreMeaning} ผ่านเรื่อง${houseShort} (เรือน ${houseNum})${personalHit} โดยมีจุดท้าทายอยู่ที่ราศี${contraSign}`;
     }
 
     function calcAscendantDeg(dateObj, latDeg = BKK_LAT, lonDeg = BKK_LON) {
@@ -588,7 +615,7 @@
       return aspects.sort((x, y) => x.orb - y.orb);
     }
 
-    function calcAntisciaList(tnpList, ascDeg) {
+    function calcAntisciaList(tnpList, ascDeg, anchors) {
       return tnpList.map((p) => {
         const deg = parseFloat(p.deg360);
         const antiscia = modAngle(180 - deg, 360);
@@ -618,7 +645,10 @@
           antiHarm.signName,
           contraHarm.signName,
           hNo,
-          bestMatch ? bestMatch.target.key : null
+          bestMatch ? bestMatch.target.key : null,
+          anchors.Sun.signName,
+          anchors.Moon.signName,
+          anchors.ASC.signName
         );
 
         return {
@@ -856,7 +886,7 @@
         `).join('');
 
         const aspects90 = findUranian90Aspects(natalTnp, anchors, ascDeg, 2.5);
-        const antisciaList = calcAntisciaList(natalTnp, ascDeg);
+        const antisciaList = calcAntisciaList(natalTnp, ascDeg, anchors);
 
         const aspects90Html = aspects90.length
           ? aspects90.map((a) => `<div class="sub-box"><strong>${a.pair} · ${a.label}</strong>${a.text}<div class="tech-note">Orb ${a.orb}° · ${a.meta}</div></div>`).join('')
