@@ -20,7 +20,7 @@
   <!-- Swiss Ephemeris Library สำหรับคำนวณดาวมาตรฐาน Sidereal Lahiri -->
   <script src="https://cdn.jsdelivr.net/npm/swisseph-v2@1.0.1/dist/swisseph.min.js"></script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <!-- ไอคอน Favicon สำหรับ Google Search, เบราว์เซอร์ และมือถือ -->
   <link rel="icon" href="logo.jpg" type="image/jpeg">
   <link rel="shortcut icon" href="logo.jpg" type="image/jpeg">
@@ -933,7 +933,7 @@ header.navbar {
 
 /* ปรับแต่งสำหรับจอมือถือและจอพับ */
 @media (max-width: 900px) {
-  .na/* 1. สำหรับจอคอมพิวเตอร์: ดึงเมนูทั้งหมดให้อยู่แถวเดียวกันพอดี ไม่ล้นไปแถว 3 */
+  /* 1. สำหรับจอคอมพิวเตอร์: ดึงเมนูทั้งหมดให้อยู่แถวเดียวกันพอดี ไม่ล้นไปแถว 3 */
 .nav-links {
   order: 3 !important;
   width: 100% !important;
@@ -1064,6 +1064,110 @@ header.navbar {
   }
 }
   </style>
+
+<style id="ks-mobile-polish-2026">
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  body {
+    padding-top: 74px !important;
+  }
+  header.navbar {
+    min-height: 66px !important;
+    height: auto !important;
+    padding: 6px 10px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    gap: 6px !important;
+    z-index: 99999 !important;
+  }
+  header.navbar .brand {
+    min-width: 0 !important;
+    gap: 6px !important;
+  }
+  header.navbar .brand-icon {
+    font-size: 1.35rem !important;
+    flex-shrink: 0 !important;
+  }
+  header.navbar .brand-info h1 {
+    font-size: 0.85rem !important;
+    line-height: 1.15 !important;
+  }
+  header.navbar .brand-info span {
+    font-size: 0.56rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 118px !important;
+  }
+  header.navbar .nav-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    margin-right: 0 !important;
+  }
+  header.navbar .vip-active-badge {
+    font-size: 0.58rem !important;
+    padding: 2px 6px !important;
+    line-height: 1.15 !important;
+    max-width: 96px !important;
+    white-space: normal !important;
+  }
+  header.navbar #main-auth-btn,
+  header.navbar #logout-btn {
+    font-size: 0.62rem !important;
+    padding: 3px 7px !important;
+    border-radius: 10px !important;
+  }
+  /* Hide any floating/fixed overlapping badges on mobile that collide with headings */
+  [style*="position: fixed"][style*="left:"]:not(.modal-overlay):not(header):not(nav),
+  [style*="position:fixed"][style*="left:"]:not(.modal-overlay):not(header):not(nav) {
+    display: none !important;
+  }
+  .ks-hub-jump {
+    top: 72px !important;
+    padding: 8px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+  .ks-hub-jump-btn {
+    font-size: 0.76rem !important;
+    padding: 6px 11px !important;
+  }
+  .ks-poster-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .ks-poster-card {
+    border-radius: 16px !important;
+  }
+  .ks-poster-body {
+    padding: 14px !important;
+  }
+  .ks-poster-title {
+    font-size: 1.02rem !important;
+  }
+  .ks-poster-desc {
+    font-size: 0.82rem !important;
+  }
+  .category-section-title {
+    font-size: 1.08rem !important;
+    line-height: 1.35 !important;
+    padding: 0 6px !important;
+  }
+  .card-form-astro {
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+  }
+  .be-dob-flex {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -1468,6 +1572,16 @@ header.navbar {
         <div class="ks-hub-kicker"><i class="fa-solid fa-sparkles"></i> KRIT SHINE ASTROLOGY · ศูนย์รวมศาสตร์พยากรณ์ 6 หมวด</div>
         <h3 class="category-section-title" style="margin-bottom: 4px;"><i class="fa-solid fa-wand-magic-sparkles"></i> เลือกหมวดเพื่อเปิดดูศาสตร์ย่อยภายใน</h3>
       </div>
+
+      <!-- แถบเลือกหมวดหมู่ด้านบน -->
+      <nav class="ks-hub-jump" aria-label="เลือกหมวดศาสตร์">
+        <button type="button" class="ks-hub-jump-btn is-active" data-cat-jump="1" onclick="selectCategoryHub(1, true)">① ผูกดวง</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="2" onclick="selectCategoryHub(2, true)">② ดาวจร</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="3" onclick="selectCategoryHub(3, true)">③ ความรัก</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="4" onclick="selectCategoryHub(4, true)">④ เลขศาสตร์</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="5" onclick="selectCategoryHub(5, true)">⑤ เสริมดวง</button>
+        <button type="button" class="ks-hub-jump-btn" data-cat-jump="6" onclick="selectCategoryHub(6, true)">⑥ จิตวิญญาณ</button>
+      </nav>
 
       <!-- การ์ดโปสเตอร์ 6 หมวด (ใช้ชื่อไฟล์ .png ที่อัปโหลดแล้ว) -->
       <div class="ks-poster-grid">
