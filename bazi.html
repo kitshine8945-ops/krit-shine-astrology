@@ -62,7 +62,21 @@
     }
     .hero-box h1 { color: var(--gold-bright); font-size: 1.65rem; margin-bottom: 6px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
-    .time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .field-wide { grid-column: span 2; }
+    .date-pair { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 6px; }
+    .time-pair, .location-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .transit-date-panel {
+      background: rgba(255,215,0,0.055);
+      border: 1px solid rgba(245,196,105,0.42);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .transit-date-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+    .transit-date-panel > label { color: var(--gold-bright); font-weight: 600; }
+    @media (max-width: 600px) {
+      .field-wide { grid-column: 1 / -1; }
+      .hero-box { padding: 16px; }
+    }
     .field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
     .control {
       width: 100%; background: rgba(8,12,24,0.9); color: #fff;
@@ -223,21 +237,25 @@
             <option value="female">หญิง (หยิน)</option>
           </select>
         </div>
-        <div class="field">
-          <label>วันเกิด</label>
-          <select id="baziDay" class="control"></select>
+        <div class="field field-wide">
+          <label>วัน / วันที่เกิด (พ.ศ.)</label>
+          <div class="date-pair">
+            <select id="baziDay" class="control" aria-label="วันเกิด"></select>
+            <select id="baziMonth" class="control" aria-label="เดือนเกิด"></select>
+            <select id="baziYearBE" class="control" aria-label="ปีเกิด พ.ศ."></select>
+          </div>
         </div>
-        <div class="field">
-          <label>เดือนเกิด</label>
-          <select id="baziMonth" class="control"></select>
+        <div class="field field-wide">
+          <label>เวลาเกิด (ระบบ 24 ชั่วโมง)</label>
+          <div class="time-pair">
+            <select id="baziHour" class="control" aria-label="ชั่วโมงเกิด"></select>
+            <select id="baziMinute" class="control" aria-label="นาทีเกิด"></select>
+          </div>
         </div>
-        <div class="field">
-          <label>ปีเกิด (พ.ศ.)</label>
-          <select id="baziYearBE" class="control"></select>
-        </div>
-        <div class="field">
-          <label for="baziProvince">จังหวัดเกิด</label>
-          <select id="baziProvince" class="control">
+        <div class="field field-wide">
+          <label>สถานที่เกิด (จังหวัด / เขตหรืออำเภอ ณ วันเกิด)</label>
+          <div class="location-pair">
+          <select id="baziProvince" class="control" aria-label="จังหวัดเกิด">
             <option value="">-- เลือกจังหวัดเกิด --</option>
             <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
             <option value="กระบี่">กระบี่</option>
@@ -317,22 +335,32 @@
             <option value="อุบลราชธานี">อุบลราชธานี</option>
             <option value="อำนาจเจริญ">อำนาจเจริญ</option>
           </select>
-        </div>
-        <div class="field">
-          <label>เวลาเกิด (ชม. : นาที)</label>
-          <div class="time-pair">
-            <select id="baziHour" class="control" aria-label="ชั่วโมงเกิด"></select>
-            <select id="baziMinute" class="control" aria-label="นาทีเกิด"></select>
+          <select id="baziDistrict" class="control" aria-label="เขตหรืออำเภอเกิด" disabled>
+            <option value="">เลือกเขต / อำเภอ</option>
+          </select>
           </div>
         </div>
         <div class="field">
           <label>ปีจรที่ต้องการตรวจ (พ.ศ.)</label>
           <select id="transitYearBE" class="control"></select>
         </div>
-        <div class="field">
-          <label for="transitDate">เดือน/วันที่ต้องการเจาะลึก (ไม่บังคับ)</label>
-          <input id="transitDate" class="control" type="date" aria-label="เลือกวันที่ต้องการตรวจดวงจร">
-          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันเพื่อดูเสาเดือนและเสาวันจรเพิ่มเติม หากไม่เลือกจะแสดงภาพรวมทั้งปี</small>
+        <div class="field field-wide transit-date-panel">
+          <label>เลือกวันจรสำหรับเจาะลึก (VIP) — ไม่บังคับ</label>
+          <div class="transit-date-grid">
+            <div class="field">
+              <label for="transitDay">วันจร</label>
+              <select id="transitDay" class="control" aria-label="วันจร">
+                <option value="">-- วัน --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="transitMonth">เดือนจร</label>
+              <select id="transitMonth" class="control" aria-label="เดือนจร">
+                <option value="">-- เดือน --</option>
+              </select>
+            </div>
+          </div>
+          <small style="color:var(--text-muted);font-size:.72rem;">เลือกวันและเดือนเพื่อดูเสาเดือนและเสาวันจรเพิ่มเติม หากไม่เลือกจะแสดงภาพรวมทั้งปีตามปีจรที่เลือก</small>
         </div>
       </div>
 
@@ -345,7 +373,7 @@
     </section>
 
     <div id="emptyNotice" class="notice-empty">
-      กรุณาเลือกวันเดือนปีเกิด เวลาเกิด และจังหวัดเกิดให้ครบ แล้วกด <strong>คำนวณ</strong>
+      กรุณาเลือกวันเดือนปีเกิด เวลาเกิด จังหวัด และเขต/อำเภอเกิดให้ครบ แล้วกด <strong>คำนวณ</strong>
     </div>
 
     <div id="resultWrap" style="display:none;">
@@ -554,6 +582,8 @@
       const hSel = document.getElementById('baziHour');
       const minSel = document.getElementById('baziMinute');
       const tSel = document.getElementById('transitYearBE');
+      const transitDaySel = document.getElementById('transitDay');
+      const transitMonthSel = document.getElementById('transitMonth');
 
       dSel.add(new Option('-- วัน --', ''));
       mSel.add(new Option('-- เดือน --', ''));
@@ -563,6 +593,8 @@
 
       for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
       MONTHS_TH.forEach((m, i) => mSel.add(new Option(m, i + 1)));
+      MONTHS_TH.forEach((m, i) => transitMonthSel.add(new Option(m, i + 1)));
+      for (let d = 1; d <= 31; d++) transitDaySel.add(new Option(`วันที่ ${d}`, d));
       for (let y = 2570; y >= 2470; y--) ySel.add(new Option(`พ.ศ. ${y}`, y));
       for (let h = 0; h < 24; h++) hSel.add(new Option(`${String(h).padStart(2,'0')} ชม.`, h));
       for (let m = 0; m < 60; m++) minSel.add(new Option(`${String(m).padStart(2,'0')} น.`, m));
@@ -579,7 +611,10 @@
       document.getElementById('baziMonth').value = '';
       document.getElementById('baziYearBE').value = '';
       document.getElementById('baziProvince').value = '';
-      document.getElementById('transitDate').value = '';
+      document.getElementById('baziDistrict').innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
+      document.getElementById('baziDistrict').disabled = true;
+      document.getElementById('transitDay').value = '';
+      document.getElementById('transitMonth').value = '';
       document.getElementById('baziHour').value = '';
       document.getElementById('baziMinute').value = '';
       lastComputed = null;
@@ -782,9 +817,20 @@
       const minVal = document.getElementById('baziMinute').value;
       const transitBE = +document.getElementById('transitYearBE').value;
       const province = document.getElementById('baziProvince').value;
-      const transitDateValue = document.getElementById('transitDate').value;
+      const district = document.getElementById('baziDistrict').value;
+      const transitDayValue = document.getElementById('transitDay').value;
+      const transitMonthValue = document.getElementById('transitMonth').value;
+      if ((transitDayValue && !transitMonthValue) || (!transitDayValue && transitMonthValue)) {
+        document.getElementById('emptyNotice').innerHTML = 'หากต้องการเจาะลึกวันจร กรุณาเลือกทั้งวันและเดือน หรือเว้นว่างทั้งสองช่องเพื่อดูภาพรวมทั้งปี';
+        document.getElementById('emptyNotice').style.display = 'block';
+        document.getElementById('resultWrap').style.display = 'none';
+        return;
+      }
+      const transitDateValue = (transitDayValue && transitMonthValue)
+        ? `${transitBE - 543}-${String(transitMonthValue).padStart(2,'0')}-${String(transitDayValue).padStart(2,'0')}`
+        : '';
 
-      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !province) {
+      if (!dayVal || !monthVal || !yearBEVal || hourVal === '' || minVal === '' || !province || !district) {
         document.getElementById('emptyNotice').style.display = 'block';
         document.getElementById('resultWrap').style.display = 'none';
         return;
@@ -795,7 +841,11 @@
       const yearCE = yearBE - 543;
       if (transitDateValue) {
         const selectedTransitDate = new Date(`${transitDateValue}T12:00:00`);
-        if (selectedTransitDate.getFullYear() + 543 !== transitBE) {
+        const [checkYear, checkMonth, checkDay] = transitDateValue.split('-').map(Number);
+        if (selectedTransitDate.getFullYear() !== checkYear ||
+            selectedTransitDate.getMonth() + 1 !== checkMonth ||
+            selectedTransitDate.getDate() !== checkDay ||
+            selectedTransitDate.getFullYear() + 543 !== transitBE) {
           document.getElementById('emptyNotice').innerHTML = 'วันที่เจาะลึกต้องอยู่ในปี พ.ศ. เดียวกับปีจรที่เลือก กรุณาตรวจสอบปีและวันที่อีกครั้ง';
           document.getElementById('emptyNotice').style.display = 'block';
           document.getElementById('resultWrap').style.display = 'none';
@@ -880,7 +930,7 @@
           <div>
             <strong style="color:var(--gold-bright);font-size:1.05rem;">ตรวจปีชง & ชงร่วม ประจำปีจร พ.ศ. ${transitBE} (${STEMS[tStemIdx].ch}${BRANCHES[tBranchIdx].ch} · ${BRANCHES[tBranchIdx].th})</strong>
             <div style="font-size:0.82rem;color:var(--text-muted);">
-              เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น. · จังหวัดเกิด ${province}
+              เวลาเกิด ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')} น. · ${province} ${district}
               ${beforeLiChun ? '· ปรับเสาปีตามเกณฑ์ก่อนลี่ชุน (4 ก.พ.)' : ''}
               ${nearBoundary ? '· ใกล้รอยต่อเปลี่ยนยาม ควรเช็กเวลาเกิดให้แม่น' : ''}
             </div>
@@ -1267,10 +1317,37 @@
         `;
       }
 
-      lastComputed = { name: document.getElementById('baziName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, province, transitBE, transitDateValue };
+      lastComputed = { name: document.getElementById('baziName').value.trim() || 'เจ้าชะตา', gender, day, month, yearBE, hour, minute, province, district, transitBE, transitDateValue, transitDayValue, transitMonthValue };
+    }
+
+    async function initDistrictSelect() {
+      const provinceSel = document.getElementById('baziProvince');
+      const districtSel = document.getElementById('baziDistrict');
+      const provinceUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/province.json';
+      const districtUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/district.json';
+      try {
+        const [provinceRes, districtRes] = await Promise.all([fetch(provinceUrl), fetch(districtUrl)]);
+        if (!provinceRes.ok || !districtRes.ok) throw new Error('โหลดข้อมูลจังหวัด/อำเภอไม่สำเร็จ');
+        const [provinceData, districtData] = await Promise.all([provinceRes.json(), districtRes.json()]);
+        const provinceIdByName = new Map(provinceData.filter(p => !p.deleted_at).map(p => [p.name.th, p.id]));
+        function refreshDistricts() {
+          const provinceId = provinceIdByName.get(provinceSel.value);
+          districtSel.innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
+          const matches = districtData.filter(d => !d.deleted_at && d.province_id === provinceId);
+          matches.forEach(d => districtSel.add(new Option(`${d.prefix?.th || ''}${d.name.th}`, d.name.th)));
+          districtSel.disabled = matches.length === 0;
+        }
+        provinceSel.addEventListener('change', refreshDistricts);
+        refreshDistricts();
+      } catch (err) {
+        districtSel.innerHTML = '<option value="">โหลดรายชื่อเขต/อำเภอไม่สำเร็จ</option>';
+        districtSel.disabled = true;
+        console.warn('District list unavailable:', err);
+      }
     }
 
     initSelects();
+    initDistrictSelect();
     checkVipAndSession();
   </script>
 </body>
