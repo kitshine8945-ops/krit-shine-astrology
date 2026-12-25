@@ -73,6 +73,39 @@
       .fortune-table { min-width: 500px; font-size: 0.76rem; }
       .fortune-table th, .fortune-table td { padding: 7px 5px; }
     }
+  
+    /* Mobile readability polish for VIP analysis blocks */
+    #num7AnalysisBox, .desc-block, .desc-block ul, .desc-block ol, .desc-block li, .desc-block p {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .desc-block ul, .desc-block ol {
+      padding-left: 1.15rem;
+    }
+    @media (max-width: 820px) {
+      .panel { padding: 12px; }
+      #num7AnalysisBox { padding: 12px 10px; border-radius: 12px; }
+      #num7AnalysisTitle { font-size: 0.96rem; line-height: 1.45; }
+      .desc-block {
+        padding: 11px 12px;
+        margin-bottom: 10px;
+        font-size: 0.86rem;
+        line-height: 1.65;
+      }
+      .desc-block strong {
+        display: inline-block;
+        line-height: 1.45;
+        margin-bottom: 2px;
+      }
+      .desc-block ul, .desc-block ol {
+        margin: 6px 0 0 0 !important;
+        padding-left: 1.1rem !important;
+      }
+      .desc-block li {
+        margin-bottom: 6px;
+        line-height: 1.62;
+      }
+    }
   </style>
 </head>
 <body>
@@ -674,7 +707,7 @@
         });
       });
       const collisions = Object.entries(occ).filter(([, list]) => list.length >= 3).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
-      const sec3Items = collisions.map(([num, list]) => '<li><strong>เลข ' + num + ' ชนกัน ' + list.length + ' จุด</strong> (' + list.join(', ') + ') — ' + getPowerMeaning(Number(num)) + '</li>').join('');
+      const sec3Items = collisions.map(([num, list]) => '<li style="padding:6px 0; border-bottom:1px dashed rgba(255,255,255,0.08);"><strong>เลข ' + num + ' ชนกัน ' + list.length + ' จุด</strong> <span style="color:#cbd5e1;">(' + list.join(', ') + ')</span><br><span style="color:#ffe49e;">→ ' + getPowerMeaning(Number(num)) + '</span></li>').join('');
 
       const monthNames = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
       const goodIdx1 = (tM + 2) % 12;
