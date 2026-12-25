@@ -163,6 +163,76 @@
       body { background: #fff; color: #111; }
       .card, .sub-box, .vip-highlight, .month-cell, .table-wrap, .transit-zone { break-inside: avoid; background: #fff !important; color: #111 !important; }
     }
+  
+    /* Mobile UX & visual polish (uranian.html) */
+    @media (max-width: 768px) {
+      body { font-size: 15px; line-height: 1.6; }
+      .navbar { padding: 10px 14px; gap: 8px; }
+      .brand { font-size: 0.9rem; flex: 1 1 auto; min-width: 0; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .nav-actions .vip-pill {
+        grid-column: 1 / -1;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+      .nav-actions .btn { min-height: 40px; padding: 8px 10px; font-size: 0.8rem; border-radius: 10px; }
+      .btn-exit-x { width: 40px; height: 40px; }
+
+      .container { margin: 14px auto 48px; padding: 0 12px; }
+      .hero-box, .card { padding: 16px 14px; border-radius: 16px; margin-bottom: 14px; }
+      .hero-box h1 { font-size: 1.25rem; line-height: 1.35; }
+      .hero-box p { font-size: 0.84rem !important; line-height: 1.55; }
+
+      .form-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+      .form-grid .field:first-child,
+      .form-grid .field:nth-child(5),
+      .form-grid .field:last-child { grid-column: 1 / -1; }
+      .control { min-height: 44px; font-size: 16px; padding: 10px 12px; border-radius: 12px; }
+      .field label { font-size: 0.78rem; margin-bottom: 4px; color: var(--gold-bright); }
+
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+      .mode-bar .btn { min-height: 44px; padding: 10px 8px; font-size: 0.8rem; border-radius: 12px; }
+      .mode-bar .btn-ghost:not(.active) { background: rgba(15, 23, 42, 0.9); color: #cbd5e1; }
+
+      .section-label {
+        font-size: 0.98rem;
+        margin: 18px 0 8px;
+        padding-left: 10px;
+        border-left: 3px solid var(--gold-main);
+      }
+      .grid-2, .month-grid { grid-template-columns: 1fr; gap: 10px; }
+      .sub-box { padding: 13px 14px; border-radius: 14px; font-size: 0.86rem; background: rgba(15, 23, 42, 0.78); }
+      .sub-box strong { font-size: 0.92rem; margin-bottom: 5px; }
+      .tech-note { font-size: 0.75rem; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.08); }
+
+      .transit-zone { padding: 14px 12px; border-radius: 16px; margin-top: 16px; }
+      .vip-highlight { padding: 13px 12px; border-radius: 12px; margin-bottom: 14px; }
+      .hit-item { padding: 11px 12px; border-radius: 12px; font-size: 0.85rem; }
+      .month-cell { padding: 12px; border-radius: 12px; font-size: 0.84rem; }
+
+      table.tnp-table tr {
+        background: linear-gradient(160deg, rgba(15,23,42,0.96), rgba(8,14,28,0.98));
+        border: 1px solid rgba(245,196,105,0.34);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      table.tnp-table td { font-size: 0.83rem; gap: 12px; }
+      table.tnp-table td::before { flex: 0 0 102px; font-size: 0.78rem; }
+
+      .notice-empty, .vip-lock { padding: 20px 14px; border-radius: 14px; font-size: 0.88rem; }
+      .pdpa { padding: 12px 14px; font-size: 0.76rem; border-radius: 12px; margin-top: 18px; }
+    }
   </style>
 </head>
 <body>
