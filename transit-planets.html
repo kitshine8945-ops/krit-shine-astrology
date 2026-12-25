@@ -242,14 +242,15 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <div class="input-field">
         <label>วัน / เดือน / ปีเกิด (พ.ศ.) [ดวงกำเนิด]</label>
         <div class="birth-date-group">
-          <input type="number" id="inDay" placeholder="วัน" min="1" max="31">
-          <select id="inMonth">
+          <select id="inDay" aria-label="วันเกิด"></select>
+          <select id="inMonth" aria-label="เดือนเกิด">
+            <option value="">เดือน</option>
             <option value="1">ม.ค.</option><option value="2">ก.พ.</option><option value="3">มี.ค.</option>
             <option value="4">เม.ย.</option><option value="5">พ.ค.</option><option value="6">มิ.ย.</option>
             <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
             <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
           </select>
-          <input type="number" id="inYearBE" placeholder="ปี พ.ศ.">
+          <select id="inYearBE" aria-label="ปีเกิด พ.ศ."></select>
         </div>
       </div>
 
@@ -1427,15 +1428,27 @@ function initApp() {
   if (hInput) hInput.value = String(now.getHours()).padStart(2, '0');
   if (minInput) minInput.value = String(now.getMinutes()).padStart(2, '0');
 
-  // ล้างค่าวันเกิดเก่าออกให้หมด (เปิดมาเป็นช่องว่าง รอผู้ใช้กรอกเอง)
+  // สร้างตัวเลือกวันเกิด (1-31) และปีเกิด พ.ศ. (2470-2570) แบบเลือก ไม่ต้องพิมพ์
   const bD = document.getElementById('inDay');
   const bM = document.getElementById('inMonth');
   const bY = document.getElementById('inYearBE');
   const bH = document.getElementById('inHour');
   const bMin = document.getElementById('inMinute');
-  if (bD) bD.value = '';
+  if (bD) {
+    bD.innerHTML = '<option value="">วัน</option>';
+    for (let d = 1; d <= 31; d++) {
+      bD.innerHTML += `<option value="${d}">${d}</option>`;
+    }
+    bD.value = '';
+  }
+  if (bY) {
+    bY.innerHTML = '<option value="">ปี พ.ศ.</option>';
+    for (let y = 2570; y >= 2470; y--) {
+      bY.innerHTML += `<option value="${y}">พ.ศ. ${y}</option>`;
+    }
+    bY.value = '';
+  }
   if (bM) bM.value = '';
-  if (bY) bY.value = '';
   if (bH) bH.value = '';
   if (bMin) bMin.value = '';
 
