@@ -3528,13 +3528,37 @@ window.downloadVipEbook = function() {
         return;
     }
     
-    var fileName = 'ebook_prayer_vip.pdf';
-    var link = document.createElement('a');
-    link.href = fileName;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    var pdfUrl = new URL('ebook_prayer_vip.pdf', window.location.href).href;
+    var ua = navigator.userAgent || '';
+    var isCapacitor = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    var isAndroidWebView = /wv/i.test(ua) || (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua));
+    var isIosWebView = /iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua);
+
+    if (isCapacitor || isAndroidWebView || isIosWebView) {
+        // ใน WebView/แอปมือถือ ให้เปิด URL ตรงหรือเปิดหน้าต่างใหม่แทน <a download> ที่มักถูกบล็อก
+        var opened = window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+            window.location.href = pdfUrl;
+        }
+        return;
+    }
+
+    fetch(pdfUrl, { method: 'HEAD' }).then(function(res) {
+        if (!res.ok) {
+            alert("ไม่พบไฟล์คู่มือสวดมนต์ (ebook_prayer_vip.pdf) บนเซิร์ฟเวอร์ กรุณาตรวจสอบการอัปโหลดไฟล์ครับ");
+            return;
+        }
+        var link = document.createElement('a');
+        link.href = pdfUrl;
+        link.download = 'ebook_prayer_vip.pdf';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }).catch(function() {
+        window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+    });
 };
     // --- 2. ฟังก์ชันเปิด/ปิด/สลับหน้าต่างสมัครและล็อกอิน ---
     function openAuthModal() {
