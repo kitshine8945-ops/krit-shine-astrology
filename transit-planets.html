@@ -215,6 +215,28 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       .result-row { flex-wrap: wrap; gap: 4px; }
     }
 
+
+    /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 640px) === */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      body { padding: 16px; }
+      .modal-container { max-width: 1020px; padding: 22px 24px; border-radius: 18px; }
+      .tier-switcher { gap: 10px; padding: 8px; }
+      .tier-switcher .tier-btn { flex: 1 1 0; min-height: 46px; font-size: 0.94rem; }
+      .test-panel { padding: 20px 22px; }
+      .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+      .input-field label { font-size: 0.86rem; }
+      .input-field input, .input-field select { min-height: 46px; font-size: 16px; padding: 10px 12px; border-radius: 10px; }
+      .btn-submit-test { grid-column: span 2; min-height: 48px; font-size: 1rem; }
+      .transit-wheel-svg { max-width: 580px; }
+      .astro-nav-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .astro-tab-link { min-height: 44px; font-size: 0.9rem !important; padding: 10px 12px !important; }
+      .result-box { padding: 18px 20px; border-radius: 14px; }
+      .vip-detail-card { padding: 18px 20px !important; border-radius: 16px !important; }
+      .vip-point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .vip-point-row:first-child { grid-column: 1 / -1; }
+      .vip-point-row { font-size: 0.94rem; line-height: 1.72; padding: 11px 14px; }
+      .transit-move-card { padding: 14px 16px; }
+    }
 </style>   
 </head>
 <body>
@@ -717,7 +739,9 @@ function handleCalculate() {
   const sunriseStr = `${String(sH).padStart(2,'0')}:${String(sM).padStart(2,'0')} น.`;
 
   document.getElementById('emptyNotice').style.display = 'none';
-  document.getElementById('predictionContainer').style.display = 'block';
+  const predEl = document.getElementById('predictionContainer');
+  predEl.style.display = 'block';
+  if (window.innerWidth >= 769 && window.innerWidth <= 1280) { predEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   document.getElementById('dspName').textContent = name;
   document.getElementById('dspBirth').textContent = `${bD}/${bM}/${bY} เวลา ${String(bH).padStart(2,'0')}:${String(bMin).padStart(2,'0')} น.`;
