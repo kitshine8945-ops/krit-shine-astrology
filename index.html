@@ -3521,14 +3521,10 @@ window.downloadVipEbook = function() {
     var isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
     if (!isVip) {
         alert("ฟีเจอร์นี้สงวนสิทธิ์เฉพาะสมาชิก VIP เท่านั้น กรุณาเข้าสู่ระบบหรือสมัครสมาชิกบนเว็บไซต์ก่อนครับ");
-        var webUrl = 'https://kritshineastrology.com';
-        try {
-            var opened = window.open(webUrl, '_system');
-            if (!opened) opened = window.open(webUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) window.location.href = webUrl;
-        } catch (_) {
-            window.location.href = webUrl;
-        }
+        var modal = document.getElementById('ks-vip-ebook-modal');
+        if (modal) modal.remove();
+        var memberModal = document.getElementById('modal-member');
+        if (memberModal) memberModal.style.display = 'none';
         return;
     }
 
