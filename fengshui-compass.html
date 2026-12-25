@@ -257,8 +257,8 @@
       <div class="input-field" style="grid-column: span 2;">
         <label>วัน / เดือน / ปีเกิด (พ.ศ.) [ฐานดวงกำเนิด]</label>
         <div class="birth-date-group">
-          <input type="number" id="inDay" placeholder="วัน (1-31)" min="1" max="31">
-          <select id="inMonth">
+          <select id="inDay" aria-label="วันเกิด"></select>
+          <select id="inMonth" aria-label="เดือนเกิด">
             <option value="">-- เลือกเดือนเกิด --</option>
             <option value="1">มกราคม</option>
             <option value="2">กุมภาพันธ์</option>
@@ -273,7 +273,7 @@
             <option value="11">พฤศจิกายน</option>
             <option value="12">ธันวาคม</option>
           </select>
-          <input type="number" id="inYearBE" placeholder="ปี พ.ศ.">
+          <select id="inYearBE" aria-label="ปีเกิด พ.ศ."></select>
         </div>
       </div>
 
@@ -1022,7 +1022,25 @@ function switchTab(type) {
     panelVip.classList.add('active');
   }
 }
+function initBirthSelectors() {
+  const dSel = document.getElementById('inDay');
+  const ySel = document.getElementById('inYearBE');
+  if (dSel) {
+    dSel.innerHTML = '<option value="">วัน</option>';
+    for (let d = 1; d <= 31; d++) {
+      dSel.innerHTML += `<option value="${d}">${d}</option>`;
+    }
+  }
+  if (ySel) {
+    ySel.innerHTML = '<option value="">ปี พ.ศ.</option>';
+    for (let y = 2570; y >= 2470; y--) {
+      ySel.innerHTML += `<option value="${y}">พ.ศ. ${y}</option>`;
+    }
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  initBirthSelectors();
   initCurrentTransitDate();
 });
 </script>
