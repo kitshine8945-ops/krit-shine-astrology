@@ -256,9 +256,9 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
 
       <div class="input-field">
         <label>เวลาเกิด (24 ชม.) [คำนวณตัดเวลาตามอุทัยกาลจริง]</label>
-        <div class="birth-time-group">
-          <input type="number" id="inHour" placeholder="ชั่วโมง (0-23)" min="0" max="23">
-          <input type="number" id="inMinute" placeholder="นาที (0-59)" min="0" max="59">
+        <div class="birth-time-group" style="grid-template-columns: 1fr 1fr; gap: 6px;">
+          <select id="inHour" aria-label="ชั่วโมงเกิด"></select>
+          <select id="inMinute" aria-label="นาทีเกิด"></select>
         </div>
       </div>
 
@@ -1449,8 +1449,22 @@ function initApp() {
     bY.value = '';
   }
   if (bM) bM.value = '';
-  if (bH) bH.value = '';
-  if (bMin) bMin.value = '';
+  if (bH) {
+    bH.innerHTML = '<option value="">ชั่วโมง</option>';
+    for (let h = 0; h < 24; h++) {
+      const hh = String(h).padStart(2, '0');
+      bH.innerHTML += `<option value="${h}">${hh} น.</option>`;
+    }
+    bH.value = '';
+  }
+  if (bMin) {
+    bMin.innerHTML = '<option value="">นาที</option>';
+    for (let mn = 0; mn < 60; mn++) {
+      const mm = String(mn).padStart(2, '0');
+      bMin.innerHTML += `<option value="${mn}">${mm} น.</option>`;
+    }
+    bMin.value = '';
+  }
 
   const calcBtn = document.getElementById('btnCalc');
   if (calcBtn) {
