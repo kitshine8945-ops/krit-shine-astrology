@@ -1103,12 +1103,25 @@ header.navbar {
     height: 20px !important;
   }
 
-  /* 2. ซ่อนปุ่มลอยทับด้านบนในมือถือที่บังเนื้อหา (ตามภาพ 310.jpg) */
+  /* 2. แสดงปุ่มลอย 2 กล่องบนมือถือแบบกะทัดรัด (ไม่ซ่อน) */
   #ks-ai-top-left-badge,
   #planetTransitPopup,
   .ks-floating-ai-badge,
   .ks-floating-transit-badge {
-    display: none !important;
+    display: flex !important;
+    position: fixed !important;
+    left: 10px !important;
+    z-index: 999 !important;
+    transform: scale(0.78) !important;
+    transform-origin: top left !important;
+  }
+  #ks-ai-top-left-badge,
+  .ks-floating-ai-badge {
+    top: 64px !important;
+  }
+  #planetTransitPopup,
+  .ks-floating-transit-badge {
+    top: 108px !important;
   }
 
   /* 3. บีบ 3 แบนเนอร์ด้านล่างให้กระชับ อ่านง่าย ไม่ฉีกเป็นคำสั้นๆ */
@@ -12804,6 +12817,32 @@ function printReportBox() {
         }
       }
     </style>
+
+
+<style id="ks-mobile-floating-restore">
+@media (max-width: 768px) {
+  #ks-ai-top-left-badge,
+  #planetTransitPopup,
+  .ks-floating-ai-badge,
+  .ks-floating-transit-badge {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    left: 10px !important;
+    z-index: 999 !important;
+    transform: scale(0.78) !important;
+    transform-origin: top left !important;
+  }
+  #ks-ai-top-left-badge,
+  .ks-floating-ai-badge {
+    top: 64px !important;
+  }
+  #planetTransitPopup,
+  .ks-floating-transit-badge {
+    top: 108px !important;
+  }
+}
+</style>
 
 </body></html>');
     
