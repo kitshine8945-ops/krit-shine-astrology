@@ -677,6 +677,67 @@
                 overflow-wrap: break-word !important;
             }
         }
+
+        /* === iPad / Tablet Full Flow Polish (769px - 1280px, non-destructive to mobile <= 768px) === */
+        @media screen and (min-width: 769px) and (max-width: 1280px) {
+            body { padding: 16px; }
+            .top-nav { padding: 12px 18px; border-radius: 12px; }
+            .container { padding: 22px; border-radius: 14px; }
+            h2 { font-size: 1.4rem; }
+            .birth-input-panel { padding: 16px 18px; }
+            .birth-input-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 14px;
+            }
+            .birth-input-group:first-child { grid-column: 1 / -1; }
+            .btn-calc-inline {
+                grid-column: 1 / -1;
+                min-height: 46px;
+                font-size: 16px;
+                padding: 11px 18px;
+            }
+            .birth-input-group input,
+            .birth-input-group select,
+            .controls select {
+                min-height: 46px;
+                font-size: 16px;
+                padding: 10px 12px;
+            }
+            .tab-container { gap: 10px; padding: 8px; }
+            .tab-btn { min-height: 46px; font-size: 15px; padding: 11px 14px; }
+            .controls { padding: 14px 18px; gap: 12px; flex-wrap: wrap; }
+            .table-wrapper, .graph-wrapper {
+                overflow-x: hidden;
+                padding: 10px 8px;
+            }
+            table.life-table, .graph-grid-table {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+                font-size: 11.5px;
+            }
+            table.life-table th, table.life-table td, .graph-grid-table td {
+                padding: 4px 2px;
+                height: 30px;
+            }
+            .col-label { width: 64px; font-size: 11px; }
+            .col-empty { width: 16px; }
+            .col-rotate { width: 52px; font-size: 11px; }
+            .zone-cell { width: 42px; font-size: 10.5px; }
+            .num-cell { width: 32px; font-size: 11px; }
+            .house-right-cell { width: 66px; padding-left: 6px; font-size: 10.5px; }
+            .graph-cell { height: 30px; }
+            .prediction-box, .foundation-box, .relation-box { padding: 18px 20px; }
+            .poem-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 8px 16px;
+                padding: 14px;
+                font-size: 0.9rem;
+            }
+            .foundation-title { font-size: 1.05rem; }
+            .foundation-desc { font-size: 0.94rem; line-height: 1.78; }
+            .relation-chain { font-size: 0.93rem; line-height: 1.82; }
+        }
     </style>
 </head>
 <body>
@@ -1005,6 +1066,10 @@
         bYearBE = yVal;
         userName = nVal || '-';
         recomputeLifeGraphData();
+        if (window.innerWidth >= 769 && window.innerWidth <= 1280) {
+            const pred = document.querySelector('.prediction-box');
+            if (pred) pred.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
     }
 
     const houses = [
