@@ -1079,7 +1079,7 @@ header.navbar {
   <ul class="nav-links">
   <li><a href="#" class="active">หน้าแรก</a></li>
   <li><a onclick="scrollToSection('category-bar')">รวมศาสตร์</a></li>
-  <li><a onclick="var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();}">ผูกดวงลัคนา</a></li>
+  <li><a onclick="ksGoToBirthForm(event)">ผูกดวงลัคนา</a></li>
   <li><a href="daily.html">ดวงรายวัน</a></li>
   <li><a href="num7base.html">เลข 7 ตัว</a></li>
   <li><a href="compatibility.html">สมพงษ์คู่</a></li>
@@ -1573,7 +1573,7 @@ header.navbar {
           1: {
             title: 'หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา',
             items: [
-              { name: 'ผูกดวงลัคนา (โหราศาสตร์ไทย)', twoLine: 'ผูกดวงลัคนา<br>(โหราศาสตร์ไทย)', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();} } },
+              { name: 'ผูกดวงลัคนา (โหราศาสตร์ไทย)', twoLine: 'ผูกดวงลัคนา<br>(โหราศาสตร์ไทย)', sub: 'สุริยยาตร์ 12 ราศี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-sun', action: function(){ ksGoToBirthForm(); } },
               { name: 'โหราศาสตร์สากล (Natal Chart Big 3)', twoLine: 'โหราศาสตร์สากล<br>(Natal Chart Big 3)', sub: 'Sun · Moon · Rising', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-compass', href: 'western.html' },
               { name: 'เลข 7 ตัว 4/9 ฐาน', sub: 'ฟรี vs VIP คลังทำนาย', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-table-cells', href: 'num7base.html' },
               { name: 'กราฟชีวิต', sub: 'พยากรณ์ชะตา 1–84 ปี', badge: 'FREE / VIP', cls: 'ks-t-free', icon: 'fa-chart-line', href: 'life-graph.html' },
@@ -2304,7 +2304,7 @@ header.navbar {
     </a>
 
     <!-- 2. ดูดวงตามลัคนา (แถว 1 ช่อง 2) -->
-    <div class="popular-card" onclick="var el=document.getElementById('birthDay'); if(el){window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'smooth'}); el.focus();} else if(typeof scrollToForm==='function'){scrollToForm();}">
+    <div class="popular-card" onclick="ksGoToBirthForm(event)">
       <img class="popular-card-img" src="2.png?v=2" alt="ดูดวงตามลัคนา">
       <div class="popular-card-body">
         <h4 class="popular-card-title">ดูดวงตามลัคนา</h4>
@@ -13573,66 +13573,32 @@ window.drawTarotCard = function() {
 };
 </script>
 
-<style id="ks-ipad-date-picker-fix">
-  @media (min-width: 769px) and (max-width: 1280px) {
-    .be-dob-flex {
-      display: grid !important;
-      grid-template-columns: 78px minmax(0, 1.35fr) minmax(0, 1.15fr) !important;
-      gap: 6px !important;
-      align-items: stretch !important;
-    }
-    .be-dob-flex .form-control {
-      min-height: 46px !important;
-      font-size: 16px !important;
-      padding: 8px 6px !important;
-      max-width: 100% !important;
-      position: relative;
-      z-index: 2;
-    }
-    #birth-form,
-    #birth-form form,
-    #birth-form .form-field {
-      overflow: visible !important;
-    }
-  }
-</style>
-<script id="ks-ipad-date-picker-script">
-  (function() {
-    function enhanceIpadBirthSelects() {
+<script id="ks-ipad-safe-scroll-helper">
+(function() {
+  if (window.__ksGoToBirthFormBound) return;
+  window.__ksGoToBirthFormBound = true;
+
+  window.ksGoToBirthForm = function(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var target = document.getElementById('birth-form') || document.getElementById('birthDay');
+    if (!target) return;
+
+    var header = document.querySelector('header.navbar');
+    var headerH = header ? header.getBoundingClientRect().height : 104;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 18;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+
+    var daySel = document.getElementById('birthDay');
+    if (daySel && typeof daySel.focus === 'function') {
       var isIpad = /iPad/i.test(navigator.userAgent || '') ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
         (window.innerWidth >= 769 && window.innerWidth <= 1280 && 'ontouchstart' in window);
-      if (!isIpad) return;
-
-      ['birthDay', 'birthMonth', 'birthYearBE', 'transitDay', 'transitMonth', 'transitYearBE'].forEach(function(id) {
-        var sel = document.getElementById(id);
-        if (!sel) return;
-        sel.style.fontSize = '16px';
-        sel.style.minHeight = '46px';
-        sel.style.touchAction = 'manipulation';
-      });
-
-      var origScrollToForm = window.scrollToForm;
-      window.scrollToForm = function() {
-        var el = document.getElementById('birthDay') || document.getElementById('birth-form');
-        if (el) {
-          var header = document.querySelector('header.navbar');
-          var offset = (header ? header.offsetHeight : 104) + 32;
-          var y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-          try { el.focus({ preventScroll: true }); } catch (_) {}
-          return;
-        }
-        if (typeof origScrollToForm === 'function') origScrollToForm();
-      };
+      if (!isIpad) {
+        try { daySel.focus({ preventScroll: true }); } catch (_) {}
+      }
     }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', enhanceIpadBirthSelects);
-    } else {
-      enhanceIpadBirthSelects();
-    }
-  })();
+  };
+})();
 </script>
 </body>
 </html>
