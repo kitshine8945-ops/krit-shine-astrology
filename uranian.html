@@ -158,6 +158,63 @@
       }
       table.tnp-table td:first-child::before { display: none; }
     }
+    /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 768px) === */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      body { font-size: 15.5px; line-height: 1.72; }
+      .navbar { padding: 12px 24px; gap: 12px; }
+      .brand { font-size: 1rem; }
+      .container { max-width: 1080px; margin: 22px auto 54px; padding: 0 24px; }
+      .hero-box, .card { padding: 22px 24px; border-radius: 20px; }
+      .hero-box h1 { font-size: 1.5rem; line-height: 1.35; }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
+        align-items: end;
+      }
+      .field label { font-size: 0.86rem; margin-bottom: 6px; color: var(--gold-bright); }
+      .control, select.control, input.control {
+        min-height: 46px;
+        font-size: 16px;
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      .mode-bar { gap: 10px; }
+      .mode-bar .btn { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; border-radius: 12px; }
+      .nav-actions .btn { min-height: 42px; padding: 9px 14px; font-size: 0.88rem; }
+      .btn-exit-x { width: 42px; height: 42px; }
+      .section-label {
+        font-size: 1.12rem;
+        margin: 22px 0 10px;
+        padding-left: 12px;
+        border-left: 3px solid var(--gold-main);
+      }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .sub-box {
+        padding: 18px 20px;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        border-radius: 16px;
+        border-left: 3px solid rgba(245, 196, 105, 0.72);
+        background: rgba(15, 23, 42, 0.82);
+      }
+      .sub-box strong { font-size: 1.02rem; margin-bottom: 8px; }
+      .tech-note {
+        font-size: 0.8rem;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      }
+      .transit-zone { padding: 20px; border-radius: 18px; }
+      .vip-highlight { padding: 16px 18px; border-radius: 14px; }
+      .hit-item { padding: 13px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.72; }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .month-cell { padding: 14px 16px; border-radius: 14px; font-size: 0.88rem; line-height: 1.65; }
+      .table-wrap { border-radius: 14px; overflow-x: auto; }
+      table.tnp-table { font-size: 0.86rem; }
+      table.tnp-table th, table.tnp-table td { padding: 10px 12px; }
+    }
+
     @media print {
       .navbar, .mode-bar, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
@@ -936,7 +993,9 @@
       const healthData = findPersonalAxisMatch(['ฮาเดส', 'วัลคานุส', 'แอดเมตอส'], natalMap, anchors, ascDeg);
 
       document.getElementById('emptyNotice').style.display = 'none';
-      document.getElementById('resultWrap').style.display = 'block';
+      const resEl = document.getElementById('resultWrap');
+      resEl.style.display = 'block';
+      if (window.innerWidth >= 769 && window.innerWidth <= 1280) { resEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น. · ลัคนา ${anchors.ASC.signPos}`;
 
       document.getElementById('freeEightGrid').innerHTML = `
