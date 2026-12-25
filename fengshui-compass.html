@@ -23,6 +23,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 24px 12px; min-height: 100vh; }
     .modal-container { width: 100%; max-width: 760px; background-color: var(--card-bg); border: 1.5px solid #d97706; box-shadow: 0 0 25px rgba(245, 158, 11, 0.2); border-radius: 16px; padding: 26px 22px; position: relative; }
     .close-btn { position: absolute; top: 18px; right: 18px; color: var(--text-sub); font-size: 1.5rem; text-decoration: none; cursor: pointer; line-height: 1; }
@@ -232,6 +233,22 @@
       .input-field input, .input-field select { font-size: 16px !important; }
     }
 
+    /* === iPad / Tablet Full Flow Polish (769px - 1280px, non-destructive to mobile <= 600px) === */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      body { padding: 20px 18px; }
+      .modal-container { max-width: 960px; padding: 26px 24px; border-radius: 18px; }
+      .test-panel { padding: 20px 22px; }
+      .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .birth-date-group { grid-template-columns: 0.85fr 1.25fr 1.25fr; gap: 8px; }
+      .input-field label { font-size: 0.88rem; }
+      .input-field input, .input-field select { min-height: 46px; font-size: 16px; padding: 10px 14px; border-radius: 10px; }
+      .btn-submit-test { min-height: 48px; font-size: 1rem; border-radius: 10px; }
+      .tab-btn { min-height: 46px; font-size: 0.96rem; padding: 12px 14px; }
+      .compass-grid { gap: 10px; margin: 16px 0 20px; }
+      .compass-cell { padding: 12px 8px; }
+      .dim-card { padding: 22px 24px; font-size: 0.98rem; line-height: 1.9; }
+      .free-dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -761,7 +778,9 @@ function handleManualCalculate() {
   const zodiac = getZodiac(day, month);
 
   document.getElementById('emptyNotice').style.display = 'none';
-  document.getElementById('predictionContainer').style.display = 'block';
+  const predEl = document.getElementById('predictionContainer');
+  predEl.style.display = 'block';
+  if (window.innerWidth >= 769 && window.innerWidth <= 1280) { predEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   renderFengShui({
     name,
