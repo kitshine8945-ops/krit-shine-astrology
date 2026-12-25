@@ -135,6 +135,47 @@
       .tech-note { font-size: 0.7rem; text-align: left; }
       .section-label { font-size: 0.96rem; margin: 14px 0 6px; }
     }
+
+    /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 768px) === */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      .navbar { padding: 12px 24px; gap: 12px; }
+      .brand { font-size: 1rem; }
+      .container { max-width: 1120px; margin: 22px auto 54px; padding: 0 24px; }
+      .hero-box, .card { padding: 22px 24px; border-radius: 20px; }
+      .hero-box h1 { font-size: 1.5rem; line-height: 1.35; }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
+        align-items: end;
+      }
+      .field label { font-size: 0.86rem; margin-bottom: 6px; color: var(--gold-bright); }
+      .control, select.control, input.control {
+        min-height: 46px;
+        font-size: 16px;
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      .mode-bar { gap: 10px; }
+      .mode-bar .btn { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; border-radius: 12px; }
+      .nav-actions .btn { min-height: 42px; padding: 9px 14px; font-size: 0.88rem; }
+      .btn-exit-x { width: 42px; height: 42px; }
+      .big3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .sub-box {
+        padding: 18px 20px;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        border-radius: 16px;
+        border-left: 3px solid var(--gold-main);
+      }
+      .sub-box strong { font-size: 1.02rem; margin-bottom: 8px; }
+      .transit-zone { padding: 20px; border-radius: 18px; }
+      .month-cell { padding: 14px 16px; border-radius: 14px; font-size: 0.88rem; line-height: 1.65; }
+      .section-label { font-size: 1.12rem; margin: 22px 0 10px; }
+    }
+
     @media print {
       .navbar, .mode-bar, .no-print, #techTableCollapse { display: none !important; }
       body { background: #fff; color: #111; }
@@ -1007,7 +1048,9 @@
       const solarReturnAscIdx = Math.floor(mod360(solarReturnAscDeg) / 30) % 12;
 
       document.getElementById('emptyNotice').style.display = 'none';
-      document.getElementById('resultWrap').style.display = 'block';
+      const resEl = document.getElementById('resultWrap');
+      resEl.style.display = 'block';
+      if (window.innerWidth >= 769 && window.innerWidth <= 1280) { resEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       document.getElementById('summaryTitle').textContent = `${name} · เกิด ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${yBE} เวลา ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} น.`;
 
       document.getElementById('big3Grid').innerHTML = freeCards.big3GridHtml;
