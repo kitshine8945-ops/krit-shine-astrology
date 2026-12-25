@@ -291,55 +291,80 @@
       .pdpa { padding: 12px 14px; font-size: 0.76rem; border-radius: 12px; margin-top: 18px; }
     }
 
-    /* === Mobile Compact Grid Polish (<= 768px) — 12 Months, 8 TNP Table & Cards === */
+    /* === Polished Mobile UX (<= 768px) — Scannable Single-Column Cards + Compact 12-Month Grid === */
     @media (max-width: 768px) {
-      .container { padding: 0 10px; margin: 12px auto 44px; }
-      .hero-box, .card, .transit-zone { padding: 14px 12px; border-radius: 14px; }
+      .container { padding: 0 12px; margin: 12px auto 48px; }
+      .hero-box, .card, .transit-zone { padding: 15px 13px; border-radius: 16px; }
+      .section-label {
+        font-size: 0.96rem;
+        margin: 18px 0 9px;
+        padding-left: 10px;
+        border-left: 3px solid var(--gold-main);
+      }
 
+      /* Readable single-column cards for long analyses & midpoints/antiscia */
       .grid-2 {
         display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
       }
       .grid-2 .sub-box {
-        padding: 10px 10px !important;
-        border-radius: 12px !important;
-        font-size: 0.78rem !important;
-        line-height: 1.52 !important;
+        padding: 13px 14px !important;
+        border-radius: 14px !important;
+        border-left: 3px solid rgba(245, 196, 105, 0.65) !important;
+        background: rgba(15, 23, 42, 0.86) !important;
+        font-size: 0.86rem !important;
+        line-height: 1.65 !important;
       }
       .grid-2 .sub-box strong {
-        font-size: 0.82rem !important;
-        margin-bottom: 4px !important;
+        font-size: 0.92rem !important;
+        margin-bottom: 5px !important;
       }
       .grid-2 .tech-note {
-        font-size: 0.68rem !important;
-        margin-top: 5px !important;
-        padding-top: 4px !important;
+        font-size: 0.74rem !important;
+        margin-top: 7px !important;
+        padding-top: 6px !important;
+        color: #9bb0d3 !important;
       }
 
+      /* Compact 2-column 12-month calendar with clear hierarchy */
       .month-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        gap: 9px !important;
       }
       .month-cell {
-        padding: 10px 10px !important;
-        border-radius: 11px !important;
-        font-size: 0.75rem !important;
-        line-height: 1.45 !important;
+        padding: 11px 11px !important;
+        border-radius: 13px !important;
+        font-size: 0.78rem !important;
+        line-height: 1.5 !important;
       }
-      .month-cell strong { font-size: 0.82rem !important; display: block; }
-      .month-cell > div { font-size: 0.72rem !important; }
-      .month-cell .tech-note { font-size: 0.65rem !important; margin-top: 4px !important; }
+      .month-cell strong {
+        font-size: 0.86rem !important;
+        color: var(--gold-bright);
+        display: block;
+        margin-bottom: 2px;
+      }
+      .month-cell > div {
+        font-size: 0.76rem !important;
+        line-height: 1.48 !important;
+      }
+      .month-cell .tech-note {
+        font-size: 0.67rem !important;
+        margin-top: 6px !important;
+        padding-top: 5px !important;
+        border-top: 1px dashed rgba(255,255,255,0.1);
+      }
 
+      /* Clean horizontal scroll table for 8 TNP planets */
       .table-wrap {
         display: block !important;
         width: 100% !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
-        border: 1px solid rgba(245,196,105,0.32) !important;
-        border-radius: 12px !important;
-        background: rgba(13,20,38,0.92) !important;
+        border: 1px solid rgba(245,196,105,0.34) !important;
+        border-radius: 13px !important;
+        background: rgba(10,16,32,0.95) !important;
       }
       table.tnp-table,
       table.tnp-table thead,
@@ -353,9 +378,9 @@
       }
       table.tnp-table {
         width: 100% !important;
-        min-width: 540px !important;
+        min-width: 560px !important;
         border-collapse: collapse !important;
-        font-size: 0.72rem !important;
+        font-size: 0.75rem !important;
       }
       table.tnp-table thead { display: table-header-group !important; }
       table.tnp-table tr {
@@ -367,7 +392,7 @@
       }
       table.tnp-table th,
       table.tnp-table td {
-        padding: 7px 6px !important;
+        padding: 8px 8px !important;
         border-bottom: 1px solid rgba(255,255,255,0.08) !important;
         white-space: nowrap !important;
       }
@@ -376,9 +401,8 @@
         display: none !important;
         content: none !important;
       }
-      .badge-hit, .badge-miss { font-size: 0.68rem !important; padding: 2px 6px !important; }
     }
-  </style>
+</style>
 </head>
 <body>
   <header class="navbar">
