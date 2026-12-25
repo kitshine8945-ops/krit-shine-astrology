@@ -386,6 +386,45 @@
         padding: 1px 4px !important;
       }
     }
+
+    .tnp-sub { font-size: 0.72rem; color: #9bb0d3; margin-top: 2px; }
+    .tnp-mobile-cards { display: none; }
+    @media (max-width: 768px) {
+      .table-wrap { display: none !important; }
+      .tnp-mobile-cards {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .tnp-m-card {
+        background: linear-gradient(160deg, rgba(15,23,42,0.96), rgba(8,14,28,0.98));
+        border: 1px solid rgba(245,196,105,0.34);
+        border-radius: 13px;
+        padding: 10px 11px;
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+      .tnp-m-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .tnp-m-head strong { color: #ffd700; font-size: 0.82rem; }
+      .tnp-m-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 2px 0;
+        color: #e2e8f0;
+      }
+      .tnp-m-row span:first-child { color: #9bb0d3; }
+      .tnp-m-row span:last-child { text-align: right; font-weight: 600; }
+    }
 </style>
 </head>
 <body>
@@ -1116,7 +1155,15 @@
           const tr = transitTnp[idx];
           const orb = getOrb22_5(p.deg22_5, tr.deg22_5);
           const status = orb <= 1.5 ? `<span class="badge-hit">เข้าเกณฑ์ (${orb.toFixed(2)}°)</span>` : `<span class="badge-miss">${orb.toFixed(2)}°</span>`;
-          return `<tr><td data-label="ดาวทิพย์"><strong style="color:#ffd700;">${p.name}</strong></td><td data-label="กำเนิด 360°">${p.deg360}° (${p.signPos})</td><td data-label="จาน 90°">${p.deg90}°</td><td data-label="จาน 22.5°">${p.deg22_5}°</td><td data-label="จร 360°">${tr.deg360}° (${tr.signPos})</td><td data-label="จร 22.5°">${tr.deg22_5}°</td><td data-label="Orb / สถานะ">${status}</td></tr>`;
+          return `<tr>
+            <td data-label="ดาวทิพย์" class="tnp-col-name"><strong style="color:#ffd700;">${p.name}</strong></td>
+            <td data-label="กำเนิด 360°">${p.deg360}°<div class="tnp-sub">${p.signPos}</div></td>
+            <td data-label="จาน 90°">${p.deg90}°</td>
+            <td data-label="จาน 22.5°">${p.deg22_5}°</td>
+            <td data-label="จร 360°">${tr.deg360}°<div class="tnp-sub">${tr.signPos}</div></td>
+            <td data-label="จร 22.5°">${tr.deg22_5}°</td>
+            <td data-label="Orb / สถานะ">${status}</td>
+          </tr>`;
         }).join('');
 
         const midpointsHtml = buildUranianMidpoints(natalTnp, anchors, ascDeg).map((mp) => `
@@ -1142,6 +1189,19 @@
           ? allTransits.map((t) => `<div class="sub-box"><strong>[${t.tier}] ${t.title}</strong>${t.text}<div class="tech-note">${t.meta}</div></div>`).join('')
           : '<div class="sub-box">ไม่มีคู่จรทับ/เล็งในระยะ 1.5° บนจาน 22.5° ในปีจรนี้</div>';
 
+        const tnpMobileCards = natalTnp.map((p, idx) => {
+          const tr = transitTnp[idx];
+          const orb = getOrb22_5(p.deg22_5, tr.deg22_5);
+          const badge = orb <= 1.5 ? `<span class="badge-hit">${orb.toFixed(2)}°</span>` : `<span class="badge-miss">${orb.toFixed(2)}°</span>`;
+          const shortName = p.key;
+          return `<div class="tnp-m-card">
+            <div class="tnp-m-head"><strong>${shortName}</strong>${badge}</div>
+            <div class="tnp-m-row"><span>กำเนิด</span><span>${p.deg360}° · ${p.signName}</span></div>
+            <div class="tnp-m-row"><span>จร</span><span>${tr.deg360}° · ${tr.signName}</span></div>
+            <div class="tnp-m-row"><span>90° / 22.5°</span><span>${p.deg90}° / ${p.deg22_5}°</span></div>
+          </div>`;
+        }).join('');
+
         vipSec.innerHTML = `
           <section class="card" style="border-color:rgba(255,215,0,0.65);">
             <h3 class="section-label">เจาะลึกโครงสร้าง 4 แกนหลักในพื้นดวงกำเนิด (VIP)</h3>
@@ -1165,6 +1225,7 @@
               <div class="month-grid">${monthsHtml}</div>
               <h3 class="section-label">ตาราง 8 ดาวทิพย์ (กำเนิด vs จร พ.ศ. ${tBE})</h3>
               <div class="table-wrap"><table class="tnp-table"><thead><tr><th>ดาวทิพย์</th><th>กำเนิด 360°</th><th>จาน 90°</th><th>จาน 22.5°</th><th>จร 360°</th><th>จร 22.5°</th><th>Orb / สถานะ</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+              <div class="tnp-mobile-cards">${tnpMobileCards}</div>
               <h3 class="section-label">ภาพรวมจุดจร 22.5° ทั้งหมดประจำปี พ.ศ. ${tBE}</h3>
               <div class="grid-2">${allTransitsHtml}</div>
             </div>
