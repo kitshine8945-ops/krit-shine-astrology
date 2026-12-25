@@ -133,6 +133,105 @@
         text-align: left;
       }
     }
+  
+    /* === Free & VIP Readability & Layout Polish === */
+    .tabs-wrapper {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 10px !important;
+      margin-bottom: 18px !important;
+    }
+    .tab-btn {
+      min-height: 44px !important;
+      padding: 10px 12px !important;
+      border-radius: 10px !important;
+      font-size: 0.9rem !important;
+    }
+    .free-summary-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .free-dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .free-dir-item {
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-left: 3px solid var(--success);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .free-dir-item.avoid {
+      border-left-color: var(--danger);
+      background: rgba(127, 29, 29, 0.18);
+    }
+    .vip-header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .vip-action-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .vip-action-item {
+      background: rgba(11, 15, 25, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.89rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+    .vip-status-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.92));
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold-light);
+      margin-bottom: 16px;
+    }
+    .vip-note-box {
+      background: #0f172a;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+    @media (max-width: 600px) {
+      .free-dir-grid { grid-template-columns: 1fr; gap: 8px; }
+      .tab-btn { font-size: 0.82rem !important; padding: 9px 8px !important; }
+      .vip-header-banner .time-stamp { float: none; }
+      .dim-title { font-size: 1rem !important; flex-wrap: wrap; }
+      .input-field input, .input-field select { font-size: 16px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -235,15 +334,16 @@
     <!-- TAB 1: ฟรี -->
     <div id="panelFree" class="tab-panel active">
       <div class="blue-outline-box">
-        <div style="font-weight:700; color:#38bdf8; margin-bottom:12px; font-size:1rem;">
-          ⚡ พลังธาตุเคหสถานประจำตัว: <span id="freeElement" style="color:#fff;">-</span>
+        <div class="free-summary-banner">
+          <span>⚡ พลังธาตุเคหสถานประจำตัว: <span id="freeElement" style="color:#fff;">-</span></span>
+          <span style="font-size:0.78rem; color:#cbd5e1; font-weight:600;">โหมดพื้นฐาน (ฟรี)</span>
         </div>
 
         <div class="tag-bubble" id="freePersonality">
           <b>บุคลิกพลังงานและคลื่นชีวิต:</b> -
         </div>
 
-        <div class="tag-bubble" id="freeDirectionsBox"></div>
+        <div class="tag-bubble" style="margin-bottom:0;" id="freeDirectionsBox"></div>
       </div>
     </div>
 
@@ -726,7 +826,18 @@ function renderFengShui(data) {
 
   document.getElementById('freeElement').innerText = `${info.element} (${info.group})`;
   document.getElementById('freePersonality').innerHTML = `<b>บุคลิกพลังงานและคลื่นชีวิต:</b> ${info.personality}`;
-  document.getElementById('freeDirectionsBox').innerHTML = info.freeDirections;
+  document.getElementById('freeDirectionsBox').innerHTML = `
+    <div style="color:var(--gold-light); font-weight:700; margin-bottom:8px;">🧭 4 ทิศมงคลประจำตัว (รหัสกัว ${gua})</div>
+    <div class="free-dir-grid">
+      <div class="free-dir-item"><b>การงาน & การเงิน (แซชี่)</b><br><span class="boost">${info.wealthDir}</span> · หนุนรายได้และโอกาส</div>
+      <div class="free-dir-item"><b>สุขภาพ & ฟื้นฟูพลัง (เทียนอี้)</b><br><span class="boost">${info.healthDir}</span> · บำรุงร่างกายและการนอน</div>
+      <div class="free-dir-item"><b>ความสัมพันธ์ & เมตตา (เอียนเหนียน)</b><br><span class="boost">${info.loveDir}</span> · เสริมเสน่ห์และคู่ค้า</div>
+      <div class="free-dir-item"><b>ความสงบ & สมาธิ (ฮกอุ่ย)</b><br><span class="boost">${info.peaceDir}</span> · ลดความฟุ้งซ่าน</div>
+    </div>
+    <div class="free-dir-item avoid" style="margin-top:10px;">
+      <b>⚠️ ทิศที่ควรเลี่ยง / ลดการปะทะ:</b> <span class="alert">${info.avoidDir}</span>
+    </div>
+  `;
 
   document.getElementById('vipElementRule').innerHTML = `<b>🔆 กฎพลังงานธาตุเกื้อหนุน:</b> ${info.rule}`;
   document.getElementById('vipDimWork').innerHTML = info.workText;
@@ -801,51 +912,51 @@ function renderFengShui(data) {
 
   if (diff === 6) {
     customActionPlan = `
-      <p>1. <b>การจัดองศาโต๊ะทำงานสลายชง:</b> ตรวจสอบด่วนว่าเก้าอี้นั่งทำงานของคุณต้องหันหน้าเข้าหา <b class='boost'>${targetWealth}</b> หรือ <b class='boost'>${targetPeace}</b> เท่านั้น และด้านหลังห้ามมีช่องประตูหรือทางเดินพุ่งชนเด็ดขาด ในรอบปีชงตรงนี้การนั่งหันหลังให้ประตูจะส่งผลให้ถูกแทงข้างหลังและเสียอำนาจการบริหารอย่างรุนแรง</p>
-      <p>2. <b>การติดตั้งวัตถุสลายแรงปะทะ:</b> ให้นำชามโลหะกลมใส่น้ำนิ่งสะอาดมาวางไว้ตรงมุมโต๊ะทำงาน และแขวนระฆังลมโลหะ 6 แท่งไว้ทางหน้าต่างฝั่งทิศที่ถูกกระทบ เพื่อดักจับและเปลี่ยนคลื่นพลังงานปะทะให้กลายเป็นกระแสชี่ที่นุ่มนวล</p>
-      <p>3. <b>ข้อห้ามเคหสถานเด็ดขาด:</b> ห้ามเคาะ เจาะ ตอก ทุบ หรือต่อเติมอาคารบ้านเรือนในแนวระนาบทิศอัปมงคล (<b class='alert'>${targetAvoid}</b>) ในช่วงนี้เด็ดขาด มิฉะนั้นจะปลุกพลังงานอสูรให้ส่งผลเสียต่อการสูญเสียทรัพย์สินและอุบัติเหตุกะทันหัน</p>
-      <p>4. <b>การเติมพลังธาตุชะตา:</b> สวมใส่เครื่องประดับหรือเสื้อผ้าสีเกื้อหนุนประจำธาตุเกิด (${info.element}) และหมั่นทำบุญปล่อยสัตว์น้ำหรือบริจาคโลหิตเพื่อสะเดาะเคราะห์ภัยทางกายภาพ</p>
+      <div class="vip-action-item">1. <b>การจัดองศาโต๊ะทำงานสลายชง:</b> ตรวจสอบด่วนว่าเก้าอี้นั่งทำงานของคุณต้องหันหน้าเข้าหา <b class='boost'>${targetWealth}</b> หรือ <b class='boost'>${targetPeace}</b> เท่านั้น และด้านหลังห้ามมีช่องประตูหรือทางเดินพุ่งชนเด็ดขาด ในรอบปีชงตรงนี้การนั่งหันหลังให้ประตูจะส่งผลให้ถูกแทงข้างหลังและเสียอำนาจการบริหารอย่างรุนแรง</p>
+      <div class="vip-action-item">2. <b>การติดตั้งวัตถุสลายแรงปะทะ:</b> ให้นำชามโลหะกลมใส่น้ำนิ่งสะอาดมาวางไว้ตรงมุมโต๊ะทำงาน และแขวนระฆังลมโลหะ 6 แท่งไว้ทางหน้าต่างฝั่งทิศที่ถูกกระทบ เพื่อดักจับและเปลี่ยนคลื่นพลังงานปะทะให้กลายเป็นกระแสชี่ที่นุ่มนวล</p>
+      <div class="vip-action-item">3. <b>ข้อห้ามเคหสถานเด็ดขาด:</b> ห้ามเคาะ เจาะ ตอก ทุบ หรือต่อเติมอาคารบ้านเรือนในแนวระนาบทิศอัปมงคล (<b class='alert'>${targetAvoid}</b>) ในช่วงนี้เด็ดขาด มิฉะนั้นจะปลุกพลังงานอสูรให้ส่งผลเสียต่อการสูญเสียทรัพย์สินและอุบัติเหตุกะทันหัน</p>
+      <div class="vip-action-item">4. <b>การเติมพลังธาตุชะตา:</b> สวมใส่เครื่องประดับหรือเสื้อผ้าสีเกื้อหนุนประจำธาตุเกิด (${info.element}) และหมั่นทำบุญปล่อยสัตว์น้ำหรือบริจาคโลหิตเพื่อสะเดาะเคราะห์ภัยทางกายภาพ</p>
     `;
   } else if (actionFactor === 0) {
     customActionPlan = `
-      <p>1. <b>การกระตุ้นขุมทรัพย์ด้วยพลังน้ำหมุนเวียน:</b> ตั้งอ่างน้ำล้นขนาดเล็กหรือน้ำพุตั้งโต๊ะบริเวณมุม <b class='boost'>${targetWealth}</b> เพื่อช่วยดึงดูดกระแสการเงินให้ไหลเวียนเข้าสู่เคหสถานอย่างต่อเนื่องในวันจรนี้</p>
-      <p>2. <b>การจัดวางเอกสารสัญญา:</b> ให้จัดเก็บแฟ้มเอกสารสำคัญและสมุดบัญชีไว้ทางฝั่งซ้ายของโต๊ะทำงาน (ตำแหน่งมังกรเขียว) เพื่อเสริมพลังการควบคุมและความราบรื่นทางธุรกรรม</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการวางแก้วน้ำหรือถังขยะบริเวณมุม <b class='alert'>${targetAvoid}</b> เพื่อไม่ให้ไปกระตุ้นพลังงานอับชื้น</p>
+      <div class="vip-action-item">1. <b>การกระตุ้นขุมทรัพย์ด้วยพลังน้ำหมุนเวียน:</b> ตั้งอ่างน้ำล้นขนาดเล็กหรือน้ำพุตั้งโต๊ะบริเวณมุม <b class='boost'>${targetWealth}</b> เพื่อช่วยดึงดูดกระแสการเงินให้ไหลเวียนเข้าสู่เคหสถานอย่างต่อเนื่องในวันจรนี้</p>
+      <div class="vip-action-item">2. <b>การจัดวางเอกสารสัญญา:</b> ให้จัดเก็บแฟ้มเอกสารสำคัญและสมุดบัญชีไว้ทางฝั่งซ้ายของโต๊ะทำงาน (ตำแหน่งมังกรเขียว) เพื่อเสริมพลังการควบคุมและความราบรื่นทางธุรกรรม</p>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการวางแก้วน้ำหรือถังขยะบริเวณมุม <b class='alert'>${targetAvoid}</b> เพื่อไม่ให้ไปกระตุ้นพลังงานอับชื้น</div>
     `;
   } else if (actionFactor === 1) {
     customActionPlan = `
-      <p>1. <b>การปรับทิศทางสมาธิและความมั่นคง:</b> จัดตำแหน่งหัวเตียงและเก้าอี้ทำงานให้อิงผนังทึบ และเปิดม่านรับแสงสว่างธรรมชาติทางทิศ <b class='boost'>${targetPeace}</b> เพื่อให้จิตใจมีความเยือกเย็นและรอบคอบ</p>
-      <p>2. <b>การเสริมบารมีด้วยหินธรรมชาติ:</b> วางหินคริสตัลอเมทิสต์หรือลูกโลกหินไว้ทางฝั่งขวาของโต๊ะทำงานเพื่อช่วยดูดซับแรงกดดันและสลายความตึงเครียดจากผู้ร่วมงาน</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> ห้ามปล่อยให้ทางเดินเข้าห้องนอนมีสิ่งของวางเกะกะขวางทางสายตา เพื่อรักษาการไหลเวียนของชี่บริสุทธิ์</p>
+      <div class="vip-action-item">1. <b>การปรับทิศทางสมาธิและความมั่นคง:</b> จัดตำแหน่งหัวเตียงและเก้าอี้ทำงานให้อิงผนังทึบ และเปิดม่านรับแสงสว่างธรรมชาติทางทิศ <b class='boost'>${targetPeace}</b> เพื่อให้จิตใจมีความเยือกเย็นและรอบคอบ</p>
+      <div class="vip-action-item">2. <b>การเสริมบารมีด้วยหินธรรมชาติ:</b> วางหินคริสตัลอเมทิสต์หรือลูกโลกหินไว้ทางฝั่งขวาของโต๊ะทำงานเพื่อช่วยดูดซับแรงกดดันและสลายความตึงเครียดจากผู้ร่วมงาน</div>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> ห้ามปล่อยให้ทางเดินเข้าห้องนอนมีสิ่งของวางเกะกะขวางทางสายตา เพื่อรักษาการไหลเวียนของชี่บริสุทธิ์</p>
     `;
   } else if (actionFactor === 2) {
     customActionPlan = `
-      <p>1. <b>การเปิดรับพลังเมตตามหานิยม:</b> นำแจกันแก้วทรงกลมใส่น้ำสะอาด ปักดอกไม้สดสีสดใสไปตั้งไว้ทางทิศ <b class='gold'>${targetLove}</b> เพื่อเสริมเสน่ห์ในการเจรจาและการสนับสนุนจากผู้ใหญ่</p>
-      <p>2. <b>การปรับแสงสว่างเคหสถาน:</b> เปิดโคมไฟแสงอุ่น (Warm White) บริเวณห้องรับแขกตลอดช่วงหัวค่ำ เพื่อลดบรรยากาศความตึงเครียดและเสริมความกลมเกลียวในครอบครัว</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการโต้เถียงหรือตัดสินใจเรื่องความสัมพันธ์ในขณะที่อยู่ในมุมอัปมงคล (<b class='alert'>${targetAvoid}</b>)</p>
+      <div class="vip-action-item">1. <b>การเปิดรับพลังเมตตามหานิยม:</b> นำแจกันแก้วทรงกลมใส่น้ำสะอาด ปักดอกไม้สดสีสดใสไปตั้งไว้ทางทิศ <b class='gold'>${targetLove}</b> เพื่อเสริมเสน่ห์ในการเจรจาและการสนับสนุนจากผู้ใหญ่</p>
+      <div class="vip-action-item">2. <b>การปรับแสงสว่างเคหสถาน:</b> เปิดโคมไฟแสงอุ่น (Warm White) บริเวณห้องรับแขกตลอดช่วงหัวค่ำ เพื่อลดบรรยากาศความตึงเครียดและเสริมความกลมเกลียวในครอบครัว</div>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการโต้เถียงหรือตัดสินใจเรื่องความสัมพันธ์ในขณะที่อยู่ในมุมอัปมงคล (<b class='alert'>${targetAvoid}</b>)</p>
     `;
   } else if (actionFactor === 3) {
     customActionPlan = `
-      <p>1. <b>การฟื้นฟูพลังชีวิตและรักษาโรค:</b> นำแก้วน้ำสะอาด 1 ใบไปตั้งไว้ที่โต๊ะข้างเตียงนอนทางทิศ <b class='boost'>${targetHealth}</b> ทุกคืน เพื่อช่วยดูดซับคลื่นความเหนื่อยล้า ทำให้นอนหลับลึกตื่นมาสดชื่น</p>
-      <p>2. <b>การเคลียร์โต๊ะทำงานตามกฎ 4 ทิศ:</b> จัดเก็บอุปกรณ์บนโต๊ะทำงานให้โล่งเตียนที่สุด โดยเฉพาะฝั่งขวามือ (เสือขาว) ต้องจัดให้ราบเรียบเพื่อป้องกันการเกิดข้อผิดพลาดในงาน</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> ตรวจสอบปลายเตียงนอนต้องไม่มีกระจกเงาส่องตรงมายังตัว เพื่อป้องกันภาวะสะดุ้งตื่นกลางดึก</p>
+      <div class="vip-action-item">1. <b>การฟื้นฟูพลังชีวิตและรักษาโรค:</b> นำแก้วน้ำสะอาด 1 ใบไปตั้งไว้ที่โต๊ะข้างเตียงนอนทางทิศ <b class='boost'>${targetHealth}</b> ทุกคืน เพื่อช่วยดูดซับคลื่นความเหนื่อยล้า ทำให้นอนหลับลึกตื่นมาสดชื่น</p>
+      <div class="vip-action-item">2. <b>การเคลียร์โต๊ะทำงานตามกฎ 4 ทิศ:</b> จัดเก็บอุปกรณ์บนโต๊ะทำงานให้โล่งเตียนที่สุด โดยเฉพาะฝั่งขวามือ (เสือขาว) ต้องจัดให้ราบเรียบเพื่อป้องกันการเกิดข้อผิดพลาดในงาน</p>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> ตรวจสอบปลายเตียงนอนต้องไม่มีกระจกเงาส่องตรงมายังตัว เพื่อป้องกันภาวะสะดุ้งตื่นกลางดึก</div>
     `;
   } else if (actionFactor === 4) {
     customActionPlan = `
-      <p>1. <b>การกระตุ้นพลังหยางเสริมชื่อเสียง:</b> เปิดไฟส่องสว่างบริเวณทางเข้าบ้านและมุมหน้าโต๊ะทำงาน (ลานหมิงถัง) เพื่อเปิดทางรับโอกาสทางธุรกิจใหม่ๆ ที่จะเข้ามาในรอบวันจรนี้</p>
-      <p>2. <b>การเสริมอำนาจการเจรจา:</b> ปักปากกาหรือพู่กัน 4 ด้ามในกระบอกไม้ตั้งไว้ฝั่งซ้ายของโต๊ะทำงาน เพื่อช่วยเสริมไหวพริบและอำนาจการโน้มน้าวใจ</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการเปิดหน้าต่างหรือพัดลมจ่อตรงมาที่แผ่นหลังขณะนั่งทำงาน</p>
+      <div class="vip-action-item">1. <b>การกระตุ้นพลังหยางเสริมชื่อเสียง:</b> เปิดไฟส่องสว่างบริเวณทางเข้าบ้านและมุมหน้าโต๊ะทำงาน (ลานหมิงถัง) เพื่อเปิดทางรับโอกาสทางธุรกิจใหม่ๆ ที่จะเข้ามาในรอบวันจรนี้</p>
+      <div class="vip-action-item">2. <b>การเสริมอำนาจการเจรจา:</b> ปักปากกาหรือพู่กัน 4 ด้ามในกระบอกไม้ตั้งไว้ฝั่งซ้ายของโต๊ะทำงาน เพื่อช่วยเสริมไหวพริบและอำนาจการโน้มน้าวใจ</p>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> หลีกเลี่ยงการเปิดหน้าต่างหรือพัดลมจ่อตรงมาที่แผ่นหลังขณะนั่งทำงาน</div>
     `;
   } else {
     customActionPlan = `
-      <p>1. <b>การประคองระดับพลังงานและความสมดุล:</b> ทำความสะอาดและเปิดหน้าต่างระบายอากาศบริเวณทิศ <b class='boost'>${targetWealth}</b> เพื่อให้กระแสชี่ใหม่ๆ พัดผ่านเข้ามาแทนที่พลังงานเก่า</p>
-      <p>2. <b>การดูแลมุมคลังสมบัติ:</b> ตรวจเช็กหลอดไฟและมุมทรัพย์ประจำบ้านทางทิศ <b class='gold'>${targetWealth}</b> หากพบว่ามืดสลัวให้เปิดไฟสว่างทันทีเพื่อไม่ให้กระแสเงินทองสะดุด</p>
-      <p>3. <b>ข้อควรระวังประจำวัน:</b> นำขยะและของแตกหักออกจากห้องทำงานทันที เพื่อไม่ให้เป็นแหล่งสะสมของพลังงานด้านลบ</p>
+      <div class="vip-action-item">1. <b>การประคองระดับพลังงานและความสมดุล:</b> ทำความสะอาดและเปิดหน้าต่างระบายอากาศบริเวณทิศ <b class='boost'>${targetWealth}</b> เพื่อให้กระแสชี่ใหม่ๆ พัดผ่านเข้ามาแทนที่พลังงานเก่า</p>
+      <div class="vip-action-item">2. <b>การดูแลมุมคลังสมบัติ:</b> ตรวจเช็กหลอดไฟและมุมทรัพย์ประจำบ้านทางทิศ <b class='gold'>${targetWealth}</b> หากพบว่ามืดสลัวให้เปิดไฟสว่างทันทีเพื่อไม่ให้กระแสเงินทองสะดุด</div>
+      <div class="vip-action-item">3. <b>ข้อควรระวังประจำวัน:</b> นำขยะและของแตกหักออกจากห้องทำงานทันที เพื่อไม่ให้เป็นแหล่งสะสมของพลังงานด้านลบ</div>
     `;
   }
 
   document.getElementById('vipDimClash').innerHTML = `
-    <div style="background:rgba(245,158,11,0.06); padding:16px; border-radius:8px; border-left:4px solid var(--gold-light); margin-bottom:16px;">
+    <div class="vip-status-box">
       <div style="font-size:0.95rem; font-weight:700; color:var(--gold-light); margin-bottom:6px;">บทสรุปสถานะดวงชะตาประจำวันจร:</div>
       <div style="font-size:1.05rem; font-weight:700;">${clashTitle}</div>
       <div style="color:#cbd5e1; margin-top:8px; font-size:0.92rem; line-height:1.8;">${clashDeepAnalysis}</div>
@@ -860,10 +971,10 @@ function renderFengShui(data) {
 
     <div style="margin-top:16px; padding-top:14px; border-top:1px dashed #334155;">
       <div style="font-weight:700; color:var(--accent); margin-bottom:10px; font-size:1rem;">🛠️ แผนปฏิบัติการจัดวางและแก้เคล็ดฮวงจุ้ยเฉพาะบุคคลในวันจรนี้:</div>
-      ${customActionPlan}
+      <div class="vip-action-list">${customActionPlan}</div>
     </div>
 
-    <div style="background:#0f172a; padding:12px 14px; border-radius:6px; border:1px solid #334155; margin-top:16px; font-size:0.86rem; color:var(--text-sub);">
+    <div class="vip-note-box">
       📌 <b>คำแนะนำพิเศษสำหรับสมาชิก VIP:</b> ผลการวิเคราะห์ในมิตินี้ผูกกับคลื่นพลังงานของวันเดือนปีเกิดของคุณร่วมกับวันเวลาจรจริง หากเปลี่ยนวันหรือปีที่ต้องการตรวจ ข้อมูลในมิตินี้จะคำนวณใหม่ตามวัฏจักรธรรมชาติทันที
     </div>
   `;
