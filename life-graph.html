@@ -678,7 +678,7 @@
             }
         }
 
-        /* === iPad / Tablet Full Flow Polish (769px - 1280px, non-destructive to mobile <= 768px) === */
+        /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 768px) === */
         @media screen and (min-width: 769px) and (max-width: 1280px) {
             body { padding: 16px; }
             .top-nav { padding: 12px 18px; border-radius: 12px; }
@@ -727,16 +727,65 @@
             .num-cell { width: 32px; font-size: 11px; }
             .house-right-cell { width: 66px; padding-left: 6px; font-size: 10.5px; }
             .graph-cell { height: 30px; }
-            .prediction-box, .foundation-box, .relation-box { padding: 18px 20px; }
+            .prediction-box, .foundation-box, .relation-box {
+                padding: 20px 22px;
+                border-radius: 12px;
+                margin-top: 22px;
+            }
+            .prediction-box h3, .relation-box h3, .foundation-box h3 {
+                font-size: 1.18rem;
+                line-height: 1.45;
+                margin-bottom: 12px;
+            }
+            .prediction-box p {
+                font-size: 0.98rem;
+                line-height: 1.8;
+                margin-bottom: 14px;
+            }
             .poem-grid {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                gap: 8px 16px;
-                padding: 14px;
-                font-size: 0.9rem;
+                gap: 10px 16px;
+                padding: 16px;
+                font-size: 0.94rem;
+                line-height: 1.72;
+                font-style: normal;
+                border-radius: 10px;
             }
-            .foundation-title { font-size: 1.05rem; }
-            .foundation-desc { font-size: 0.94rem; line-height: 1.78; }
-            .relation-chain { font-size: 0.93rem; line-height: 1.82; }
+            .poem-grid > div {
+                min-width: 0;
+                overflow-wrap: break-word;
+                background: rgba(22, 27, 34, 0.78);
+                border: 1px solid rgba(210, 168, 255, 0.22);
+                border-radius: 8px;
+                padding: 9px 12px;
+            }
+            .relation-chain {
+                padding: 16px;
+                font-size: 0.96rem;
+                line-height: 1.82;
+                border-radius: 10px;
+            }
+            .relation-subitem {
+                padding: 14px 16px;
+                margin-bottom: 14px;
+                background: rgba(22, 27, 34, 0.78);
+                border: 1px solid rgba(227, 179, 65, 0.22);
+                border-left: 3px solid var(--text-gold);
+                border-radius: 10px;
+                border-bottom: none;
+            }
+            .foundation-item {
+                padding: 14px 16px;
+                margin-bottom: 14px;
+                background: rgba(15, 19, 25, 0.72);
+                border: 1px solid rgba(48, 54, 61, 0.9);
+                border-left: 3px solid var(--accent-blue);
+                border-radius: 10px;
+                border-bottom: none;
+            }
+            .foundation-title { font-size: 1.08rem; margin-bottom: 4px; }
+            .foundation-subtitle { font-size: 0.88rem; margin-bottom: 10px; }
+            .foundation-desc { font-size: 0.96rem; line-height: 1.82; }
         }
     </style>
 </head>
@@ -1066,10 +1115,6 @@
         bYearBE = yVal;
         userName = nVal || '-';
         recomputeLifeGraphData();
-        if (window.innerWidth >= 769 && window.innerWidth <= 1280) {
-            const pred = document.querySelector('.prediction-box');
-            if (pred) pred.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
     }
 
     const houses = [
