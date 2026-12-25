@@ -131,6 +131,76 @@
         padding-left: 4px !important;
       }
     }
+
+    /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 820px) === */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      body { padding: 16px; }
+      .top-nav { max-width: 1080px; padding: 12px 18px; border-radius: 14px; }
+      .panel { max-width: 1080px; padding: 22px 24px; border-radius: 18px; }
+      .birth-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 14px;
+      }
+      .birth-bar > div:first-child { grid-column: 1 / -1; }
+      .btn-calc {
+        grid-column: 1 / -1;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 11px 18px;
+        border-radius: 10px;
+      }
+      .form-control {
+        min-height: 46px;
+        font-size: 16px;
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+      .tier-switcher { gap: 10px; padding: 7px; }
+      .tier-btn { min-height: 46px; font-size: 0.94rem; }
+      #num7TableWrapper { overflow-x: hidden; border-radius: 12px; }
+      .fortune-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        font-size: 0.78rem;
+      }
+      .fortune-table th, .fortune-table td {
+        padding: 7px 3px;
+        overflow-wrap: anywhere;
+      }
+      #num7AnalysisBox {
+        padding: 20px 22px;
+        border-radius: 16px;
+        margin-top: 16px;
+      }
+      #num7AnalysisTitle {
+        font-size: 1.16rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+      #num7AnalysisBody {
+        font-size: 0.95rem;
+        line-height: 1.82;
+      }
+      #num7AnalysisBody > div[style*="grid-template-columns:1fr 1fr"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        margin-bottom: 12px;
+      }
+      .desc-block {
+        padding: 15px 18px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-left: 3px solid var(--gold-main);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .desc-block strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 6px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -627,6 +697,8 @@
       }
       html += '</tbody></table>';
       const tblEl = document.getElementById('num7TableWrapper'); if (tblEl) tblEl.innerHTML = html;
+      const boxEl = document.getElementById('num7AnalysisBox');
+      if (boxEl && window.innerWidth >= 769 && window.innerWidth <= 1280) { boxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 
       const analysisTitle = document.getElementById('num7AnalysisTitle');
       const analysisBody = document.getElementById('num7AnalysisBody');
