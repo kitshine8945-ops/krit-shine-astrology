@@ -430,6 +430,115 @@
         border: 1px solid var(--border-color);
         margin-top: 10px;
     }
+    
+        /* Mobile-first polish for life-graph.html */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        .table-wrapper, .graph-wrapper {
+            -webkit-overflow-scrolling: touch;
+            border-radius: 10px;
+        }
+        table.life-table {
+            min-width: 780px;
+        }
+        .graph-grid-table {
+            min-width: 720px;
+        }
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .top-nav {
+                padding: 10px 12px;
+                margin-bottom: 12px;
+                border-radius: 10px;
+            }
+            .nav-title {
+                font-size: 0.78rem;
+                letter-spacing: 0.5px;
+            }
+            .back-btn {
+                font-size: 0.85rem;
+            }
+            .container {
+                padding: 14px;
+                border-radius: 12px;
+            }
+            h2 {
+                font-size: 1.15rem;
+                padding-bottom: 10px;
+            }
+            .birth-input-panel {
+                padding: 12px;
+            }
+            .birth-input-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .birth-input-group:first-child {
+                grid-column: 1 / -1;
+            }
+            .birth-input-group input,
+            .birth-input-group select,
+            .btn-calc-inline {
+                min-height: 42px;
+                font-size: 16px;
+            }
+            .user-info {
+                font-size: 0.88rem;
+                padding: 12px;
+            }
+            .tab-container {
+                flex-direction: column;
+                gap: 6px;
+                padding: 5px;
+            }
+            .tab-btn {
+                font-size: 0.88rem;
+                padding: 10px;
+                min-height: 42px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 12px;
+            }
+            .controls select {
+                width: 100%;
+                min-height: 42px;
+                font-size: 16px;
+            }
+            .table-wrapper, .graph-wrapper {
+                padding: 10px;
+                margin-bottom: 18px;
+            }
+            table.life-table {
+                min-width: 720px;
+                font-size: 11px;
+            }
+            .graph-grid-table {
+                min-width: 660px;
+                font-size: 11px;
+            }
+            .prediction-box, .foundation-box, .relation-box {
+                padding: 14px;
+            }
+            .poem-grid {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 12px;
+                font-size: 0.88rem;
+            }
+            .btn-unlock-vip {
+                width: 100%;
+                justify-content: center;
+                min-height: 44px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -1212,8 +1321,10 @@
 
         const wrapper = document.querySelector('.graph-wrapper');
         const wrapperRect = wrapper.getBoundingClientRect();
-        svg.setAttribute('width', wrapper.clientWidth);
-        svg.setAttribute('height', wrapper.clientHeight);
+        const svgW = wrapper.scrollWidth || wrapper.clientWidth;
+        const svgH = wrapper.scrollHeight || wrapper.clientHeight;
+        svg.setAttribute('width', svgW);
+        svg.setAttribute('height', svgH);
 
         let points = [];
         scores.forEach((score, colIdx) => {
@@ -1224,8 +1335,8 @@
                 targetCell.appendChild(dot);
 
                 let cellRect = targetCell.getBoundingClientRect();
-                let x = (cellRect.left + cellRect.right) / 2 - wrapperRect.left;
-                let y = (cellRect.top + cellRect.bottom) / 2 - wrapperRect.top;
+                let x = (cellRect.left + cellRect.right) / 2 - wrapperRect.left + wrapper.scrollLeft;
+                let y = (cellRect.top + cellRect.bottom) / 2 - wrapperRect.top + wrapper.scrollTop;
                 points.push({ x, y });
             }
         });
