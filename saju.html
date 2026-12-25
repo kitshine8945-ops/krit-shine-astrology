@@ -271,6 +271,20 @@
       .pdpa { padding: 12px 14px; font-size: 0.76rem; border-radius: 12px; }
       
     }
+
+    /* === iPad / Tablet Scoped Polish (769px - 1180px, non-destructive) === */
+    @media (min-width: 769px) and (max-width: 1180px) {
+      .navbar { padding: 10px 16px; gap: 10px; }
+      .hero-box, .card { padding: 20px 18px; }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .field-wide { grid-column: span 2 !important; }
+      .location-pair { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .control { min-height: 44px; font-size: 16px; padding: 9px 12px; }
+      .mode-bar .btn { min-height: 42px; }
+      .pillars-grid { gap: 10px; }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .luck-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    }
       </style>
 </head>
 <body>
@@ -1382,26 +1396,160 @@ const sipsinLabel = {
     async function initDistrictSelect() {
       const provinceSel = document.getElementById('sajuProvince');
       const districtSel = document.getElementById('sajuDistrict');
+      if (!provinceSel || !districtSel) return;
+
+      const FALLBACK_DISTRICTS = {
+        'กรุงเทพมหานคร': ['เขตพระนคร', 'เขตดุสิต', 'เขตปทุมวัน', 'เขตบางรัก', 'เขตจตุจักร', 'เขตลาดพร้าว', 'เขตห้วยขวาง'],
+        'กระบี่': ['อำเภอเมืองกระบี่', 'อำเภออ่าวลึก', 'อำเภอคลองท่อม', 'อำเภอเกาะลันตา'],
+        'กาญจนบุรี': ['อำเภอเมืองกาญจนบุรี', 'อำเภอท่าม่วง', 'อำเภอท่ามะกา', 'อำเภอสังขละบุรี', 'อำเภอทองผาภูมิ'],
+        'กาฬสินธุ์': ['อำเภอเมืองกาฬสินธุ์', 'อำเภอยางตลาด', 'อำเภอกุฉินารายณ์'],
+        'กำแพงเพชร': ['อำเภอเมืองกำแพงเพชร', 'อำเภอคลองลาน', 'อำเภอขาณุวรลักษบุรี'],
+        'ขอนแก่น': ['อำเภอเมืองขอนแก่น', 'อำเภอบ้านไผ่', 'อำเภอชุมแพ', 'อำเภอพล'],
+        'จันทบุรี': ['อำเภอเมืองจันทบุรี', 'อำเภอขลุง', 'อำเภอท่าใหม่'],
+        'ฉะเชิงเทรา': ['อำเภอเมืองฉะเชิงเทรา', 'อำเภอบางปะกง', 'อำเภอพนมสารคาม'],
+        'ชลบุรี': ['อำเภอเมืองชลบุรี', 'อำเภอบางละมุง', 'อำเภอศรีราชา', 'อำเภอสัตหีบ'],
+        'ชัยนาท': ['อำเภอเมืองชัยนาท', 'อำเภอสรรคบุรี', 'อำเภอวัดสิงห์'],
+        'ชัยภูมิ': ['อำเภอเมืองชัยภูมิ', 'อำเภอภูเขียว', 'อำเภอหนองบัวแดง'],
+        'ชุมพร': ['อำเภอเมืองชุมพร', 'อำเภอหลังสวน', 'อำเภอท่าแซะ'],
+        'เชียงราย': ['อำเภอเมืองเชียงราย', 'อำเภอแม่สาย', 'อำเภอเชียงแสน', 'อำเภอแม่จัน'],
+        'เชียงใหม่': ['อำเภอเมืองเชียงใหม่', 'อำเภอแม่ริม', 'อำเภอสันทราย', 'อำเภอฝาง', 'อำเภอหางดง'],
+        'ตรัง': ['อำเภอเมืองตรัง', 'อำเภอกันตัง', 'อำเภอห้วยยอด'],
+        'ตราด': ['อำเภอเมืองตราด', 'อำเภอเกาะช้าง', 'อำเภอคลองใหญ่'],
+        'ตาก': ['อำเภอเมืองตาก', 'อำเภอแม่สอด', 'อำเภอพบพระ'],
+        'นครนายก': ['อำเภอเมืองนครนายก', 'อำเภอบ้านนา', 'อำเภอองครักษ์'],
+        'นครปฐม': ['อำเภอเมืองนครปฐม', 'อำเภอสามพราน', 'อำเภอนครชัยศรี'],
+        'นครพนม': ['อำเภอเมืองนครพนม', 'อำเภอธาตุพนม', 'อำเภอนาแก'],
+        'นครราชสีมา': ['อำเภอเมืองนครราชสีมา', 'อำเภอปากช่อง', 'อำเภอสีคิ้ว', 'อำเภอพิมาย'],
+        'นครศรีธรรมราช': ['อำเภอเมืองนครศรีธรรมราช', 'อำเภอทุ่งสง', 'อำเภอปากพนัง'],
+        'นครสวรรค์': ['อำเภอเมืองนครสวรรค์', 'อำเภอตาคลี', 'อำเภอลาดยาว'],
+        'นนทบุรี': ['อำเภอเมืองนนทบุรี', 'อำเภอบางกรวย', 'อำเภอบางใหญ่', 'อำเภอปากเกร็ด'],
+        'นราธิวาส': ['อำเภอเมืองนราธิวาส', 'อำเภอสุไหงโก-ลก', 'อำเภอตากใบ'],
+        'น่าน': ['อำเภอเมืองน่าน', 'อำเภอปัว', 'อำเภอทุ่งช้าง'],
+        'บึงกาฬ': ['อำเภอเมืองบึงกาฬ', 'อำเภอเซกา', 'อำเภอบุ่งคล้า'],
+        'บุรีรัมย์': ['อำเภอเมืองบุรีรัมย์', 'อำเภอนางรอง', 'อำเภอประโคนชัย'],
+        'ปทุมธานี': ['อำเภอเมืองปทุมธานี', 'อำเภอคลองหลวง', 'อำเภอธัญบุรี', 'อำเภอลำลูกกา'],
+        'ประจวบคีรีขันธ์': ['อำเภอเมืองประจวบคีรีขันธ์', 'อำเภอหัวหิน', 'อำเภอปราณบุรี'],
+        'ปราจีนบุรี': ['อำเภอเมืองปราจีนบุรี', 'อำเภอกบินทร์บุรี', 'อำเภอศรีมหาโพธิ'],
+        'ปัตตานี': ['อำเภอเมืองปัตตานี', 'อำเภอหนองจิก', 'อำเภอยะหริ่ง'],
+        'พระนครศรีอยุธยา': ['อำเภอพระนครศรีอยุธยา', 'อำเภอวังน้อย', 'อำเภอเสนา'],
+        'พะเยา': ['อำเภอเมืองพะเยา', 'อำเภอดอกคำใต้', 'อำเภอเชียงคำ'],
+        'พังงา': ['อำเภอเมืองพังงา', 'อำเภอตะกั่วป่า', 'อำเภอท้ายเหมือง'],
+        'พัทลุง': ['อำเภอเมืองพัทลุง', 'อำเภอควนขนุน', 'อำเภอเขาชัยสน'],
+        'พิจิตร': ['อำเภอเมืองพิจิตร', 'อำเภอตะพานหิน', 'อำเภอบางมูลนาก'],
+        'พิษณุโลก': ['อำเภอเมืองพิษณุโลก', 'อำเภอวังทอง', 'อำเภอบางระกำ'],
+        'เพชรบุรี': ['อำเภอเมืองเพชรบุรี', 'อำเภอชะอำ', 'อำเภอท่ายาง'],
+        'เพชรบูรณ์': ['อำเภอเมืองเพชรบูรณ์', 'อำเภอหล่มสัก', 'อำเภอวิเชียรบุรี'],
+        'แพร่': ['อำเภอเมืองแพร่', 'อำเภอลอง', 'อำเภอสูงเม่น'],
+        'ภูเก็ต': ['อำเภอเมืองภูเก็ต', 'อำเภอกะทู้', 'อำเภอถลาง'],
+        'มหาสารคาม': ['อำเภอเมืองมหาสารคาม', 'อำเภอโกสุมพิสัย', 'อำเภอบรบือ'],
+        'มุกดาหาร': ['อำเภอเมืองมุกดาหาร', 'อำเภอคำชะอี', 'อำเภอนิคมคำสร้อย'],
+        'แม่ฮ่องสอน': ['อำเภอเมืองแม่ฮ่องสอน', 'อำเภอปาย', 'อำเภอแม่สะเรียง'],
+        'ยโสธร': ['อำเภอเมืองยโสธร', 'อำเภอกุดชุม', 'อำเภอเลิงนกทา'],
+        'ยะลา': ['อำเภอเมืองยะลา', 'อำเภอเบตง', 'อำเภอรามัน'],
+        'ร้อยเอ็ด': ['อำเภอเมืองร้อยเอ็ด', 'อำเภอเสลภูมิ', 'อำเภอสุวรรณภูมิ'],
+        'ระนอง': ['อำเภอเมืองระนอง', 'อำเภอกระบุรี', 'อำเภอละอุ่น'],
+        'ระยอง': ['อำเภอเมืองระยอง', 'อำเภอแกลง', 'อำเภอบ้านค่าย'],
+        'ราชบุรี': ['อำเภอเมืองราชบุรี', 'อำเภอบ้านโป่ง', 'อำเภอโพธาราม'],
+        'ลพบุรี': ['อำเภอเมืองลพบุรี', 'อำเภอชัยบาดาล', 'อำเภอพัฒนานิคม'],
+        'ลำปาง': ['อำเภอเมืองลำปาง', 'อำเภอเกาะคา', 'อำเภอเถิน'],
+        'ลำพูน': ['อำเภอเมืองลำพูน', 'อำเภอบ้านโฮ่ง', 'อำเภอป่าซาง'],
+        'เลย': ['อำเภอเมืองเลย', 'อำเภอวังสะพุง', 'อำเภอด่านซ้าย'],
+        'ศรีสะเกษ': ['อำเภอเมืองศรีสะเกษ', 'อำเภอกันทรลักษ์', 'อำเภอขุขันธ์'],
+        'สกลนคร': ['อำเภอเมืองสกลนคร', 'อำเภอสว่างแดนดิน', 'อำเภอพังโคน'],
+        'สงขลา': ['อำเภอเมืองสงขลา', 'อำเภอหาดใหญ่', 'อำเภอสะเดา'],
+        'สตูล': ['อำเภอเมืองสตูล', 'อำเภอละงู', 'อำเภอควนโดน'],
+        'สมุทรปราการ': ['อำเภอเมืองสมุทรปราการ', 'อำเภอบางพลี', 'อำเภอพระประแดง'],
+        'สมุทรสงคราม': ['อำเภอเมืองสมุทรสงคราม', 'อำเภออัมพวา', 'อำเภอบางคนที'],
+        'สมุทรสาคร': ['อำเภอเมืองสมุทรสาคร', 'อำเภอกระทุ่มแบน', 'อำเภอบ้านแพ้ว'],
+        'สระแก้ว': ['อำเภอเมืองสระแก้ว', 'อำเภออรัญประเทศ', 'อำเภอวัฒนานคร'],
+        'สระบุรี': ['อำเภอเมืองสระบุรี', 'อำเภอแก่งคอย', 'อำเภอหนองแค'],
+        'สิงห์บุรี': ['อำเภอเมืองสิงห์บุรี', 'อำเภออินทร์บุรี', 'อำเภอพรหมบุรี'],
+        'สุโขทัย': ['อำเภอเมืองสุโขทัย', 'อำเภอสวรรคโลก', 'อำเภอศรีสัชนาลัย'],
+        'สุพรรณบุรี': ['อำเภอเมืองสุพรรณบุรี', 'อำเภอสองพี่น้อง', 'อำเภอดอนเจดีย์'],
+        'สุราษฎร์ธานี': ['อำเภอเมืองสุราษฎร์ธานี', 'อำเภอเกาะสมุย', 'อำเภอพุนพิน'],
+        'สุรินทร์': ['อำเภอเมืองสุรินทร์', 'อำเภอปราสาท', 'อำเภอสังขะ'],
+        'หนองคาย': ['อำเภอเมืองหนองคาย', 'อำเภอท่าบ่อ', 'อำเภอโพนพิสัย'],
+        'หนองบัวลำภู': ['อำเภอเมืองหนองบัวลำภู', 'อำเภอนากลาง', 'อำเภอโนนสัง'],
+        'อ่างทอง': ['อำเภอเมืองอ่างทอง', 'อำเภอวิเศษชัยชาญ', 'อำเภอป่าโมก'],
+        'อุดรธานี': ['อำเภอเมืองอุดรธานี', 'อำเภอกุมภวาปี', 'อำเภอบ้านผือ'],
+        'อุตรดิตถ์': ['อำเภอเมืองอุตรดิตถ์', 'อำเภอลับแล', 'อำเภอทองแสนขัน'],
+        'อุทัยธานี': ['อำเภอเมืองอุทัยธานี', 'อำเภอหนองฉาง', 'อำเภอบ้านไร่'],
+        'อุบลราชธานี': ['อำเภอเมืองอุบลราชธานี', 'อำเภอวารินชำราบ', 'อำเภอเดชอุดม'],
+        'อำนาจเจริญ': ['อำเภอเมืองอำนาจเจริญ', 'อำเภอพนา', 'อำเภอเสนางคนิคม']
+      };
+
+      let provinceIdByName = new Map();
+      let districtData = [];
+      let remoteReady = false;
+
+      function populateFromList(list, provName) {
+        districtSel.innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
+        if (!provName) {
+          districtSel.disabled = true;
+          return;
+        }
+        if (Array.isArray(list) && list.length > 0) {
+          list.forEach(item => {
+            if (typeof item === 'string') {
+              districtSel.add(new Option(item, item));
+            } else {
+              const label = `${item.prefix?.th || ''}${item.name.th}`;
+              districtSel.add(new Option(label, item.name.th));
+            }
+          });
+          districtSel.disabled = false;
+          if (!districtSel.value) districtSel.selectedIndex = 1;
+        } else {
+          const fb = FALLBACK_DISTRICTS[provName] || [`อำเภอเมือง${provName}`];
+          fb.forEach(name => districtSel.add(new Option(name, name)));
+          districtSel.add(new Option('ไม่ระบุอำเภอ (อ้างอิงจังหวัด)', '__PROVINCE_ONLY__'));
+          districtSel.disabled = false;
+          districtSel.selectedIndex = 1;
+        }
+      }
+
+      function refreshDistricts() {
+        const provName = provinceSel.value;
+        if (!provName) {
+          districtSel.innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
+          districtSel.disabled = true;
+          return;
+        }
+        if (remoteReady) {
+          const provinceId = provinceIdByName.get(provName);
+          const matches = districtData.filter(d => !d.deleted_at && d.province_id === provinceId);
+          if (matches.length > 0) {
+            populateFromList(matches, provName);
+            return;
+          }
+        }
+        populateFromList(FALLBACK_DISTRICTS[provName], provName);
+      }
+
+      provinceSel.addEventListener('change', refreshDistricts);
+      refreshDistricts();
+
       const provinceUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/province.json';
       const districtUrl = 'https://raw.githubusercontent.com/kongvut/thai-province-data/refs/heads/master/api/latest/district.json';
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
       try {
-        const [provinceRes, districtRes] = await Promise.all([fetch(provinceUrl), fetch(districtUrl)]);
+        const [provinceRes, districtRes] = await Promise.all([
+          fetch(provinceUrl, { signal: ctrl.signal }),
+          fetch(districtUrl, { signal: ctrl.signal })
+        ]);
         if (!provinceRes.ok || !districtRes.ok) throw new Error('โหลดข้อมูลจังหวัด/อำเภอไม่สำเร็จ');
-        const [provinceData, districtData] = await Promise.all([provinceRes.json(), districtRes.json()]);
-        const provinceIdByName = new Map(provinceData.filter(p => !p.deleted_at).map(p => [p.name.th, p.id]));
-        function refreshDistricts() {
-          const provinceId = provinceIdByName.get(provinceSel.value);
-          districtSel.innerHTML = '<option value="">เลือกเขต / อำเภอ</option>';
-          const matches = districtData.filter(d => !d.deleted_at && d.province_id === provinceId);
-          matches.forEach(d => districtSel.add(new Option(`${d.prefix?.th || ''}${d.name.th}`, d.name.th)));
-          districtSel.disabled = matches.length === 0;
-        }
-        provinceSel.addEventListener('change', refreshDistricts);
+        const [provinceData, fetchedDistricts] = await Promise.all([provinceRes.json(), districtRes.json()]);
+        provinceIdByName = new Map(provinceData.filter(p => !p.deleted_at).map(p => [p.name.th, p.id]));
+        districtData = Array.isArray(fetchedDistricts) ? fetchedDistricts : [];
+        remoteReady = true;
         refreshDistricts();
       } catch (err) {
-        districtSel.innerHTML = '<option value="">โหลดรายชื่อเขต/อำเภอไม่สำเร็จ</option>';
-        districtSel.disabled = true;
-        console.warn('District list unavailable:', err);
+        remoteReady = false;
+        refreshDistricts();
+        console.warn('District list fallback active:', err);
+      } finally {
+        clearTimeout(timer);
       }
     }
 
