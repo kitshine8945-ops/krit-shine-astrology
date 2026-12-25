@@ -3519,7 +3519,6 @@ header.navbar {
     let isSignUpMode = false;
 window.downloadVipEbook = function() {
     var isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
-    
     if (!isVip) {
         alert("ฟีเจอร์นี้สงวนสิทธิ์เฉพาะสมาชิก VIP เท่านั้น กรุณาสมัครสมาชิก VIP เพื่อดาวน์โหลดคู่มือสวดมนต์ฉบับเต็ม");
         if (typeof openFeatureModal === 'function') {
@@ -3527,38 +3526,44 @@ window.downloadVipEbook = function() {
         }
         return;
     }
-    
-    var pdfUrl = new URL('ebook_prayer_vip.pdf', window.location.href).href;
+
+    var pdfUrl = window.VIP_EBOOK_PDF_URL || new URL('ebook_prayer_vip.pdf', window.location.origin + '/').href;
     var ua = navigator.userAgent || '';
-    var isCapacitor = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-    var isAndroidWebView = /wv/i.test(ua) || (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua));
-    var isIosWebView = /iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua);
+    var isWebView = /wv/i.test(ua) || (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua)) || (/iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua)) || !!(window.Capacitor && window.Capacitor.isNativePlatform);
 
-    if (isCapacitor || isAndroidWebView || isIosWebView) {
-        // ใน WebView/แอปมือถือ ให้เปิด URL ตรงหรือเปิดหน้าต่างใหม่แทน <a download> ที่มักถูกบล็อก
-        var opened = window.open(pdfUrl, '_blank', 'noopener,noreferrer');
-        if (!opened) {
-            window.location.href = pdfUrl;
-        }
-        return;
-    }
-
-    fetch(pdfUrl, { method: 'HEAD' }).then(function(res) {
-        if (!res.ok) {
-            alert("ไม่พบไฟล์คู่มือสวดมนต์ (ebook_prayer_vip.pdf) บนเซิร์ฟเวอร์ กรุณาตรวจสอบการอัปโหลดไฟล์ครับ");
+    // 1. ถ้ามี Native Bridge ที่แอปฝั่งมือถือผูกไว้ ให้ส่งคำสั่งดาวน์โหลดตรง
+    try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.downloadPdf === 'function') {
+            window.AndroidBridge.downloadPdf(pdfUrl, 'ebook_prayer_vip.pdf');
             return;
         }
-        var link = document.createElement('a');
-        link.href = pdfUrl;
-        link.download = 'ebook_prayer_vip.pdf';
-        link.target = '_blank';
-        link.rel = 'noopener';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }).catch(function() {
-        window.open(pdfUrl, '_blank', 'noopener,noreferrer');
-    });
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.downloadPdf) {
+            window.webkit.messageHandlers.downloadPdf.postMessage({ url: pdfUrl, filename: 'ebook_prayer_vip.pdf' });
+            return;
+        }
+    } catch (_) {}
+
+    // 2. เปิด Modal ดู/ดาวน์โหลด PDF ในแอป (แก้ปัญหา WebView บล็อก <a download> และ blob URL)
+    var modalId = 'ks-vip-ebook-modal';
+    var existing = document.getElementById(modalId);
+    if (existing) existing.remove();
+
+    var modal = document.createElement('div');
+    modal.id = modalId;
+    modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(4,7,16,0.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px;';
+    modal.innerHTML =
+        '<div style="width:100%;max-width:820px;height:86vh;background:#0f172a;border:1.5px solid #f5c469;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.8);">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#080d1a;border-bottom:1px solid rgba(245,196,105,0.35);">' +
+            '<div style="color:#ffe49e;font-weight:700;font-size:0.9rem;"><i class="fa-solid fa-book-open"></i> คู่มือสวดมนต์ VIP (DAILY RESET &amp; RISE)</div>' +
+            '<div style="display:flex;gap:8px;align-items:center;">' +
+              '<a href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer" download="ebook_prayer_vip.pdf" style="background:linear-gradient(135deg,#ffd700,#d97706);color:#0b0f19;font-weight:700;font-size:0.78rem;padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;"><i class="fa-solid fa-download"></i> เปิด/บันทึก PDF</a>' +
+              '<button type="button" onclick="document.getElementById(\'' + modalId + '\').remove()" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:0.82rem;">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<iframe src="' + pdfUrl + '#view=FitH" style="flex:1;width:100%;border:0;background:#1e293b;" title="คู่มือสวดมนต์ VIP"></iframe>' +
+          (!isWebView ? '' : '<div style="padding:8px 12px;background:#111827;color:#cbd5e1;font-size:0.76rem;text-align:center;border-top:1px solid rgba(255,255,255,0.08);">หากแอปไม่แสดงตัวอย่าง PDF ให้กดปุ่ม <b>เปิด/บันทึก PDF</b> ด้านบนเพื่อเปิดในเบราว์เซอร์หรือแอปอ่านไฟล์</div>') +
+        '</div>';
+    document.body.appendChild(modal);
 };
     // --- 2. ฟังก์ชันเปิด/ปิด/สลับหน้าต่างสมัครและล็อกอิน ---
     function openAuthModal() {
