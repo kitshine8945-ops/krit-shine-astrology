@@ -202,7 +202,67 @@
         break-inside: avoid; background: #fff !important; color: #111 !important; border-color: #cbd5e1 !important;
       }
     }
-  </style>
+  
+    /* === Mobile UI/UX Polish (<= 768px) === */
+    @media (max-width: 768px) {
+      body { font-size: 15px; line-height: 1.62; }
+      .navbar { padding: 10px 12px; gap: 8px; }
+      .brand { font-size: 0.9rem; flex: 1 1 auto; min-width: 0; }
+      .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+        gap: 6px;
+        align-items: stretch;
+      }
+      .nav-actions .vip-pill {
+        grid-column: 1 / -1;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+      .nav-actions .btn { min-height: 38px; padding: 7px 8px; font-size: 0.78rem; justify-content: center; border-radius: 10px; }
+      .btn-exit-x { width: 38px; height: 38px; justify-self: end; }
+
+      .container { margin: 14px auto 48px; padding: 0 12px; }
+      .hero-box, .card { padding: 16px 14px; border-radius: 16px; margin-bottom: 14px; }
+      .hero-box h1 { font-size: 1.24rem; line-height: 1.35; }
+      .hero-box p { font-size: 0.84rem !important; line-height: 1.55; }
+
+      .form-grid { grid-template-columns: 1fr !important; gap: 10px !important; margin-top: 12px; }
+      .field-wide { grid-column: 1 / -1 !important; }
+      .date-pair, .transit-date-grid { grid-template-columns: 0.85fr 1.25fr 1fr !important; gap: 6px !important; }
+      .time-pair, .location-pair { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .control { min-height: 44px; font-size: 16px; padding: 10px 12px; border-radius: 12px; }
+      .field label { font-size: 0.78rem; margin-bottom: 4px; color: var(--gold-bright); }
+
+      .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+      .mode-bar .btn { min-height: 42px; padding: 9px 8px; font-size: 0.79rem; justify-content: center; border-radius: 12px; }
+
+      .clash-banner { padding: 14px; border-radius: 14px; }
+      .clash-grid { grid-template-columns: 1fr; gap: 8px; }
+      .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+      .pillar-card { padding: 12px 8px; border-radius: 14px; }
+      .pillar-char { font-size: 1.65rem; }
+      .pillar-th { font-size: 0.78rem; }
+
+      .free-reading-grid { grid-template-columns: 1fr !important; gap: 10px; }
+      .free-box { padding: 13px; border-radius: 14px; font-size: 0.85rem; background: rgba(15, 23, 42, 0.76); }
+      .free-box strong { font-size: 0.91rem; margin-bottom: 5px; }
+
+      .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px; }
+      .month-cell { padding: 9px 10px; border-radius: 12px; font-size: 0.78rem; }
+      .luck-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+      .m-row-card { border-radius: 12px; padding: 12px; }
+      .vip-highlight { padding: 13px; border-radius: 12px; }
+      .vip-lock { padding: 20px 14px; border-radius: 14px; }
+      .pdpa { padding: 12px 14px; font-size: 0.76rem; border-radius: 12px; }
+      
+    }
+      </style>
 </head>
 <body>
   <header class="navbar">
