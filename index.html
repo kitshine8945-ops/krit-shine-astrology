@@ -3543,6 +3543,14 @@ window.downloadVipEbook = function() {
         }
     } catch (_) {}
 
+    // ถ้าอยู่ใน WebView ให้พยายามเปิดในเบราว์เซอร์/ระบบภายนอกโดยตรงก่อน
+    if (isWebView) {
+        try {
+            var opened = window.open(pdfUrl, '_system');
+            if (!opened) opened = window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+        } catch (_) {}
+    }
+
     var modalId = 'ks-vip-ebook-modal';
     var existing = document.getElementById(modalId);
     if (existing) existing.remove();
@@ -3555,23 +3563,34 @@ window.downloadVipEbook = function() {
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#080d1a;border-bottom:1px solid rgba(245,196,105,0.35);">' +
             '<div style="color:#ffe49e;font-weight:700;font-size:0.84rem;line-height:1.3;"><i class="fa-solid fa-book-open"></i> คู่มือสวดมนต์ VIP</div>' +
             '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
-              '<button type="button" id="ks-ebook-mode-btn" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:0.74rem;font-weight:600;">สลับมุมมอง PDF</button>' +
-              '<a href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer" download="ebook_prayer_vip.pdf" style="background:linear-gradient(135deg,#ffd700,#d97706);color:#0b0f19;font-weight:700;font-size:0.76rem;padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;"><i class="fa-solid fa-download"></i> เปิด/บันทึก PDF</a>' +
+              '<button type="button" id="ks-ebook-copy-btn" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:0.74rem;font-weight:600;">คัดลอกลิงก์ PDF</button>' +
+              '<a href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer" download="ebook_prayer_vip.pdf" style="background:linear-gradient(135deg,#ffd700,#d97706);color:#0b0f19;font-weight:700;font-size:0.76rem;padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;"><i class="fa-solid fa-download"></i> เปิดในเบราว์เซอร์</a>' +
               '<button type="button" onclick="document.getElementById(\'' + modalId + '\').remove()" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:0.82rem;">✕</button>' +
             '</div>' +
           '</div>' +
-          '<iframe id="ks-ebook-frame" src="' + (isWebView ? viewerUrl : pdfUrl + '#view=FitH') + '" style="flex:1;width:100%;border:0;background:#1e293b;" title="คู่มือสวดมนต์ VIP"></iframe>' +
-          '<div style="padding:8px 12px;background:#111827;color:#cbd5e1;font-size:0.74rem;text-align:center;border-top:1px solid rgba(255,255,255,0.08);">หากหน้าตัวอย่างไม่ขึ้น ให้กด <b>สลับมุมมอง PDF</b> หรือกด <b>เปิด/บันทึก PDF</b> เพื่อเปิดในเบราว์เซอร์/แอปอ่านไฟล์</div>' +
+          '<div style="flex:1;overflow-y:auto;padding:18px 16px;color:#e2e8f0;font-size:0.86rem;line-height:1.7;">' +
+            '<div style="background:rgba(245,196,105,0.12);border:1px solid rgba(245,196,105,0.45);border-radius:12px;padding:14px;margin-bottom:14px;">' +
+              '<div style="color:#ffd700;font-weight:700;margin-bottom:6px;">WebView บล็อกการฝัง PDF/Google Viewer</div>' +
+              '<div>แอปฝั่งมือถือบล็อกการโหลดหน้าตัวอย่างในกรอบ (<code>ERR_BLOCKED_BY_RESPONSE</code>) แนะนำให้กด <b>เปิดในเบราว์เซอร์</b> หรือ <b>คัดลอกลิงก์ PDF</b> แล้วนำไปวางใน Chrome/Safari เพื่อดาวน์โหลดไฟล์ <code>ebook_prayer_vip.pdf</code> ครับ</div>' +
+              '<div style="margin-top:8px;word-break:break-all;font-size:0.76rem;color:#93c5fd;">' + pdfUrl + '</div>' +
+            '</div>' +
+            '<iframe id="ks-ebook-frame" src="' + (isWebView ? 'about:blank' : pdfUrl + '#view=FitH') + '" style="width:100%;height:' + (isWebView ? '0px' : '62vh') + ';border:0;background:#1e293b;" title="คู่มือสวดมนต์ VIP"></iframe>' +
+          '</div>' +
         '</div>';
     document.body.appendChild(modal);
 
-    var toggleBtn = document.getElementById('ks-ebook-mode-btn');
-    var frameEl = document.getElementById('ks-ebook-frame');
-    if (toggleBtn && frameEl) {
-        var usingGview = isWebView;
-        toggleBtn.addEventListener('click', function() {
-            usingGview = !usingGview;
-            frameEl.src = usingGview ? viewerUrl : (pdfUrl + '#view=FitH');
+    var copyBtn = document.getElementById('ks-ebook-copy-btn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(pdfUrl).then(function() {
+                    alert('คัดลอกลิงก์ PDF แล้วครับ');
+                }).catch(function() {
+                    prompt('คัดลอกลิงก์ PDF ด้านล่าง:', pdfUrl);
+                });
+            } else {
+                prompt('คัดลอกลิงก์ PDF ด้านล่าง:', pdfUrl);
+            }
         });
     }
 };
