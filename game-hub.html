@@ -165,6 +165,13 @@
       margin: 0 auto 12px;
       touch-action: none;
     }
+    @media (max-width: 768px) {
+      canvas#dodgeCanvas {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+      }
+    }
     .touch-row { display: flex; justify-content: center; gap: 12px; }
 
     /* Game 3: Logic 7 */
@@ -470,31 +477,63 @@
       dodge.x = ((e.clientX - rect.left) / rect.width) * dCanvas.width;
     });
     function stopDodgeGame() { dodge.running = false; cancelAnimationFrame(dodge.raf); }
+    function syncDodgeCanvasSize() {
+      const isMobile = window.innerWidth <= 768;
+      const targetSize = isMobile ? 300 : 640;
+      const targetHeight = isMobile ? 300 : 360;
+      if (dCanvas.width !== targetSize || dCanvas.height !== targetHeight) {
+        dCanvas.width = targetSize;
+        dCanvas.height = targetHeight;
+      }
+      return isMobile;
+    }
     function startDodgeGame() {
       stopDodgeGame();
+      const isMobile = syncDodgeCanvasSize();
       dodge = { running: true, x: dCanvas.width / 2, score: 0, lives: 3, items: [], moveL: false, moveR: false, raf: null, tick: 0 };
+      if (isMobile) dodge.x = dCanvas.width / 2;
       document.getElementById('dodgeScore').textContent = 'คะแนน: 0';
       document.getElementById('dodgeLives').textContent = 'พลังชีวิต: 3';
       loopDodge();
     }
     function loopDodge() {
       if (!dodge.running) return;
+      const isMobile = syncDodgeCanvasSize();
       dodge.tick++;
-      if (dodge.moveL) dodge.x -= 6;
-      if (dodge.moveR) dodge.x += 6;
+      const speedMul = isMobile ? 0.52 : 0.72;
+      const step = isMobile ? 3.6 : 5;
+      if (dodge.moveL) dodge.x -= step;
+      if (dodge.moveR) dodge.x += step;
       dodge.x = Math.max(28, Math.min(dCanvas.width - 28, dodge.x));
-      if (dodge.tick % 22 === 0) {
+      const spawnEvery = isMobile ? 38 : 28;
+      if (dodge.tick % spawnEvery === 0) {
+        const margin = isMobile ? 46 : 24;
+        const rawX = margin + Math.random() * Math.max(40, dCanvas.width - margin * 2);
+        let x = rawX;
+        if (isMobile) {
+          const r = dCanvas.width / 2 - 18;
+          const dy = -r * 0.75;
+          const maxDx = Math.sqrt(Math.max(100, r * r - dy * dy));
+          x = dCanvas.width / 2 + ((rawX / dCanvas.width) * 2 - 1) * maxDx;
+        }
         dodge.items.push({
-          x: 24 + Math.random() * (dCanvas.width - 48),
+          x,
           y: -16,
-          vy: 2.6 + Math.min(3.5, dodge.score / 180),
-          bad: Math.random() < 0.36
+          vy: (1.35 + Math.min(1.8, dodge.score / 320)) * speedMul,
+          bad: Math.random() < 0.34
         });
       }
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+      if (isMobile) {
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.arc(dCanvas.width / 2, dCanvas.height / 2, dCanvas.width / 2 - 2, 0, Math.PI * 2);
+        dCtx.clip();
+      }
+      const playerY = isMobile ? dCanvas.height - 46 : dCanvas.height - 28;
       dCtx.fillStyle = '#ffe49e';
       dCtx.beginPath();
-      dCtx.arc(dodge.x, dCanvas.height - 28, 18, 0, Math.PI * 2);
+      dCtx.arc(dodge.x, playerY, 18, 0, Math.PI * 2);
       dCtx.fill();
 
       for (let i = dodge.items.length - 1; i >= 0; i--) {
@@ -504,7 +543,8 @@
         dCtx.beginPath();
         dCtx.arc(it.x, it.y, 12, 0, Math.PI * 2);
         dCtx.fill();
-        const dist = Math.hypot(it.x - dodge.x, it.y - (dCanvas.height - 28));
+        const playerY = window.innerWidth <= 768 ? dCanvas.height - 46 : dCanvas.height - 28;
+        const dist = Math.hypot(it.x - dodge.x, it.y - playerY);
         if (dist < 28) {
           dodge.items.splice(i, 1);
           if (it.bad) {
@@ -524,6 +564,7 @@
           dodge.items.splice(i, 1);
         }
       }
+      if (window.innerWidth <= 768) dCtx.restore();
       dodge.raf = requestAnimationFrame(loopDodge);
     }
 
