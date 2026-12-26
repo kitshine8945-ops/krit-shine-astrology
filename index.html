@@ -13214,47 +13214,8 @@ function printReportBox() {
   }
 }
 
-/* 2. คอมพิวเตอร์: ปรับกรอบ 3 ปุ่มลอยให้กว้างและสูงเท่ากัน */
-@media (min-width: 769px) {
-  #ks-ai-top-left-badge,
-  #planetTransitPopup,
-  #ks-floating-wallpaper-badge {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 184px !important;
-    min-width: 184px !important;
-    max-width: 184px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    max-height: 44px !important;
-    padding: 0 14px !important;
-    gap: 10px !important;
-    border-radius: 999px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    cursor: pointer !important;
-  }
-
-  #ks-ai-top-left-badge > div,
-  #planetTransitPopup > div,
-  #ks-floating-wallpaper-badge > div {
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-    overflow: hidden !important;
-  }
-
-  #ks-ai-top-left-badge > div > div:first-child,
-  #planetTransitPopup > div > div:first-child,
-  #ks-floating-wallpaper-badge > div > div:first-child {
-    font-size: 0.85rem !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-}
 </style>
+<style id="ks-desktop-floating-equal">
 <style id="ks-desktop-floating-equal">
 @media (min-width: 769px) {
   #ks-ai-top-left-badge,
@@ -13266,39 +13227,51 @@ function printReportBox() {
     width: 196px !important;
     min-width: 196px !important;
     max-width: 196px !important;
-    height: 50px !important;
-    min-height: 50px !important;
-    max-height: 50px !important;
-    padding: 8px 12px !important;
-    gap: 8px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 0 14px !important;
+    gap: 10px !important;
     border-radius: 14px !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
   }
+
+  #ks-ai-top-left-badge > span,
+  #planetTransitPopup > span,
+  #ks-floating-wallpaper-badge > span {
+    width: 9px !important;
+    height: 9px !important;
+    flex-shrink: 0 !important;
+  }
+
   #ks-ai-top-left-badge > div,
   #planetTransitPopup > div,
   #ks-floating-wallpaper-badge > div {
     min-width: 0 !important;
     flex: 1 1 auto !important;
     overflow: hidden !important;
+    text-align: left !important;
   }
+
   #ks-ai-top-left-badge > div > div:first-child,
   #planetTransitPopup > div > div:first-child,
   #ks-floating-wallpaper-badge > div > div:first-child {
-    font-size: 0.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
-  #ks-ai-top-left-badge > div > div:last-child,
-  #planetTransitPopup > div > div:last-child,
-  #ks-floating-wallpaper-badge > div > div:last-child {
-    font-size: 0.65rem !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+
+  #ks-ai-top-left-badge > div > div:not(:first-child),
+  #planetTransitPopup > div > div:not(:first-child),
+  #ks-floating-wallpaper-badge > div > div:not(:first-child) {
+    display: none !important;
   }
 }
 </style>
