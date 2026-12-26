@@ -13053,45 +13053,6 @@ function printReportBox() {
 }
 </style>
 
-<script id="ks-ipad-reload-top-fix">
-(function() {
-  try {
-    var isIpad = /iPad/i.test(navigator.userAgent || '') ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && window.innerWidth >= 768 && window.innerWidth <= 1366);
-    if (!isIpad) return;
-
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-
-    function resetIpadScrollToTop() {
-      if (window.location.hash && (window.location.hash === '#birth-form' || window.location.hash === '#userName')) {
-        try {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        } catch (_) {}
-      }
-      window.scrollTo(0, 0);
-      var active = document.activeElement;
-      if (active && (active.id === 'userName' || (active.closest && active.closest('#birth-form')))) {
-        active.blur();
-      }
-    }
-
-    var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-    var isReload = navEntries && navEntries.length > 0 && navEntries[0].type === 'reload';
-    if (isReload || (performance.navigation && performance.navigation.type === 1)) {
-      window.addEventListener('DOMContentLoaded', function() {
-        resetIpadScrollToTop();
-        setTimeout(resetIpadScrollToTop, 80);
-        setTimeout(resetIpadScrollToTop, 300);
-      });
-      window.addEventListener('pageshow', function() {
-        resetIpadScrollToTop();
-      });
-    }
-  } catch (_) {}
-})();
-</script>
 </body></html>');
     
     printWindow.document.close();
