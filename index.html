@@ -13070,7 +13070,7 @@ function printReportBox() {
     
     // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
     printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('
+    printWindow.document.write('</body></html>');
     <style id="ks-desktop-6cat-2line-fix">
       @media (min-width: 769px) {
         .ks-drawer-grid {
@@ -14066,7 +14066,7 @@ window.drawTarotCard = function() {
     const nameEl = document.getElementById('tarotName');
     const meaningEl = document.getElementById('tarotMeaning');
     if (backEl) backEl.style.display = 'none';
-    if (frontImg) { frontImg.src = picked.img; frontImg.alt = `${picked.name} (${picked.th})`; frontImg.style.display = 'block'; }ck'; }
+    if (frontImg) { frontImg.src = picked.img; frontImg.alt = `${picked.name} (${picked.th})`; frontImg.style.display = 'block'; }
     if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
     if (nameEl) nameEl.innerHTML = `✨ ${picked.name} (${picked.th})`;
     if (meaningEl) meaningEl.textContent = picked.desc;
