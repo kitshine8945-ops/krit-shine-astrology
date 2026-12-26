@@ -157,14 +157,18 @@
     canvas#dodgeCanvas {
       width: 100%;
       max-width: 640px;
-      aspect-ratio: 16 / 9;
-      height: auto;
+      height: 460px;
       background: #040713;
       border: 1.5px solid var(--border);
       border-radius: 16px;
       display: block;
       margin: 0 auto 12px;
       touch-action: none;
+    }
+    @media (max-width: 768px) {
+      canvas#dodgeCanvas {
+        height: 540px;
+      }
     }
     .touch-row { display: flex; justify-content: center; gap: 12px; }
 
@@ -304,7 +308,7 @@
             </div>
             <button class="btn btn-gold" onclick="startDodgeGame()"><i class="fa-solid fa-play"></i> เริ่มเก็บแสง</button>
           </div>
-          <canvas id="dodgeCanvas" width="640" height="360"></canvas>
+          <canvas id="dodgeCanvas" width="640" height="720"></canvas>
           <div class="touch-row">
             <button class="btn" onmousedown="setMove('left',true)" onmouseup="setMove('left',false)" ontouchstart="setMove('left',true)" ontouchend="setMove('left',false)"><i class="fa-solid fa-arrow-left"></i> ซ้าย</button>
             <button class="btn" onmousedown="setMove('right',true)" onmouseup="setMove('right',false)" ontouchstart="setMove('right',true)" ontouchend="setMove('right',false)">ขวา <i class="fa-solid fa-arrow-right"></i></button>
@@ -485,30 +489,34 @@
       if (dodge.moveR) dodge.x += 6;
       dodge.x = Math.max(28, Math.min(dCanvas.width - 28, dodge.x));
       const isMobileView = window.matchMedia('(max-width: 768px)').matches;
-      const speedScale = isMobileView ? 0.58 : 0.85;
-      const spawnInterval = isMobileView ? 34 : 26;
+      const speedScale = isMobileView ? 0.42 : 0.72;
+      const spawnInterval = isMobileView ? 42 : 30;
+      const playerRadius = isMobileView ? 30 : 22;
+      const itemRadius = isMobileView ? 22 : 15;
+      const playerY = dCanvas.height - 46;
 
       if (dodge.tick % spawnInterval === 0) {
         dodge.items.push({
-          x: 24 + Math.random() * (dCanvas.width - 48),
-          y: -16,
-          vy: (1.7 + Math.min(2.2, dodge.score / 260)) * speedScale,
+          x: 34 + Math.random() * (dCanvas.width - 68),
+          y: -24,
+          vy: (1.45 + Math.min(1.8, dodge.score / 320)) * speedScale,
           bad: Math.random() < 0.36
         });
       }
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
 
       const rect = dCanvas.getBoundingClientRect();
-      const scaleX = rect.width ? (dCanvas.width / rect.width) : 1;
-      const scaleY = rect.height ? (dCanvas.height / rect.height) : 1;
+      const pxPerUnitX = rect.width ? (rect.width / dCanvas.width) : 1;
+      const pxPerUnitY = rect.height ? (rect.height / dCanvas.height) : 1;
+      const ratio = pxPerUnitX / (pxPerUnitY || 1);
 
       // วาดตัวผู้เล่นเป็นวงกลมแท้ (ชดเชยสัดส่วน CSS บนมือถือ)
       dCtx.save();
-      dCtx.translate(dodge.x, dCanvas.height - 28);
-      dCtx.scale(scaleX / Math.max(scaleX, scaleY), scaleY / Math.max(scaleX, scaleY));
+      dCtx.translate(dodge.x, playerY);
+      dCtx.scale(1, ratio);
       dCtx.fillStyle = '#ffe49e';
       dCtx.beginPath();
-      dCtx.arc(0, 0, 18, 0, Math.PI * 2);
+      dCtx.arc(0, 0, playerRadius, 0, Math.PI * 2);
       dCtx.fill();
       dCtx.restore();
 
@@ -517,14 +525,15 @@
         it.y += it.vy;
         dCtx.save();
         dCtx.translate(it.x, it.y);
-        dCtx.scale(scaleX / Math.max(scaleX, scaleY), scaleY / Math.max(scaleX, scaleY));
+        dCtx.scale(1, ratio);
         dCtx.fillStyle = it.bad ? '#f87171' : '#34d399';
         dCtx.beginPath();
-        dCtx.arc(0, 0, 12, 0, Math.PI * 2);
+        dCtx.arc(0, 0, itemRadius, 0, Math.PI * 2);
         dCtx.fill();
         dCtx.restore();
-        const dist = Math.hypot(it.x - dodge.x, it.y - (dCanvas.height - 28));
-        if (dist < 28) {
+        const hitDist = (playerRadius + itemRadius) * 0.78;
+        const dist = Math.hypot(it.x - dodge.x, it.y - playerY);
+        if (dist < hitDist) {
           dodge.items.splice(i, 1);
           if (it.bad) {
             dodge.lives--;
