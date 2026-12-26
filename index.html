@@ -13053,6 +13053,41 @@ function printReportBox() {
 }
 </style>
 
+<script id="ks-top-on-reload-fix">
+(function() {
+  try {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+  } catch (e) {}
+
+  function goTopIfHome() {
+    if (window.location.hash === '#birth-form') {
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('pageshow', function(ev) {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var isReload = ev.persisted || (nav && nav.type === 'reload');
+    if (isReload || window.location.hash === '#birth-form') {
+      setTimeout(goTopIfHome, 0);
+      setTimeout(goTopIfHome, 120);
+    }
+  });
+
+  if (document.readyState === 'complete') {
+    goTopIfHome();
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(goTopIfHome, 50);
+    }, { once: true });
+  }
+})();
+</script>
 </body></html>');
     
     printWindow.document.close();
