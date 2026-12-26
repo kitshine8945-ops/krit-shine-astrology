@@ -1212,36 +1212,42 @@ header.navbar {
 <style id="ks-mobile-ai-panel-fit">
 @media (max-width: 768px) {
   #vip-consult-panel {
+    width: 100% !important;
+    max-width: 100% !important;
     border-radius: 14px !important;
-    margin-bottom: 14px !important;
+    margin: 0 0 14px 0 !important;
+    box-sizing: border-box !important;
   }
   #vip-consult-panel > div:first-child {
-    max-height: 210px !important;
-    overflow: hidden !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
   #vip-consult-panel > div:first-child img {
     width: 100% !important;
-    height: 210px !important;
-    object-fit: cover !important;
-    object-position: center 18% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    display: block !important;
   }
   #vip-consult-panel > div:last-child {
-    padding: 12px 12px 14px !important;
+    padding: 10px 10px 12px !important;
   }
   #ai-chat-messages-box {
-    height: 210px !important;
-    padding: 10px !important;
-    font-size: 0.82rem !important;
+    height: 195px !important;
+    padding: 8px !important;
+    font-size: 0.78rem !important;
   }
   #vip-consult-panel [contenteditable="true"] {
-    padding: 8px 10px !important;
-    font-size: 0.82rem !important;
-    min-height: 36px !important;
-    max-height: 64px !important;
+    padding: 7px 9px !important;
+    font-size: 0.78rem !important;
+    min-height: 32px !important;
+    max-height: 58px !important;
   }
   #ai-chat-send-btn {
-    padding: 8px 12px !important;
-    font-size: 0.82rem !important;
+    padding: 7px 11px !important;
+    font-size: 0.78rem !important;
   }
 }
 </style>
