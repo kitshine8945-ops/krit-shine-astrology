@@ -1253,7 +1253,7 @@ header.navbar {
 </style>
 <style id="ks-fold-six-div-fix">
 /* เฉพาะหน้าจอ Fold / แท็บเล็ตหน้ากว้าง (700px - 1024px) เท่านั้น ไม่ยุ่งกับมือถือเล็ก (<= 699px) และเดสก์ท็อป */
-@media (min-width: 700px) and (max-width: 1024px) {
+@media (min-width: 540px) and (max-width: 860px) {
   .main-grid .ks-six-divination-mobile {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1266,15 +1266,19 @@ header.navbar {
     gap: 8px !important;
     min-width: 0 !important;
     align-items: center !important;
+    border-radius: 14px !important;
   }
   .main-grid .ks-six-divination-mobile > div[role="button"] > div:first-child {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    font-size: 1.05rem !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    font-size: 1.1rem !important;
+  }
+  .main-grid .ks-six-divination-mobile > div[role="button"] > div:last-child {
+    min-width: 0 !important;
   }
   .main-grid .ks-six-divination-mobile > div[role="button"] > div:last-child > div:first-child {
-    font-size: 0.82rem !important;
+    font-size: 0.84rem !important;
     line-height: 1.25 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
