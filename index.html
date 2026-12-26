@@ -1319,6 +1319,62 @@ header.navbar {
   footer { order: 10 !important; }
 }
 </style>
+<style id="ks-fold-only-fit">
+/* ปรับเฉพาะหน้าจอ Fold / พับครึ่ง (~540px - 860px) ไม่แตะมือถือทั่วไป (< 540px) และไม่แตะเดสก์ท็อป */
+@media (min-width: 540px) and (max-width: 860px) {
+  .ks-hub-wrap,
+  .category-section,
+  main.main-grid,
+  .ks-clean-3col-pairs,
+  section.popular-astro-section {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .ks-poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .ks-poster-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .ks-poster-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+  }
+  .ks-poster-body {
+    padding: 10px 10px 12px !important;
+  }
+  .ks-poster-title {
+    font-size: 0.88rem !important;
+    line-height: 1.25 !important;
+  }
+  .ks-poster-desc {
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+  }
+  .ks-left-col-mobile > a[href="game-hub.html"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .ks-left-col-mobile > a[href="game-hub.html"] img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+  }
+  #birth-form {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -2116,7 +2172,7 @@ header.navbar {
         </div>
     </div>
 </div>
-            
+
 <!-- ศูนย์เกมพลังดวงดาว (กรอบผืนผ้าเตี้ยลง ความกว้างเท่าเดิม เชื่อม game-hub.html) -->
 <a href="game-hub.html" style="display:flex; flex-direction:column; width:100%; background:linear-gradient(160deg, rgba(15,23,42,0.92) 0%, rgba(10,15,30,0.96) 100%); border:1.5px solid rgba(234,179,8,0.45); border-radius:16px; overflow:hidden; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,0.45); transition:transform 0.25s ease, border-color 0.25s ease;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='#ffd700';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(234,179,8,0.45)';">
   <img src="game-hub-banner.png" alt="ศูนย์เกมพลังดวงดาว" style="width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; display:block;">
@@ -2126,7 +2182,8 @@ header.navbar {
     <span style="margin-top:4px; padding:4px 14px; border-radius:999px; border:1px solid rgba(234,179,8,0.5); color:#ffd700; font-size:0.76rem; font-weight:600; background:rgba(234,179,8,0.1); display:inline-block;">เล่นเกม</span>
   </div>
 </a>
-    </div>
+
+        </div>
 
     <!-- ฟอร์มผูกดวงลัคนาหลัก -->
     <div class="card-form-astro" id="birth-form">
