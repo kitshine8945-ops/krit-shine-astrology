@@ -1251,6 +1251,44 @@ header.navbar {
   }
 }
 </style>
+<style id="ks-fold-six-div-fix">
+/* ปรับเฉพาะโซนศูนย์รวม 6 เสี่ยงทายมงคลบนจอ Fold / แท็บเล็ตหน้ากว้าง (769px - 1024px) โดยไม่กระทบมือถือ (<= 768px) และเดสก์ท็อป */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-grid .ks-six-divination-mobile {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+    margin-bottom: 12px !important;
+  }
+  .main-grid .ks-six-divination-mobile > div[role="button"] {
+    padding: 10px 10px !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    align-items: center !important;
+  }
+  .main-grid .ks-six-divination-mobile > div[role="button"] > div:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 1.05rem !important;
+  }
+  .main-grid .ks-six-divination-mobile > div[role="button"] > div:last-child > div:first-child {
+    font-size: 0.82rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .main-grid .ks-six-divination-mobile > div[role="button"] > div:last-child > div:last-child {
+    font-size: 0.68rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+</style>
 </head>
 <body>
 
