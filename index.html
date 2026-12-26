@@ -1908,8 +1908,33 @@ header.navbar {
     </section>
 
   <!-- 4. Main 3-Column Content -->
-  <style id="ks-mobile-main-order-fix">
-  @media (max-width: 950px) {
+  <style id="ks-desktop-3col-guard">
+  @media (min-width: 769px) {
+    main.main-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1.35fr 1fr !important;
+      gap: 24px !important;
+      align-items: start !important;
+    }
+    main.main-grid .ks-col-left-media {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+      order: 1 !important;
+    }
+    main.main-grid #birth-form {
+      order: 2 !important;
+    }
+    main.main-grid .ks-col-right-chat {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+      order: 3 !important;
+    }
+  }
+</style>
+<style id="ks-mobile-main-order-fix">
+  @media (max-width: 768px) {
     main.main-grid {
       display: flex !important;
       flex-direction: column !important;
