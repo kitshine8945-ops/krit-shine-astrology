@@ -14012,15 +14012,20 @@ function calculateAllTransitPlanets(targetDate) {
     <div style="font-size: 0.8rem; font-weight: 700; color: #ffd700; white-space: nowrap;"><i class="fa-solid fa-mobile-screen"></i> วอลเปเปอร์มงคล</div>
   </div>
 </div>
+
 <script>
 function openWallpaperFeature(ev) {
-  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
   if (typeof closeAuthModal === 'function') closeAuthModal();
-  const m = document.getElementById('authModal');
-  if (m) m.style.display = 'none';
+  const authModal = document.getElementById('authModal');
+  if (authModal) authModal.style.display = 'none';
   window.location.href = 'wallpaper.html';
 }
 </script>
+      
 function openPlanetTransitFeature(ev) {
     if (ev) ev.preventDefault();
     window.location.href = 'transit-planets.html';
