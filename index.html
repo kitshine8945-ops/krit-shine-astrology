@@ -1252,8 +1252,8 @@ header.navbar {
 }
 </style>
 <style id="ks-fold-six-div-fix">
-/* ปรับเฉพาะโซนศูนย์รวม 6 เสี่ยงทายมงคลบนจอ Fold / แท็บเล็ตหน้ากว้าง (769px - 1024px) โดยไม่กระทบมือถือ (<= 768px) และเดสก์ท็อป */
-@media (min-width: 769px) and (max-width: 1024px) {
+/* เฉพาะหน้าจอ Fold / แท็บเล็ตหน้ากว้าง (700px - 1024px) เท่านั้น ไม่ยุ่งกับมือถือเล็ก (<= 699px) และเดสก์ท็อป */
+@media (min-width: 700px) and (max-width: 1024px) {
   .main-grid .ks-six-divination-mobile {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
