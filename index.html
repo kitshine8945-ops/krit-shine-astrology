@@ -14006,26 +14006,14 @@ function calculateAllTransitPlanets(targetDate) {
   </div>
 </div>
 
-<div id="ks-floating-wallpaper-badge" onclick="openWallpaperFeature(event)" style="position: fixed; top: 214px; left: 16px; z-index: 2147483638; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+<a id="ks-floating-wallpaper-badge" href="wallpaper.html" onclick="event.stopPropagation(); event.preventDefault(); window.location.assign(this.href);" style="position: fixed; top: 214px; left: 16px; z-index: 2147483638; background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(28, 18, 8, 0.96)); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;">
   <span style="width: 9px; height: 9px; background: #f5c469; border-radius: 50%; flex-shrink: 0;"></span>
   <div style="text-align: left; line-height: 1.2;">
     <div style="font-size: 0.8rem; font-weight: 700; color: #ffd700; white-space: nowrap;"><i class="fa-solid fa-mobile-screen"></i> วอลเปเปอร์มงคล</div>
   </div>
-</div>
+</a>
 
 <script>
-function openWallpaperFeature(ev) {
-  if (ev) {
-    ev.preventDefault();
-    ev.stopPropagation();
-  }
-  if (typeof closeAuthModal === 'function') closeAuthModal();
-  const authModal = document.getElementById('authModal');
-  if (authModal) authModal.style.display = 'none';
-  window.location.href = 'wallpaper.html';
-}
-</script>
-      
 function openPlanetTransitFeature(ev) {
     if (ev) ev.preventDefault();
     window.location.href = 'transit-planets.html';
@@ -14043,11 +14031,14 @@ function positionLeftFloatingWidgets() {
     const badge = document.getElementById('ks-ai-top-left-badge');
     const popup = document.getElementById('planetTransitPopup');
     const header = document.querySelector('header.navbar');
+    const wp = document.getElementById('ks-floating-wallpaper-badge');
     if (badge && badge.parentElement !== document.body) document.body.appendChild(badge);
     if (popup && popup.parentElement !== document.body) document.body.appendChild(popup);
+    if (wp && wp.parentElement !== document.body) document.body.appendChild(wp);
     const badgeTop = header ? (header.offsetHeight + 12) : 118;
     if (badge) { badge.style.top = badgeTop + 'px'; badge.style.left = '16px'; }
     if (popup && badge) { popup.style.top = (badgeTop + badge.offsetHeight + 8) + 'px'; popup.style.left = '16px'; }
+    if (wp && popup) { wp.style.top = (popup.offsetTop + popup.offsetHeight + 8) + 'px'; wp.style.left = '16px'; }
 }
 
 window.addEventListener('DOMContentLoaded', function() {
@@ -14075,7 +14066,7 @@ window.drawTarotCard = function() {
     const nameEl = document.getElementById('tarotName');
     const meaningEl = document.getElementById('tarotMeaning');
     if (backEl) backEl.style.display = 'none';
-    if (frontImg) { frontImg.src = picked.img; frontImg.alt = `${picked.name} (${picked.th})`; frontImg.style.display = 'block'; }
+    if (frontImg) { frontImg.src = picked.img; frontImg.alt = `${picked.name} (${picked.th})`; frontImg.style.display = 'block'; }ck'; }
     if (hintEl) hintEl.textContent = '(แตะที่การ์ดอีกครั้งเพื่อสุ่มไพ่ใบใหม่)';
     if (nameEl) nameEl.innerHTML = `✨ ${picked.name} (${picked.th})`;
     if (meaningEl) meaningEl.textContent = picked.desc;
