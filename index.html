@@ -1289,6 +1289,36 @@ header.navbar {
   }
 }
 </style>
+<style id="ks-ipad-portrait-order">
+/* เรียงลำดับเฉพาะไอแพดแนวตั้ง (iPad Portrait: 768px - 1024px และ orientation: portrait) ให้เหมือนมือถือ */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  body {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  header.navbar { order: -10 !important; }
+  section.hero { order: -5 !important; }
+  #category-bar { order: 1 !important; }
+  main.main-grid {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  main.main-grid > .ks-left-col-mobile {
+    display: contents !important;
+  }
+  #birth-form { order: 2 !important; }
+  #vip-consult-panel { order: 3 !important; }
+  .ks-palm-banner-mobile { order: 4 !important; margin-bottom: 0 !important; }
+  .ks-six-divination-mobile { order: 5 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+  #ksClean3ColPairs { order: 6 !important; }
+  section.popular-astro-section { order: 7 !important; }
+  section.wisdom-quote-banner { order: 8 !important; }
+  div.channel-box-widget { order: 9 !important; }
+  footer { order: 10 !important; }
+}
+</style>
 </head>
 <body>
 
