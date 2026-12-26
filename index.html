@@ -13053,39 +13053,43 @@ function printReportBox() {
 }
 </style>
 
-<script id="ks-top-on-reload-fix">
+<script id="ks-ipad-reload-top-fix">
 (function() {
   try {
+    var isIpad = /iPad/i.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && window.innerWidth >= 768 && window.innerWidth <= 1366);
+    if (!isIpad) return;
+
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-  } catch (e) {}
 
-  function goTopIfHome() {
-    if (window.location.hash === '#birth-form') {
-      try {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      } catch (e) {}
+    function resetIpadScrollToTop() {
+      if (window.location.hash && (window.location.hash === '#birth-form' || window.location.hash === '#userName')) {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (_) {}
+      }
+      window.scrollTo(0, 0);
+      var active = document.activeElement;
+      if (active && (active.id === 'userName' || (active.closest && active.closest('#birth-form')))) {
+        active.blur();
+      }
     }
-    window.scrollTo(0, 0);
-  }
 
-  window.addEventListener('pageshow', function(ev) {
-    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    var isReload = ev.persisted || (nav && nav.type === 'reload');
-    if (isReload || window.location.hash === '#birth-form') {
-      setTimeout(goTopIfHome, 0);
-      setTimeout(goTopIfHome, 120);
+    var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    var isReload = navEntries && navEntries.length > 0 && navEntries[0].type === 'reload';
+    if (isReload || (performance.navigation && performance.navigation.type === 1)) {
+      window.addEventListener('DOMContentLoaded', function() {
+        resetIpadScrollToTop();
+        setTimeout(resetIpadScrollToTop, 80);
+        setTimeout(resetIpadScrollToTop, 300);
+      });
+      window.addEventListener('pageshow', function() {
+        resetIpadScrollToTop();
+      });
     }
-  });
-
-  if (document.readyState === 'complete') {
-    goTopIfHome();
-  } else {
-    window.addEventListener('load', function() {
-      setTimeout(goTopIfHome, 50);
-    }, { once: true });
-  }
+  } catch (_) {}
 })();
 </script>
 </body></html>');
