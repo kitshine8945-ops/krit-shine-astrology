@@ -157,20 +157,14 @@
     canvas#dodgeCanvas {
       width: 100%;
       max-width: 640px;
-      height: 360px;
+      aspect-ratio: 16 / 9;
+      height: auto;
       background: #040713;
       border: 1.5px solid var(--border);
       border-radius: 16px;
       display: block;
       margin: 0 auto 12px;
       touch-action: none;
-    }
-    @media (max-width: 768px) {
-      canvas#dodgeCanvas {
-        width: 300px;
-        height: 300px;
-        border-radius: 50%;
-      }
     }
     .touch-row { display: flex; justify-content: center; gap: 12px; }
 
@@ -477,74 +471,59 @@
       dodge.x = ((e.clientX - rect.left) / rect.width) * dCanvas.width;
     });
     function stopDodgeGame() { dodge.running = false; cancelAnimationFrame(dodge.raf); }
-    function syncDodgeCanvasSize() {
-      const isMobile = window.innerWidth <= 768;
-      const targetSize = isMobile ? 300 : 640;
-      const targetHeight = isMobile ? 300 : 360;
-      if (dCanvas.width !== targetSize || dCanvas.height !== targetHeight) {
-        dCanvas.width = targetSize;
-        dCanvas.height = targetHeight;
-      }
-      return isMobile;
-    }
     function startDodgeGame() {
       stopDodgeGame();
-      const isMobile = syncDodgeCanvasSize();
       dodge = { running: true, x: dCanvas.width / 2, score: 0, lives: 3, items: [], moveL: false, moveR: false, raf: null, tick: 0 };
-      if (isMobile) dodge.x = dCanvas.width / 2;
       document.getElementById('dodgeScore').textContent = 'คะแนน: 0';
       document.getElementById('dodgeLives').textContent = 'พลังชีวิต: 3';
       loopDodge();
     }
     function loopDodge() {
       if (!dodge.running) return;
-      const isMobile = syncDodgeCanvasSize();
       dodge.tick++;
-      const speedMul = isMobile ? 0.52 : 0.72;
-      const step = isMobile ? 3.6 : 5;
-      if (dodge.moveL) dodge.x -= step;
-      if (dodge.moveR) dodge.x += step;
+      if (dodge.moveL) dodge.x -= 6;
+      if (dodge.moveR) dodge.x += 6;
       dodge.x = Math.max(28, Math.min(dCanvas.width - 28, dodge.x));
-      const spawnEvery = isMobile ? 38 : 28;
-      if (dodge.tick % spawnEvery === 0) {
-        const margin = isMobile ? 46 : 24;
-        const rawX = margin + Math.random() * Math.max(40, dCanvas.width - margin * 2);
-        let x = rawX;
-        if (isMobile) {
-          const r = dCanvas.width / 2 - 18;
-          const dy = -r * 0.75;
-          const maxDx = Math.sqrt(Math.max(100, r * r - dy * dy));
-          x = dCanvas.width / 2 + ((rawX / dCanvas.width) * 2 - 1) * maxDx;
-        }
+      const isMobileView = window.matchMedia('(max-width: 768px)').matches;
+      const speedScale = isMobileView ? 0.58 : 0.85;
+      const spawnInterval = isMobileView ? 34 : 26;
+
+      if (dodge.tick % spawnInterval === 0) {
         dodge.items.push({
-          x,
+          x: 24 + Math.random() * (dCanvas.width - 48),
           y: -16,
-          vy: (1.35 + Math.min(1.8, dodge.score / 320)) * speedMul,
-          bad: Math.random() < 0.34
+          vy: (1.7 + Math.min(2.2, dodge.score / 260)) * speedScale,
+          bad: Math.random() < 0.36
         });
       }
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
-      if (isMobile) {
-        dCtx.save();
-        dCtx.beginPath();
-        dCtx.arc(dCanvas.width / 2, dCanvas.height / 2, dCanvas.width / 2 - 2, 0, Math.PI * 2);
-        dCtx.clip();
-      }
-      const playerY = isMobile ? dCanvas.height - 46 : dCanvas.height - 28;
+
+      const rect = dCanvas.getBoundingClientRect();
+      const scaleX = rect.width ? (dCanvas.width / rect.width) : 1;
+      const scaleY = rect.height ? (dCanvas.height / rect.height) : 1;
+
+      // วาดตัวผู้เล่นเป็นวงกลมแท้ (ชดเชยสัดส่วน CSS บนมือถือ)
+      dCtx.save();
+      dCtx.translate(dodge.x, dCanvas.height - 28);
+      dCtx.scale(scaleX / Math.max(scaleX, scaleY), scaleY / Math.max(scaleX, scaleY));
       dCtx.fillStyle = '#ffe49e';
       dCtx.beginPath();
-      dCtx.arc(dodge.x, playerY, 18, 0, Math.PI * 2);
+      dCtx.arc(0, 0, 18, 0, Math.PI * 2);
       dCtx.fill();
+      dCtx.restore();
 
       for (let i = dodge.items.length - 1; i >= 0; i--) {
         const it = dodge.items[i];
         it.y += it.vy;
+        dCtx.save();
+        dCtx.translate(it.x, it.y);
+        dCtx.scale(scaleX / Math.max(scaleX, scaleY), scaleY / Math.max(scaleX, scaleY));
         dCtx.fillStyle = it.bad ? '#f87171' : '#34d399';
         dCtx.beginPath();
-        dCtx.arc(it.x, it.y, 12, 0, Math.PI * 2);
+        dCtx.arc(0, 0, 12, 0, Math.PI * 2);
         dCtx.fill();
-        const playerY = window.innerWidth <= 768 ? dCanvas.height - 46 : dCanvas.height - 28;
-        const dist = Math.hypot(it.x - dodge.x, it.y - playerY);
+        dCtx.restore();
+        const dist = Math.hypot(it.x - dodge.x, it.y - (dCanvas.height - 28));
         if (dist < 28) {
           dodge.items.splice(i, 1);
           if (it.bad) {
@@ -564,7 +543,6 @@
           dodge.items.splice(i, 1);
         }
       }
-      if (window.innerWidth <= 768) dCtx.restore();
       dodge.raf = requestAnimationFrame(loopDodge);
     }
 
