@@ -157,7 +157,7 @@
     canvas#dodgeCanvas {
       width: 100%;
       max-width: 640px;
-      height: 460px;
+      height: 420px;
       background: #040713;
       border: 1.5px solid var(--border);
       border-radius: 16px;
@@ -167,7 +167,7 @@
     }
     @media (max-width: 768px) {
       canvas#dodgeCanvas {
-        height: 540px;
+        height: 360px;
       }
     }
     .touch-row { display: flex; justify-content: center; gap: 12px; }
@@ -308,7 +308,7 @@
             </div>
             <button class="btn btn-gold" onclick="startDodgeGame()"><i class="fa-solid fa-play"></i> เริ่มเก็บแสง</button>
           </div>
-          <canvas id="dodgeCanvas" width="640" height="720"></canvas>
+          <canvas id="dodgeCanvas" width="640" height="480"></canvas>
           <div class="touch-row">
             <button class="btn" onmousedown="setMove('left',true)" onmouseup="setMove('left',false)" ontouchstart="setMove('left',true)" ontouchend="setMove('left',false)"><i class="fa-solid fa-arrow-left"></i> ซ้าย</button>
             <button class="btn" onmousedown="setMove('right',true)" onmouseup="setMove('right',false)" ontouchstart="setMove('right',true)" ontouchend="setMove('right',false)">ขวา <i class="fa-solid fa-arrow-right"></i></button>
@@ -489,11 +489,11 @@
       if (dodge.moveR) dodge.x += 6;
       dodge.x = Math.max(28, Math.min(dCanvas.width - 28, dodge.x));
       const isMobileView = window.matchMedia('(max-width: 768px)').matches;
-      const speedScale = isMobileView ? 0.42 : 0.72;
-      const spawnInterval = isMobileView ? 42 : 30;
-      const playerRadius = isMobileView ? 30 : 22;
-      const itemRadius = isMobileView ? 22 : 15;
-      const playerY = dCanvas.height - 46;
+      const speedScale = isMobileView ? 0.95 : 1.05;
+      const spawnInterval = isMobileView ? 36 : 30;
+      const playerRadius = isMobileView ? 56 : 34;
+      const itemRadius = isMobileView ? 42 : 24;
+      const playerY = dCanvas.height - 56;
 
       if (dodge.tick % spawnInterval === 0) {
         dodge.items.push({
@@ -531,7 +531,7 @@
         dCtx.arc(0, 0, itemRadius, 0, Math.PI * 2);
         dCtx.fill();
         dCtx.restore();
-        const hitDist = (playerRadius + itemRadius) * 0.78;
+        const hitDist = (playerRadius + itemRadius) * 0.72;
         const dist = Math.hypot(it.x - dodge.x, it.y - playerY);
         if (dist < hitDist) {
           dodge.items.splice(i, 1);
