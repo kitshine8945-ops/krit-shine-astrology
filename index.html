@@ -14204,6 +14204,40 @@ window.drawTarotCard = function() {
     console.warn('Update check skipped:', err);
   }
 })();
-</script>     
+</script>
+<script>
+(async () => {
+  const VERSION_URL = 'https://kritshineastrology.com/version.json?t=' + Date.now();
+  try {
+    const res = await fetch(VERSION_URL, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.noticeId || !data.noticeText) return;
+
+    const seenKey = 'ks_seen_notice_' + data.noticeId;
+    if (localStorage.getItem(seenKey)) return;
+
+    const bar = document.createElement('div');
+    bar.style.cssText = [
+      'position:fixed;left:12px;right:12px;bottom:14px;z-index:99999;',
+      'background:#111827;color:#f9fafb;border:1px solid #f59e0b;border-radius:14px;',
+      'padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13px;line-height:1.45;'
+    ].join('');
+    bar.innerHTML = `
+      <div style="font-weight:700;color:#fbbf24;margin-bottom:4px;">แจ้งอัปเดตแอป Krit Shine Astrology</div>
+      <div>${data.noticeText}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
+        <button id="ks-notice-close" style="background:transparent;color:#d1d5db;border:1px solid #4b5563;border-radius:8px;padding:6px 10px;">รับทราบแล้ว</button>
+        <a href="${data.downloadUrl}" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b0f19;font-weight:700;text-decoration:none;border-radius:8px;padding:6px 12px;">อัปเดต v${data.latestVersionName || '1.1'}</a>
+      </div>
+    `;
+    document.body.appendChild(bar);
+    bar.querySelector('#ks-notice-close').addEventListener('click', () => {
+      localStorage.setItem(seenKey, '1');
+      bar.remove();
+    });
+  } catch (e) {}
+})();
+</script>      
 </body>
 </html>
