@@ -537,43 +537,74 @@ async function triggerWallpaperDownload() {
     const exportCtx = exportCanvas.getContext('2d');
 
     const btnDownload = document.getElementById('btnDownloadWallpaperFinal');
-    btnDownload.innerText = '⏳ กำลังบันทึกไฟล์ภาพแท้...';
+    const origLabel = btnDownload ? btnDownload.innerText : '📥 ดาวน์โหลดภาพแท้ (ไร้ลายน้ำ)';
+    if (btnDownload) btnDownload.innerText = '⏳ กำลังบันทึกไฟล์ภาพแท้...';
 
     await drawWallpaperLayers(exportCtx, exportCanvas, false);
 
-    // แปลง Canvas เป็น Blob เพื่อให้ส่งออกไฟล์ได้สมบูรณ์
     exportCanvas.toBlob(async function(blob) {
-      const fileName = 'KritShine_Auspicious_Wallpaper.png';
-      const file = new File([blob], fileName, { type: 'image/png' });
+      if (!blob) {
+        alert('ไม่สามารถสร้างไฟล์ภาพได้ กรุณาลองใหม่อีกครั้ง');
+        if (btnDownload) btnDownload.innerText = origLabel;
+        return;
+      }
 
-      // ตรวจสอบว่าเป็น iPhone/iPad หรือเบราว์เซอร์ที่รองรับ Web Share API หรือไม่
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: 'วอลเปเปอร์มงคล',
-            text: 'วอลเปเปอร์องค์เทพมงคลเฉพาะดวงชะตา Krit Shine Astrology'
-          });
+      const fileName = 'KritShine_Auspicious_Wallpaper.png';
+      const blobUrl = URL.createObjectURL(blob);
+
+      const ua = navigator.userAgent || '';
+      const isWebView = /wv/i.test(ua) ||
+        (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua)) ||
+        (/iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua)) ||
+        !!(window.Capacitor && window.Capacitor.isNativePlatform);
+
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.downloadFile === 'function') {
+          const reader = new FileReader();
+          reader.onloadend = function() {
+            window.AndroidBridge.downloadFile(reader.result, fileName);
+          };
+          reader.readAsDataURL(blob);
+          resetPaymentStatus();
+          closePaymentModal();
+          alert('ส่งไฟล์ไปยังระบบดาวน์โหลดของแอปเรียบร้อยแล้วครับ');
+          return;
+        }
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.downloadPdf) {
+          const reader = new FileReader();
+          reader.onloadend = function() {
+            window.webkit.messageHandlers.downloadPdf.postMessage({ dataUrl: reader.result, filename: fileName });
+          };
+          reader.readAsDataURL(blob);
           resetPaymentStatus();
           closePaymentModal();
           return;
-        } catch (err) {
-          // หากผู้ใช้กดยกเลิกหน้าต่างแชร์ ให้คงหน้าเดิมไว้
-          if (err.name !== 'AbortError') {
-            console.error('Share error:', err);
-          } else {
-            btnDownload.innerText = '📥 ดาวน์โหลดภาพแท้ (ไร้ลายน้ำ)';
-            return;
-          }
         }
-      }
+      } catch (_) {}
 
-      // สำหรับคอมพิวเตอร์ หรืออุปกรณ์ที่ไม่รองรับ Web Share ให้ดาวน์โหลดแบบปกติ
+      // ดาวน์โหลดไฟล์ลงเครื่องโดยตรง (ไม่เรียก navigator.share เพื่อไม่ให้เด้งหน้าแชร์/ส่งต่อ)
       const link = document.createElement('a');
       link.download = fileName;
-      link.href = URL.createObjectURL(blob);
+      link.href = blobUrl;
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(link.href);
+      link.remove();
+
+      if (isWebView) {
+        const saveBoxId = 'ks-wp-webview-save';
+        const prev = document.getElementById(saveBoxId);
+        if (prev) prev.remove();
+        const saveBox = document.createElement('div');
+        saveBox.id = saveBoxId;
+        saveBox.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(3,7,18,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;';
+        saveBox.innerHTML =
+          '<div style="color:#ffd700;font-weight:700;font-size:0.95rem;text-align:center;">แตะค้างที่รูปเพื่อบันทึกลงเครื่อง</div>' +
+          '<img src="' + blobUrl + '" alt="วอลเปเปอร์มงคลแท้" style="max-height:72vh;max-width:92vw;border-radius:14px;border:1.5px solid #ffd700;">' +
+          '<button type="button" onclick="document.getElementById(\'' + saveBoxId + '\').remove()" style="background:linear-gradient(135deg,#ffd700,#d97706);color:#0b0f19;font-weight:700;border:none;border-radius:999px;padding:9px 24px;cursor:pointer;">เสร็จสิ้น / ปิด</button>';
+        document.body.appendChild(saveBox);
+      } else {
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 6000);
+      }
 
       resetPaymentStatus();
       closePaymentModal();
