@@ -1258,7 +1258,6 @@ function renderTransitAtHome() {
       { label: 'เสริมดวง: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
 
-    const honorObj = getSecondaryHonorNote(p, pSign);
     if (honorObj) {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
@@ -1386,7 +1385,6 @@ function renderHomeAtTransit() {
       { label: 'เสริมสิริมงคล: ', text: lordInfo.remedy || '-', color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
 
-    const honorObj = getSecondaryHonorNote(pNum, lordTransitSign);
     if (honorObj) {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
@@ -1562,7 +1560,6 @@ function renderNatalDeep() {
       { label: 'เสริมวาสนา: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
 
-    const honorObj = getSecondaryHonorNote(p, pSign);
     if (honorObj) {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
