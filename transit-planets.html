@@ -1038,23 +1038,33 @@ function getStarDignityDetail(p, sign) {
 }
 
 
-function getSecondaryHonorNote(p, sign) {
-  // ตารางมาตรฐานรอง (อ้างอิงเทียบราศีเสริม ไม่ใช่สูตรคำนวณสุริยยาตร์หลัก)
-  const secondaryTable = {
-    1: { 4: "ราชาโชค (ตารางรอง)", 0: "มหาจักร (ตารางรอง)" },
-    2: { 1: "ราชาโชค (ตารางรอง)", 3: "มหาจักร (ตารางรอง)" },
-    3: { 9: "มหาจักร (ตารางรอง)", 7: "ราชาโชค (ตารางรอง)" },
-    4: { 5: "ราชาโชค (ตารางรอง)", 2: "มหาจักร (ตารางรอง)" },
-    5: { 8: "ราชาโชค (ตารางรอง)", 11: "มหาจักร (ตารางรอง)" },
-    6: { 11: "ราชาโชค (ตารางรอง)", 1: "มหาจักร (ตารางรอง)" },
-    7: { 6: "ราชาโชค (ตารางรอง)", 9: "มหาจักร (ตารางรอง)" },
-    8: { 10: "ราชาโชค (ตารางรอง)" }
+function getSecondaryHonorNote(planetId, signIndex) {
+  // 0:เมษ, 1:พฤษภ, 2:มิถุน, 3:กรกฎ, 4:สิงห์, 5:กันย์, 6:ตุลย์, 7:พิจิก, 8:ธนู, 9:มังกร, 10:กุมภ์, 11:มีน
+  if (planetId === 9 || planetId === 0) return null;
+
+  const SECONDARY_HONORS = {
+    1: { mahaChak: 3, rachaChok: 2 },
+    2: { mahaChak: 0, rachaChok: 5 },
+    3: { mahaChak: 2, rachaChok: 1 },
+    4: { mahaChak: 4, rachaChok: 4 }, // พุธที่สิงห์ได้ทั้งคู่
+    5: { mahaChak: 7, rachaChok: 0 },
+    6: { mahaChak: 8, rachaChok: 3 },
+    7: { mahaChak: 1, rachaChok: 7 },
+    8: { mahaChak: 9, rachaChok: 6 }
   };
-  const honor = (secondaryTable[p] && secondaryTable[p][sign]) ? secondaryTable[p][sign] : "";
-  if (!honor) return null;
+
+  const rule = SECONDARY_HONORS[planetId];
+  if (!rule) return null;
+
+  const badges = [];
+  if (rule.mahaChak === signIndex) badges.push("มหาจักร");
+  if (rule.rachaChok === signIndex) badges.push("ราชาโชค");
+
+  if (badges.length === 0) return null;
+
   return {
-    label: honor,
-    note: "เทียบตามตารางมาตรฐานรอง (อ้างอิงเสริมแยกจากสูตรสุริยยาตร์หลัก)"
+    title: badges.join(" / "),
+    note: "อ้างอิงตามตารางมาตรฐานรอง (เกณฑ์เสริม)"
   };
 }
 
@@ -1199,12 +1209,12 @@ function renderTransitAtHome() {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
-      hChip.textContent = 'เสริม: ' + honorObj.label;
+      hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
       const noteRow = document.createElement('div');
       noteRow.className = 'vip-point-row';
       noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + honorObj.label + ' — ' + honorObj.note;
+      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
       card.appendChild(noteRow);
     }
 
@@ -1325,12 +1335,12 @@ function renderHomeAtTransit() {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
-      hChip.textContent = 'เสริม: ' + honorObj.label;
+      hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
       const noteRow = document.createElement('div');
       noteRow.className = 'vip-point-row';
       noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + honorObj.label + ' — ' + honorObj.note;
+      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
       card.appendChild(noteRow);
     }
 
@@ -1500,12 +1510,12 @@ function renderNatalDeep() {
       const hChip = document.createElement('span');
       hChip.className = 'vip-chip';
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
-      hChip.textContent = 'เสริม: ' + honorObj.label;
+      hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
       const noteRow = document.createElement('div');
       noteRow.className = 'vip-point-row';
       noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + honorObj.label + ' — ' + honorObj.note;
+      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
       card.appendChild(noteRow);
     }
 
