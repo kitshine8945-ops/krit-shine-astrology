@@ -1064,7 +1064,7 @@ function getSecondaryHonorNote(planetId, signIndex) {
 
   return {
     title: badges.join(" / "),
-    note: "อ้างอิงตามตารางมาตรฐานรอง (เกณฑ์เสริม)"
+    note: ""
   };
 }
 
@@ -1170,13 +1170,13 @@ function getHouseDignityReading(houseIdx, digObj, honorObj) {
     headline = digObj.label.replace(/[()]/g, "");
     body = hRow.strong;
   } else if (hasMahaChak && hasRachaChok) {
-    headline = "มหาจักร / ราชาโชค (ตารางรอง)";
+    headline = "มหาจักร / ราชาโชค";
     body = hRow.mahachak + " · " + hRow.rachachok;
   } else if (hasMahaChak) {
-    headline = "มหาจักร (ตารางรอง)";
+    headline = "มหาจักร";
     body = hRow.mahachak;
   } else if (hasRachaChok) {
-    headline = "ราชาโชค (ตารางรอง)";
+    headline = "ราชาโชค";
     body = hRow.rachachok;
   } else if (isFall) {
     headline = digObj.label ? digObj.label.replace(/[()]/g, "") : "นิจ/ประ";
@@ -1187,13 +1187,9 @@ function getHouseDignityReading(houseIdx, digObj, honorObj) {
 
   if (!body) return null;
 
-  let noteSuffix = "";
-  if (hasMahaChak || hasRachaChok) {
-    noteSuffix = " [อ้างอิงตารางมาตรฐานรอง: เกณฑ์เสริม]";
-  }
   return {
     headline: headline,
-    text: "อ่านตามมาตรฐาน×ภพ (" + headline + "): " + body + noteSuffix
+    text: body
   };
 }
 
