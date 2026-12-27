@@ -302,13 +302,13 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
             <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
             <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
           </select>
-          <select id="inTransitYearBE" aria-label="ปี พ.ศ. จร"></select>
+          <select id="inTransitYearBE" aria-label="ปีจร พ.ศ."></select>
         </div>
         <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 0.9rem; color: #94a3b8; white-space: nowrap;">🕒 เวลาจร (น.) :</span>
-          <select id="inTransitHour" aria-label="ชั่วโมงจร" style="width: 96px; text-align: center;"></select>
+          <select id="inTransitHour" aria-label="ชั่วโมงจร" style="width: 88px; text-align: center;"></select>
           <span style="font-weight: bold;">:</span>
-          <select id="inTransitMinute" aria-label="นาทีจร" style="width: 96px; text-align: center;"></select>
+          <select id="inTransitMinute" aria-label="นาทีจร" style="width: 88px; text-align: center;"></select>
         </div>
       </div>
 
@@ -327,6 +327,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <div>📍 สถานที่: <b id="dspLoc">-</b> | ⚡ วันเวลาจรที่ตรวจสอบ: <b id="dspTransit" style="color:var(--accent);">-</b></div>
     </div>
 
+    <!-- ส่วนกงล้อดวงดาวและแถบสี -->
     <div class="star-legend-bar">
       <div class="legend-item"><span class="legend-color" style="background:#1e3a8a;"></span> <span style="color:#93c5fd;">ดาวพื้นดวงกำเนิด (วงใน)</span></div>
       <div class="legend-item"><span class="legend-color" style="background:#ea580c;"></span> <span style="color:#fb923c;">ดาวจรปัจจุบัน (วงนอก)</span></div>
@@ -336,6 +337,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <svg id="astroWheelSvg" class="transit-wheel-svg" viewBox="0 0 540 540"></svg>
     </div>
 
+    <!-- 1. กล่องโหมดฟรี -->
     <div id="transit-free-box" style="display: block;">
       <div class="astro-nav-tabs">
         <span class="astro-tab-link active" onclick="switchFreeSubView('atHome', this)">จรอยู่บ้าน</span>
@@ -346,6 +348,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       <div class="result-box" id="freeResultDisplayBox"></div>
     </div>
 
+    <!-- 2. กล่องโหมด VIP -->
     <div id="transit-vip-box" style="display: none;">
       <div class="astro-nav-tabs">
         <span class="astro-tab-link active" onclick="switchView('transitAtHome', this)">จรอยู่บ้าน (เชิงลึก)</span>
@@ -359,12 +362,1083 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       </div>
       <div class="result-box" id="resultDisplayBox"></div>
     </div>
+
   </div>
 </div>
 
+<!-- ดึงข้อมูลดาวย้าย 30 ปีชุดเดียวกับเว็บหลัก -->
 <script src="transit-data.js"></script>
+
 <script>
-function populateTransitDropdowns() {
+// ฟังก์ชันสลับโหมดระหว่าง ฟรี และ VIP
+function switchTransitTier(tier) {
+  const isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
+
+  if (tier === 'vip' && !isVip) {
+    alert("⚠️ ฟีเจอร์นี้สงวนสิทธิ์เฉพาะสมาชิก VIP เท่านั้น");
+    if (typeof openFeatureModal === 'function') openFeatureModal('member');
+    else window.location.href = 'index.html';
+    return;
+  }
+
+  const btnFree = document.getElementById('btn-transit-free');
+  const btnVip = document.getElementById('btn-transit-vip');
+
+  if (btnFree) {
+    btnFree.classList.toggle('active', tier === 'free');
+    btnFree.style.background = (tier === 'free') ? '#f59e0b' : 'transparent';
+    btnFree.style.color = (tier === 'free') ? '#000' : '#fff';
+  }
+  if (btnVip) {
+    btnVip.classList.toggle('active', tier === 'vip');
+    btnVip.style.background = (tier === 'vip') ? '#f59e0b' : 'transparent';
+    btnVip.style.color = (tier === 'vip') ? '#000' : '#fff';
+  }
+  
+  const freeBox = document.getElementById('transit-free-box');
+  const vipBox = document.getElementById('transit-vip-box');
+
+  if (tier === 'free') {
+    if (freeBox) freeBox.style.display = 'block';
+    if (vipBox) vipBox.style.display = 'none';
+    renderFreeView();
+  } else {
+    if (freeBox) freeBox.style.display = 'none';
+    if (vipBox) vipBox.style.display = 'block';
+    renderTransitAtHome();
+  }
+
+  if (typeof calcState !== 'undefined' && calcState) {
+    drawWheelFixedZodiac(calcState.ascSign, calcState.planetsNatal, calcState.planetsTransit);
+  }
+}
+  
+let currentFreeSubView = 'atHome';
+function switchFreeSubView(subView, el) {
+  document.querySelectorAll('#transit-free-box .astro-tab-link').forEach(btn => btn.classList.remove('active'));
+  if (el) el.classList.add('active');
+  currentFreeSubView = subView;
+  renderFreeView();
+}
+
+function renderFreeView() {
+  const container = document.getElementById('freeResultDisplayBox');
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!container || !activeState) return;
+  container.innerHTML = '';
+  
+  if (currentFreeSubView === 'atHome') {
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
+      let pSign = activeState.planetsTransit[p];
+      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
+    });
+  } else if (currentFreeSubView === 'homeTransit') {
+    for (let h = 0; h < 12; h++) {
+      let lord = SIGN_RULERS[(activeState.ascSign + h) % 12];
+      let tSign = activeState.planetsTransit[lord];
+      container.innerHTML += `<div class="result-row"><span class="star-code" style="width:75px;">${lord} ${THAI_HOUSES[h]}</span><span class="house-label">- ${THAI_HOUSES[(tSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[tSign]}</span></div>`;
+    }
+  } else if (currentFreeSubView === 'moving') {
+    const allPlanets = [
+      { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) ย้ายราศี' },
+      { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) ย้ายราศี' },
+      { code: '๓', key: 'mars', name: 'ดาวอังคาร (๓) ย้ายราศี' },
+      { code: '๔', key: 'mercury', name: 'ดาวพุธ (๔) ย้ายราศี' },
+      { code: '๕', key: 'jupiter', name: 'ดาวพฤหัสบดี (๕) ย้ายราศี' },
+      { code: '๖', key: 'venus', name: 'ดาวศุกร์ (๖) ย้ายราศี' },
+      { code: '๗', key: 'saturn', name: 'ดาวเสาร์ (๗) ย้ายราศี' },
+      { code: '๘', key: 'rahu', name: 'พระราหู (๘) ย้ายราศี' },
+      { code: '๙', key: 'ketu', name: 'พระเกตุ (๙) ย้ายราศี' },
+      { code: '๐', key: 'uranus', name: 'ดาวมฤตยู (๐) ย้ายราศี' }
+    ];
+
+    allPlanets.forEach(item => {
+      let nextMoveStr = typeof getAccurateTransitEndDate === 'function' ? getAccurateTransitEndDate(item.key, activeState.targetTransitDate) : 'ดูรายละเอียด';
+      container.innerHTML += `
+        <div class="result-row">
+          <span class="star-code">${item.code}</span>
+          <span class="house-label">${item.name}</span>
+          <span class="star-dignity">${nextMoveStr}</span>
+        </div>
+      `;
+    });
+  } else if (currentFreeSubView === 'natal') {
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
+      let pSign = activeState.planetsNatal[p];
+      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">พื้นดวงภพ${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
+    });
+  }
+}
+
+// =========================================================================
+// 1. ฐานข้อมูล 77 จังหวัด และทุกอำเภอในประเทศไทย พร้อมพิกัดจริง
+// =========================================================================
+const PROVINCES_DB = {
+  "กรุงเทพมหานคร": {"lat": 13.7563, "lon": 100.5018, "amphoes": ["พระนคร", "ดุสิต", "หนองจอก", "บางรัก", "บางเขน", "บางกะปิ", "ปทุมวัน", "ป้อมปราบศัตรูพ่าย", "พระโขนง", "มีนบุรี", "ลาดกระบัง", "ยานนาวา", "สัมพันธวงศ์", "พญาไท", "ธนบุรี", "บางกอกใหญ่", "ห้วยขวาง", "คลองสาน", "ตลิ่งชัน", "บางกอกน้อย", "บางขุนเทียน", "ภาษีเจริญ", "หนองแขม", "ราษฎร์บูรณะ", "บางพลัด", "ดินแดง", "บึงกุ่ม", "สาทร", "บางซื่อ", "จตุจักร", "บางคอแหลม", "ประเวศ", "คลองเตย", "สวนหลวง", "จอมทอง", "ดอนเมือง", "ราชเทวี", "ลาดพร้าว", "วัฒนา", "บางแค", "หลักสี่", "สายไหม", "คันนายาว", "สะพานสูง", "วังทองหลาง", "คลองสามวา", "บางนา", "ทวีวัฒนา", "ทุ่งครุ", "บางบอน"]},
+  "กระบี่": {"lat": 8.0863, "lon": 98.9063, "amphoes": ["เมืองกระบี่", "เขาพนม", "เกาะลันตา", "คลองท่อม", "อ่าวลึก", "ปลายพระยา", "ลำทับ", "เหนือคลอง"]},
+  "กาญจนบุรี": {"lat": 14.0228, "lon": 99.5328, "amphoes": ["เมืองกาญจนบุรี", "ไทรโยค", "บ่อพลอย", "ศรีสวัสดิ์", "ท่ามะกา", "ท่าม่วง", "ทองผาภูมิ", "สังขละบุรี", "พนมทวน", "เลาขวัญ", "ด่านมะขามเตี้ย", "หนองปรือ", "ห้วยกระเจา"]},
+  "กาฬสินธุ์": {"lat": 16.4322, "lon": 103.5063, "amphoes": ["เมืองกาฬสินธุ์", "กมลาไสย", "ยางตลาด", "ท่าคันโท", "สหัสขันธ์", "สมเด็จ", "กุฉินารายณ์", "เขาวง", "ห้วยเม็ก", "คำม่วง", "หนองกุงศรี", "นามน", "ห้วยผึ้ง", "ร่องคำ", "มัญจาคีรี", "ดอนจาน", "ฆ้องชัย", "นาคู", "สามชัย"]},
+  "กำแพงเพชร": {"lat": 16.4831, "lon": 99.5222, "amphoes": ["เมืองกำแพงเพชร", "ไทรงาม", "คลองลาน", "ขาณุวรลักษบุรี", "คลองขลุง", "พรานกระต่าย", "ลานกระบือ", "ทรายทองวัฒนา", "ปางศิลาทอง", "บึงสามัคคี", "โกสัมพีนคร"]},
+  "ขอนแก่น": {"lat": 16.4419, "lon": 102.8360, "amphoes": ["เมืองขอนแก่น", "บ้านฝาง", "พระยืน", "หนองเรือ", "ชุมแพ", "สีชมพู", "น้ำพอง", "อุบลรัตน์", "กระนวน", "บ้านไผ่", "เปือยน้อย", "พล", "แวงใหญ่", "แวงน้อย", "หนองสองห้อง", "ภูเวียง", "มัญจาคีรี", "ชนบท", "เขาสวนกวาง", "ภูผาม่าน", "ซำสูง", "โคกโพธิ์ไชย", "หนองนาคำ", "บ้านแฮด", "โนนศิลา", "เวียงเก่า"]},
+  "จันทบุรี": {"lat": 12.6114, "lon": 102.1039, "amphoes": ["เมืองจันทบุรี", "ขลุง", "ท่าใหม่", "โป่งน้ำร้อน", "มะขาม", "แหลมสิงห์", "สอยดาว", "แก่งหางแมว", "นายายอาม", "เขาคิชฌกูฏ"]},
+  "ฉะเชิงเทรา": {"lat": 13.6904, "lon": 101.0779, "amphoes": ["เมืองฉะเชิงเทรา", "บางคล้า", "บางน้ำเปรี้ยว", "บางปะกง", "บ้านโพธิ์", "พนมสารคาม", "ราชสาส์น", "สนามชัยเขต", "แปลงยาว", "ท่าตะเกียบ", "คลองเขื่อน"]},
+  "ชลบุรี": {"lat": 13.3611, "lon": 100.9847, "amphoes": ["เมืองชลบุรี", "บ้านบึง", "หนองใหญ่", "บางละมุง", "พานทอง", "พนัสนิคม", "ศรีราชา", "เกาะสีชัง", "สัตหีบ", "บ่อทอง", "เกาะจันทร์"]},
+  "ชัยนาท": {"lat": 15.1852, "lon": 100.1251, "amphoes": ["เมืองชัยนาท", "มโนรมย์", "วัดสิงห์", "สรรพยา", "สรรคบุรี", "หันคา", "หนองมะโมง", "เนินขาม"]},
+  "ชัยภูมิ": {"lat": 15.8063, "lon": 102.0315, "amphoes": ["เมืองชัยภูมิ", "บ้านเขว้า", "คอนสวรรค์", "เกษตรสมบูรณ์", "หนองบัวแดง", "จัตุรัส", "บำเหน็จณรงค์", "หนองบัวระเหว", "เทพสถิต", "ภูเขียว", "บ้านแท่น", "แก้งคร้อ", "คอนสาร", "ภักดีชุมพล", "เนินสง่า", "ซับใหญ่"]},
+  "ชุมพร": {"lat": 10.4930, "lon": 99.1800, "amphoes": ["เมืองชุมพร", "ท่าแซะ", "ปะทิว", "หลังสวน", "ละแม", "พะโต๊ะ", "สวี", "ทุ่งตะโก"]},
+  "เชียงราย": {"lat": 19.9072, "lon": 99.8325, "amphoes": ["เมืองเชียงราย", "เวียงชัย", "เชียงของ", "เทิง", "พาน", "ป่าแดด", "แม่จัน", "เชียงแสน", "แม่สาย", "แม่สรวย", "เวียงป่าเป้า", "พญาเม็งราย", "เวียงแก่น", "ขุนตาล", "แม่ฟ้าหลวง", "แม่ลาว", "เวียงเชียงรุ้ง", "ดอยหลวง"]},
+  "เชียงใหม่": {"lat": 18.7883, "lon": 98.9853, "amphoes": ["เมืองเชียงใหม่", "จอมทอง", "แม่แจ่ม", "เชียงดาว", "ดอยสะเก็ด", "แม่แตง", "แม่ริม", "สะเมิง", "ฝาง", "แม่อาย", "พร้าว", "สันป่าตอง", "สันกำแพง", "สันทราย", "หางดง", "ฮอด", "ดอยเต่า", "อมก๋อย", "สารภี", "เวียงแหง", "ไชยปราการ", "แม่วาง", "แม่ออน", "ดอยหล่อ", "กัลยาณิวัฒนา"]},
+  "ตรัง": {"lat": 7.5563, "lon": 99.6114, "amphoes": ["เมืองตรัง", "กันตัง", "ย่านตาขาว", "ปะเหลียน", "สิเกา", "ห้วยยอด", "วังวิเศษ", "นาโยง", "รัษฎา", "หาดสำราญ"]},
+  "ตราด": {"lat": 12.2428, "lon": 102.5175, "amphoes": ["เมืองตราด", "คลองใหญ่", "เขาสมิง", "บ่อไร่", "แหลมงอบ", "เกาะกูด", "เกาะช้าง"]},
+  "ตาก": {"lat": 16.8839, "lon": 99.1258, "amphoes": ["เมืองตาก", "บ้านตาก", "สามเงา", "แม่ระมาด", "ท่าสองยาง", "แม่สอด", "พบพระ", "อุ้มผาง", "วังเจ้า"]},
+  "นครนายก": {"lat": 14.2069, "lon": 101.2131, "amphoes": ["เมืองนครนายก", "ปากพลี", "บ้านนา", "องครักษ์"]},
+  "นครปฐม": {"lat": 13.8196, "lon": 100.0601, "amphoes": ["เมืองนครปฐม", "กำแพงแสน", "นครชัยศรี", "ดอนตูม", "บางเลน", "สามพราน", "พุทธมณฑล"]},
+  "นครพนม": {"lat": 17.3998, "lon": 104.7694, "amphoes": ["เมืองนครพนม", "ปลาปาก", "ท่าอุเทน", "บ้านแพง", "ธาตุพนม", "เรณูนคร", "นาแก", "ศรีสงคราม", "นาหว้า", "โพนสวรรค์", "นาทม", "วังยาง"]},
+  "นครราชสีมา": {"lat": 14.9799, "lon": 102.0978, "amphoes": ["เมืองนครราชสีมา", "ครบุรี", "เสิงสาง", "คง", "บ้านเหลื่อม", "จักราช", "โชคชัย", "ด่านขุนทด", "โนนไทย", "โนนสูง", "ขามสะแกแสง", "บัวใหญ่", "ประทาย", "ปักธงชัย", "พิมาย", "ห้วยแถลง", "ชุมพวง", "สูงเนิน", "ขามทะเลสอ", "สีคิ้ว", "ปากช่อง", "หนองบุญมาก", "แก้งสนามนาง", "โนนแดง", "วังน้ำเขียว", "เทพารักษ์", "เมืองยาง", "พระทองคำ", "ลำทะเมนชัย", "บัวลาย", "สีดา", "เฉลิมพระเกียรติ"]},
+  "นครศรีธรรมราช": {"lat": 8.4304, "lon": 99.9631, "amphoes": ["เมืองนครศรีธรรมราช", "พรหมคีรี", "ลานสกา", "ฉวาง", "พิปูน", "เชียรใหญ่", "ชะอวด", "ท่าศาลา", "ทุ่งสง", "นาบอน", "ทุ่งใหญ่", "ปากพนัง", "ร่อนพิบูลย์", "สิชล", "ขนอม", "หัวไทร", "บางขัน", "ถ้ำพรรณรา", "จุฬาภรณ์", "พระพรหม", "นบพิตำ", "ช้างกลาง", "เฉลิมพระเกียรติ"]},
+  "นครสวรรค์": {"lat": 15.6931, "lon": 100.1225, "amphoes": ["เมืองนครสวรรค์", "โกรกพระ", "ชุมแสง", "หนองบัว", "บรรพตพิสัย", "เก้าเลี้ยว", "ตาคลี", "ท่าตะโก", "ไพศาลี", "พยุหะคีรี", "ลาดยาว", "ตากฟ้า", "แม่วงก์", "แม่เปิน", "ชุมตาบง"]},
+  "นนทบุรี": {"lat": 13.8621, "lon": 100.5144, "amphoes": ["เมืองนนทบุรี", "บางกรวย", "บางใหญ่", "บางบัวทอง", "ไทรน้อย", "ปากเกร็ด"]},
+  "นราธิวาส": {"lat": 6.4255, "lon": 101.8253, "amphoes": ["เมืองนราธิวาส", "ตากใบ", "บาเจาะ", "ยี่งอ", "ระแงะ", "รือเสาะ", "ศรีสาคร", "แว้ง", "สุคิริน", "สุไหงโก-ลก", "สุไหงปาดี", "จะแนะ", "เจาะไอร้อง"]},
+  "น่าน": {"lat": 18.7831, "lon": 100.7781, "amphoes": ["เมืองน่าน", "แม่จริม", "บ้านหลวง", "นาน้อย", "ปัว", "ท่าวังผา", "เวียงสา", "ทุ่งช้าง", "เชียงกลาง", "นาหมื่น", "สันติสุข", "บ่อเกลือ", "สองแคว", "ภูเพียง", "เฉลิมพระเกียรติ"]},
+  "บึงกาฬ": {"lat": 18.3631, "lon": 103.6531, "amphoes": ["เมืองบึงกาฬ", "พรเจริญ", "โซ่พิสัย", "เซกา", "ปากคาด", "บึงโขงหลง", "ศรีวิไล", "บุ่งคล้า"]},
+  "บุรีรัมย์": {"lat": 14.9930, "lon": 103.1029, "amphoes": ["เมืองบุรีรัมย์", "คูเมือง", "กระสัง", "นางรอง", "หนองกี่", "ละหานทราย", "ประโคนชัย", "บ้านกรวด", "พุทไธสง", "ลำปลายมาศ", "สตึก", "ปะคำ", "นาโพธิ์", "หนองหงส์", "พลับพลาชัย", "ห้วยราช", "โนนสุวรรณ", "ชำนิ", "บ้านใหม่ไชยพจน์", "โนนดินแดง", "บ้านด่าน", "แคนดง", "เฉลิมพระเกียรติ"]},
+  "ปทุมธานี": {"lat": 14.0208, "lon": 100.5250, "amphoes": ["เมืองปทุมธานี", "คลองหลวง", "ธัญบุรี", "หนองเสือ", "ลาดหลุมแก้ว", "ลำลูกกา", "สามโคก"]},
+  "ประจวบคีรีขันธ์": {"lat": 11.8124, "lon": 99.7972, "amphoes": ["เมืองประจวบคีรีขันธ์", "กุยบุรี", "ทับสะแก", "บางสะพาน", "บางสะพานน้อย", "ปราณบุรี", "หัวหิน", "สามร้อยยอด"]},
+  "ปราจีนบุรี": {"lat": 14.0510, "lon": 101.3734, "amphoes": ["เมืองปราจีนบุรี", "กบินทร์บุรี", "นาดี", "สระแก้ว", "บ้านสร้าง", "ประจันตคาม", "ศรีมหาโพธิ", "ศรีมโหสถ"]},
+  "ปัตตานี": {"lat": 6.8672, "lon": 101.2501, "amphoes": ["เมืองปัตตานี", "โคกโพธิ์", "หนองจิก", "ปะนาเระ", "มายอ", "ทุ่งยางแดง", "สายบุรี", "ไม้แก่น", "ยะหริ่ง", "ยะรัง", "กะพ้อ", "แม่ลาน"]},
+  "พระนครศรีอยุธยา": {"lat": 14.3532, "lon": 100.5684, "amphoes": ["พระนครศรีอยุธยา", "ท่าเรือ", "นครหลวง", "บางไทร", "บางบาล", "บางปะอิน", "บางปะหัน", "ผักไห่", "ภาชี", "ลาดบัวหลวง", "วังน้อย", "เสนา", "บางซ้าย", "อุทัย", "มหาราช", "บ้านแพรก"]},
+  "พะเยา": {"lat": 19.1662, "lon": 99.9022, "amphoes": ["เมืองพะเยา", "จุน", "เชียงคำ", "เชียงม่วน", "ดอกคำใต้", "ปง", "แม่ใจ", "ภูซาง", "ภูกามยาว"]},
+  "พังงา": {"lat": 8.4501, "lon": 98.5255, "amphoes": ["เมืองพังงา", "เกาะยาว", "กะปง", "ตะกั่วทุ่ง", "ตะกั่วป่า", "คุระบุรี", "ทับปุด", "ท้ายเหมือง"]},
+  "พัทลุง": {"lat": 7.6167, "lon": 100.0833, "amphoes": ["เมืองพัทลุง", "กงหรา", "เขาชัยสน", "ตะโหมด", "ควนขนุน", "ปากพะยูน", "ศรีบรรพต", "ป่าบอน", "บางแก้ว", "ป่าพะยอม", "ศรีนครินทร์"]},
+  "พิจิตร": {"lat": 16.4419, "lon": 100.3488, "amphoes": ["เมืองพิจิตร", "วังทรายพูน", "โพธิ์ประทับช้าง", "ตะพานหิน", "บางมูลนาก", "โพทะเล", "สามง่าม", "ทับคล้อ", "สากเหล็ก", "บึงนาราง", "ดงเจริญ", "วชิรบารมี"]},
+  "พิษณุโลก": {"lat": 16.8211, "lon": 100.2659, "amphoes": ["เมืองพิษณุโลก", "นครไทย", "ชาติตระการ", "บางระกำ", "บางกระทุ่ม", "พรหมพิราม", "วัดโบสถ์", "วังทอง", "เนินมะปราง"]},
+  "เพชรบุรี": {"lat": 13.1114, "lon": 99.9392, "amphoes": ["เมืองเพชรบุรี", "เขาย้อย", "หนองหญ้าปล้อง", "ชะอำ", "ท่ายาง", "บ้านลาด", "บ้านแหลม", "แก่งกระจาน"]},
+  "เพชรบูรณ์": {"lat": 16.4190, "lon": 101.1567, "amphoes": ["เมืองเพชรบูรณ์", "ชนแดน", "หล่มสัก", "หล่มเก่า", "วิเชียรบุรี", "ศรีเทพ", "หนองไผ่", "บึงสามพัน", "น้ำหนาว", "วังโป่ง", "เขาค้อ"]},
+  "แพร่": {"lat": 18.1446, "lon": 100.1411, "amphoes": ["เมืองแพร่", "ร้องกวาง", "ลอง", "สูงเม่น", "เด่นชัย", "วังชิ้น", "หนองม่วงไข่", "เมืองสรวง"]},
+  "ภูเก็ต": {"lat": 7.8804, "lon": 98.3923, "amphoes": ["เมืองภูเก็ต", "กะทู้", "ถลาง"]},
+  "มหาสารคาม": {"lat": 16.1852, "lon": 103.3007, "amphoes": ["เมืองมหาสารคาม", "แกดำ", "โกสุมพิสัย", "กันทรวิชัย", "เชียงยืน", "บรบือ", "นาเชือก", "พยัคฆภูมิพิสัย", "วาปีปทุม", "นาดูน", "ยางสีสุราช", "กุดรัง", "ชื่นชม"]},
+  "มุกดาหาร": {"lat": 16.5436, "lon": 104.7235, "amphoes": ["เมืองมุกดาหาร", "นิคมคำสร้อย", "ดอนตาล", "ดงหลวง", "คำชะอี", "หว้านใหญ่", "หนองสูง"]},
+  "แม่ฮ่องสอน": {"lat": 19.3021, "lon": 97.9654, "amphoes": ["เมืองแม่ฮ่องสอน", "ขุนยวม", "ปาย", "แม่สะเรียง", "แม่ลาน้อย", "สบเมย", "ปางมะผ้า"]},
+  "ยโสธร": {"lat": 15.7925, "lon": 104.1451, "amphoes": ["เมืองยโสธร", "ทรายมูล", "กุดชุม", "คำเขื่อนแก้ว", "ป่าติ้ว", "มหาชนะชัย", "ค้อวัง", "เลิงนกทา", "ไทยเจริญ"]},
+  "ยะลา": {"lat": 6.5411, "lon": 101.2804, "amphoes": ["เมืองยะลา", "เบตง", "บันนังสตา", "ธารโต", "ยะหา", "รามัน", "กาบัง", "กรงปินัง"]},
+  "ร้อยเอ็ด": {"lat": 16.0538, "lon": 103.6520, "amphoes": ["เมืองร้อยเอ็ด", "เกษตรวิสัย", "ปทุมรัตต์", "จตุรพักตรพิมาน", "ธวัชบุรี", "พนมไพร", "โพนทอง", "โพธิ์ชัย", "หนองพอก", "เสลภูมิ", "สุวรรณภูมิ", "เมืองสรวง", "โพนทราย", "อาจสามารถ", "เมยวดี", "ศรีสมเด็จ", "จังหาร", "เชียงขวัญ", "หนองฮี", "ทุ่งเขาหลวง"]},
+  "ระนอง": {"lat": 9.9658, "lon": 98.6348, "amphoes": ["เมืองระนอง", "ละอุ่น", "กะเปอร์", "กระบุรี", "สุขสำราญ"]},
+  "ระยอง": {"lat": 12.6814, "lon": 101.2816, "amphoes": ["เมืองระยอง", "บ้านฉาง", "แกลง", "วังจันทร์", "บ้านค่าย", "ปลวกแดง", "เขาชะเมา", "นิคมพัฒนา"]},
+  "ราชบุรี": {"lat": 13.5283, "lon": 99.8134, "amphoes": ["เมืองราชบุรี", "จอมบึง", "สวนผึ้ง", "ดำเนินสะดวก", "บ้านโป่ง", "บางแพ", "โพธาราม", "ปากท่อ", "วัดเพลง", "บ้านคา"]},
+  "ลพบุรี": {"lat": 14.7995, "lon": 100.6534, "amphoes": ["เมืองลพบุรี", "พัฒนานิคม", "โคกสำโรง", "ชัยบาดาล", "ท่าวุ้ง", "บ้านหมี่", "ท่าหลวง", "สระโบสถ์", "โคกเจริญ", "ลำสนธิ", "หนองม่วง"]},
+  "ลำปาง": {"lat": 18.2888, "lon": 99.4928, "amphoes": ["เมืองลำปาง", "แม่เมาะ", "เกาะคา", "เสริมงาม", "งาว", "แจ้ห่ม", "วังเหนือ", "เถิน", "แม่พริก", "แม่ทะ", "สบปราบ", "ห้างฉัตร", "เมืองปาน"]},
+  "ลำพูน": {"lat": 18.5744, "lon": 99.0087, "amphoes": ["เมืองลำพูน", "แม่ทา", "บ้านโฮ่ง", "ลี้", "ทุ่งหัวช้าง", "ป่าซาง", "บ้านธิ", "เวียงหนองล่อง"]},
+  "เลย": {"lat": 17.4860, "lon": 101.7223, "amphoes": ["เมืองเลย", "นาด้วง", "เชียงคาน", "ปากชม", "ด่านซ้าย", "ภูเรือ", "ท่าลี่", "วังสะพุง", "ภูกระดึง", "ภูหลวง", "ผาขาว", "เอราวัณ", "หนองหิน"]},
+  "ศรีสะเกษ": {"lat": 15.1186, "lon": 104.3220, "amphoes": ["เมืองศรีสะเกษ", "ยางชุมน้อย", "กันทรารมย์", "กันทรลักษ์", "ขุขันธ์", "ไพรบึง", "ปรางค์กู่", "ขุนหาญ", "ราษีไศล", "อุทุมพรพิสัย", "บึงบูรพ์", "ห้วยทับทัน", "โนนคูณ", "ศรีรัตนะ", "น้ำเกลี้ยง", "วังหิน", "ภูสิงห์", "เมืองจันทร์", "เบญจลักษ์", "พยุห์", "โพธิ์ศรีสุวรรณ", "ศิลาลาด"]},
+  "สกลนคร": {"lat": 17.1611, "lon": 104.1486, "amphoes": ["เมืองสกลนคร", "กุสุมาลย์", "กุดบาก", "พรรณานิคม", "พังโคน", "วาริชภูมิ", "นิคมน้ำอูน", "วานรนิวาส", "คำตากล้า", "บ้านม่วง", "อากาศอำนวย", "สว่างแดนดิน", "ส่องดาว", "เต่างอย", "โคกศรีสุพรรณ", "เจริญศิลป์", "โพนนาแก้ว", "ภูพาน"]},
+  "สงขลา": {"lat": 7.1988, "lon": 100.5954, "amphoes": ["เมืองสงขลา", "สทิงพระ", "จะนะ", "นาทวี", "เทพา", "สะบ้าย้อย", "ระโนด", "กระแสสินธุ์", "รัตภูมิ", "สะเดา", "หาดใหญ่", "นาหม่อม", "ควนเนียง", "บางกล่ำ", "สิงหนคร", "คลองหอยโข่ง"]},
+  "สตูล": {"lat": 6.6238, "lon": 100.0674, "amphoes": ["เมืองสตูล", "ควนโดน", "ควนกาหลง", "ท่าแพ", "ละงู", "ทุ่งหว้า", "มะนัง"]},
+  "สมุทรปราการ": {"lat": 13.5991, "lon": 100.5998, "amphoes": ["เมืองสมุทรปราการ", "บางบ่อ", "บางพลี", "พระประแดง", "พระสมุทรเจดีย์", "บางเสาธง"]},
+  "สมุทรสงคราม": {"lat": 13.4098, "lon": 99.9990, "amphoes": ["เมืองสมุทรสงคราม", "บางคนที", "อัมพวา"]},
+  "สมุทรสาคร": {"lat": 13.5475, "lon": 100.2744, "amphoes": ["เมืองสมุทรสาคร", "กระทุ่มแบน", "บ้านแพ้ว"]},
+  "สระแก้ว": {"lat": 13.8140, "lon": 102.0583, "amphoes": ["เมืองสระแก้ว", "คลองหาด", "ตาพระยา", "วังน้ำเย็น", "วัฒนานคร", "อรัญประเทศ", "เขาฉกรรจ์", "โคกสูง", "วังสมบูรณ์"]},
+  "สระบุรี": {"lat": 14.5289, "lon": 100.9108, "amphoes": ["เมืองสระบุรี", "แก่งคอย", "หนองแค", "วิหารแดง", "หนองแซง", "บ้านหมอ", "ดอนพุด", "หนองโดน", "พระพุทธบาท", "เสาไห้", "มวกเหล็ก", "วังม่วง", "เฉลิมพระเกียรติ"]},
+  "สิงห์บุรี": {"lat": 14.8936, "lon": 100.4018, "amphoes": ["เมืองสิงห์บุรี", "บางระจัน", "ค่ายบางระจัน", "พรหมบุรี", "ท่าช้าง", "อินทร์บุรี"]},
+  "สุโขทัย": {"lat": 17.0056, "lon": 99.8264, "amphoes": ["เมืองสุโขทัย", "บ้านด่านลานหอย", "คีรีมาศ", "กงไกรลาศ", "ศรีสัชนาลัย", "ศรีสำโรง", "สวรรคโลก", "ศรีนคร", "ทุ่งเสลี่ยม"]},
+  "สุพรรณบุรี": {"lat": 14.4745, "lon": 100.1177, "amphoes": ["เมืองสุพรรณบุรี", "เดิมบางนางบวช", "ด่านช้าง", "บางปลาม้า", "ศรีประจันต์", "ดอนเจดีย์", "สองพี่น้อง", "สามชุก", "อู่ทอง", "หนองหญ้าไซ"]},
+  "สุราษฎร์ธานี": {"lat": 9.1382, "lon": 99.3217, "amphoes": ["เมืองสุราษฎร์ธานี", "กาญจนดิษฐ์", "ดอนสัก", "เกาะสมุย", "เกาะพะงัน", "ไชยา", "ท่าชนะ", "คีรีรัฐนิคม", "บ้านตาขุน", "พนม", "ท่าฉาง", "บ้านนาสาร", "บ้านนาเดิม", "เคียนซา", "เวียงสระ", "พระแสง", "พุนพิน", "ชัยบุรี", "วิภาวดี"]},
+  "สุรินทร์": {"lat": 14.8818, "lon": 103.4936, "amphoes": ["เมืองสุรินทร์", "ชุมพลบุรี", "ท่าตูม", "จอมพระ", "ปราสาท", "กาบเชิง", "รัตนบุรี", "สนม", "ศีขรภูมิ", "สังขะ", "ลำดวน", "สำโรงทาบ", "บัวเชด", "พนมดงรัก", "ศรีณรงค์", "เขวาสินรินทร์", "โนนนารายณ์"]},
+  "หนองคาย": {"lat": 17.8783, "lon": 102.7420, "amphoes": ["เมืองหนองคาย", "ท่าบ่อ", "เมืองหมี", "โพนพิสัย", "ศรีเชียงใหม่", "สังคม", "สระใคร", "เฝ้าไร่", "รัตนวาปี", "โพธิ์ตาก"]},
+  "หนองบัวลำภู": {"lat": 17.2044, "lon": 102.4407, "amphoes": ["เมืองหนองบัวลำภู", "นากลาง", "โนนสัง", "ศรีบุญเรือง", "สุวรรณคูหา", "นาวัง"]},
+  "อ่างทอง": {"lat": 14.5896, "lon": 100.4550, "amphoes": ["เมืองอ่างทอง", "ไชโย", "ป่าโมก", "โพธิ์ทอง", "แสวงหา", "วิเศษชัยชาญ", "สามโก้"]},
+  "อำนาจเจริญ": {"lat": 15.8584, "lon": 104.6258, "amphoes": ["เมืองอำนาจเจริญ", "ชานุมาน", "ปทุมราชวงศา", "พนา", "เสนางคนิคม", "หัวตะพาน", "ลืออำนาจ"]},
+  "อุดรธานี": {"lat": 17.4138, "lon": 102.7872, "amphoes": ["เมืองอุดรธานี", "กุดจับ", "หนองวัวซอ", "กุมภวาปี", "โนนสะอาด", "หนองหาน", "ทุ่งฝน", "ไชยวาน", "ศรีธาตุ", "วังสามหมอ", "บ้านดุง", "บ้านผือ", "น้ำโสม", "เพ็ญ", "สร้างคอม", "หนองแสง", "นายูง", "พิบูลย์รักษ์", "กู่แก้ว", "ประจักษ์ศิลปาคม"]},
+  "อุตรดิตถ์": {"lat": 17.6201, "lon": 100.0993, "amphoes": ["เมืองอุตรดิตถ์", "ตรอน", "ท่าปลา", "น้ำปาด", "ฟากท่า", "บ้านโคก", "พิชัย", "ลับแล", "ทองแสนขัน"]},
+  "อุทัยธานี": {"lat": 15.3835, "lon": 100.0246, "amphoes": ["เมืองอุทัยธานี", "ทัพทัน", "สว่างอารมณ์", "หนองฉาง", "หนองขาหย่าง", "บ้านไร่", "ลานสัก", "ห้วยคต"]},
+  "อุบลราชธานี": {"lat": 15.2287, "lon": 104.8564, "amphoes": ["เมืองอุบลราชธานี", "ศรีเมืองใหม่", "โขงเจียม", "เขื่องใน", "เขมราฐ", "เดชอุดม", "นาจะหลวย", "น้ำยืน", "บุณฑริก", "ตระการพืชผล", "กุดข้าวปุ้น", "ม่วงสามสิบ", "วารินชำราบ", "พิบูลมังสาหาร", "ตาลสุม", "โพธิ์ไทร", "สำโรง", "ดอนมดแดง", "สิรินธร", "ทุ่งศรีอุดม", "ปทุมราชวงศา", "นาเยีย", "นาตาล", "เหล่าเสือโก้ก", "สว่างวีระวงศ์", "น้ำขุ่น"]}
+};
+
+function initProvinceDropdown() {
+  const pSelect = document.getElementById('inProvince');
+  pSelect.innerHTML = '';
+  for (const pName in PROVINCES_DB) {
+    const opt = document.createElement('option');
+    opt.value = pName;
+    opt.textContent = pName;
+    pSelect.appendChild(opt);
+  }
+  pSelect.value = "กรุงเทพมหานคร";
+  onProvinceChange();
+}
+
+function onProvinceChange() {
+  const pName = document.getElementById('inProvince').value;
+  const pData = PROVINCES_DB[pName] || PROVINCES_DB["กรุงเทพมหานคร"];
+  const aSelect = document.getElementById('inAmphoe');
+  aSelect.innerHTML = '';
+  pData.amphoes.forEach(amp => {
+    const opt = document.createElement('option');
+    opt.value = amp;
+    opt.textContent = amp;
+    aSelect.appendChild(opt);
+  });
+}
+
+// =========================================================================
+// 2. ระบบจักรราศี & ตารางปฏิทินดาวย้าย 30 ปีเต็ม จากเว็บหลัก
+// =========================================================================
+const ZODIAC_NAMES = ["ราศีเมษ", "ราศีพฤษภ", "ราศีเมถุน", "ราศีกรกฎ", "ราศีสิงห์", "ราศีกันย์", "ราศีตุลย์", "ราศีพิจิก", "ราศีธนู", "ราศีมังกร", "ราศีกุมภ์", "ราศีมีน"];
+const THAI_HOUSES = ["ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ", "มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "วินาศ"];
+const SIGN_RULERS = [3, 6, 4, 2, 1, 4, 6, 3, 5, 7, 8, 5];
+const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const FIXED_WHEEL_SIGNS = [0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+
+const SUR_ANTANATI = [120, 96, 72, 120, 144, 168, 168, 144, 120, 72, 96, 120];
+const INGRESS_DATES = [
+  { m: 4, d: 13.5 }, { m: 5, d: 14.5 }, { m: 6, d: 15.0 }, { m: 7, d: 16.5 },
+  { m: 8, d: 16.5 }, { m: 9, d: 16.5 }, { m: 10, d: 17.5 }, { m: 11, d: 16.5 },
+  { m: 12, d: 15.5 }, { m: 1, d: 14.5 }, { m: 2, d: 13.5 }, { m: 3, d: 14.5 }
+];
+
+// =========================================================================
+// 3. ฟังก์ชันคำนวณเวลาพระอาทิตย์ขึ้นจริงในประเทศไทยตามปูมดาราศาสตร์ (จากเว็บหลัก)
+// =========================================================================
+function getExactThaiSunriseMinute(day, month, yearBE, lat = 13.78, lon = 100.543) {
+  var yCE = (yearBE > 2400) ? yearBE - 543 : yearBE;
+  var startOfYear = new Date(yCE, 0, 1);
+  var curDate = new Date(yCE, month - 1, day);
+  var dayOfYear = Math.floor((curDate - startOfYear) / (24 * 60 * 60 * 1000)) + 1;
+
+  var gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
+  var decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+    - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
+
+  var latRad = lat * Math.PI / 180.0;
+  var zenithRad = 90.833 * Math.PI / 180.0;
+
+  var cosHA = (Math.cos(zenithRad) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+  var hourAngle = Math.acos(Math.max(-1, Math.min(1, cosHA))) * (180.0 / Math.PI);
+
+  var eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+    - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+  
+  var lonOffsetMinutes = (105.0 - lon) * 4.0;
+  var timeOffset = eqtime - lonOffsetMinutes;
+  var sunriseMinutes = 720 - (4 * hourAngle) - timeOffset;
+
+  return Math.round(sunriseMinutes);
+}
+
+// =========================================================================
+// 5. คำนวณลัคนาสุริยยาตร์ไทยแท้ (ตัดตามอุทัยกาลจริงเว็บหลัก)
+// =========================================================================
+function calcAscendant(rawD, rawM, rawY, rawH, rawMin, lat, lon) {
+  let sunriseMin = getExactThaiSunriseMinute(rawD, rawM, rawY, lat, lon);
+  let birthMinsOfDay = rawH * 60 + rawMin;
+  let curD = rawD, curM = rawM, curY = rawY;
+  let elapsedFromSunrise = 0;
+
+  if (birthMinsOfDay < sunriseMin) {
+    let prevDate = new Date(curY - 543, curM - 1, curD - 1);
+    curD = prevDate.getDate();
+    curM = prevDate.getMonth() + 1;
+    curY = prevDate.getFullYear() + 543;
+    elapsedFromSunrise = (1440 - sunriseMin) + birthMinsOfDay;
+  } else {
+    elapsedFromSunrise = birthMinsOfDay - sunriseMin;
+  }
+
+  let sunSign = 0, baseEntry = 13.5;
+  for (let i = 0; i < 12; i++) {
+    if (curM === INGRESS_DATES[i].m) {
+      if (curD >= Math.floor(INGRESS_DATES[i].d)) {
+        sunSign = i;
+        baseEntry = INGRESS_DATES[i].d;
+      } else {
+        sunSign = (i + 11) % 12;
+        baseEntry = INGRESS_DATES[sunSign].d;
+      }
+      break;
+    }
+  }
+
+  let sunDegree = (curD >= baseEntry) ? (curD - baseEntry) : (30 - (baseEntry - curD));
+  if (sunDegree < 0) sunDegree = 0;
+  if (sunDegree >= 30) sunDegree = 29.99;
+
+  let firstSignDuration = SUR_ANTANATI[sunSign];
+  let remainingFirstSign = firstSignDuration * ((30 - sunDegree) / 30);
+  let ascSign = sunSign;
+  let leftMins = elapsedFromSunrise;
+
+  if (leftMins <= remainingFirstSign) {
+    ascSign = sunSign;
+  } else {
+    leftMins -= remainingFirstSign;
+    ascSign = (ascSign + 1) % 12;
+    while (leftMins > SUR_ANTANATI[ascSign]) {
+      leftMins -= SUR_ANTANATI[ascSign];
+      ascSign = (ascSign + 1) % 12;
+    }
+  }
+  return { ascSign, sunSign, sunriseMin };
+}
+
+let calcState = null;
+
+// =========================================================================
+// 7. จัดการเมื่อกดปุ่มคำนวณ
+// =========================================================================
+function handleCalculate() {
+  const name = document.getElementById('inName').value.trim() || "เจ้าชะตา";
+  const bD = parseInt(document.getElementById('inDay').value, 10);
+  const bM = parseInt(document.getElementById('inMonth').value, 10);
+  const bY = parseInt(document.getElementById('inYearBE').value, 10);
+  const bH = parseInt(document.getElementById('inHour').value, 10) || 0;
+  const bMin = parseInt(document.getElementById('inMinute').value, 10) || 0;
+
+  const pName = document.getElementById('inProvince').value;
+  if (!pName) {
+    alert("กรุณาเลือกจังหวัดเกิดครับ");
+    return;
+  }
+  const pData = PROVINCES_DB[pName] || PROVINCES_DB["กรุงเทพมหานคร"] || { lat: 13.7563, lon: 100.5018 };
+  const ampName = document.getElementById('inAmphoe').value;
+
+  const tD = parseInt(document.getElementById('inTransitDay').value, 10);
+  const tM = parseInt(document.getElementById('inTransitMonth').value, 10);
+  const tY = parseInt(document.getElementById('inTransitYearBE').value, 10);
+  const tH = parseInt(document.getElementById('inTransitHour').value, 10) || 0;
+  const tMin = parseInt(document.getElementById('inTransitMinute').value, 10) || 0;
+
+  if (!bD || !bM || !bY) {
+    alert("กรุณาระบุวันเดือนปีเกิดให้ครบถ้วนครับ");
+    return;
+  }
+  if (!tD || !tM || !tY) {
+    alert("กรุณาระบุวันจรให้ครบถ้วนครับ");
+    return;
+  }
+
+  // 1. คำนวณลัคนาและอุทัยกาลจริง
+  const { ascSign, sunriseMin } = calcAscendant(bD, bM, bY, bH, bMin, pData.lat, pData.lon);
+
+  // 2. คำนวณดาวกำเนิด (เวลาจริง ไม่ตัดวันย้อนหลัง)
+  const planetsNatal = calcExactPlanets(bY, bM, bD, bH, bMin);
+
+  // 3. คำนวณดาวจร (ณ วันที่และเวลาจรที่เลือกจริง)
+  let tYearCE = (tY > 2400) ? (tY - 543) : tY;
+  let targetTransitDate = new Date(tYearCE, tM - 1, tD, tH, tMin);
+  const planetsTransit = calculateAllTransitPlanets(targetTransitDate);
+
+  calcState = {
+    name, bD, bM, bY, bH, bMin, tD, tM, tY, tH, tMin, targetTransitDate,
+    ascSign,
+    planetsNatal,
+    planetsTransit
+  };
+  window.calcState = calcState;
+
+  const sH = Math.floor(sunriseMin / 60);
+  const sM = sunriseMin % 60;
+  const sunriseStr = `${String(sH).padStart(2,'0')}:${String(sM).padStart(2,'0')} น.`;
+
+  document.getElementById('emptyNotice').style.display = 'none';
+  const predEl = document.getElementById('predictionContainer');
+  predEl.style.display = 'block';
+  if (window.innerWidth >= 769 && window.innerWidth <= 1280) { predEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+  document.getElementById('dspName').textContent = name;
+  document.getElementById('dspBirth').textContent = `${bD}/${bM}/${bY} เวลา ${String(bH).padStart(2,'0')}:${String(bMin).padStart(2,'0')} น.`;
+  document.getElementById('dspAsc').textContent = ZODIAC_NAMES[ascSign];
+  document.getElementById('dspSunrise').textContent = `${sunriseStr} (พิกัด จ.${pName})`;
+  document.getElementById('dspLoc').textContent = `จ.${pName} - อ.${ampName}`;
+  document.getElementById('dspTransit').textContent = `${tD}/${tM}/${tY} เวลา ${String(tH).padStart(2,'0')}:${String(tMin).padStart(2,'0')} น.`;
+
+  drawWheelFixedZodiac(ascSign, planetsNatal, planetsTransit);
+  renderFreeView();
+
+  const vipBox = document.getElementById('transit-vip-box');
+  const freeBox = document.getElementById('transit-free-box');
+  const isVipTabActive = document.getElementById('btn-transit-vip') && document.getElementById('btn-transit-vip').classList.contains('active');
+
+  if (isVipTabActive) {
+    renderTransitAtHome();
+    if (vipBox) vipBox.style.display = 'block';
+    if (freeBox) freeBox.style.display = 'none';
+  } else {
+    if (vipBox) vipBox.style.display = 'none';
+    if (freeBox) freeBox.style.display = 'block';
+  }
+}
+
+window.handleCalculate = handleCalculate;
+
+// =========================================================================
+// 8. ฟังก์ชันวาดกงล้อดวง
+// =========================================================================
+function drawWheelFixedZodiac(ascSign, pNatal, pTransit) {
+  const svg = document.getElementById('astroWheelSvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  
+  const cx = 270, cy = 270;
+  const rBorderOut = 256;
+  const rTransitDashed = 238;
+  const rTransitIn = 202;
+  const rHouseIn = 164;
+  const rNatalIn = 118;
+  const rZodiacIn = 86;
+  const rRulerIn = 62;
+  const rCenter = 62;
+
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rBorderOut}" fill="#ffffff" stroke="#c59b27" stroke-width="3"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rTransitDashed}" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rTransitIn}" fill="#a67c1e" stroke="#d4af37" stroke-width="1.8"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rHouseIn}" fill="#ffffff" stroke="#a67c1e" stroke-width="2"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rNatalIn}" fill="#eab308" stroke="#8c6214" stroke-width="1.5"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rZodiacIn}" fill="#ca8a04" stroke="#854d0e" stroke-width="1.5"/>`;
+  
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rCenter}" fill="#6b4411" stroke="#f59e0b" stroke-width="2.5"/>`;
+  svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${rCenter - 3}" fill="#4a2e0a"/>`;
+  svg.innerHTML += `<text x="${cx}" y="${cy - 6}" fill="#ffd700" font-size="11" font-weight="700" text-anchor="middle">ลัคนา</text>`;
+  svg.innerHTML += `<text x="${cx}" y="${cy + 13}" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${ZODIAC_NAMES[ascSign].replace("ราศี","")}</text>`;
+
+  for (let i = 0; i < 12; i++) {
+    let startAngle = -105 + (i * 30);
+    let endAngle = startAngle + 30;
+    let midAngle = startAngle + 15;
+
+    let radStart = startAngle * Math.PI / 180;
+    let radEnd = endAngle * Math.PI / 180;
+    let radMid = midAngle * Math.PI / 180;
+
+    let x1 = cx + rCenter * Math.cos(radStart);
+    let y1 = cy + rCenter * Math.sin(radStart);
+    let x2 = cx + rBorderOut * Math.cos(radStart);
+    let y2 = cy + rBorderOut * Math.sin(radStart);
+    svg.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c59b27" stroke-width="1.2"/>`;
+
+    let zIdx = FIXED_WHEEL_SIGNS[i];
+    let zodiacName = ZODIAC_NAMES[zIdx].replace("ราศี", "");
+    let houseIndex = (zIdx - ascSign + 12) % 12;
+    let houseName = THAI_HOUSES[houseIndex];
+    let rulerStar = SIGN_RULERS[zIdx];
+
+    let rRulerPos = (rRulerIn + rZodiacIn) / 2;
+    let rx = cx + rRulerPos * Math.cos(radMid);
+    let ry = cy + rRulerPos * Math.sin(radMid);
+    svg.innerHTML += `<text x="${rx}" y="${ry + 4}" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">${rulerStar}</text>`;
+
+    let rZPos = (rZodiacIn + rNatalIn) / 2;
+    let zx = cx + rZPos * Math.cos(radMid);
+    let zy = cy + rZPos * Math.sin(radMid);
+    svg.innerHTML += `<text x="${zx}" y="${zy + 4}" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">${zodiacName}</text>`;
+
+    let rNPos = (rNatalIn + rHouseIn) / 2;
+    let nx = cx + rNPos * Math.cos(radMid);
+    let ny = cy + rNPos * Math.sin(radMid);
+
+    let natalStars = [];
+    for (let [pNum, pSign] of Object.entries(pNatal)) {
+      if (parseInt(pSign) === zIdx) natalStars.push(pNum);
+    }
+    if (natalStars.length > 0) {
+      svg.innerHTML += `<text x="${nx}" y="${ny + 7}" fill="#1e3a8a" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="3">${natalStars.join(' ')}</text>`;
+    }
+
+    let rHPos = (rHouseIn + rTransitIn) / 2;
+    let hx = cx + rHPos * Math.cos(radMid);
+    let hy = cy + rHPos * Math.sin(radMid);
+    svg.innerHTML += `<text x="${hx}" y="${hy + 4}" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">${houseName}</text>`;
+
+    let rTPos = (rTransitIn + rBorderOut) / 2;
+    let tx = cx + rTPos * Math.cos(radMid);
+    let ty = cy + rTPos * Math.sin(radMid);
+
+    let transitStars = [];
+    for (let [pNum, pSign] of Object.entries(pTransit)) {
+      if (parseInt(pSign) === zIdx) transitStars.push(pNum);
+    }
+    if (transitStars.length > 0) {
+      let starHtml = transitStars.map((s, sIdx) => {
+        return `<tspan fill="#ea580c" dx="${sIdx === 0 ? 0 : 3}">${s}</tspan>`;
+      }).join('');
+      svg.innerHTML += `<text x="${tx}" y="${ty + 7}" font-size="21" font-weight="700" text-anchor="middle">${starHtml}</text>`;
+    }
+  }
+}
+
+// =========================================================================
+// 9. ระบบพยากรณ์โหราศาสตร์ไทยแบบเจาะลึก
+// =========================================================================
+
+const PLANET_ASTRO_MEANING = {
+  1: {
+    name: "ดาวอาทิตย์ (๑)",
+    core: "เกียรติยศ ชื่อเสียง อำนาจวาสนา ตำแหน่งหน้าที่การงาน และการยอมรับนับถือจากผู้ใหญ่",
+    workFinance: "โดดเด่นในการสร้างผลงานเชิงประจักษ์ ได้รับมอบหมายงานสำคัญ หรือมีโอกาสก้าวขึ้นเป็นผู้นำ การเงินเติบโตจากตำแหน่งหน้าที่และความรับผิดชอบ",
+    loveSocial: "ตกเป็นเป้าสายตาของผู้คนรอบข้างและผู้มีอำนาจ ระวังปัญหาเรื่องทิฐิมานะหรือความเชื่อมั่นในตัวเองสูงเกินไปจนกระทบความสัมพันธ์",
+    advice: "เน้นความโปร่งใส รักษาคำพูด และแสดงความอ่อนน้อมต่อผู้หลักผู้ใหญ่เพื่อเปิดทางสะดวก",
+    remedy: "ทำบุญเติมน้ำมันตะเกียง ถวายหลอดไฟ หรือบูชาพระประจำวันอาทิตย์เพื่อเสริมบารมี"
+  },
+  2: {
+    name: "ดาวจันทร์ (๒)",
+    core: "อารมณ์ความรู้สึก เสน่ห์เมตตา การเจรจาค้าขาย และกระแสเงินสดหมุนเวียน",
+    workFinance: "งานด้านบริการ อาหาร เครื่องดื่ม หรือการเจรจาสื่อสารทำเงินได้ดี กระแสเงินสดหมุนเวียนคล่องตัวตามความขยัน",
+    loveSocial: "มีเสน่ห์เป็นที่รักของคนรอบข้าง แต่อารมณ์อาจอ่อนไหวง่าย หวั่นไหวกับคำพูดคนอื่นได้ง่าย",
+    advice: "ใช้วิจารณญาณให้รอบคอบ อย่าตัดสินใจเรื่องใหญ่ด้วยความรู้สึกชั่ววูบหรือความเกรงใจ",
+    remedy: "ทำบุญน้ำดื่ม ถวายผ้าไตร หรือบูชาพระประจำวันจันทร์เพื่อความสงบมั่นคงทางจิตใจ"
+  },
+  3: {
+    name: "ดาวอังคาร (๓)",
+    core: "พลังงาน ความกล้าหาญ การบุกเบิก การแข่งขัน และการฟันฝ่าอุปสรรค",
+    workFinance: "เหมาะกับงานช่าง วิศวกรรม งานลุย งานแข่งขัน หรือการขยายกิจการใหม่ๆ รายได้มาจากการลงมือทำอย่างจริงจัง",
+    loveSocial: "ความสัมพันธ์ตรงไปตรงมาแต่ค่อนข้างดุดัน ระวังความใจร้อน การปะทะคารม หรืออุบัติเหตุจากการเร่งรีบ",
+    advice: "เปลี่ยนพลังความร้อนรนเป็นการขับเคลื่อนงาน ออกกำลังกายระบายพลังงาน และระวังอุบัติเหตุ",
+    remedy: "บริจาคโลหิต เครื่องมือแพทย์ ไถ่ชีวิตโคกระบือ หรือบูชาพระประจำวันอังคาร"
+  },
+  4: {
+    name: "ดาวพุธ (๔)",
+    core: "สติปัญญา วาจาสิทธิ์ การเจรจาค้าขาย เอกสารสัญญา และสื่อออนไลน์",
+    workFinance: "การเจรจาต่อรอง การค้าขาย การทำสัญญา และงานเขียนสร้างผลกำไรและความสำเร็จเป็นกอบเป็นกำ",
+    loveSocial: "มนุษยสัมพันธ์ดี คุยสนุก ปรับตัวเก่ง มีเกณฑ์ได้พบปะพูดคุยเจรจาเรื่องสำคัญกับมิตรสหาย",
+    advice: "ตรวจสอบความถูกต้องของเอกสาร ตัวเลข และสัญญาทุกฉบับให้รอบคอบก่อนลงมือ",
+    remedy: "ทำบุญบริจาคหนังสือเรียน สื่อการสอน หรือบูชาพระประจำวันพุธเพื่อเสริมวาจาสิทธิ์"
+  },
+  5: {
+    name: "ดาวพฤหัสบดี (๕)",
+    core: "ปัญญาบารมี คุณธรรม ความสำเร็จมั่นคง และผู้ใหญ่อุปถัมภ์ค้ำชู",
+    workFinance: "งานสุจริตเจริญก้าวหน้ามั่นคง มีเกณฑ์ได้เลื่อนขั้น เลื่อนตำแหน่ง หรือได้ทุนทรัพย์และการสนับสนุนจากผู้ใหญ่",
+    loveSocial: "ความสัมพันธ์ดำเนินไปอย่างมีเหตุมีผล ได้รับคำปรึกษาและกัลยาณมิตรที่ดีคอยช่วยเหลือ",
+    advice: "เป็นจังหวะทองของการศึกษาต่อ วางแผนชีวิตระยะยาว และสร้างรากฐานความมั่นคง",
+    remedy: "ทำบุญตักบาตร ถวายสังฆทาน ยารักษาโรค หรือบูชาพระประจำวันพฤหัสบดี"
+  },
+  6: {
+    name: "ดาวศุกร์ (๖)",
+    core: "การเงิน ความสุขความสมหวัง ศิลปะ ความสวยงาม และเสน่ห์ดึงดูดใจ",
+    workFinance: "การเงินสะพัด มีโชคลาภด้านทรัพย์สิน งานแฟชั่น บันเทิง ความสวยความงามสร้างรายได้ยอดเยี่ยม",
+    loveSocial: "หัวใจชุ่มชื่น มีเสน่ห์แพรวพราว คนมีคู่รักใคร่กลมเกลียว คนโสดมีเกณฑ์พบรักถูกใจ",
+    advice: "บริหารเงินทองให้สมดุล ระวังการใช้จ่ายตามใจตัวเองหรือความลุ่มหลงมัวเมา",
+    remedy: "ทำบุญถวายดอกไม้หอม อาหารหวานคาว หรือบูชาพระประจำวันศุกร์"
+  },
+  7: {
+    name: "ดาวเสาร์ (๗)",
+    core: "ภาระความรับผิดชอบ ความอดทน โครงสร้างระยะยาว และอสังหาริมทรัพย์",
+    workFinance: "งานหนักหน่วงและละเอียดอ่อน แต่ผลลัพธ์จะสร้างรากฐานความมั่งคั่งระยะยาวอย่างถาวร",
+    loveSocial: "ความสัมพันธ์จริงจังแต่นิ่งเงียบ อาจไม่มีเวลาหวานชื่นเพราะภาระหน้าที่รุมเร้า",
+    advice: "ใช้ความอดทน ค่อยๆ แก้ไขปัญหาทีละเปลาะ อย่าใจร้อนเร่งรัดผลลัพธ์",
+    remedy: "ทำบุญสร้างเสนาสนะ ถวายกระเบื้องมุงหลังคา หรือบูชาพระประจำวันเสาร์"
+  },
+  8: {
+    name: "พระราหู (๘)",
+    core: "การพลิกผันฉับพลัน โลกออนไลน์ ต่างประเทศ เล่ห์กล และนวัตกรรม",
+    workFinance: "สร้างรายได้ก้อนโตจากช่องทางออนไลน์ ธุรกิจนำเข้าส่งออก หรือการพลิกแพลงกลยุทธ์แปลกใหม่",
+    loveSocial: "ดึงดูดคนแปลกใหม่หรือชาวต่างชาติ ระวังความลุ่มหลงมัวเมาหรือความสัมพันธ์ซับซ้อน",
+    advice: "ใช้สติปัญญาไตร่ตรองให้รอบคอบ อย่าโลภหลงเชื่ออะไรง่ายๆ เน้นทำธุรกิจบนความถูกต้อง",
+    remedy: "ทำบุญช่วยเหลือผู้พิการทางสายตา แสงสว่าง หรือบูชาพระประจำวันพุธกลางคืน"
+  },
+  9: {
+    name: "พระเกตุ (๙)",
+    core: "สิ่งศักดิ์สิทธิ์คุ้มครอง สัญชาตญาณแม่นยำ ความแคล้วคลาด และการเดินทางไกล",
+    workFinance: "งานติดขัดมีทางออกปาฏิหาริย์ ได้โชคลาภจากสิ่งศักดิ์สิทธิ์หรือการเดินทางไกลต่างประเทศ",
+    loveSocial: "ความผูกพันทางจิตใจสูง แม้บางครั้งแนวคิดไม่ตรงกันแต่ดูแลกันได้ดี",
+    advice: "หมั่นทำบุญสวาปายะ เชื่อมั่นในสัญชาตญาณและลางสังหรณ์อันดีงามของตนเอง",
+    remedy: "นั่งสมาธิ สวดมนต์ บูชาสิ่งศักดิ์สิทธิ์ประจำตัวเพื่อเสริมสิริมงคล"
+  },
+  0: {
+    name: "ดาวมฤตยู (๐)",
+    core: "การปฏิวัติเปลี่ยนแปลง เทคโนโลยี AI นวัตกรรมล้ำสมัย และสิ่งคาดไม่ถึง",
+    workFinance: "ปรับเปลี่ยนรูปแบบการทำงานครั้งใหญ่ นำเทคโนโลยีมาสร้างโอกาสทำเงินล้ำหน้าคู่แข่ง",
+    loveSocial: "ต้องการอิสระและความเข้าใจในตัวตน คบหากลุ่มคนแนวคิดล้ำสมัยหรือรักอิสระ",
+    advice: "เปิดรับความเปลี่ยนแปลงอย่างมีสติ อย่ายึดติดวิธีเก่า ยิ่งปรับตัวไว ยิ่งได้เปรียบ",
+    remedy: "บริจาคเครื่องมือแพทย์ โรงพยาบาล หรือทำบุญโลงศพเพื่อแก้เคล็ดดวงชะตา"
+  }
+};
+
+const HOUSE_ASTRO_MEANING = [
+  { name: "ตนุ (ตัวตน/วาสนา)", area: "ตัวตน ความคิด สุขภาพกายใจ บุคลิกภาพ และทิศทางชีวิตโดยรวมของเจ้าชะตา", focus: "ส่งผลโดยตรงต่อการตัดสินใจ ความมั่นใจ และภาพลักษณ์ของคุณในสายตาผู้อื่น" },
+  { name: "กดุมภะ (การเงิน/ทรัพย์สิน)", area: "รายได้หลัก กระแสเงินสด ทรัพย์สินเงินทอง และการทำมาหากิน", focus: "ส่งผลโดยตรงต่อสภาพคล่องทางการเงิน โอกาสสร้างรายได้ และการบริหารทรัพย์สิน" },
+  { name: "สหัชชะ (สังคม/การเดินทาง)", area: "เพื่อนฝูง พี่น้อง การติดต่อประสานงาน การเจรจาสื่อสาร และการเดินทางระยะใกล้", focus: "ส่งผลต่อความสัมพันธ์กับคนรอบข้าง การเข้าสังคม และความสำเร็จในการเจรจา" },
+  { name: "พันธุ (ครอบครัว/หลักฐาน)", area: "ครอบครัว ญาติผู้ใหญ่ บ้านเรือน ที่ดิน ยานพาหนะ และความมั่นคงพื้นฐานของชีวิต", focus: "ส่งผลต่อความสงบสุขภายในครอบครัว และการซื้อขายหรือปรับปรุงทรัพย์สินชิ้นใหญ่" },
+  { name: "ปุตตะ (บริวาร/สิ่งใหม่)", area: "บุตรหลาน บริวาร ลูกน้อง การเริ่มต้นโปรเจกต์ใหม่ การเสี่ยงโชค และความรักครั้งใหม่", focus: "ส่งผลต่อการริเริ่มสิ่งใหม่ๆ ความคิดสร้างสรรค์ และผู้ที่อยู่ใต้การดูแล" },
+  { name: "อริ (อุปสรรค/หนี้สิน)", area: "ปัญหาอุปสรรค คู่แข่งทางการค้า ภาระหนี้สิน และการเจ็บป่วยเล็กน้อย", focus: "เป็นจุดที่ต้องใช้ความพยายามแก้ไขปัญหา ระวังความขัดแย้งและการแบกรับภาระ" },
+  { name: "ปัตนิ (คู่ครอง/หุ้นส่วน)", area: "คู่ครอง คนรัก หุ้นส่วนทางธุรกิจ คู่สัญญา และเพศตรงข้ามที่เข้ามาเกี่ยวข้อง", focus: "ส่งผลต่อชีวิตคู่ การตกลงทำสัญญาร่วมกัน และความร่วมมือกับหุ้นส่วน" },
+  { name: "มรณะ (การเปลี่ยนแปลง/ต่างถิ่น)", area: "การสูญเสีย การพลัดพราก การเดินทางไกล ต่างประเทศ มรดก และโรคภัยไข้เจ็บ", focus: "เป็นจังหวะของการจบสิ่งเก่าเพื่อเริ่มต้นใหม่ หรือต้องห่างไกลจากถิ่นฐานเดิม" },
+  { name: "ศุภะ (ความเจริญ/ผู้ใหญ่)", area: "ความสำเร็จ ความก้าวหน้า ผู้หลักผู้ใหญ่ ศาสนา การศึกษาต่อ และการเดินทางไกล", focus: "ส่งผลต่อเกียรติยศชื่อเสียง ความสงบสุขในชีวิต และการได้รับการสนับสนุนเกื้อกูล" },
+  { name: "กัมมะ (การงาน/อาชีพ)", area: "หน้าที่การงาน ธุรกิจ อาชีพหลัก ความรับผิดชอบ และผลงานที่ปรากฏสู่สาธารณะ", focus: "ส่งผลต่อความก้าวหน้าในสายอาชีพ ตำแหน่งหน้าที่ และภาระงานที่ต้องรับผิดชอบ" },
+  { name: "ลาภะ (โชคลาภ/ความสำเร็จ)", area: "โชคลาภ ผลประโยชน์ รายได้พิเศษ มิตรสหายที่ให้คุณ และความสมหวังดังปรารถนา", focus: "เป็นจังหวะของการเก็บเกี่ยวผลประโยชน์ รางวัลชีวิต และโอกาสดีๆ ที่หลั่งไหลเข้ามา" },
+  { name: "วินาศ (เบื้องหลัง/เรื่องลับ)", area: "เรื่องปิดบังซ่อนเร้น ความเสียหายที่ไม่คาดฝัน การทำงานอยู่เบื้องหลัง และการปลีกวิเวก", focus: "ต้องระวังความลับรั่วไหลหรือรายจ่ายแฝง แต่เหมาะกับการวางแผนกลยุทธ์อยู่เบื้องหลัง" }
+];
+
+function getStarDignityDetail(p, sign) {
+  const table = {
+    1: { 
+      0: { label: "(มหาอุจจ์)", desc: "สถิตราศีเมษได้ตำแหน่งมหาอุจจ์ พลังอำนาจและเกียรติยศพุ่งสูงสุด โดดเด่นเป็นสง่าและเป็นที่ยอมรับอย่างกว้างขวาง" }, 
+      4: { label: "(เกษตร)", desc: "สถิตราศีสิงห์ได้ตำแหน่งเกษตร มั่นคงเป็นปึกแผ่น สร้างชื่อเสียงและความสำเร็จได้อย่างยาวนานและมั่นคง" }, 
+      6: { label: "(นิจ)", desc: "สถิตราศีตุลย์ได้ตำแหน่งนิจ กำลังอ่อนแรงลง ต้องใช้ความพยายามและอดทนมากกว่าปกติจึงจะประสบความสำเร็จ" }, 
+      10: { label: "(ประ)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งประ ต้องพึ่งพาเครือข่ายหรือปรับตัวเข้ากับเงื่อนไขรอบตัวจึงจะขับเคลื่อนงานได้" } 
+    },
+    2: { 
+      1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ เสน่ห์เมตตามหานิยมสูงสุด ได้รับการสนับสนุนและการเงินคล่องตัวเป็นพิเศษ" }, 
+      3: { label: "(เกษตร)", desc: "สถิตราศีกรกฎได้ตำแหน่งเกษตร จิตใจอบอุ่น มั่นคง บริบูรณ์ด้วยความสุขและความผูกพันในครอบครัว" }, 
+      7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ อารมณ์อ่อนไหวง่าย เกิดความกังวลหรือความไม่สบายใจในเรื่องรอบตัว" }, 
+      9: { label: "(ประ)", desc: "สถิตราศีมังกรได้ตำแหน่งประ ต้องแบกรับความรู้สึกหรือความรับผิดชอบที่ต้องเสียสละเพื่อผู้อื่น" } 
+    },
+    3: { 
+      9: { label: "(มหาอุจจ์)", desc: "สถิตราศีมังกรได้ตำแหน่งมหาอุจจ์ พลังความกล้าหาญและเด็ดขาดสูงสุด ลุยงานบรรลุเป้าหมายได้อย่างรวดเร็ว" }, 
+      0: { label: "(เกษตร)", desc: "สถิตราศีเมษได้ตำแหน่งเกษตร มีความกระตือรือร้นและพลังขับเคลื่อนสูง กล้าคิดกล้าลงมือทำ" }, 
+      7: { label: "(เกษตร)", desc: "สถิตราศีพิจิกได้ตำแหน่งเกษตร มีความมุ่งมั่นลึกซึ้ง วางแผนรอบคอบ และกัดไม่ปล่อยจนสำเร็จ" }, 
+      3: { label: "(นิจ)", desc: "สถิตราศีกรกฎได้ตำแหน่งนิจ พลังขับเคลื่อนแผ่วลง ระวังความใจร้อนหรือความหงุดหงิดที่ทำให้เสียจังหวะ" }, 
+      1: { label: "(ประ)", desc: "สถิตราศีพฤษภได้ตำแหน่งประ ถูกจำกัดอิสระในการลุยงาน ต้องใช้ความนุ่มนวลและประนีประนอม" }, 
+      6: { label: "(ประ)", desc: "สถิตราศีตุลย์ได้ตำแหน่งประ เกิดความลังเลในการตัดสินใจ ต้องคอยรับฟังความเห็นรอบข้าง" } 
+    },
+    4: { 
+      5: { label: "(มหาอุจจ์)", desc: "สถิตราศีกันย์ได้ตำแหน่งมหาอุจจ์ สติปัญญาและวาทศิลป์เฉียบแหลมสูงสุด เจรจาค้าขายให้ผลกำไรงาม" }, 
+      2: { label: "(เกษตร)", desc: "สถิตราศีเมถุนได้ตำแหน่งเกษตร การสื่อสารลื่นไหล ไหวพริบดีเยี่ยม ผู้คนเชื่อถือในคำพูดและการเจรจา" }, 
+      11: { label: "(นิจ)", desc: "สถิตราศีมีนได้ตำแหน่งนิจ ระวังการสื่อสารคลาดเคลื่อน เอกสารตกหล่น หรือความเข้าใจผิด" }, 
+      8: { label: "(ประ)", desc: "สถิตราศีธนูได้ตำแหน่งประ คำพูดอาจถูกตีความผิดเพี้ยน เน้นการกระทำและตรวจสอบข้อมูลให้ชัวร์" } 
+    },
+    5: { 
+      3: { label: "(มหาอุจจ์)", desc: "สถิตราศีกรกฎได้ตำแหน่งมหาอุจจ์ ผู้ใหญ่เมตตาอุปถัมภ์สูงสุด มีเกณฑ์เลื่อนขั้นและปัญญาแตกฉาน" }, 
+      8: { label: "(เกษตร)", desc: "สถิตราศีธนูได้ตำแหน่งเกษตร คุณธรรมและความรู้นำพาความสำเร็จมั่นคง ผู้ใหญ่ให้การยอมรับ" }, 
+      11: { label: "(เกษตร)", desc: "สถิตราศีมีนได้ตำแหน่งเกษตร บารมีสูงส่ง มีกัลยาณมิตรคอยช่วยเหลือเกื้อหนุนอย่างดีเยี่ยม" }, 
+      9: { label: "(นิจ)", desc: "สถิตราศีมังกรได้ตำแหน่งนิจ ผู้ใหญ่อาจช่วยเหลือได้จำกัด ต้องอาศัยความสามารถของตนเองเป็นหลัก" }, 
+      2: { label: "(ประ)", desc: "สถิตราศีเมถุนได้ตำแหน่งประ แนวคิดอาจไม่ตรงกับผู้ใหญ่ ต้องเปิดใจรับฟังมุมมองที่หลากหลาย" }, 
+      5: { label: "(ประ)", desc: "สถิตราศีกันย์ได้ตำแหน่งประ ระวังเรื่องรายละเอียดจุกจิก ยึดหลักเหตุผลและความยืดหยุ่น" } 
+    },
+    6: { 
+      11: { label: "(มหาอุจจ์)", desc: "สถิตราศีมีนได้ตำแหน่งมหาอุจจ์ เสน่ห์และความสุขสมหวังโดดเด่นที่สุด การเงินสะพัดและความรักหวานชื่น" }, 
+      1: { label: "(เกษตร)", desc: "สถิตราศีพฤษภได้ตำแหน่งเกษตร การเงินมั่นคง รสนิยมดี มีความสุขสบายและได้รับความรักที่จริงใจ" }, 
+      6: { label: "(เกษตร)", desc: "สถิตราศีตุลย์ได้ตำแหน่งเกษตร สมดุลทั้งการเงินและความสัมพันธ์ เข้ากับผู้คนได้ง่ายและมีเสน่ห์" }, 
+      5: { label: "(นิจ)", desc: "สถิตราศีกันย์ได้ตำแหน่งนิจ ระวังความกังวลใจเรื่องการเงินหรือความรักที่คาดหวังได้ยาก" }, 
+      0: { label: "(ประ)", desc: "สถิตราศีเมษได้ตำแหน่งประ การเงินและความรู้สึกผันผวนตามอารมณ์ ควบคุมการใช้จ่ายให้ดี" }, 
+      7: { label: "(ประ)", desc: "สถิตราศีพิจิกได้ตำแหน่งประ อารมณ์ความรู้สึกอ่อนไหวง่าย เปิดใจพูดคุยกันด้วยเหตุผลจะช่วยได้" } 
+    },
+    7: { 
+      6: { label: "(มหาอุจจ์)", desc: "สถิตราศีตุลย์ได้ตำแหน่งมหาอุจจ์ ความอดทนและความรับผิดชอบสร้างความสำเร็จใหญ่หลวงในระยะยาว" }, 
+      9: { label: "(เกษตร)", desc: "สถิตราศีมังกรได้ตำแหน่งเกษตร ความหนักแน่นมั่นคงสูง ผลงานที่สร้างไว้ให้ผลตอบแทนคุ้มค่าถาวร" }, 
+      10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร วางแผนอนาคตได้เฉียบขาด มีเครือข่ายและเพื่อนฝูงหนุนหลังจากใจจริง" }, 
+      0: { label: "(นิจ)", desc: "สถิตราศีเมษได้ตำแหน่งนิจ เหน็ดเหนื่อยกับภาระหน้าที่หรือมีความล่าช้า ต้องใจเย็นและค่อยๆ แก้ปัญหา" }, 
+      3: { label: "(ประ)", desc: "สถิตราศีกรกฎได้ตำแหน่งประ อึดอัดใจเรื่องที่อยู่อาศัยหรือครอบครัว ต้องใช้ความอดทนสูง" }, 
+      4: { label: "(ประ)", desc: "สถิตราศีสิงห์ได้ตำแหน่งประ ภาระงานกดดันให้เครียดง่าย ควรจัดสรรเวลาพักผ่อนให้เหมาะสม" } 
+    },
+    8: { 
+      1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ ไหวพริบปฏิภาณสูง กล้าได้กล้าเสีย พลิกวิกฤตเป็นโอกาสทำเงินได้ยอดเยี่ยม" }, 
+      10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร ทันยุคสมัย ใช้เทคโนโลยีและเครือข่ายสร้างความสำเร็จได้อย่างมั่นคง" }, 
+      7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ ระวังอารมณ์ชั่ววูบหรือการตัดสินใจที่เสี่ยงเกินไป ควรใช้สติไตร่ตรอง" }, 
+      4: { label: "(ประ)", desc: "สถิตราศีสิงห์ได้ตำแหน่งประ ระวังความใจร้อนหรือความเชื่อมั่นที่อาจทำให้เสียรู้เรื่องผลประโยชน์" } 
+    }
+  };
+  
+  return (table[p] && table[p][sign]) ? table[p][sign] : { label: "", desc: "" };
+}
+
+// =========================================================================
+// 1. ฟังก์ชันพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก
+// =========================================================================
+function createVipSectionBanner(iconText, titleText, subtitleText) {
+  const banner = document.createElement('div');
+  banner.className = 'vip-section-banner';
+  const left = document.createElement('div');
+  left.textContent = iconText + ' ' + titleText;
+  banner.appendChild(left);
+  if (subtitleText) {
+    const right = document.createElement('span');
+    right.className = 'vip-chip';
+    right.textContent = subtitleText;
+    banner.appendChild(right);
+  }
+  return banner;
+}
+
+function createVipPointsBox(sections) {
+  const box = document.createElement('div');
+  box.className = 'vip-point-grid';
+  sections.forEach(function(sec) {
+    const row = document.createElement('div');
+    row.className = 'vip-point-row' + (sec.variant ? ' ' + sec.variant : '');
+    row.style.color = sec.color || '#f1f5f9';
+    const bEl = document.createElement('strong');
+    bEl.style.color = sec.labelColor || '#fde68a';
+    bEl.textContent = sec.label;
+    row.appendChild(bEl);
+    row.appendChild(document.createTextNode(sec.text));
+    box.appendChild(row);
+  });
+  return box;
+}
+
+function renderTransitAtHome() {
+  const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsTransit) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
+
+  container.appendChild(createVipSectionBanner(
+    '🪐',
+    'จรอยู่บ้าน (เชิงลึก)',
+    'ณ วันที่ ' + activeState.tD + '/' + activeState.tM + '/' + activeState.tY
+  ));
+
+  const planetOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  planetOrder.forEach(function(p) {
+    const pSign = activeState.planetsTransit[p];
+    const houseIdx = (pSign - activeState.ascSign + 12) % 12;
+    const digObj = getStarDignityDetail(p, pSign);
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
+
+    const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+    const toneColor = isBadHouse ? '#fca5a5' : '#6ee7b7';
+    const borderColor = isBadHouse ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
+    const statusTag = isBadHouse ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับและแก้จุดอ่อน' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอดและสร้างผลงาน';
+
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + borderColor;
+
+    const header = document.createElement('div');
+    header.className = 'vip-card-header';
+
+    const spanStar = document.createElement('span');
+    spanStar.style.cssText = 'color: #fbbf24; font-size: 1.05rem; font-weight: 700; white-space: nowrap;';
+    spanStar.textContent = p + ' · ' + pInfo.name;
+
+    const spanHouse = document.createElement('span');
+    spanHouse.style.cssText = 'color: #ffffff; font-weight: 700; font-size: 0.96rem;';
+    spanHouse.textContent = 'ภพ' + THAI_HOUSES[houseIdx] + (digObj.label ? ' ' + digObj.label : '');
+
+    const spanZodiac = document.createElement('span');
+    spanZodiac.className = 'star-dignity';
+    spanZodiac.style.cssText = 'font-size: 0.92rem; white-space: nowrap;';
+    spanZodiac.textContent = ZODIAC_NAMES[pSign];
+
+    header.appendChild(spanStar);
+    header.appendChild(spanHouse);
+    header.appendChild(spanZodiac);
+    card.appendChild(header);
+
+    const metaStrip = document.createElement('div');
+    metaStrip.className = 'vip-meta-strip';
+    const badge = document.createElement('span');
+    badge.className = 'vip-chip';
+    badge.style.cssText = 'color:' + toneColor + '; border-color:' + borderColor + '; font-weight:700;';
+    badge.textContent = statusTag;
+    const areaChip = document.createElement('span');
+    areaChip.className = 'vip-chip';
+    areaChip.textContent = 'เรือน: ' + hInfo.name;
+    metaStrip.appendChild(badge);
+    metaStrip.appendChild(areaChip);
+    card.appendChild(metaStrip);
+
+    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) โดยมีกำลังหลักด้าน${pInfo.core}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+
+    card.appendChild(createVipPointsBox([
+      { label: 'ภาพรวม: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงิน: ', text: pInfo.workFinance + ' (เชื่อมโยงกับ' + hInfo.area + ')', color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'ความรัก & สังคม: ', text: pInfo.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
+      { label: 'ข้อควรระวัง: ', text: pInfo.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'เสริมดวง: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
+    ]));
+
+    container.appendChild(card);
+  });
+}
+
+// =========================================================================
+// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบ 1 - 0)
+// =========================================================================
+function renderHomeAtTransit() {
+  const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsTransit) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
+
+  container.appendChild(createVipSectionBanner('🏠', 'เจ้าบ้านจร (เชิงลึก)', 'ครบทั้ง 10 ดวงดาว'));
+
+  const ownedSignsByStar = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
+  for (let z = 0; z < 12; z++) {
+    const ruler = SIGN_RULERS[z];
+    if (ownedSignsByStar[ruler]) ownedSignsByStar[ruler].push(z);
+  }
+
+  const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+  for (const pNum of starOrder) {
+    const rawTransitSign = activeState.planetsTransit[pNum];
+    const lordTransitSign = (typeof rawTransitSign === 'number' && !isNaN(rawTransitSign))
+      ? ((rawTransitSign % 12) + 12) % 12
+      : 0;
+
+    const targetHouseIdx = (lordTransitSign - activeState.ascSign + 12) % 12;
+    const ownedSigns = ownedSignsByStar[pNum] || [];
+    const primaryHouseIdx = ownedSigns.length > 0 ? ((ownedSigns[0] - activeState.ascSign + 12) % 12) : targetHouseIdx;
+
+    const srcHouse = HOUSE_ASTRO_MEANING[primaryHouseIdx] || { name: 'ภพ' + THAI_HOUSES[primaryHouseIdx], area: 'เรื่อง' + THAI_HOUSES[primaryHouseIdx] };
+    const dstHouse = HOUSE_ASTRO_MEANING[targetHouseIdx] || { name: 'ภพ' + THAI_HOUSES[targetHouseIdx], area: 'เรื่อง' + THAI_HOUSES[targetHouseIdx] };
+    const lordInfo = PLANET_ASTRO_MEANING[pNum] || { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
+    const digObj = getStarDignityDetail(pNum, lordTransitSign);
+
+    const isTargetBad = (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11);
+    const isSelfHouse = ownedSigns.includes(lordTransitSign);
+    const borderColor = isTargetBad ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
+
+    const homeRoleText = ownedSigns.length > 0
+      ? ownedSigns.map(function(z) {
+          const hIdx = (z - activeState.ascSign + 12) % 12;
+          return 'เจ้าเรือน' + THAI_HOUSES[hIdx] + ' (' + ZODIAC_NAMES[z] + ')';
+        }).join(' และ ')
+      : 'ดาวจรพิเศษ/เงาดวง (ไม่มีเรือนเกษตรประจำราศี)';
+
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + borderColor;
+
+    const header = document.createElement('div');
+    header.className = 'vip-card-header';
+
+    const spanLord = document.createElement('span');
+    spanLord.style.cssText = 'color: #fbbf24; font-size: 1.05rem; font-weight: 700; white-space: nowrap;';
+    spanLord.textContent = pNum + ' · ' + lordInfo.name;
+
+    const spanHouse = document.createElement('span');
+    spanHouse.style.cssText = 'color: #ffffff; font-weight: 700; font-size: 0.94rem;';
+    spanHouse.textContent = homeRoleText + ' → ภพ' + THAI_HOUSES[targetHouseIdx] + (digObj.label ? ' ' + digObj.label : '');
+
+    const spanZodiac = document.createElement('span');
+    spanZodiac.style.cssText = 'color: #38bdf8; font-weight: 600; font-size: 0.92rem; white-space: nowrap;';
+    spanZodiac.textContent = ZODIAC_NAMES[lordTransitSign];
+
+    header.appendChild(spanLord);
+    header.appendChild(spanHouse);
+    header.appendChild(spanZodiac);
+    card.appendChild(header);
+
+    const metaStrip = document.createElement('div');
+    metaStrip.className = 'vip-meta-strip';
+    const roleChip = document.createElement('span');
+    roleChip.className = 'vip-chip';
+    roleChip.style.cssText = 'color:' + (isSelfHouse ? '#fde047' : isTargetBad ? '#fca5a5' : '#6ee7b7') + '; font-weight:700;';
+    roleChip.textContent = isSelfHouse ? '★ เกษตรเจ้าเรือน' : isTargetBad ? '⚠️ เข้าเรือนทุสถานภพ' : '✦ โคจรเชื่อมภพ';
+    metaStrip.appendChild(roleChip);
+    card.appendChild(metaStrip);
+
+    let deepAnalysis = ownedSigns.length > 0
+      ? ` ในฐานะ${homeRoleText} (${srcHouse.area}) โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `
+      : ` โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
+
+    if (isSelfHouse) {
+      deepAnalysis += `ได้ตำแหน่ง "เกษตรเจ้าเรือน" ทำให้${srcHouse.area}มั่นคงและควบคุมทิศทางได้เต็มที่ `;
+    } else if (isTargetBad) {
+      deepAnalysis += `เข้าสู่เรือนทุสถานภพ บ่งถึงการปรับโครงสร้างหรือภาระที่ต้องสะสางในเรื่อง${dstHouse.area} `;
+    } else {
+      deepAnalysis += `เชื่อมโยงพลังงานเข้าสู่เรื่อง${dstHouse.area}โดยตรง `;
+    }
+    deepAnalysis += digObj.desc || '';
+
+    card.appendChild(createVipPointsBox([
+      { label: 'การเชื่อมโยงภพ: ', text: deepAnalysis, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงิน: ', text: lordInfo.workFinance || '-', color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'แนวทางปฏิบัติ: ', text: lordInfo.advice || '-', color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'เสริมสิริมงคล: ', text: lordInfo.remedy || '-', color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
+    ]));
+
+    container.appendChild(card);
+  }
+}
+
+// =========================================================================
+// 3. ฟังก์ชันปฏิทินดาวย้าย (ครบทั้ง 10 ดวงดาว)
+// =========================================================================
+function renderTransitMoving() {
+  const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  const tDate = activeState ? activeState.targetTransitDate : new Date();
+  const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+  container.appendChild(createVipSectionBanner('⏱️', 'ดาวย้าย (เชิงลึก)', 'มาตรฐานสุริยยาตร์ไทย'));
+
+  const getNextMoveText = function(planetKey) {
+    if (planetKey === 'moon') {
+      const nextMs = findMathNextTransitMs(2, tDate, 4).nextMs;
+      const dObj = new Date(nextMs);
+      const hr = String(dObj.getHours()).padStart(2, '0');
+      const mn = String(dObj.getMinutes()).padStart(2, '0');
+      return dObj.getDate() + ' ' + thMonths.at(dObj.getMonth()) + ' ' + (dObj.getFullYear() + 543) + ' (' + hr + ':' + mn + ' น.)';
+    }
+    if (typeof PLANET_TRANSIT_LOOKUP === 'undefined' || !PLANET_TRANSIT_LOOKUP[planetKey]) {
+      return 'ไม่พบข้อมูลตาราง';
+    }
+    const list = PLANET_TRANSIT_LOOKUP[planetKey];
+    const targetMs = tDate.getTime();
+    for (let i = 0; i < list.length; i++) {
+      const item = list.at(i);
+      const startMs = new Date(item.start).getTime();
+      if (startMs > targetMs) {
+        const dObj = new Date(startMs);
+        const hr = String(dObj.getHours()).padStart(2, '0');
+        const mn = String(dObj.getMinutes()).padStart(2, '0');
+        return dObj.getDate() + ' ' + thMonths.at(dObj.getMonth()) + ' ' + (dObj.getFullYear() + 543) + ' (' + hr + ':' + mn + ' น.)';
+      }
+    }
+    return 'สถิตในราศีเดิม';
+  };
+
+  const allPlanets = [
+    { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๓', key: 'mars', name: 'ดาวอังคาร (๓) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๔', key: 'mercury', name: 'ดาวพุธ (๔) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๕', key: 'jupiter', name: 'ดาวพฤหัสบดี (๕) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๖', key: 'venus', name: 'ดาวศุกร์ (๖) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๗', key: 'saturn', name: 'ดาวเสาร์ (๗) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๘', key: 'rahu', name: 'พระราหู (๘) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๙', key: 'ketu', name: 'พระเกตุ (๙) · เคลื่อนย้ายรอบถัดไป' },
+    { code: '๐', key: 'uranus', name: 'ดาวมฤตยู (๐) · เคลื่อนย้ายรอบถัดไป' }
+  ];
+
+  allPlanets.forEach(function(item) {
+    const row = document.createElement('div');
+    row.className = 'transit-move-card';
+
+    const leftWrap = document.createElement('div');
+    leftWrap.style.cssText = 'display:flex; align-items:center; gap:10px; min-width:0;';
+    const spanCode = document.createElement('span');
+    spanCode.className = 'star-code';
+    spanCode.style.width = '28px';
+    spanCode.textContent = item.code;
+    const spanName = document.createElement('span');
+    spanName.style.cssText = 'color:#f1f5f9; font-size:0.92rem; font-weight:600;';
+    spanName.textContent = item.name;
+    leftWrap.appendChild(spanCode);
+    leftWrap.appendChild(spanName);
+
+    const spanDate = document.createElement('span');
+    spanDate.className = 'vip-chip';
+    spanDate.style.cssText = 'color:#38bdf8; border-color:rgba(56,189,248,0.4); font-weight:700; white-space:nowrap;';
+    spanDate.textContent = getNextMoveText(item.key);
+
+    row.appendChild(leftWrap);
+    row.appendChild(spanDate);
+    container.appendChild(row);
+  });
+}
+
+// =========================================================================
+// 4. ฟังก์ชันพยากรณ์ดาวพื้นดวงกำเนิดแบบเจาะลึก (ครบ 1 - 0)
+// =========================================================================
+function renderNatalDeep() {
+  const container = document.getElementById('resultDisplayBox');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!activeState || !activeState.planetsNatal) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
+
+  container.appendChild(createVipSectionBanner('🌟', 'พื้นดวง (เชิงลึก)', 'ครบทั้ง 10 ดวงดาว'));
+
+  const planetOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  planetOrder.forEach(function(p) {
+    const pSign = activeState.planetsNatal[p];
+    const houseIdx = (pSign - activeState.ascSign + 12) % 12;
+    const digObj = getStarDignityDetail(p, pSign);
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
+
+    const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+    const toneColor = isBadHouse ? '#fca5a5' : '#6ee7b7';
+    const borderColor = isBadHouse ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
+    const statusTag = isBadHouse ? '⚠️ บททดสอบในพื้นชะตา (เรือนทุสถานภพ)' : '✨ พลังส่งเสริมในพื้นชะตา (ให้คุณเด่นชัด)';
+
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + borderColor;
+
+    const header = document.createElement('div');
+    header.className = 'vip-card-header';
+
+    const spanStar = document.createElement('span');
+    spanStar.style.cssText = 'color: #fbbf24; font-size: 1.05rem; font-weight: 700; white-space: nowrap;';
+    spanStar.textContent = p + ' · ' + pInfo.name;
+
+    const spanHouse = document.createElement('span');
+    spanHouse.style.cssText = 'color: #ffffff; font-weight: 700; font-size: 0.96rem;';
+    spanHouse.textContent = 'ภพ' + THAI_HOUSES[houseIdx] + (digObj.label ? ' ' + digObj.label : '');
+
+    const spanZodiac = document.createElement('span');
+    spanZodiac.className = 'star-dignity';
+    spanZodiac.style.cssText = 'font-size: 0.92rem; white-space: nowrap;';
+    spanZodiac.textContent = ZODIAC_NAMES[pSign];
+
+    header.appendChild(spanStar);
+    header.appendChild(spanHouse);
+    header.appendChild(spanZodiac);
+    card.appendChild(header);
+
+    const metaStrip = document.createElement('div');
+    metaStrip.className = 'vip-meta-strip';
+    const badge = document.createElement('span');
+    badge.className = 'vip-chip';
+    badge.style.cssText = 'color:' + toneColor + '; border-color:' + borderColor + '; font-weight:700;';
+    badge.textContent = statusTag;
+    const areaChip = document.createElement('span');
+    areaChip.className = 'vip-chip';
+    areaChip.textContent = 'เรือน: ' + hInfo.name;
+    metaStrip.appendChild(badge);
+    metaStrip.appendChild(areaChip);
+    card.appendChild(metaStrip);
+
+    const overviewText = ` ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงกับ${hInfo.area} (${hInfo.focus})${digObj.desc ? ' · ' + digObj.desc : ''}`;
+
+    card.appendChild(createVipPointsBox([
+      { label: 'ภาพรวมพื้นดวง: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงิน: ', text: pInfo.workFinance + ' (ผูกพันกับภพ' + THAI_HOUSES[houseIdx] + ')', color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'ความรัก & สังคม: ', text: pInfo.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
+      { label: 'ข้อควรระวัง: ', text: pInfo.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'เสริมวาสนา: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
+    ]));
+
+    container.appendChild(card);
+  });
+}
+
+function switchView(viewName, el) {
+  document.querySelectorAll('#transit-vip-box .astro-tab-link').forEach(btn => btn.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  if (viewName === 'transitAtHome') renderTransitAtHome();
+  else if (viewName === 'homeAtTransit') renderHomeAtTransit();
+  else if (viewName === 'transitMoving') renderTransitMoving();
+  else if (viewName === 'natalDeep') renderNatalDeep();
+}
+
+window.renderTransitAtHome = renderTransitAtHome;
+window.renderHomeAtTransit = renderHomeAtTransit;
+window.renderTransitMoving = renderTransitMoving;
+window.renderNatalDeep = renderNatalDeep;
+window.switchView = switchView;
+
+// =========================================================================
+// ส่วนที่ 1: ปลดล็อกค่าฟิกวันเกิดใน initApp() (เปิดมาเป็นช่องว่าง รอรับค่าจริง)
+// =========================================================================
+function initApp() {
+  if (typeof initProvinceDropdown === 'function') {
+    initProvinceDropdown();
+  }
+
+  // ตั้งค่าวันและเวลาจรเริ่มต้นเป็นปัจจุบัน
   const now = new Date();
   const dInput = document.getElementById('inTransitDay');
   const mInput = document.getElementById('inTransitMonth');
@@ -372,40 +1446,261 @@ function populateTransitDropdowns() {
   const hInput = document.getElementById('inTransitHour');
   const minInput = document.getElementById('inTransitMinute');
 
-  if (dInput && dInput.tagName === 'SELECT') {
+  if (dInput) {
     dInput.innerHTML = '';
     for (let d = 1; d <= 31; d++) dInput.innerHTML += `<option value="${d}">${d}</option>`;
-    dInput.value = String(now.getDate());
+    dInput.value = now.getDate();
   }
-  if (mInput && mInput.tagName === 'SELECT') {
-    mInput.value = String(now.getMonth() + 1);
-  }
-  if (yInput && yInput.tagName === 'SELECT') {
+  if (mInput) mInput.value = now.getMonth() + 1;
+  if (yInput) {
     yInput.innerHTML = '';
-    const curBE = now.getFullYear() + 543;
-    for (let y = curBE + 10; y >= 2565; y--) yInput.innerHTML += `<option value="${y}">${y}</option>`;
-    yInput.value = String(curBE);
+    for (let y = 2598; y >= 2560; y--) yInput.innerHTML += `<option value="${y}">${y}</option>`;
+    yInput.value = now.getFullYear() + 543;
   }
-  if (hInput && hInput.tagName === 'SELECT') {
+  if (hInput) {
     hInput.innerHTML = '';
     for (let h = 0; h < 24; h++) {
       const hh = String(h).padStart(2, '0');
       hInput.innerHTML += `<option value="${h}">${hh}</option>`;
     }
-    hInput.value = String(now.getHours());
+    hInput.value = now.getHours();
   }
-  if (minInput && minInput.tagName === 'SELECT') {
+  if (minInput) {
     minInput.innerHTML = '';
     for (let mn = 0; mn < 60; mn++) {
       const mm = String(mn).padStart(2, '0');
       minInput.innerHTML += `<option value="${mn}">${mm}</option>`;
     }
-    minInput.value = String(now.getMinutes());
+    minInput.value = now.getMinutes();
+  }
+
+  // สร้างตัวเลือกวันเกิด (1-31) และปีเกิด พ.ศ. (2470-2570) แบบเลือก ไม่ต้องพิมพ์
+  const bD = document.getElementById('inDay');
+  const bM = document.getElementById('inMonth');
+  const bY = document.getElementById('inYearBE');
+  const bH = document.getElementById('inHour');
+  const bMin = document.getElementById('inMinute');
+  if (bD) {
+    bD.innerHTML = '<option value="">วัน</option>';
+    for (let d = 1; d <= 31; d++) {
+      bD.innerHTML += `<option value="${d}">${d}</option>`;
+    }
+    bD.value = '';
+  }
+  if (bY) {
+    bY.innerHTML = '<option value="">ปี พ.ศ.</option>';
+    for (let y = 2570; y >= 2470; y--) {
+      bY.innerHTML += `<option value="${y}">พ.ศ. ${y}</option>`;
+    }
+    bY.value = '';
+  }
+  if (bM) bM.value = '';
+  if (bH) {
+    bH.innerHTML = '<option value="">ชั่วโมง</option>';
+    for (let h = 0; h < 24; h++) {
+      const hh = String(h).padStart(2, '0');
+      bH.innerHTML += `<option value="${h}">${hh} น.</option>`;
+    }
+    bH.value = '';
+  }
+  if (bMin) {
+    bMin.innerHTML = '<option value="">นาที</option>';
+    for (let mn = 0; mn < 60; mn++) {
+      const mm = String(mn).padStart(2, '0');
+      bMin.innerHTML += `<option value="${mn}">${mm} น.</option>`;
+    }
+    bMin.value = '';
+  }
+
+  const calcBtn = document.getElementById('btnCalc');
+  if (calcBtn) {
+    calcBtn.addEventListener('click', handleCalculate);
   }
 }
 
-document.addEventListener('DOMContentLoaded', populateTransitDropdowns);
-if (document.readyState !== 'loading') populateTransitDropdowns();
+// =========================================================================
+// ส่วนที่ 2: สูตรคำนวณสมผุสดาวคัมภีร์สุริยยาตร์ไทยแท้ (แก้ไขพระเกตุ ๙ ตรง 100%)
+// =========================================================================
+function calcSuriyayatraMinutes(yCE, m, d, h, mn) {
+  function getJD(y, mon, day, hr, min) {
+    if (mon <= 2) { y -= 1; mon += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const dayFrac = (hr + min / 60.0) / 24.0;
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (mon + 1)) + day + dayFrac + B - 1524.5;
+  }
+
+  const jd = getJD(yCE, m, d, h, mn) - (7.0 / 24.0);
+  const harakhun = jd - 588465.75;
+  const dEpoch = jd - 2451545.0;
+  const T = dEpoch / 36525.0;
+  const CIVIL_DAYS = 1577917828;
+  const CIRCLE = 21600;
+
+  const norm = v => ((v % CIRCLE) + CIRCLE) % CIRCLE;
+  const normDeg = deg => ((deg % 360) + 360) % 360;
+  const sinM = v => Math.sin((v / CIRCLE) * 2 * Math.PI);
+
+  const REV = {
+    sun: 4320000, mars: 2296832, mercury: 17937060,
+    jupiter: 364220, venus: 7022376, saturn: 146568, rahu: -232238,
+    uranus: 4320000 / 84
+  };
+  const APOGEE = { sun: 4636, mars: 7802, mercury: 13228, jupiter: 10280, venus: 4792, saturn: 14196 };
+  const MANDA = { sun: 133.5, mars: 685.0, mercury: 268.0, jupiter: 309.0, venus: 105.0, saturn: 460.0 };
+  const SIGHRA = { mars: 2445.0, mercury: 1291.0, jupiter: 692.0, venus: 2774.0, saturn: 373.0 };
+  const BIJA = { sun: 35, mars: 152, mercury: 42, jupiter: -199, venus: -185, saturn: 93, rahu: -308, uranus: 2010 };
+
+  const mean = {};
+  for (const p in REV) {
+    mean[p] = norm(((harakhun * REV[p]) / CIVIL_DAYS) * CIRCLE + (BIJA[p] || 0));
+  }
+
+  const sighraEq = (base, sig, sMax) => {
+    const rad = (norm(sig - base) / CIRCLE) * 2 * Math.PI;
+    const r = Math.sin((sMax / CIRCLE) * 2 * Math.PI);
+    return (Math.atan2(r * Math.sin(rad), 1 + r * Math.cos(rad)) / (2 * Math.PI)) * CIRCLE;
+  };
+
+  const solve4 = (baseLong, sigLong, apogee, mMax, sMax) => {
+    const p1 = norm(baseLong + 0.5 * sighraEq(baseLong, sigLong, sMax));
+    const p2 = norm(p1 - 0.5 * (mMax * sinM(norm(p1 - apogee))));
+    const p3 = norm(baseLong - (mMax * sinM(norm(p2 - apogee))));
+    return norm(p3 + sighraEq(p3, sigLong, sMax));
+  };
+
+  // สมการพระจันทร์ (๒) ละเอียดตามวงโคจรจริงเทียบอายนางศ์ไทย
+  const ayanamsa = 23.853056 + 1.396042 * T;
+  const M_sun = normDeg(357.52911 + 35999.05029 * T) * (Math.PI / 180.0);
+  const L_m = normDeg(218.3164477 + 481267.88123421 * T);
+  const D = normDeg(297.8501921 + 445267.1114034 * T) * (Math.PI / 180.0);
+  const M_m = normDeg(134.9633964 + 477198.8675055 * T) * (Math.PI / 180.0);
+  const F = normDeg(93.2720950 + 483202.0175233 * T) * (Math.PI / 180.0);
+  const dL_m = 6.288774 * Math.sin(M_m) + 1.274027 * Math.sin(2 * D - M_m) + 0.658314 * Math.sin(2 * D)
+    + 0.213618 * Math.sin(2 * M_m) - 0.185116 * Math.sin(M_sun) - 0.114332 * Math.sin(2 * F);
+  const moonMin = norm(normDeg(L_m + dL_m - ayanamsa) * 60);
+
+  // สมการพระเกตุ (๙) ย้อนจักรตามสุริยยาตร์ไทย
+  const ketuMin = norm((-0.5298013 * dEpoch) * 60);
+
+  return {
+    1: norm(mean.sun - MANDA.sun * sinM(norm(mean.sun - APOGEE.sun))),
+    2: moonMin,
+    3: solve4(mean.mars, mean.sun, APOGEE.mars, MANDA.mars, SIGHRA.mars),
+    4: norm(solve4(mean.sun, norm(mean.mercury - BIJA.mercury), APOGEE.mercury, MANDA.mercury, SIGHRA.mercury) + BIJA.mercury),
+    5: solve4(mean.jupiter, mean.sun, APOGEE.jupiter, MANDA.jupiter, SIGHRA.jupiter),
+    6: norm(solve4(mean.sun, norm(mean.venus - BIJA.venus), APOGEE.venus, MANDA.venus, SIGHRA.venus) + BIJA.venus),
+    7: solve4(mean.saturn, mean.sun, APOGEE.saturn, MANDA.saturn, SIGHRA.saturn),
+    8: norm(mean.rahu + 10800),
+    9: ketuMin,
+    0: mean.uranus
+  };
+}
+
+function calcExactPlanets(yBE, m, d, h, mn) {
+  const yCE = (yBE > 2400) ? (yBE - 543) : yBE;
+  const mins = calcSuriyayatraMinutes(yCE, m, d, h, mn);
+  const signs = {};
+  for (const k in mins) {
+    signs[k] = Math.floor(mins[k] / 1800);
+  }
+  return signs;
+}
+
+// =========================================================================
+// ส่วนที่ 3: ระบบคำนวณดาวจร & วันดาวย้าย (รองรับพระเกตุ ๙ และพระจันทร์ ๒ ครบถ้วน)
+// =========================================================================
+function findMathNextTransitMs(planetNum, targetDate, stepHours) {
+  const d = new Date(isNaN(new Date(targetDate).getTime()) ? Date.now() : targetDate);
+  const getSignAt = (ms) => {
+    const dt = new Date(ms + 7 * 3600000);
+    const m = calcSuriyayatraMinutes(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), dt.getUTCHours(), dt.getUTCMinutes());
+    return Math.floor(Reflect.get(m, planetNum) / 1800);
+  };
+
+  const startMs = d.getTime();
+  const curSign = getSignAt(startMs);
+  let t1 = startMs, t2 = t1 + stepHours * 3600000;
+  while (getSignAt(t2) === curSign) { t1 = t2; t2 += stepHours * 3600000; }
+  while (t2 - t1 > 60000) {
+    const mid = Math.floor((t1 + t2) / 2);
+    if (getSignAt(mid) === curSign) t1 = mid; else t2 = mid;
+  }
+  return { sign: curSign, nextMs: t2 };
+}
+
+function getAccurateTransitSign(planetKey, targetDate) {
+  if (planetKey === 'moon') return findMathNextTransitMs(2, targetDate, 4).sign;
+  if (typeof PLANET_TRANSIT_LOOKUP !== 'undefined' && PLANET_TRANSIT_LOOKUP[planetKey]) {
+    const timeline = PLANET_TRANSIT_LOOKUP[planetKey];
+    const targetTime = new Date(targetDate).getTime();
+    if (timeline.length > 0 && targetTime >= new Date(timeline.at(0).start).getTime() && targetTime <= new Date(timeline.at(-1).start).getTime()) {
+      let currentSign = timeline.at(0).sign;
+      for (let i = 0; i < timeline.length; i++) {
+        if (targetTime >= new Date(timeline.at(i).start).getTime()) currentSign = timeline.at(i).sign;
+        else break;
+      }
+      return currentSign;
+    }
+  }
+  const dt = new Date(targetDate);
+  const keyToNum = { sun: 1, moon: 2, mars: 3, mercury: 4, jupiter: 5, venus: 6, saturn: 7, rahu: 8, ketu: 9, uranus: 0 };
+  const mins = calcSuriyayatraMinutes(dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), dt.getHours(), dt.getMinutes());
+  return Math.floor(Reflect.get(mins, keyToNum[planetKey]) / 1800);
+}
+
+function getAccurateTransitEndDate(planetKey, targetDate) {
+  const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  if (planetKey === 'moon') {
+    const dObj = new Date(findMathNextTransitMs(2, targetDate, 4).nextMs);
+    const hr = String(dObj.getHours()).padStart(2, '0');
+    const mn = String(dObj.getMinutes()).padStart(2, '0');
+    return `${dObj.getDate()} ${thMonths.at(dObj.getMonth())} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`;
+  }
+  if (typeof PLANET_TRANSIT_LOOKUP !== 'undefined' && PLANET_TRANSIT_LOOKUP[planetKey]) {
+    const timeline = PLANET_TRANSIT_LOOKUP[planetKey];
+    if (timeline && timeline.length > 0) {
+      const targetTime = new Date(targetDate).getTime();
+      for (let i = 0; i < timeline.length; i++) {
+        const tStart = new Date(timeline.at(i).start).getTime();
+        if (tStart > targetTime) {
+          const dObj = new Date(tStart);
+          const hr = String(dObj.getHours()).padStart(2, '0');
+          const mn = String(dObj.getMinutes()).padStart(2, '0');
+          return `${dObj.getDate()} ${thMonths.at(dObj.getMonth())} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`;
+        }
+      }
+    }
+  }
+  if (planetKey === 'ketu') {
+    const dObj = new Date(findMathNextTransitMs(9, targetDate, 24).nextMs);
+    return `${dObj.getDate()} ${thMonths.at(dObj.getMonth())} ${dObj.getFullYear() + 543}`;
+  }
+  return "สถิตในราศีเดิม";
+}
+
+function calculateAllTransitPlanets(targetDate) {
+  return {
+    1: getAccurateTransitSign('sun', targetDate),
+    2: getAccurateTransitSign('moon', targetDate),
+    3: getAccurateTransitSign('mars', targetDate),
+    4: getAccurateTransitSign('mercury', targetDate),
+    5: getAccurateTransitSign('jupiter', targetDate),
+    6: getAccurateTransitSign('venus', targetDate),
+    7: getAccurateTransitSign('saturn', targetDate),
+    8: getAccurateTransitSign('rahu', targetDate),
+    9: getAccurateTransitSign('ketu', targetDate),
+    0: getAccurateTransitSign('uranus', targetDate)
+  };
+}
+
+// ตรวจสอบสถานะการโหลด: ถ้าโหลดเสร็จแล้วให้รันทันที ถ้ายังโหลดไม่เสร็จค่อยรอ DOMContentLoaded
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 </script>
+
 </body>
 </html>
