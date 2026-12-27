@@ -52,9 +52,11 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
     .legend-item { display: flex; align-items: center; gap: 6px; }
     .legend-color { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
+    /* กรอบกงล้อดวง */
     .chart-wheel-card { background: #070d1e; border: 1.5px solid #334155; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 20px; box-shadow: inset 0 0 20px rgba(0,0,0,0.6); }
     .transit-wheel-svg { width: 100%; max-width: 540px; height: auto; margin: 0 auto; display: block; }
 
+    /* แท็บสลับโหมด */
     .astro-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 18px; }
     .astro-tab-link { color: #94a3b8; font-size: 0.9rem; padding: 6px 14px; border-radius: 8px; cursor: pointer; transition: 0.2s; border: 1px solid rgba(234, 179, 8, 0.3); background: rgba(255, 255, 255, 0.03); }
     .astro-tab-link:hover { color: #fff; background: rgba(255,255,255,0.08); border-color: rgba(234, 179, 8, 0.6); }
@@ -68,6 +70,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
     .star-dignity { color: #38bdf8; font-size: 0.85rem; font-weight: 600; }
     .empty-state { text-align: center; padding: 40px 20px; color: var(--text-sub); background: var(--inner-bg); border-radius: 12px; border: 1px dashed #334155; }
 
+    /* แท็บสลับโหมด (Tier Switcher) */
 .tier-switcher {
   display: flex;
   flex-wrap: wrap;
@@ -81,7 +84,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
 }
 
 .tier-switcher .tier-btn {
-  flex: 1 1 100%;
+  flex: 1 1 100%; /* บังคับให้ปุ่มขยายเต็มความกว้าง เรียงบน-ล่างบนมือถือ */
   background: rgba(255, 255, 255, 0.03);
   color: #94a3b8;
   border: 1px solid rgba(234, 179, 8, 0.4);
@@ -101,9 +104,12 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
 }
 
 @media (min-width: 768px) {
-  .mobile-rotate-tip { display: none !important; }
+  .mobile-rotate-tip {
+    display: none !important;
+  }
 }
 
+    /* Polished VIP transit prediction cards & mobile layout */
     .astro-nav-tabs {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -168,7 +174,11 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       border: 1px solid rgba(251, 191, 36, 0.3);
       color: #e2e8f0;
     }
-    .vip-point-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .vip-point-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
     .vip-point-row {
       background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid rgba(251, 191, 36, 0.65);
@@ -177,8 +187,14 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       font-size: 0.9rem;
       line-height: 1.65;
     }
-    .vip-point-row.remedy { border-left-color: #38bdf8; background: rgba(56, 189, 248, 0.06); }
-    .vip-point-row.caution { border-left-color: #fbbf24; background: rgba(251, 191, 36, 0.06); }
+    .vip-point-row.remedy {
+      border-left-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .vip-point-row.caution {
+      border-left-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.06);
+    }
     .transit-move-card {
       display: flex;
       justify-content: space-between;
@@ -199,6 +215,8 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       .result-row { flex-wrap: wrap; gap: 4px; }
     }
 
+
+    /* === iPad / Tablet Full Flow & Prediction Polish (769px - 1280px, non-destructive to mobile <= 640px) === */
     @media (min-width: 769px) and (max-width: 1280px) {
       body { padding: 16px; }
       .modal-container { max-width: 1020px; padding: 22px 24px; border-radius: 18px; }
@@ -219,7 +237,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       .vip-point-row { font-size: 0.94rem; line-height: 1.72; padding: 11px 14px; }
       .transit-move-card { padding: 14px 16px; }
     }
-</style>
+</style>   
 </head>
 <body>
 
@@ -284,9 +302,9 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
             <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
             <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
           </select>
-          <select id="inTransitYearBE" aria-label="ปีจร พ.ศ."></select>
+          <select id="inTransitYearBE" aria-label="ปี พ.ศ. จร"></select>
         </div>
-        <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 0.9rem; color: #94a3b8; white-space: nowrap;">🕒 เวลาจร (น.) :</span>
           <select id="inTransitHour" aria-label="ชั่วโมงจร" style="width: 96px; text-align: center;"></select>
           <span style="font-weight: bold;">:</span>
@@ -346,756 +364,48 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
 
 <script src="transit-data.js"></script>
 <script>
-function switchTransitTier(tier) {
-  const isVip = (typeof AppState !== 'undefined' && AppState.isVipUser) || localStorage.getItem('ks_vip_active') === 'true';
-  if (tier === 'vip' && !isVip) {
-    alert("⚠️ ฟีเจอร์นี้สงวนสิทธิ์เฉพาะสมาชิก VIP เท่านั้น");
-    if (typeof openFeatureModal === 'function') openFeatureModal('member');
-    else window.location.href = 'index.html';
-    return;
-  }
-  const btnFree = document.getElementById('btn-transit-free');
-  const btnVip = document.getElementById('btn-transit-vip');
-  if (btnFree) {
-    btnFree.classList.toggle('active', tier === 'free');
-    btnFree.style.background = (tier === 'free') ? '#f59e0b' : 'transparent';
-    btnFree.style.color = (tier === 'free') ? '#000' : '#fff';
-  }
-  if (btnVip) {
-    btnVip.classList.toggle('active', tier === 'vip');
-    btnVip.style.background = (tier === 'vip') ? '#f59e0b' : 'transparent';
-    btnVip.style.color = (tier === 'vip') ? '#000' : '#fff';
-  }
-  const freeBox = document.getElementById('transit-free-box');
-  const vipBox = document.getElementById('transit-vip-box');
-  if (tier === 'free') {
-    if (freeBox) freeBox.style.display = 'block';
-    if (vipBox) vipBox.style.display = 'none';
-    renderFreeView();
-  } else {
-    if (freeBox) freeBox.style.display = 'none';
-    if (vipBox) vipBox.style.display = 'block';
-    renderTransitAtHome();
-  }
-  if (typeof calcState !== 'undefined' && calcState) {
-    drawWheelFixedZodiac(calcState.ascSign, calcState.planetsNatal, calcState.planetsTransit);
-  }
-}
-
-let currentFreeSubView = 'atHome';
-function switchFreeSubView(subView, el) {
-  document.querySelectorAll('#transit-free-box .astro-tab-link').forEach(btn => btn.classList.remove('active'));
-  if (el) el.classList.add('active');
-  currentFreeSubView = subView;
-  renderFreeView();
-}
-
-function renderFreeView() {
-  const container = document.getElementById('freeResultDisplayBox');
-  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!container || !activeState) return;
-  container.innerHTML = '';
-  if (currentFreeSubView === 'atHome') {
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
-      let pSign = activeState.planetsTransit[p];
-      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
-    });
-  } else if (currentFreeSubView === 'homeTransit') {
-    for (let h = 0; h < 12; h++) {
-      let lord = SIGN_RULERS[(activeState.ascSign + h) % 12];
-      let tSign = activeState.planetsTransit[lord];
-      container.innerHTML += `<div class="result-row"><span class="star-code" style="width:75px;">${lord} ${THAI_HOUSES[h]}</span><span class="house-label">- ${THAI_HOUSES[(tSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[tSign]}</span></div>`;
-    }
-  } else if (currentFreeSubView === 'moving') {
-    const allPlanets = [
-      { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) ย้ายราศี' },
-      { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) ย้ายราศี' },
-      { code: '๓', key: 'mars', name: 'ดาวอังคาร (๓) ย้ายราศี' },
-      { code: '๔', key: 'mercury', name: 'ดาวพุธ (๔) ย้ายราศี' },
-      { code: '๕', key: 'jupiter', name: 'ดาวพฤหัสบดี (๕) ย้ายราศี' },
-      { code: '๖', key: 'venus', name: 'ดาวศุกร์ (๖) ย้ายราศี' },
-      { code: '๗', key: 'saturn', name: 'ดาวเสาร์ (๗) ย้ายราศี' },
-      { code: '๘', key: 'rahu', name: 'พระราหู (๘) ย้ายราศี' },
-      { code: '๙', key: 'ketu', name: 'พระเกตุ (๙) ย้ายราศี' },
-      { code: '๐', key: 'uranus', name: 'ดาวมฤตยู (๐) ย้ายราศี' }
-    ];
-    allPlanets.forEach(item => {
-      let nextMoveStr = typeof getAccurateTransitEndDate === 'function' ? getAccurateTransitEndDate(item.key, activeState.targetTransitDate) : 'ดูรายละเอียด';
-      container.innerHTML += `<div class="result-row"><span class="star-code">${item.code}</span><span class="house-label">${item.name}</span><span class="star-dignity">${nextMoveStr}</span></div>`;
-    });
-  } else if (currentFreeSubView === 'natal') {
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(p => {
-      let pSign = activeState.planetsNatal[p];
-      container.innerHTML += `<div class="result-row"><span class="star-code">${p} -</span><span class="house-label">พื้นดวงภพ${THAI_HOUSES[(pSign - activeState.ascSign + 12) % 12]}</span><span class="star-dignity">${ZODIAC_NAMES[pSign]}</span></div>`;
-    });
-  }
-}
-
-const PROVINCES_DB = {
-  "กรุงเทพมหานคร": {"lat": 13.7563, "lon": 100.5018, "amphoes": ["พระนคร", "ดุสิต", "หนองจอก", "บางรัก", "บางเขน", "บางกะปิ", "ปทุมวัน", "ป้อมปราบศัตรูพ่าย", "พระโขนง", "มีนบุรี", "ลาดกระบัง", "ยานนาวา", "สัมพันธวงศ์", "พญาไท", "ธนบุรี", "บางกอกใหญ่", "ห้วยขวาง", "คลองสาน", "ตลิ่งชัน", "บางกอกน้อย", "บางขุนเทียน", "ภาษีเจริญ", "หนองแขม", "ราษฎร์บูรณะ", "บางพลัด", "ดินแดง", "บึงกุ่ม", "สาทร", "บางซื่อ", "จตุจักร", "บางคอแหลม", "ประเวศ", "คลองเตย", "สวนหลวง", "จอมทอง", "ดอนเมือง", "ราชเทวี", "ลาดพร้าว", "วัฒนา", "บางแค", "หลักสี่", "สายไหม", "คันนายาว", "สะพานสูง", "วังทองหลาง", "คลองสามวา", "บางนา", "ทวีวัฒนา", "ทุ่งครุ", "บางบอน"]}
-};
-
-function initProvinceDropdown() {
-  const pSelect = document.getElementById('inProvince');
-  pSelect.innerHTML = '';
-  for (const pName in PROVINCES_DB) {
-    const opt = document.createElement('option');
-    opt.value = pName;
-    opt.textContent = pName;
-    pSelect.appendChild(opt);
-  }
-  pSelect.value = "กรุงเทพมหานคร";
-  onProvinceChange();
-}
-
-function onProvinceChange() {
-  const pName = document.getElementById('inProvince').value;
-  const pData = PROVINCES_DB[pName] || PROVINCES_DB["กรุงเทพมหานคร"];
-  const aSelect = document.getElementById('inAmphoe');
-  aSelect.innerHTML = '';
-  pData.amphoes.forEach(amp => {
-    const opt = document.createElement('option');
-    opt.value = amp;
-    opt.textContent = amp;
-    aSelect.appendChild(opt);
-  });
-}
-
-const ZODIAC_NAMES = ["ราศีเมษ", "ราศีพฤษภ", "ราศีเมถุน", "ราศีกรกฎ", "ราศีสิงห์", "ราศีกันย์", "ราศีตุลย์", "ราศีพิจิก", "ราศีธนู", "ราศีมังกร", "ราศีกุมภ์", "ราศีมีน"];
-const THAI_HOUSES = ["ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ", "มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "วินาศ"];
-const SIGN_RULERS = [3, 6, 4, 2, 1, 4, 6, 3, 5, 7, 8, 5];
-const FIXED_WHEEL_SIGNS = [0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
-const SUR_ANTANATI = [120, 96, 72, 120, 144, 168, 168, 144, 120, 72, 96, 120];
-const INGRESS_DATES = [
-  { m: 4, d: 13.5 }, { m: 5, d: 14.5 }, { m: 6, d: 15.0 }, { m: 7, d: 16.5 },
-  { m: 8, d: 16.5 }, { m: 9, d: 16.5 }, { m: 10, d: 17.5 }, { m: 11, d: 16.5 },
-  { m: 12, d: 15.5 }, { m: 1, d: 14.5 }, { m: 2, d: 13.5 }, { m: 3, d: 14.5 }
-];
-
-function getExactThaiSunriseMinute(day, month, yearBE, lat = 13.78, lon = 100.543) {
-  var yCE = (yearBE > 2400) ? yearBE - 543 : yearBE;
-  var startOfYear = new Date(yCE, 0, 1);
-  var curDate = new Date(yCE, month - 1, day);
-  var dayOfYear = Math.floor((curDate - startOfYear) / (24 * 60 * 60 * 1000)) + 1;
-  var gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
-  var decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
-  var latRad = lat * Math.PI / 180.0;
-  var zenithRad = 90.833 * Math.PI / 180.0;
-  var cosHA = (Math.cos(zenithRad) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
-  var hourAngle = Math.acos(Math.max(-1, Math.min(1, cosHA))) * (180.0 / Math.PI);
-  var eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
-  var lonOffsetMinutes = (105.0 - lon) * 4.0;
-  return Math.round(720 - (4 * hourAngle) - (eqtime - lonOffsetMinutes));
-}
-
-function calcAscendant(rawD, rawM, rawY, rawH, rawMin, lat, lon) {
-  let sunriseMin = getExactThaiSunriseMinute(rawD, rawM, rawY, lat, lon);
-  let birthMinsOfDay = rawH * 60 + rawMin;
-  let curD = rawD, curM = rawM, curY = rawY, elapsedFromSunrise = 0;
-  if (birthMinsOfDay < sunriseMin) {
-    let prevDate = new Date(curY - 543, curM - 1, curD - 1);
-    curD = prevDate.getDate(); curM = prevDate.getMonth() + 1; curY = prevDate.getFullYear() + 543;
-    elapsedFromSunrise = (1440 - sunriseMin) + birthMinsOfDay;
-  } else {
-    elapsedFromSunrise = birthMinsOfDay - sunriseMin;
-  }
-  let sunSign = 0, baseEntry = 13.5;
-  for (let i = 0; i < 12; i++) {
-    if (curM === INGRESS_DATES[i].m) {
-      if (curD >= Math.floor(INGRESS_DATES[i].d)) { sunSign = i; baseEntry = INGRESS_DATES[i].d; }
-      else { sunSign = (i + 11) % 12; baseEntry = INGRESS_DATES[sunSign].d; }
-      break;
-    }
-  }
-  let sunDegree = Math.max(0, Math.min(29.99, (curD >= baseEntry) ? (curD - baseEntry) : (30 - (baseEntry - curD))));
-  let remainingFirstSign = SUR_ANTANATI[sunSign] * ((30 - sunDegree) / 30);
-  let ascSign = sunSign, leftMins = elapsedFromSunrise;
-  if (leftMins > remainingFirstSign) {
-    leftMins -= remainingFirstSign; ascSign = (ascSign + 1) % 12;
-    while (leftMins > SUR_ANTANATI[ascSign]) { leftMins -= SUR_ANTANATI[ascSign]; ascSign = (ascSign + 1) % 12; }
-  }
-  return { ascSign, sunSign, sunriseMin };
-}
-
-let calcState = null;
-
-function populateSelectRange(el, start, end, placeholder, unitSuffix, pad2) {
-  if (!el) return;
-  let html = `<option value="">${placeholder}</option>`;
-  if (start <= end) {
-    for (let v = start; v <= end; v++) {
-      const label = pad2 ? String(v).padStart(2, '0') : String(v);
-      html += `<option value="${v}">${label}${unitSuffix || ''}</option>`;
-    }
-  } else {
-    for (let v = start; v >= end; v--) {
-      const label = pad2 ? String(v).padStart(2, '0') : String(v);
-      html += `<option value="${v}">${label}${unitSuffix || ''}</option>`;
-    }
-  }
-  el.innerHTML = html;
-}
-
-function initApp() {
-  if (typeof initProvinceDropdown === 'function') initProvinceDropdown();
+function populateTransitDropdowns() {
   const now = new Date();
-  const tD = document.getElementById('inTransitDay');
-  const tM = document.getElementById('inTransitMonth');
-  const tY = document.getElementById('inTransitYearBE');
-  const tH = document.getElementById('inTransitHour');
-  const tMin = document.getElementById('inTransitMinute');
+  const dInput = document.getElementById('inTransitDay');
+  const mInput = document.getElementById('inTransitMonth');
+  const yInput = document.getElementById('inTransitYearBE');
+  const hInput = document.getElementById('inTransitHour');
+  const minInput = document.getElementById('inTransitMinute');
 
-  populateSelectRange(tD, 1, 31, 'วัน', '', false);
-  populateSelectRange(tY, 2580, 2560, 'ปี พ.ศ.', '', false);
-  populateSelectRange(tH, 0, 23, 'ชม.', ' น.', true);
-  populateSelectRange(tMin, 0, 59, 'นาที', ' น.', true);
-
-  if (tD) tD.value = String(now.getDate());
-  if (tM) tM.value = String(now.getMonth() + 1);
-  if (tY) tY.value = String(now.getFullYear() + 543);
-  if (tH) tH.value = String(now.getHours());
-  if (tMin) tMin.value = String(now.getMinutes());
-
-  const bD = document.getElementById('inDay');
-  const bM = document.getElementById('inMonth');
-  const bY = document.getElementById('inYearBE');
-  const bH = document.getElementById('inHour');
-  const bMin = document.getElementById('inMinute');
-
-  populateSelectRange(bD, 1, 31, 'วัน', '', false);
-  populateSelectRange(bY, 2570, 2470, 'ปี พ.ศ.', '', false);
-  populateSelectRange(bH, 0, 23, 'ชั่วโมง', ' น.', true);
-  populateSelectRange(bMin, 0, 59, 'นาที', ' น.', true);
-  if (bM) bM.value = '';
-
-  const calcBtn = document.getElementById('btnCalc');
-  if (calcBtn) calcBtn.addEventListener('click', handleCalculate);
-}
-
-
-function calcSuriyayatraMinutes(yCE, m, d, h, mn) {
-  function getJD(y, mon, day, hr, min) {
-    if (mon <= 2) { y -= 1; mon += 12; }
-    const A = Math.floor(y / 100);
-    const B = 2 - A + Math.floor(A / 4);
-    const dayFrac = (hr + min / 60.0) / 24.0;
-    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (mon + 1)) + day + dayFrac + B - 1524.5;
+  if (dInput && dInput.tagName === 'SELECT') {
+    dInput.innerHTML = '';
+    for (let d = 1; d <= 31; d++) dInput.innerHTML += `<option value="${d}">${d}</option>`;
+    dInput.value = String(now.getDate());
   }
-  const jd = getJD(yCE, m, d, h, mn) - (7.0 / 24.0);
-  const harakhun = jd - 588465.75;
-  const dEpoch = jd - 2451545.0;
-  const T = dEpoch / 36525.0;
-  const CIVIL_DAYS = 1577917828;
-  const CIRCLE = 21600;
-  const norm = v => ((v % CIRCLE) + CIRCLE) % CIRCLE;
-  const normDeg = deg => ((deg % 360) + 360) % 360;
-  const sinM = v => Math.sin((v / CIRCLE) * 2 * Math.PI);
-  const REV = {
-    sun: 4320000, mars: 2296832, mercury: 17937060,
-    jupiter: 364220, venus: 7022376, saturn: 146568, rahu: -232238,
-    uranus: 4320000 / 84
-  };
-  const APOGEE = { sun: 4636, mars: 7802, mercury: 13228, jupiter: 10280, venus: 4792, saturn: 14196 };
-  const MANDA = { sun: 133.5, mars: 685.0, mercury: 268.0, jupiter: 309.0, venus: 105.0, saturn: 460.0 };
-  const SIGHRA = { mars: 2445.0, mercury: 1291.0, jupiter: 692.0, venus: 2774.0, saturn: 373.0 };
-  const BIJA = { sun: 35, mars: 152, mercury: 42, jupiter: -199, venus: -185, saturn: 93, rahu: -308, uranus: 2010 };
-  const mean = {};
-  for (const p in REV) {
-    mean[p] = norm(((harakhun * REV[p]) / CIVIL_DAYS) * CIRCLE + (BIJA[p] || 0));
+  if (mInput && mInput.tagName === 'SELECT') {
+    mInput.value = String(now.getMonth() + 1);
   }
-  const sighraEq = (base, sig, sMax) => {
-    const rad = (norm(sig - base) / CIRCLE) * 2 * Math.PI;
-    const r = Math.sin((sMax / CIRCLE) * 2 * Math.PI);
-    return (Math.atan2(r * Math.sin(rad), 1 + r * Math.cos(rad)) / (2 * Math.PI)) * CIRCLE;
-  };
-  const solve4 = (baseLong, sigLong, apogee, mMax, sMax) => {
-    const p1 = norm(baseLong + 0.5 * sighraEq(baseLong, sigLong, sMax));
-    const p2 = norm(p1 - 0.5 * (mMax * sinM(norm(p1 - apogee))));
-    const p3 = norm(baseLong - (mMax * sinM(norm(p2 - apogee))));
-    return norm(p3 + sighraEq(p3, sigLong, sMax));
-  };
-  const ayanamsa = 23.853056 + 1.396042 * T;
-  const M_sun = normDeg(357.52911 + 35999.05029 * T) * (Math.PI / 180.0);
-  const L_m = normDeg(218.3164477 + 481267.88123421 * T);
-  const D = normDeg(297.8501921 + 445267.1114034 * T) * (Math.PI / 180.0);
-  const M_m = normDeg(134.9633964 + 477198.8675055 * T) * (Math.PI / 180.0);
-  const F = normDeg(93.2720950 + 483202.0175233 * T) * (Math.PI / 180.0);
-  const dL_m = 6.288774 * Math.sin(M_m) + 1.274027 * Math.sin(2 * D - M_m) + 0.658314 * Math.sin(2 * D)
-    + 0.213618 * Math.sin(2 * M_m) - 0.185116 * Math.sin(M_sun) - 0.114332 * Math.sin(2 * F);
-  const moonMin = norm(normDeg(L_m + dL_m - ayanamsa) * 60);
-  const ketuMin = norm((-0.5298013 * dEpoch) * 60);
-  return {
-    1: norm(mean.sun - MANDA.sun * sinM(norm(mean.sun - APOGEE.sun))),
-    2: moonMin,
-    3: solve4(mean.mars, mean.sun, APOGEE.mars, MANDA.mars, SIGHRA.mars),
-    4: norm(solve4(mean.sun, norm(mean.mercury - BIJA.mercury), APOGEE.mercury, MANDA.mercury, SIGHRA.mercury) + BIJA.mercury),
-    5: solve4(mean.jupiter, mean.sun, APOGEE.jupiter, MANDA.jupiter, SIGHRA.jupiter),
-    6: norm(solve4(mean.sun, norm(mean.venus - BIJA.venus), APOGEE.venus, MANDA.venus, SIGHRA.venus) + BIJA.venus),
-    7: solve4(mean.saturn, mean.sun, APOGEE.saturn, MANDA.saturn, SIGHRA.saturn),
-    8: norm(mean.rahu + 10800),
-    9: ketuMin,
-    0: mean.uranus
-  };
-}
-
-function calcExactPlanets(yBE, m, d, h, mn) {
-  const yCE = (yBE > 2400) ? (yBE - 543) : yBE;
-  const mins = calcSuriyayatraMinutes(yCE, m, d, h, mn);
-  const signs = {};
-  for (const k in mins) signs[k] = Math.floor(mins[k] / 1800);
-  return signs;
-}
-
-function findMathNextTransitMs(planetNum, targetDate, stepHours) {
-  const d = new Date(isNaN(new Date(targetDate).getTime()) ? Date.now() : targetDate);
-  const getSignAt = (ms) => {
-    const dt = new Date(ms + 7 * 3600000);
-    const m = calcSuriyayatraMinutes(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), dt.getUTCHours(), dt.getUTCMinutes());
-    return Math.floor(Reflect.get(m, planetNum) / 1800);
-  };
-  const startMs = d.getTime();
-  const curSign = getSignAt(startMs);
-  let t1 = startMs, t2 = t1 + stepHours * 3600000;
-  while (getSignAt(t2) === curSign) { t1 = t2; t2 += stepHours * 3600000; }
-  while (t2 - t1 > 60000) {
-    const mid = Math.floor((t1 + t2) / 2);
-    if (getSignAt(mid) === curSign) t1 = mid; else t2 = mid;
+  if (yInput && yInput.tagName === 'SELECT') {
+    yInput.innerHTML = '';
+    const curBE = now.getFullYear() + 543;
+    for (let y = curBE + 10; y >= 2565; y--) yInput.innerHTML += `<option value="${y}">${y}</option>`;
+    yInput.value = String(curBE);
   }
-  return { sign: curSign, nextMs: t2 };
-}
-
-function getAccurateTransitSign(planetKey, targetDate) {
-  if (planetKey === 'moon') return findMathNextTransitMs(2, targetDate, 4).sign;
-  if (typeof PLANET_TRANSIT_LOOKUP !== 'undefined' && PLANET_TRANSIT_LOOKUP[planetKey]) {
-    const timeline = PLANET_TRANSIT_LOOKUP[planetKey];
-    const targetTime = new Date(targetDate).getTime();
-    if (timeline.length > 0 && targetTime >= new Date(timeline[0].start).getTime() && targetTime <= new Date(timeline[timeline.length - 1].start).getTime()) {
-      let currentSign = timeline[0].sign;
-      for (let i = 0; i < timeline.length; i++) {
-        if (targetTime >= new Date(timeline[i].start).getTime()) currentSign = timeline[i].sign;
-        else break;
-      }
-      return currentSign;
+  if (hInput && hInput.tagName === 'SELECT') {
+    hInput.innerHTML = '';
+    for (let h = 0; h < 24; h++) {
+      const hh = String(h).padStart(2, '0');
+      hInput.innerHTML += `<option value="${h}">${hh}</option>`;
     }
+    hInput.value = String(now.getHours());
   }
-  const dt = new Date(targetDate);
-  const keyToNum = { sun: 1, moon: 2, mars: 3, mercury: 4, jupiter: 5, venus: 6, saturn: 7, rahu: 8, ketu: 9, uranus: 0 };
-  const mins = calcSuriyayatraMinutes(dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), dt.getHours(), dt.getMinutes());
-  return Math.floor(Reflect.get(mins, keyToNum[planetKey]) / 1800);
-}
-
-function getAccurateTransitEndDate(planetKey, targetDate) {
-  const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-  if (planetKey === 'moon') {
-    const dObj = new Date(findMathNextTransitMs(2, targetDate, 4).nextMs);
-    const hr = String(dObj.getHours()).padStart(2, '0');
-    const mn = String(dObj.getMinutes()).padStart(2, '0');
-    return `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`;
-  }
-  if (typeof PLANET_TRANSIT_LOOKUP !== 'undefined' && PLANET_TRANSIT_LOOKUP[planetKey]) {
-    const timeline = PLANET_TRANSIT_LOOKUP[planetKey];
-    if (timeline && timeline.length > 0) {
-      const targetTime = new Date(targetDate).getTime();
-      for (let i = 0; i < timeline.length; i++) {
-        const tStart = new Date(timeline[i].start).getTime();
-        if (tStart > targetTime) {
-          const dObj = new Date(tStart);
-          const hr = String(dObj.getHours()).padStart(2, '0');
-          const mn = String(dObj.getMinutes()).padStart(2, '0');
-          return `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`;
-        }
-      }
+  if (minInput && minInput.tagName === 'SELECT') {
+    minInput.innerHTML = '';
+    for (let mn = 0; mn < 60; mn++) {
+      const mm = String(mn).padStart(2, '0');
+      minInput.innerHTML += `<option value="${mn}">${mm}</option>`;
     }
-  }
-  if (planetKey === 'ketu') {
-    const dObj = new Date(findMathNextTransitMs(9, targetDate, 24).nextMs);
-    return `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543}`;
-  }
-  return "สถิตในราศีเดิม";
-}
-
-function calculateAllTransitPlanets(targetDate) {
-  return {
-    1: getAccurateTransitSign('sun', targetDate),
-    2: getAccurateTransitSign('moon', targetDate),
-    3: getAccurateTransitSign('mars', targetDate),
-    4: getAccurateTransitSign('mercury', targetDate),
-    5: getAccurateTransitSign('jupiter', targetDate),
-    6: getAccurateTransitSign('venus', targetDate),
-    7: getAccurateTransitSign('saturn', targetDate),
-    8: getAccurateTransitSign('rahu', targetDate),
-    9: getAccurateTransitSign('ketu', targetDate),
-    0: getAccurateTransitSign('uranus', targetDate)
-  };
-}
-
-function handleCalculate() {
-  const name = (document.getElementById('inName')?.value || '').trim() || "เจ้าชะตา";
-  const bD = parseInt(document.getElementById('inDay')?.value, 10);
-  const bM = parseInt(document.getElementById('inMonth')?.value, 10);
-  const bY = parseInt(document.getElementById('inYearBE')?.value, 10);
-  const bH = parseInt(document.getElementById('inHour')?.value, 10) || 0;
-  const bMin = parseInt(document.getElementById('inMinute')?.value, 10) || 0;
-
-  const pName = document.getElementById('inProvince')?.value || "กรุงเทพมหานคร";
-  const pData = PROVINCES_DB[pName] || { lat: 13.7563, lon: 100.5018 };
-  const ampName = document.getElementById('inAmphoe')?.value || "พระนคร";
-
-  const tD = parseInt(document.getElementById('inTransitDay')?.value, 10);
-  const tM = parseInt(document.getElementById('inTransitMonth')?.value, 10);
-  const tY = parseInt(document.getElementById('inTransitYearBE')?.value, 10);
-  const tH = parseInt(document.getElementById('inTransitHour')?.value, 10) || 0;
-  const tMin = parseInt(document.getElementById('inTransitMinute')?.value, 10) || 0;
-
-  if (!bD || !bM || !bY) { alert("กรุณาระบุวันเดือนปีเกิดให้ครบถ้วนครับ"); return; }
-  if (!tD || !tM || !tY) { alert("กรุณาระบุวันจรให้ครบถ้วนครับ"); return; }
-
-  const { ascSign, sunriseMin } = calcAscendant(bD, bM, bY, bH, bMin, pData.lat, pData.lon);
-  const planetsNatal = calcExactPlanets(bY, bM, bD, bH, bMin);
-  const tYearCE = (tY > 2400) ? (tY - 543) : tY;
-  const targetTransitDate = new Date(tYearCE, tM - 1, tD, tH, tMin);
-  const planetsTransit = calculateAllTransitPlanets(targetTransitDate);
-
-  calcState = { name, bD, bM, bY, bH, bMin, tD, tM, tY, tH, tMin, targetTransitDate, ascSign, planetsNatal, planetsTransit };
-  window.calcState = calcState;
-
-  const sH = Math.floor(sunriseMin / 60);
-  const sM = sunriseMin % 60;
-  document.getElementById('emptyNotice').style.display = 'none';
-  const predEl = document.getElementById('predictionContainer');
-  predEl.style.display = 'block';
-  document.getElementById('dspName').textContent = name;
-  document.getElementById('dspBirth').textContent = `${bD}/${bM}/${bY} เวลา ${String(bH).padStart(2,'0')}:${String(bMin).padStart(2,'0')} น.`;
-  document.getElementById('dspAsc').textContent = ZODIAC_NAMES[ascSign];
-  document.getElementById('dspSunrise').textContent = `${String(sH).padStart(2,'0')}:${String(sM).padStart(2,'0')} น. (พิกัด จ.${pName})`;
-  document.getElementById('dspLoc').textContent = `จ.${pName} - อ.${ampName}`;
-  document.getElementById('dspTransit').textContent = `${tD}/${tM}/${tY} เวลา ${String(tH).padStart(2,'0')}:${String(tMin).padStart(2,'0')} น.`;
-
-  drawWheelFixedZodiac(ascSign, planetsNatal, planetsTransit);
-  renderFreeView();
-  const isVipTabActive = document.getElementById('btn-transit-vip')?.classList.contains('active');
-  if (isVipTabActive) {
-    renderTransitAtHome();
-    document.getElementById('transit-vip-box').style.display = 'block';
-    document.getElementById('transit-free-box').style.display = 'none';
-  } else {
-    document.getElementById('transit-vip-box').style.display = 'none';
-    document.getElementById('transit-free-box').style.display = 'block';
+    minInput.value = String(now.getMinutes());
   }
 }
-window.handleCalculate = handleCalculate;
 
-const PLANET_ASTRO_MEANING = {
-  1: {
-    name: "ดาวอาทิตย์ (๑)",
-    core: "เกียรติยศ ชื่อเสียง อำนาจวาสนา ตำแหน่งหน้าที่การงาน และการยอมรับนับถือจากผู้ใหญ่",
-    workFinance: "โดดเด่นในการสร้างผลงานเชิงประจักษ์ ได้รับมอบหมายงานสำคัญ หรือมีโอกาสก้าวขึ้นเป็นผู้นำ การเงินเติบโตจากตำแหน่งหน้าที่และความรับผิดชอบ",
-    loveSocial: "ตกเป็นเป้าสายตาของผู้คนรอบข้างและผู้มีอำนาจ ระวังปัญหาเรื่องทิฐิมานะหรือความเชื่อมั่นในตัวเองสูงเกินไปจนกระทบความสัมพันธ์",
-    advice: "เน้นความโปร่งใส รักษาคำพูด และแสดงความอ่อนน้อมต่อผู้หลักผู้ใหญ่เพื่อเปิดทางสะดวก",
-    remedy: "ทำบุญเติมน้ำมันตะเกียง ถวายหลอดไฟ หรือบูชาพระประจำวันอาทิตย์เพื่อเสริมบารมี"
-  },
-  2: {
-    name: "ดาวจันทร์ (๒)",
-    core: "อารมณ์ความรู้สึก เสน่ห์เมตตา การเจรจาค้าขาย และกระแสเงินสดหมุนเวียน",
-    workFinance: "งานด้านบริการ อาหาร เครื่องดื่ม หรือการเจรจาสื่อสารทำเงินได้ดี กระแสเงินสดหมุนเวียนคล่องตัวตามความขยัน",
-    loveSocial: "มีเสน่ห์เป็นที่รักของคนรอบข้าง แต่อารมณ์อาจอ่อนไหวง่าย หวั่นไหวกับคำพูดคนอื่นได้ง่าย",
-    advice: "ใช้วิจารณญาณให้รอบคอบ อย่าตัดสินใจเรื่องใหญ่ด้วยความรู้สึกชั่ววูบหรือความเกรงใจ",
-    remedy: "ทำบุญน้ำดื่ม ถวายผ้าไตร หรือบูชาพระประจำวันจันทร์เพื่อความสงบมั่นคงทางจิตใจ"
-  },
-  3: {
-    name: "ดาวอังคาร (๓)",
-    core: "พลังงาน ความกล้าหาญ การบุกเบิก การแข่งขัน และการฟันฝ่าอุปสรรค",
-    workFinance: "เหมาะกับงานช่าง วิศวกรรม งานลุย งานแข่งขัน หรือการขยายกิจการใหม่ๆ รายได้มาจากการลงมือทำอย่างจริงจัง",
-    loveSocial: "ความสัมพันธ์ตรงไปตรงมาแต่ค่อนข้างดุดัน ระวังความใจร้อน การปะทะคารม หรืออุบัติเหตุจากการเร่งรีบ",
-    advice: "เปลี่ยนพลังความร้อนรนเป็นการขับเคลื่อนงาน ออกกำลังกายระบายพลังงาน และระวังอุบัติเหตุ",
-    remedy: "บริจาคโลหิต เครื่องมือแพทย์ ไถ่ชีวิตโคกระบือ หรือบูชาพระประจำวันอังคาร"
-  },
-  4: {
-    name: "ดาวพุธ (๔)",
-    core: "สติปัญญา วาจาสิทธิ์ การเจรจาค้าขาย เอกสารสัญญา และสื่อออนไลน์",
-    workFinance: "การเจรจาต่อรอง การค้าขาย การทำสัญญา และงานเขียนสร้างผลกำไรและความสำเร็จเป็นกอบเป็นกำ",
-    loveSocial: "มนุษยสัมพันธ์ดี คุยสนุก ปรับตัวเก่ง มีเกณฑ์ได้พบปะพูดคุยเจรจาเรื่องสำคัญกับมิตรสหาย",
-    advice: "ตรวจสอบความถูกต้องของเอกสาร ตัวเลข และสัญญาทุกฉบับให้รอบคอบก่อนลงมือ",
-    remedy: "ทำบุญบริจาคหนังสือเรียน สื่อการสอน หรือบูชาพระประจำวันพุธเพื่อเสริมวาจาสิทธิ์"
-  },
-  5: {
-    name: "ดาวพฤหัสบดี (๕)",
-    core: "ปัญญาบารมี คุณธรรม ความสำเร็จมั่นคง และผู้ใหญ่อุปถัมภ์ค้ำชู",
-    workFinance: "งานสุจริตเจริญก้าวหน้ามั่นคง มีเกณฑ์ได้เลื่อนขั้น เลื่อนตำแหน่ง หรือได้ทุนทรัพย์และการสนับสนุนจากผู้ใหญ่",
-    loveSocial: "ความสัมพันธ์ดำเนินไปอย่างมีเหตุมีผล ได้รับคำปรึกษาและกัลยาณมิตรที่ดีคอยช่วยเหลือ",
-    advice: "เป็นจังหวะทองของการศึกษาต่อ วางแผนชีวิตระยะยาว และสร้างรากฐานความมั่นคง",
-    remedy: "ทำบุญตักบาตร ถวายสังฆทาน ยารักษาโรค หรือบูชาพระประจำวันพฤหัสบดี"
-  },
-  6: {
-    name: "ดาวศุกร์ (๖)",
-    core: "การเงิน ความสุขความสมหวัง ศิลปะ ความสวยงาม และเสน่ห์ดึงดูดใจ",
-    workFinance: "การเงินสะพัด มีโชคลาภด้านทรัพย์สิน งานแฟชั่น บันเทิง ความสวยความงามสร้างรายได้ยอดเยี่ยม",
-    loveSocial: "หัวใจชุ่มชื่น มีเสน่ห์แพรวพราว คนมีคู่รักใคร่กลมเกลียว คนโสดมีเกณฑ์พบรักถูกใจ",
-    advice: "บริหารเงินทองให้สมดุล ระวังการใช้จ่ายตามใจตัวเองหรือความลุ่มหลงมัวเมา",
-    remedy: "ทำบุญถวายดอกไม้หอม อาหารหวานคาว หรือบูชาพระประจำวันศุกร์"
-  },
-  7: {
-    name: "ดาวเสาร์ (๗)",
-    core: "ภาระความรับผิดชอบ ความอดทน โครงสร้างระยะยาว และอสังหาริมทรัพย์",
-    workFinance: "งานหนักหน่วงและละเอียดอ่อน แต่ผลลัพธ์จะสร้างรากฐานความมั่งคั่งระยะยาวอย่างถาวร",
-    loveSocial: "ความสัมพันธ์จริงจังแต่นิ่งเงียบ อาจไม่มีเวลาหวานชื่นเพราะภาระหน้าที่รุมเร้า",
-    advice: "ใช้ความอดทน ค่อยๆ แก้ไขปัญหาทีละเปลาะ อย่าใจร้อนเร่งรัดผลลัพธ์",
-    remedy: "ทำบุญสร้างเสนาสนะ ถวายกระเบื้องมุงหลังคา หรือบูชาพระประจำวันเสาร์"
-  },
-  8: {
-    name: "พระราหู (๘)",
-    core: "การพลิกผันฉับพลัน โลกออนไลน์ ต่างประเทศ เล่ห์กล และนวัตกรรม",
-    workFinance: "สร้างรายได้ก้อนโตจากช่องทางออนไลน์ ธุรกิจนำเข้าส่งออก หรือการพลิกแพลงกลยุทธ์แปลกใหม่",
-    loveSocial: "ดึงดูดคนแปลกใหม่หรือชาวต่างชาติ ระวังความลุ่มหลงมัวเมาหรือความสัมพันธ์ซับซ้อน",
-    advice: "ใช้สติปัญญาไตร่ตรองให้รอบคอบ อย่าโลภหลงเชื่ออะไรง่ายๆ เน้นทำธุรกิจบนความถูกต้อง",
-    remedy: "ทำบุญช่วยเหลือผู้พิการทางสายตา แสงสว่าง หรือบูชาพระประจำวันพุธกลางคืน"
-  },
-  9: {
-    name: "พระเกตุ (๙)",
-    core: "สิ่งศักดิ์สิทธิ์คุ้มครอง สัญชาตญาณแม่นยำ ความแคล้วคลาด และการเดินทางไกล",
-    workFinance: "งานติดขัดมีทางออกปาฏิหาริย์ ได้โชคลาภจากสิ่งศักดิ์สิทธิ์หรือการเดินทางไกลต่างประเทศ",
-    loveSocial: "ความผูกพันทางจิตใจสูง แม้บางครั้งแนวคิดไม่ตรงกันแต่ดูแลกันได้ดี",
-    advice: "หมั่นทำบุญสวาปายะ เชื่อมั่นในสัญชาตญาณและลางสังหรณ์อันดีงามของตนเอง",
-    remedy: "นั่งสมาธิ สวดมนต์ บูชาสิ่งศักดิ์สิทธิ์ประจำตัวเพื่อเสริมสิริมงคล"
-  },
-  0: {
-    name: "ดาวมฤตยู (๐)",
-    core: "การปฏิวัติเปลี่ยนแปลง เทคโนโลยี AI นวัตกรรมล้ำสมัย และสิ่งคาดไม่ถึง",
-    workFinance: "ปรับเปลี่ยนรูปแบบการทำงานครั้งใหญ่ นำเทคโนโลยีมาสร้างโอกาสทำเงินล้ำหน้าคู่แข่ง",
-    loveSocial: "ต้องการอิสระและความเข้าใจในตัวตน คบหากลุ่มคนแนวคิดล้ำสมัยหรือรักอิสระ",
-    advice: "เปิดรับความเปลี่ยนแปลงอย่างมีสติ อย่ายึดติดวิธีเก่า ยิ่งปรับตัวไว ยิ่งได้เปรียบ",
-    remedy: "บริจาคเครื่องมือแพทย์ โรงพยาบาล หรือทำบุญโลงศพเพื่อแก้เคล็ดดวงชะตา"
-  }
-};
-
-const HOUSE_ASTRO_MEANING = [
-  { name: "ตนุ (ตัวตน/วาสนา)", area: "ตัวตน ความคิด สุขภาพกายใจ บุคลิกภาพ และทิศทางชีวิตโดยรวมของเจ้าชะตา", focus: "ส่งผลโดยตรงต่อการตัดสินใจ ความมั่นใจ และภาพลักษณ์ของคุณในสายตาผู้อื่น" },
-  { name: "กดุมภะ (การเงิน/ทรัพย์สิน)", area: "รายได้หลัก กระแสเงินสด ทรัพย์สินเงินทอง และการทำมาหากิน", focus: "ส่งผลโดยตรงต่อสภาพคล่องทางการเงิน โอกาสสร้างรายได้ และการบริหารทรัพย์สิน" },
-  { name: "สหัชชะ (สังคม/การเดินทาง)", area: "เพื่อนฝูง พี่น้อง การติดต่อประสานงาน การเจรจาสื่อสาร และการเดินทางระยะใกล้", focus: "ส่งผลต่อความสัมพันธ์กับคนรอบข้าง การเข้าสังคม และความสำเร็จในการเจรจา" },
-  { name: "พันธุ (ครอบครัว/หลักฐาน)", area: "ครอบครัว ญาติผู้ใหญ่ บ้านเรือน ที่ดิน ยานพาหนะ และความมั่นคงพื้นฐานของชีวิต", focus: "ส่งผลต่อความสงบสุขภายในครอบครัว และการซื้อขายหรือปรับปรุงทรัพย์สินชิ้นใหญ่" },
-  { name: "ปุตตะ (บริวาร/สิ่งใหม่)", area: "บุตรหลาน บริวาร ลูกน้อง การเริ่มต้นโปรเจกต์ใหม่ การเสี่ยงโชค และความรักครั้งใหม่", focus: "ส่งผลต่อการริเริ่มสิ่งใหม่ๆ ความคิดสร้างสรรค์ และผู้ที่อยู่ใต้การดูแล" },
-  { name: "อริ (อุปสรรค/หนี้สิน)", area: "ปัญหาอุปสรรค คู่แข่งทางการค้า ภาระหนี้สิน และการเจ็บป่วยเล็กน้อย", focus: "เป็นจุดที่ต้องใช้ความพยายามแก้ไขปัญหา ระวังความขัดแย้งและการแบกรับภาระ" },
-  { name: "ปัตนิ (คู่ครอง/หุ้นส่วน)", area: "คู่ครอง คนรัก หุ้นส่วนทางธุรกิจ คู่สัญญา และเพศตรงข้ามที่เข้ามาเกี่ยวข้อง", focus: "ส่งผลต่อชีวิตคู่ การตกลงทำสัญญาร่วมกัน และความร่วมมือกับหุ้นส่วน" },
-  { name: "มรณะ (การเปลี่ยนแปลง/ต่างถิ่น)", area: "การสูญเสีย การพลัดพราก การเดินทางไกล ต่างประเทศ มรดก และโรคภัยไข้เจ็บ", focus: "เป็นจังหวะของการจบสิ่งเก่าเพื่อเริ่มต้นใหม่ หรือต้องห่างไกลจากถิ่นฐานเดิม" },
-  { name: "ศุภะ (ความเจริญ/ผู้ใหญ่)", area: "ความสำเร็จ ความก้าวหน้า ผู้หลักผู้ใหญ่ ศาสนา การศึกษาต่อ และการเดินทางไกล", focus: "ส่งผลต่อเกียรติยศชื่อเสียง ความสงบสุขในชีวิต และการได้รับการสนับสนุนเกื้อกูล" },
-  { name: "กัมมะ (การงาน/อาชีพ)", area: "หน้าที่การงาน ธุรกิจ อาชีพหลัก ความรับผิดชอบ และผลงานที่ปรากฏสู่สาธารณะ", focus: "ส่งผลต่อความก้าวหน้าในสายอาชีพ ตำแหน่งหน้าที่ และภาระงานที่ต้องรับผิดชอบ" },
-  { name: "ลาภะ (โชคลาภ/ความสำเร็จ)", area: "โชคลาภ ผลประโยชน์ รายได้พิเศษ มิตรสหายที่ให้คุณ และความสมหวังดังปรารถนา", focus: "เป็นจังหวะของการเก็บเกี่ยวผลประโยชน์ รางวัลชีวิต และโอกาสดีๆ ที่หลั่งไหลเข้ามา" },
-  { name: "วินาศ (เบื้องหลัง/เรื่องลับ)", area: "เรื่องปิดบังซ่อนเร้น ความเสียหายที่ไม่คาดฝัน การทำงานอยู่เบื้องหลัง และการปลีกวิเวก", focus: "ต้องระวังความลับรั่วไหลหรือรายจ่ายแฝง แต่เหมาะกับการวางแผนกลยุทธ์อยู่เบื้องหลัง" }
-];
-
-function getStarDignityDetail(p, sign) {
-  const table = {
-    1: { 0: { label: "(มหาอุจจ์)", desc: "สถิตราศีเมษได้ตำแหน่งมหาอุจจ์ พลังอำนาจและเกียรติยศพุ่งสูงสุด" }, 4: { label: "(เกษตร)", desc: "สถิตราศีสิงห์ได้ตำแหน่งเกษตร มั่นคงเป็นปึกแผ่น" }, 6: { label: "(นิจ)", desc: "สถิตราศีตุลย์ได้ตำแหน่งนิจ ต้องใช้ความพยายามมากขึ้น" }, 10: { label: "(ประ)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งประ ต้องอาศัยเครือข่าย" } },
-    2: { 1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ เสน่ห์เมตตาสูงสุด" }, 3: { label: "(เกษตร)", desc: "สถิตราศีกรกฎได้ตำแหน่งเกษตร จิตใจอบอุ่นมั่นคง" }, 7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ อารมณ์อ่อนไหวง่าย" }, 9: { label: "(ประ)", desc: "สถิตราศีมังกรได้ตำแหน่งประ มีภาระรับผิดชอบ" } },
-    3: { 9: { label: "(มหาอุจจ์)", desc: "สถิตราศีมังกรได้ตำแหน่งมหาอุจจ์ พลังบุกเบิกสูงสุด" }, 0: { label: "(เกษตร)", desc: "สถิตราศีเมษได้ตำแหน่งเกษตร กล้าคิดกล้าทำ" }, 7: { label: "(เกษตร)", desc: "สถิตราศีพิจิกได้ตำแหน่งเกษตร มุ่งมั่นลึกซึ้ง" }, 3: { label: "(นิจ)", desc: "สถิตราศีกรกฎได้ตำแหน่งนิจ ระวังใจร้อน" } },
-    4: { 5: { label: "(มหาอุจจ์)", desc: "สถิตราศีกันย์ได้ตำแหน่งมหาอุจจ์ เจรจาเฉียบแหลม" }, 2: { label: "(เกษตร)", desc: "สถิตราศีเมถุนได้ตำแหน่งเกษตร สื่อสารลื่นไหล" }, 11: { label: "(นิจ)", desc: "สถิตราศีมีนได้ตำแหน่งนิจ ระวังเอกสารคลาดเคลื่อน" } },
-    5: { 3: { label: "(มหาอุจจ์)", desc: "สถิตราศีกรกฎได้ตำแหน่งมหาอุจจ์ ผู้ใหญ่เกื้อหนุนสูงสุด" }, 8: { label: "(เกษตร)", desc: "สถิตราศีธนูได้ตำแหน่งเกษตร คุณธรรมนำความสำเร็จ" }, 11: { label: "(เกษตร)", desc: "สถิตราศีมีนได้ตำแหน่งเกษตร บารมีสูงส่ง" }, 9: { label: "(นิจ)", desc: "สถิตราศีมังกรได้ตำแหน่งนิจ พึ่งตนเองเป็นหลัก" } },
-    6: { 11: { label: "(มหาอุจจ์)", desc: "สถิตราศีมีนได้ตำแหน่งมหาอุจจ์ เสน่ห์และการเงินเด่น" }, 1: { label: "(เกษตร)", desc: "สถิตราศีพฤษภได้ตำแหน่งเกษตร การเงินมั่นคง" }, 6: { label: "(เกษตร)", desc: "สถิตราศีตุลย์ได้ตำแหน่งเกษตร สมดุลดีเยี่ยม" }, 5: { label: "(นิจ)", desc: "สถิตราศีกันย์ได้ตำแหน่งนิจ ระวังกังวลเรื่องเงิน" } },
-    7: { 6: { label: "(มหาอุจจ์)", desc: "สถิตราศีตุลย์ได้ตำแหน่งมหาอุจจ์ อดทนสร้างฐานใหญ่" }, 9: { label: "(เกษตร)", desc: "สถิตราศีมังกรได้ตำแหน่งเกษตร หนักแน่นถาวร" }, 10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร วางแผนเฉียบขาด" }, 0: { label: "(นิจ)", desc: "สถิตราศีเมษได้ตำแหน่งนิจ เหน็ดเหนื่อยล่าช้า" } },
-    8: { 1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ พลิกวิกฤตทำเงิน" }, 10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร ทันยุคสมัย" }, 7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ ระวังความเสี่ยง" } }
-  };
-  return (table[p] && table[p][sign]) ? table[p][sign] : { label: "", desc: "" };
-}
-
-function drawWheelFixedZodiac(ascSign, pNatal, pTransit) {
-  const svg = document.getElementById('astroWheelSvg');
-  if (!svg) return;
-  const cx = 270, cy = 270, rBorderOut = 256, rTransitDashed = 238, rTransitIn = 202, rHouseIn = 164, rNatalIn = 118, rZodiacIn = 86, rRulerIn = 62, rCenter = 62;
-  let out = `<circle cx="${cx}" cy="${cy}" r="${rBorderOut}" fill="#ffffff" stroke="#c59b27" stroke-width="3"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rTransitDashed}" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3,3"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rTransitIn}" fill="#a67c1e" stroke="#d4af37" stroke-width="1.8"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rHouseIn}" fill="#ffffff" stroke="#a67c1e" stroke-width="2"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rNatalIn}" fill="#eab308" stroke="#8c6214" stroke-width="1.5"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rZodiacIn}" fill="#ca8a04" stroke="#854d0e" stroke-width="1.5"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rCenter}" fill="#6b4411" stroke="#f59e0b" stroke-width="2.5"/>`;
-  out += `<circle cx="${cx}" cy="${cy}" r="${rCenter - 3}" fill="#4a2e0a"/>`;
-  out += `<text x="${cx}" y="${cy - 6}" fill="#ffd700" font-size="11" font-weight="700" text-anchor="middle">ลัคนา</text>`;
-  out += `<text x="${cx}" y="${cy + 13}" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${ZODIAC_NAMES[ascSign].replace("ราศี","")}</text>`;
-  for (let i = 0; i < 12; i++) {
-    const startAngle = -105 + (i * 30);
-    const radStart = startAngle * Math.PI / 180;
-    const radMid = (startAngle + 15) * Math.PI / 180;
-    out += `<line x1="${cx + rCenter * Math.cos(radStart)}" y1="${cy + rCenter * Math.sin(radStart)}" x2="${cx + rBorderOut * Math.cos(radStart)}" y2="${cy + rBorderOut * Math.sin(radStart)}" stroke="#c59b27" stroke-width="1.2"/>`;
-    const zIdx = FIXED_WHEEL_SIGNS[i];
-    const houseIndex = (zIdx - ascSign + 12) % 12;
-    out += `<text x="${cx + ((rRulerIn + rZodiacIn)/2) * Math.cos(radMid)}" y="${cy + ((rRulerIn + rZodiacIn)/2) * Math.sin(radMid) + 4}" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">${SIGN_RULERS[zIdx]}</text>`;
-    out += `<text x="${cx + ((rZodiacIn + rNatalIn)/2) * Math.cos(radMid)}" y="${cy + ((rZodiacIn + rNatalIn)/2) * Math.sin(radMid) + 4}" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">${ZODIAC_NAMES[zIdx].replace("ราศี","")}</text>`;
-    const natalStars = Object.entries(pNatal || {}).filter(([,v]) => parseInt(v,10) === zIdx).map(([k]) => k);
-    if (natalStars.length) out += `<text x="${cx + ((rNatalIn + rHouseIn)/2) * Math.cos(radMid)}" y="${cy + ((rNatalIn + rHouseIn)/2) * Math.sin(radMid) + 7}" fill="#1e3a8a" font-size="20" font-weight="700" text-anchor="middle">${natalStars.join(' ')}</text>`;
-    out += `<text x="${cx + ((rHouseIn + rTransitIn)/2) * Math.cos(radMid)}" y="${cy + ((rHouseIn + rTransitIn)/2) * Math.sin(radMid) + 4}" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">${THAI_HOUSES[houseIndex]}</text>`;
-    const transitStars = Object.entries(pTransit || {}).filter(([,v]) => parseInt(v,10) === zIdx).map(([k]) => k);
-    if (transitStars.length) out += `<text x="${cx + ((rTransitIn + rBorderOut)/2) * Math.cos(radMid)}" y="${cy + ((rTransitIn + rBorderOut)/2) * Math.sin(radMid) + 7}" fill="#ea580c" font-size="21" font-weight="700" text-anchor="middle">${transitStars.join(' ')}</text>`;
-  }
-  svg.innerHTML = out;
-}
-
-function renderTransitAtHome() {
-  const container = document.getElementById('resultDisplayBox');
-  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!container || !activeState) return;
-  const banner = document.createElement('div');
-  banner.className = 'vip-section-banner';
-  banner.textContent = '🪐 จรอยู่บ้าน (เชิงลึก)';
-  const wrap = document.createElement('div');
-  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
-  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
-    const sign = activeState.planetsTransit[p];
-    const h = (sign - activeState.ascSign + 12) % 12;
-    const pInfo = PLANET_ASTRO_MEANING[p];
-    const hInfo = HOUSE_ASTRO_MEANING[h];
-    const dig = getStarDignityDetail(p, sign);
-    const isBad = (h === 5 || h === 7 || h === 11);
-    const card = document.createElement('div');
-    card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
-    const roleLabel = 'transit' === 'home'
-      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
-      : ('transit' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
-    card.innerHTML = `
-      <div class="vip-card-header">
-        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
-        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
-        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
-      </div>
-      <div class="vip-meta-strip">
-        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
-        <span class="vip-chip">${hInfo.name}</span>
-      </div>
-      <div class="vip-point-grid">
-        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
-        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
-        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
-        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
-        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
-      </div>
-    `;
-    wrap.appendChild(card);
-  });
-  container.innerHTML = '';
-  container.appendChild(banner);
-  container.appendChild(wrap);
-}
-
-function renderHomeAtTransit() {
-  const container = document.getElementById('resultDisplayBox');
-  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!container || !activeState) return;
-  const banner = document.createElement('div');
-  banner.className = 'vip-section-banner';
-  banner.textContent = '🏠 เจ้าบ้านจร (เชิงลึก)';
-  const wrap = document.createElement('div');
-  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
-  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
-    const sign = activeState.planetsTransit[p];
-    const h = (sign - activeState.ascSign + 12) % 12;
-    const pInfo = PLANET_ASTRO_MEANING[p];
-    const hInfo = HOUSE_ASTRO_MEANING[h];
-    const dig = getStarDignityDetail(p, sign);
-    const isBad = (h === 5 || h === 7 || h === 11);
-    const card = document.createElement('div');
-    card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
-    const roleLabel = 'home' === 'home'
-      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
-      : ('home' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
-    card.innerHTML = `
-      <div class="vip-card-header">
-        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
-        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
-        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
-      </div>
-      <div class="vip-meta-strip">
-        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
-        <span class="vip-chip">${hInfo.name}</span>
-      </div>
-      <div class="vip-point-grid">
-        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
-        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
-        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
-        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
-        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
-      </div>
-    `;
-    wrap.appendChild(card);
-  });
-  container.innerHTML = '';
-  container.appendChild(banner);
-  container.appendChild(wrap);
-}
-
-function renderTransitMoving() {
-  const c = document.getElementById('resultDisplayBox');
-  const s = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  const tDate = s ? s.targetTransitDate : new Date();
-  const keys = [['๑','sun'],['๒','moon'],['๓','mars'],['๔','mercury'],['๕','jupiter'],['๖','venus'],['๗','saturn'],['๘','rahu'],['๙','ketu'],['๐','uranus']];
-  if (!c) return;
-  c.innerHTML = keys.map(([code, key]) => `<div class="transit-move-card"><span style="color:#fbbf24;font-weight:700;">${code} · ${key}</span><span class="vip-chip">${getAccurateTransitEndDate(key, tDate)}</span></div>`).join('');
-}
-
-function renderNatalDeep() {
-  const container = document.getElementById('resultDisplayBox');
-  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!container || !activeState) return;
-  const banner = document.createElement('div');
-  banner.className = 'vip-section-banner';
-  banner.textContent = '🌟 พื้นดวง (เชิงลึก)';
-  const wrap = document.createElement('div');
-  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
-  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
-    const sign = activeState.planetsNatal[p];
-    const h = (sign - activeState.ascSign + 12) % 12;
-    const pInfo = PLANET_ASTRO_MEANING[p];
-    const hInfo = HOUSE_ASTRO_MEANING[h];
-    const dig = getStarDignityDetail(p, sign);
-    const isBad = (h === 5 || h === 7 || h === 11);
-    const card = document.createElement('div');
-    card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
-    const roleLabel = 'natal' === 'home'
-      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
-      : ('natal' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
-    card.innerHTML = `
-      <div class="vip-card-header">
-        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
-        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
-        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
-      </div>
-      <div class="vip-meta-strip">
-        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
-        <span class="vip-chip">${hInfo.name}</span>
-      </div>
-      <div class="vip-point-grid">
-        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
-        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
-        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
-        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
-        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
-      </div>
-    `;
-    wrap.appendChild(card);
-  });
-  container.innerHTML = '';
-  container.appendChild(banner);
-  container.appendChild(wrap);
-}
-
-function switchView(v, el) {
-  document.querySelectorAll('#transit-vip-box .astro-tab-link').forEach(b => b.classList.remove('active'));
-  if (el) el.classList.add('active');
-  if (v === 'transitAtHome') renderTransitAtHome();
-  else if (v === 'homeAtTransit') renderHomeAtTransit();
-  else if (v === 'transitMoving') renderTransitMoving();
-  else if (v === 'natalDeep') renderNatalDeep();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initApp);
-} else {
-  initApp();
-}
+document.addEventListener('DOMContentLoaded', populateTransitDropdowns);
+if (document.readyState !== 'loading') populateTransitDropdowns();
 </script>
 </body>
 </html>
