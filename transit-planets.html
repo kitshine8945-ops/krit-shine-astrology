@@ -1189,7 +1189,7 @@ function getHouseDignityReading(houseIdx, digObj, honorObj) {
 
   return {
     headline: headline,
-    text: body
+    text: (headline ? headline + ': ' : '') + body
   };
 }
 
@@ -1366,7 +1366,7 @@ function renderTransitAtHome() {
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    if (!digObj.label) { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
+    if (!digObj.label || digObj.tone === 'special') { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
     metaStrip.appendChild(digChip);
@@ -1388,11 +1388,13 @@ function renderTransitAtHome() {
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
       hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
-      const noteRow = document.createElement('div');
-      noteRow.className = 'vip-point-row';
-      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
-      card.appendChild(noteRow);
+      if (honorObj.note && honorObj.note.trim()) {
+        const noteRow = document.createElement('div');
+        noteRow.className = 'vip-point-row';
+        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
+        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
+        card.appendChild(noteRow);
+      }
     }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
@@ -1492,7 +1494,7 @@ function renderHomeAtTransit() {
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    if (!digObj.label) { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
+    if (!digObj.label || digObj.tone === 'special') { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
     metaStrip.appendChild(roleChip);
     metaStrip.appendChild(digChip);
     card.appendChild(metaStrip);
@@ -1503,8 +1505,10 @@ function renderHomeAtTransit() {
 
     if (isSelfHouse) {
       deepAnalysis += `ได้ตำแหน่ง "เกษตรเจ้าเรือน" ทำให้${srcHouse.area}มั่นคงและควบคุมทิศทางได้เต็มที่ `;
-    } else if (isTargetBad) {
+    } else if (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11) {
       deepAnalysis += `เข้าสู่เรือนทุสถานภพ บ่งถึงการปรับโครงสร้างหรือภาระที่ต้องสะสาง${dstHouse.area} `;
+    } else if (digObj && digObj.tone === 'fall') {
+      deepAnalysis += `กำลังตำแหน่งในราศีอ่อนลง ควรลดความเสี่ยงและตรวจรายละเอียดใน${dstHouse.area} `;
     } else {
       deepAnalysis += `เชื่อมโยงพลังงานเข้าสู่เรื่อง${dstHouse.area}โดยตรง `;
     }
@@ -1523,11 +1527,13 @@ function renderHomeAtTransit() {
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
       hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
-      const noteRow = document.createElement('div');
-      noteRow.className = 'vip-point-row';
-      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
-      card.appendChild(noteRow);
+      if (honorObj.note && honorObj.note.trim()) {
+        const noteRow = document.createElement('div');
+        noteRow.className = 'vip-point-row';
+        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
+        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
+        card.appendChild(noteRow);
+      }
     }
 
     const matrixRead = getHouseDignityReading(targetHouseIdx, digObj, honorObj);
@@ -1706,11 +1712,13 @@ function renderNatalDeep() {
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
       hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
-      const noteRow = document.createElement('div');
-      noteRow.className = 'vip-point-row';
-      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'หมายเหตุชั้นเสริม: ' + (honorObj.title || honorObj.label) + ' — ' + honorObj.note;
-      card.appendChild(noteRow);
+      if (honorObj.note && honorObj.note.trim()) {
+        const noteRow = document.createElement('div');
+        noteRow.className = 'vip-point-row';
+        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
+        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
+        card.appendChild(noteRow);
+      }
     }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
