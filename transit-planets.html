@@ -786,17 +786,116 @@ function handleCalculate() {
 window.handleCalculate = handleCalculate;
 
 const PLANET_ASTRO_MEANING = {
-  1: { name: "ดาวอาทิตย์ (๑)", core: "เกียรติยศและตำแหน่ง", workFinance: "โดดเด่นด้านผลงานและตำแหน่งหน้าที่", loveSocial: "ระวังทิฐิมานะ", advice: "รักษาคำพูดและอ่อนน้อม", remedy: "เติมน้ำมันตะเกียง" },
-  2: { name: "ดาวจันทร์ (๒)", core: "อารมณ์และกระแสเงิน", workFinance: "งานบริการและเจรจาคล่องตัว", loveSocial: "อารมณ์อ่อนไหวง่าย", advice: "อย่าตัดสินใจตามอารมณ์", remedy: "ทำบุญน้ำดื่ม" },
-  3: { name: "ดาวอังคาร (๓)", core: "พลังงานและการแข่งขัน", workFinance: "งานบุกเบิกและช่างได้เปรียบ", loveSocial: "ระวังปะทะคารม", advice: "ระวังอุบัติเหตุจากการเร่งรีบ", remedy: "บริจาคโลหิต" },
-  4: { name: "ดาวพุธ (๔)", core: "สติปัญญาและสัญญา", workFinance: "การเจรจาและเอกสารทำกำไร", loveSocial: "มนุษยสัมพันธ์ดี", advice: "ตรวจทานสัญญาให้รอบคอบ", remedy: "บริจาคหนังสือ" },
-  5: { name: "ดาวพฤหัสบดี (๕)", core: "ปัญญาและผู้ใหญ่เกื้อหนุน", workFinance: "ก้าวหน้ามั่นคงมีผู้ใหญ่ช่วย", loveSocial: "มีกัลยาณมิตร", advice: "วางแผนระยะยาว", remedy: "ถวายสังฆทาน" },
-  6: { name: "ดาวศุกร์ (๖)", core: "การเงินและความสุข", workFinance: "การเงินสะพัดงานสวยงามเด่น", loveSocial: "เสน่ห์แรงความรักสมหวัง", advice: "คุมรายจ่ายฟุ่มเฟือย", remedy: "ถวายดอกไม้หอม" },
-  7: { name: "ดาวเสาร์ (๗)", core: "ภาระและความอดทน", workFinance: "งานหนักแต่สร้างฐานระยะยาว", loveSocial: "ความสัมพันธ์จริงจังแต่นิ่ง", advice: "อดทนแก้ปัญหาทีละขั้น", remedy: "สร้างเสนาสนะ" },
-  8: { name: "พระราหู (๘)", core: "การพลิกผันและออนไลน์", workFinance: "รายได้จากสื่อออนไลน์/ต่างแดน", loveSocial: "ระวังความลุ่มหลง", advice: "มีสติเรื่องผลประโยชน์", remedy: "ทำบุญแสงสว่าง" },
-  9: { name: "พระเกตุ (๙)", core: "สิ่งศักดิ์สิทธิ์และลางสังหรณ์", workFinance: "มีทางออกปาฏิหาริย์และเดินทาง", loveSocial: "ผูกพันทางจิตใจ", advice: "หมั่นสวดมนต์ทำสมาธิ", remedy: "บูชาสิ่งศักดิ์สิทธิ์" },
-  0: { name: "ดาวมฤตยู (๐)", core: "นวัตกรรมและการเปลี่ยนแปลง", workFinance: "ปรับใช้เทคโนโลยีสร้างโอกาส", loveSocial: "ต้องการอิสระสูง", advice: "เปิดรับการเปลี่ยนผ่าน", remedy: "บริจาคเครื่องมือแพทย์" }
+  1: {
+    name: "ดาวอาทิตย์ (๑)",
+    core: "เกียรติยศ ชื่อเสียง อำนาจวาสนา ตำแหน่งหน้าที่การงาน และการยอมรับนับถือจากผู้ใหญ่",
+    workFinance: "โดดเด่นในการสร้างผลงานเชิงประจักษ์ ได้รับมอบหมายงานสำคัญ หรือมีโอกาสก้าวขึ้นเป็นผู้นำ การเงินเติบโตจากตำแหน่งหน้าที่และความรับผิดชอบ",
+    loveSocial: "ตกเป็นเป้าสายตาของผู้คนรอบข้างและผู้มีอำนาจ ระวังปัญหาเรื่องทิฐิมานะหรือความเชื่อมั่นในตัวเองสูงเกินไปจนกระทบความสัมพันธ์",
+    advice: "เน้นความโปร่งใส รักษาคำพูด และแสดงความอ่อนน้อมต่อผู้หลักผู้ใหญ่เพื่อเปิดทางสะดวก",
+    remedy: "ทำบุญเติมน้ำมันตะเกียง ถวายหลอดไฟ หรือบูชาพระประจำวันอาทิตย์เพื่อเสริมบารมี"
+  },
+  2: {
+    name: "ดาวจันทร์ (๒)",
+    core: "อารมณ์ความรู้สึก เสน่ห์เมตตา การเจรจาค้าขาย และกระแสเงินสดหมุนเวียน",
+    workFinance: "งานด้านบริการ อาหาร เครื่องดื่ม หรือการเจรจาสื่อสารทำเงินได้ดี กระแสเงินสดหมุนเวียนคล่องตัวตามความขยัน",
+    loveSocial: "มีเสน่ห์เป็นที่รักของคนรอบข้าง แต่อารมณ์อาจอ่อนไหวง่าย หวั่นไหวกับคำพูดคนอื่นได้ง่าย",
+    advice: "ใช้วิจารณญาณให้รอบคอบ อย่าตัดสินใจเรื่องใหญ่ด้วยความรู้สึกชั่ววูบหรือความเกรงใจ",
+    remedy: "ทำบุญน้ำดื่ม ถวายผ้าไตร หรือบูชาพระประจำวันจันทร์เพื่อความสงบมั่นคงทางจิตใจ"
+  },
+  3: {
+    name: "ดาวอังคาร (๓)",
+    core: "พลังงาน ความกล้าหาญ การบุกเบิก การแข่งขัน และการฟันฝ่าอุปสรรค",
+    workFinance: "เหมาะกับงานช่าง วิศวกรรม งานลุย งานแข่งขัน หรือการขยายกิจการใหม่ๆ รายได้มาจากการลงมือทำอย่างจริงจัง",
+    loveSocial: "ความสัมพันธ์ตรงไปตรงมาแต่ค่อนข้างดุดัน ระวังความใจร้อน การปะทะคารม หรืออุบัติเหตุจากการเร่งรีบ",
+    advice: "เปลี่ยนพลังความร้อนรนเป็นการขับเคลื่อนงาน ออกกำลังกายระบายพลังงาน และระวังอุบัติเหตุ",
+    remedy: "บริจาคโลหิต เครื่องมือแพทย์ ไถ่ชีวิตโคกระบือ หรือบูชาพระประจำวันอังคาร"
+  },
+  4: {
+    name: "ดาวพุธ (๔)",
+    core: "สติปัญญา วาจาสิทธิ์ การเจรจาค้าขาย เอกสารสัญญา และสื่อออนไลน์",
+    workFinance: "การเจรจาต่อรอง การค้าขาย การทำสัญญา และงานเขียนสร้างผลกำไรและความสำเร็จเป็นกอบเป็นกำ",
+    loveSocial: "มนุษยสัมพันธ์ดี คุยสนุก ปรับตัวเก่ง มีเกณฑ์ได้พบปะพูดคุยเจรจาเรื่องสำคัญกับมิตรสหาย",
+    advice: "ตรวจสอบความถูกต้องของเอกสาร ตัวเลข และสัญญาทุกฉบับให้รอบคอบก่อนลงมือ",
+    remedy: "ทำบุญบริจาคหนังสือเรียน สื่อการสอน หรือบูชาพระประจำวันพุธเพื่อเสริมวาจาสิทธิ์"
+  },
+  5: {
+    name: "ดาวพฤหัสบดี (๕)",
+    core: "ปัญญาบารมี คุณธรรม ความสำเร็จมั่นคง และผู้ใหญ่อุปถัมภ์ค้ำชู",
+    workFinance: "งานสุจริตเจริญก้าวหน้ามั่นคง มีเกณฑ์ได้เลื่อนขั้น เลื่อนตำแหน่ง หรือได้ทุนทรัพย์และการสนับสนุนจากผู้ใหญ่",
+    loveSocial: "ความสัมพันธ์ดำเนินไปอย่างมีเหตุมีผล ได้รับคำปรึกษาและกัลยาณมิตรที่ดีคอยช่วยเหลือ",
+    advice: "เป็นจังหวะทองของการศึกษาต่อ วางแผนชีวิตระยะยาว และสร้างรากฐานความมั่นคง",
+    remedy: "ทำบุญตักบาตร ถวายสังฆทาน ยารักษาโรค หรือบูชาพระประจำวันพฤหัสบดี"
+  },
+  6: {
+    name: "ดาวศุกร์ (๖)",
+    core: "การเงิน ความสุขความสมหวัง ศิลปะ ความสวยงาม และเสน่ห์ดึงดูดใจ",
+    workFinance: "การเงินสะพัด มีโชคลาภด้านทรัพย์สิน งานแฟชั่น บันเทิง ความสวยความงามสร้างรายได้ยอดเยี่ยม",
+    loveSocial: "หัวใจชุ่มชื่น มีเสน่ห์แพรวพราว คนมีคู่รักใคร่กลมเกลียว คนโสดมีเกณฑ์พบรักถูกใจ",
+    advice: "บริหารเงินทองให้สมดุล ระวังการใช้จ่ายตามใจตัวเองหรือความลุ่มหลงมัวเมา",
+    remedy: "ทำบุญถวายดอกไม้หอม อาหารหวานคาว หรือบูชาพระประจำวันศุกร์"
+  },
+  7: {
+    name: "ดาวเสาร์ (๗)",
+    core: "ภาระความรับผิดชอบ ความอดทน โครงสร้างระยะยาว และอสังหาริมทรัพย์",
+    workFinance: "งานหนักหน่วงและละเอียดอ่อน แต่ผลลัพธ์จะสร้างรากฐานความมั่งคั่งระยะยาวอย่างถาวร",
+    loveSocial: "ความสัมพันธ์จริงจังแต่นิ่งเงียบ อาจไม่มีเวลาหวานชื่นเพราะภาระหน้าที่รุมเร้า",
+    advice: "ใช้ความอดทน ค่อยๆ แก้ไขปัญหาทีละเปลาะ อย่าใจร้อนเร่งรัดผลลัพธ์",
+    remedy: "ทำบุญสร้างเสนาสนะ ถวายกระเบื้องมุงหลังคา หรือบูชาพระประจำวันเสาร์"
+  },
+  8: {
+    name: "พระราหู (๘)",
+    core: "การพลิกผันฉับพลัน โลกออนไลน์ ต่างประเทศ เล่ห์กล และนวัตกรรม",
+    workFinance: "สร้างรายได้ก้อนโตจากช่องทางออนไลน์ ธุรกิจนำเข้าส่งออก หรือการพลิกแพลงกลยุทธ์แปลกใหม่",
+    loveSocial: "ดึงดูดคนแปลกใหม่หรือชาวต่างชาติ ระวังความลุ่มหลงมัวเมาหรือความสัมพันธ์ซับซ้อน",
+    advice: "ใช้สติปัญญาไตร่ตรองให้รอบคอบ อย่าโลภหลงเชื่ออะไรง่ายๆ เน้นทำธุรกิจบนความถูกต้อง",
+    remedy: "ทำบุญช่วยเหลือผู้พิการทางสายตา แสงสว่าง หรือบูชาพระประจำวันพุธกลางคืน"
+  },
+  9: {
+    name: "พระเกตุ (๙)",
+    core: "สิ่งศักดิ์สิทธิ์คุ้มครอง สัญชาตญาณแม่นยำ ความแคล้วคลาด และการเดินทางไกล",
+    workFinance: "งานติดขัดมีทางออกปาฏิหาริย์ ได้โชคลาภจากสิ่งศักดิ์สิทธิ์หรือการเดินทางไกลต่างประเทศ",
+    loveSocial: "ความผูกพันทางจิตใจสูง แม้บางครั้งแนวคิดไม่ตรงกันแต่ดูแลกันได้ดี",
+    advice: "หมั่นทำบุญสวาปายะ เชื่อมั่นในสัญชาตญาณและลางสังหรณ์อันดีงามของตนเอง",
+    remedy: "นั่งสมาธิ สวดมนต์ บูชาสิ่งศักดิ์สิทธิ์ประจำตัวเพื่อเสริมสิริมงคล"
+  },
+  0: {
+    name: "ดาวมฤตยู (๐)",
+    core: "การปฏิวัติเปลี่ยนแปลง เทคโนโลยี AI นวัตกรรมล้ำสมัย และสิ่งคาดไม่ถึง",
+    workFinance: "ปรับเปลี่ยนรูปแบบการทำงานครั้งใหญ่ นำเทคโนโลยีมาสร้างโอกาสทำเงินล้ำหน้าคู่แข่ง",
+    loveSocial: "ต้องการอิสระและความเข้าใจในตัวตน คบหากลุ่มคนแนวคิดล้ำสมัยหรือรักอิสระ",
+    advice: "เปิดรับความเปลี่ยนแปลงอย่างมีสติ อย่ายึดติดวิธีเก่า ยิ่งปรับตัวไว ยิ่งได้เปรียบ",
+    remedy: "บริจาคเครื่องมือแพทย์ โรงพยาบาล หรือทำบุญโลงศพเพื่อแก้เคล็ดดวงชะตา"
+  }
 };
+
+const HOUSE_ASTRO_MEANING = [
+  { name: "ตนุ (ตัวตน/วาสนา)", area: "ตัวตน ความคิด สุขภาพกายใจ บุคลิกภาพ และทิศทางชีวิตโดยรวมของเจ้าชะตา", focus: "ส่งผลโดยตรงต่อการตัดสินใจ ความมั่นใจ และภาพลักษณ์ของคุณในสายตาผู้อื่น" },
+  { name: "กดุมภะ (การเงิน/ทรัพย์สิน)", area: "รายได้หลัก กระแสเงินสด ทรัพย์สินเงินทอง และการทำมาหากิน", focus: "ส่งผลโดยตรงต่อสภาพคล่องทางการเงิน โอกาสสร้างรายได้ และการบริหารทรัพย์สิน" },
+  { name: "สหัชชะ (สังคม/การเดินทาง)", area: "เพื่อนฝูง พี่น้อง การติดต่อประสานงาน การเจรจาสื่อสาร และการเดินทางระยะใกล้", focus: "ส่งผลต่อความสัมพันธ์กับคนรอบข้าง การเข้าสังคม และความสำเร็จในการเจรจา" },
+  { name: "พันธุ (ครอบครัว/หลักฐาน)", area: "ครอบครัว ญาติผู้ใหญ่ บ้านเรือน ที่ดิน ยานพาหนะ และความมั่นคงพื้นฐานของชีวิต", focus: "ส่งผลต่อความสงบสุขภายในครอบครัว และการซื้อขายหรือปรับปรุงทรัพย์สินชิ้นใหญ่" },
+  { name: "ปุตตะ (บริวาร/สิ่งใหม่)", area: "บุตรหลาน บริวาร ลูกน้อง การเริ่มต้นโปรเจกต์ใหม่ การเสี่ยงโชค และความรักครั้งใหม่", focus: "ส่งผลต่อการริเริ่มสิ่งใหม่ๆ ความคิดสร้างสรรค์ และผู้ที่อยู่ใต้การดูแล" },
+  { name: "อริ (อุปสรรค/หนี้สิน)", area: "ปัญหาอุปสรรค คู่แข่งทางการค้า ภาระหนี้สิน และการเจ็บป่วยเล็กน้อย", focus: "เป็นจุดที่ต้องใช้ความพยายามแก้ไขปัญหา ระวังความขัดแย้งและการแบกรับภาระ" },
+  { name: "ปัตนิ (คู่ครอง/หุ้นส่วน)", area: "คู่ครอง คนรัก หุ้นส่วนทางธุรกิจ คู่สัญญา และเพศตรงข้ามที่เข้ามาเกี่ยวข้อง", focus: "ส่งผลต่อชีวิตคู่ การตกลงทำสัญญาร่วมกัน และความร่วมมือกับหุ้นส่วน" },
+  { name: "มรณะ (การเปลี่ยนแปลง/ต่างถิ่น)", area: "การสูญเสีย การพลัดพราก การเดินทางไกล ต่างประเทศ มรดก และโรคภัยไข้เจ็บ", focus: "เป็นจังหวะของการจบสิ่งเก่าเพื่อเริ่มต้นใหม่ หรือต้องห่างไกลจากถิ่นฐานเดิม" },
+  { name: "ศุภะ (ความเจริญ/ผู้ใหญ่)", area: "ความสำเร็จ ความก้าวหน้า ผู้หลักผู้ใหญ่ ศาสนา การศึกษาต่อ และการเดินทางไกล", focus: "ส่งผลต่อเกียรติยศชื่อเสียง ความสงบสุขในชีวิต และการได้รับการสนับสนุนเกื้อกูล" },
+  { name: "กัมมะ (การงาน/อาชีพ)", area: "หน้าที่การงาน ธุรกิจ อาชีพหลัก ความรับผิดชอบ และผลงานที่ปรากฏสู่สาธารณะ", focus: "ส่งผลต่อความก้าวหน้าในสายอาชีพ ตำแหน่งหน้าที่ และภาระงานที่ต้องรับผิดชอบ" },
+  { name: "ลาภะ (โชคลาภ/ความสำเร็จ)", area: "โชคลาภ ผลประโยชน์ รายได้พิเศษ มิตรสหายที่ให้คุณ และความสมหวังดังปรารถนา", focus: "เป็นจังหวะของการเก็บเกี่ยวผลประโยชน์ รางวัลชีวิต และโอกาสดีๆ ที่หลั่งไหลเข้ามา" },
+  { name: "วินาศ (เบื้องหลัง/เรื่องลับ)", area: "เรื่องปิดบังซ่อนเร้น ความเสียหายที่ไม่คาดฝัน การทำงานอยู่เบื้องหลัง และการปลีกวิเวก", focus: "ต้องระวังความลับรั่วไหลหรือรายจ่ายแฝง แต่เหมาะกับการวางแผนกลยุทธ์อยู่เบื้องหลัง" }
+];
+
+function getStarDignityDetail(p, sign) {
+  const table = {
+    1: { 0: { label: "(มหาอุจจ์)", desc: "สถิตราศีเมษได้ตำแหน่งมหาอุจจ์ พลังอำนาจและเกียรติยศพุ่งสูงสุด" }, 4: { label: "(เกษตร)", desc: "สถิตราศีสิงห์ได้ตำแหน่งเกษตร มั่นคงเป็นปึกแผ่น" }, 6: { label: "(นิจ)", desc: "สถิตราศีตุลย์ได้ตำแหน่งนิจ ต้องใช้ความพยายามมากขึ้น" }, 10: { label: "(ประ)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งประ ต้องอาศัยเครือข่าย" } },
+    2: { 1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ เสน่ห์เมตตาสูงสุด" }, 3: { label: "(เกษตร)", desc: "สถิตราศีกรกฎได้ตำแหน่งเกษตร จิตใจอบอุ่นมั่นคง" }, 7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ อารมณ์อ่อนไหวง่าย" }, 9: { label: "(ประ)", desc: "สถิตราศีมังกรได้ตำแหน่งประ มีภาระรับผิดชอบ" } },
+    3: { 9: { label: "(มหาอุจจ์)", desc: "สถิตราศีมังกรได้ตำแหน่งมหาอุจจ์ พลังบุกเบิกสูงสุด" }, 0: { label: "(เกษตร)", desc: "สถิตราศีเมษได้ตำแหน่งเกษตร กล้าคิดกล้าทำ" }, 7: { label: "(เกษตร)", desc: "สถิตราศีพิจิกได้ตำแหน่งเกษตร มุ่งมั่นลึกซึ้ง" }, 3: { label: "(นิจ)", desc: "สถิตราศีกรกฎได้ตำแหน่งนิจ ระวังใจร้อน" } },
+    4: { 5: { label: "(มหาอุจจ์)", desc: "สถิตราศีกันย์ได้ตำแหน่งมหาอุจจ์ เจรจาเฉียบแหลม" }, 2: { label: "(เกษตร)", desc: "สถิตราศีเมถุนได้ตำแหน่งเกษตร สื่อสารลื่นไหล" }, 11: { label: "(นิจ)", desc: "สถิตราศีมีนได้ตำแหน่งนิจ ระวังเอกสารคลาดเคลื่อน" } },
+    5: { 3: { label: "(มหาอุจจ์)", desc: "สถิตราศีกรกฎได้ตำแหน่งมหาอุจจ์ ผู้ใหญ่เกื้อหนุนสูงสุด" }, 8: { label: "(เกษตร)", desc: "สถิตราศีธนูได้ตำแหน่งเกษตร คุณธรรมนำความสำเร็จ" }, 11: { label: "(เกษตร)", desc: "สถิตราศีมีนได้ตำแหน่งเกษตร บารมีสูงส่ง" }, 9: { label: "(นิจ)", desc: "สถิตราศีมังกรได้ตำแหน่งนิจ พึ่งตนเองเป็นหลัก" } },
+    6: { 11: { label: "(มหาอุจจ์)", desc: "สถิตราศีมีนได้ตำแหน่งมหาอุจจ์ เสน่ห์และการเงินเด่น" }, 1: { label: "(เกษตร)", desc: "สถิตราศีพฤษภได้ตำแหน่งเกษตร การเงินมั่นคง" }, 6: { label: "(เกษตร)", desc: "สถิตราศีตุลย์ได้ตำแหน่งเกษตร สมดุลดีเยี่ยม" }, 5: { label: "(นิจ)", desc: "สถิตราศีกันย์ได้ตำแหน่งนิจ ระวังกังวลเรื่องเงิน" } },
+    7: { 6: { label: "(มหาอุจจ์)", desc: "สถิตราศีตุลย์ได้ตำแหน่งมหาอุจจ์ อดทนสร้างฐานใหญ่" }, 9: { label: "(เกษตร)", desc: "สถิตราศีมังกรได้ตำแหน่งเกษตร หนักแน่นถาวร" }, 10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร วางแผนเฉียบขาด" }, 0: { label: "(นิจ)", desc: "สถิตราศีเมษได้ตำแหน่งนิจ เหน็ดเหนื่อยล่าช้า" } },
+    8: { 1: { label: "(มหาอุจจ์)", desc: "สถิตราศีพฤษภได้ตำแหน่งมหาอุจจ์ พลิกวิกฤตทำเงิน" }, 10: { label: "(เกษตร)", desc: "สถิตราศีกุมภ์ได้ตำแหน่งเกษตร ทันยุคสมัย" }, 7: { label: "(นิจ)", desc: "สถิตราศีพิจิกได้ตำแหน่งนิจ ระวังความเสี่ยง" } }
+  };
+  return (table[p] && table[p][sign]) ? table[p][sign] : { label: "", desc: "" };
+}
 
 function drawWheelFixedZodiac(ascSign, pNatal, pTransit) {
   const svg = document.getElementById('astroWheelSvg');
@@ -831,25 +930,99 @@ function drawWheelFixedZodiac(ascSign, pNatal, pTransit) {
 }
 
 function renderTransitAtHome() {
-  const c = document.getElementById('resultDisplayBox');
-  const s = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!c || !s) return;
-  c.innerHTML = [1,2,3,4,5,6,7,8,9,0].map(p => {
-    const sign = s.planetsTransit[p];
-    const h = (sign - s.ascSign + 12) % 12;
-    return `<div class="vip-detail-card"><div class="vip-card-header"><span style="color:#fbbf24;font-weight:700;">${PLANET_ASTRO_MEANING[p].name}</span><span>ภพ${THAI_HOUSES[h]}</span><span style="color:#38bdf8;">${ZODIAC_NAMES[sign]}</span></div><div class="vip-point-row">${PLANET_ASTRO_MEANING[p].workFinance}</div></div>`;
-  }).join('');
+  const container = document.getElementById('resultDisplayBox');
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!container || !activeState) return;
+  const banner = document.createElement('div');
+  banner.className = 'vip-section-banner';
+  banner.textContent = '🪐 จรอยู่บ้าน (เชิงลึก)';
+  const wrap = document.createElement('div');
+  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
+  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
+    const sign = activeState.planetsTransit[p];
+    const h = (sign - activeState.ascSign + 12) % 12;
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[h];
+    const dig = getStarDignityDetail(p, sign);
+    const isBad = (h === 5 || h === 7 || h === 11);
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
+    const roleLabel = 'transit' === 'home'
+      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
+      : ('transit' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
+    card.innerHTML = `
+      <div class="vip-card-header">
+        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
+        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
+        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
+      </div>
+      <div class="vip-meta-strip">
+        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
+        <span class="vip-chip">${hInfo.name}</span>
+      </div>
+      <div class="vip-point-grid">
+        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
+        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
+        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
+        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
+        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  container.innerHTML = '';
+  container.appendChild(banner);
+  container.appendChild(wrap);
 }
 
 function renderHomeAtTransit() {
-  const c = document.getElementById('resultDisplayBox');
-  const s = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!c || !s) return;
-  c.innerHTML = [1,2,3,4,5,6,7,8,9,0].map(p => {
-    const sign = s.planetsTransit[p];
-    const h = (sign - s.ascSign + 12) % 12;
-    return `<div class="vip-detail-card"><div class="vip-card-header"><span style="color:#fbbf24;font-weight:700;">${PLANET_ASTRO_MEANING[p].name}</span><span>จรเข้าภพ${THAI_HOUSES[h]}</span><span style="color:#38bdf8;">${ZODIAC_NAMES[sign]}</span></div><div class="vip-point-row">${PLANET_ASTRO_MEANING[p].advice}</div></div>`;
-  }).join('');
+  const container = document.getElementById('resultDisplayBox');
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!container || !activeState) return;
+  const banner = document.createElement('div');
+  banner.className = 'vip-section-banner';
+  banner.textContent = '🏠 เจ้าบ้านจร (เชิงลึก)';
+  const wrap = document.createElement('div');
+  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
+  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
+    const sign = activeState.planetsTransit[p];
+    const h = (sign - activeState.ascSign + 12) % 12;
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[h];
+    const dig = getStarDignityDetail(p, sign);
+    const isBad = (h === 5 || h === 7 || h === 11);
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
+    const roleLabel = 'home' === 'home'
+      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
+      : ('home' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
+    card.innerHTML = `
+      <div class="vip-card-header">
+        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
+        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
+        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
+      </div>
+      <div class="vip-meta-strip">
+        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
+        <span class="vip-chip">${hInfo.name}</span>
+      </div>
+      <div class="vip-point-grid">
+        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
+        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
+        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
+        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
+        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  container.innerHTML = '';
+  container.appendChild(banner);
+  container.appendChild(wrap);
 }
 
 function renderTransitMoving() {
@@ -862,14 +1035,51 @@ function renderTransitMoving() {
 }
 
 function renderNatalDeep() {
-  const c = document.getElementById('resultDisplayBox');
-  const s = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  if (!c || !s) return;
-  c.innerHTML = [1,2,3,4,5,6,7,8,9,0].map(p => {
-    const sign = s.planetsNatal[p];
-    const h = (sign - s.ascSign + 12) % 12;
-    return `<div class="vip-detail-card"><div class="vip-card-header"><span style="color:#fbbf24;font-weight:700;">${PLANET_ASTRO_MEANING[p].name}</span><span>พื้นดวงภพ${THAI_HOUSES[h]}</span><span style="color:#38bdf8;">${ZODIAC_NAMES[sign]}</span></div><div class="vip-point-row">${PLANET_ASTRO_MEANING[p].core}</div></div>`;
-  }).join('');
+  const container = document.getElementById('resultDisplayBox');
+  const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
+  if (!container || !activeState) return;
+  const banner = document.createElement('div');
+  banner.className = 'vip-section-banner';
+  banner.textContent = '🌟 พื้นดวง (เชิงลึก)';
+  const wrap = document.createElement('div');
+  const owned = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 0: [] };
+  for (let z = 0; z < 12; z++) owned[SIGN_RULERS[z]].push(z);
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function(p) {
+    const sign = activeState.planetsNatal[p];
+    const h = (sign - activeState.ascSign + 12) % 12;
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const hInfo = HOUSE_ASTRO_MEANING[h];
+    const dig = getStarDignityDetail(p, sign);
+    const isBad = (h === 5 || h === 7 || h === 11);
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + (isBad ? 'rgba(248,113,113,0.4)' : 'rgba(251,191,36,0.4)');
+    const roleLabel = 'natal' === 'home'
+      ? (owned[p].length ? owned[p].map(z => 'เจ้าเรือน' + THAI_HOUSES[(z - activeState.ascSign + 12) % 12]).join('·') + ' → ภพ' + THAI_HOUSES[h] : 'ดาวจรพิเศษ → ภพ' + THAI_HOUSES[h])
+      : ('natal' === 'natal' ? 'พื้นดวงภพ' + THAI_HOUSES[h] : 'ภพ' + THAI_HOUSES[h]) + (dig.label ? ' ' + dig.label : '');
+    card.innerHTML = `
+      <div class="vip-card-header">
+        <span style="color:#fbbf24;font-weight:700;">${pInfo.name}</span>
+        <span style="color:#fff;font-weight:700;">${roleLabel}</span>
+        <span style="color:#38bdf8;font-weight:600;">${ZODIAC_NAMES[sign]}</span>
+      </div>
+      <div class="vip-meta-strip">
+        <span class="vip-chip" style="color:${isBad ? '#fca5a5' : '#6ee7b7'};font-weight:700;">${isBad ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับ' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอด'}</span>
+        <span class="vip-chip">${hInfo.name}</span>
+      </div>
+      <div class="vip-point-grid">
+        <div class="vip-point-row"><strong style="color:#fde68a;">ภาพรวม: </strong>${pInfo.core} · ${hInfo.area}${dig.desc ? ' · ' + dig.desc : ''}</div>
+        <div class="vip-point-row"><strong style="color:#86efac;">การงาน & การเงิน: </strong>${pInfo.workFinance}</div>
+        <div class="vip-point-row"><strong style="color:#f9a8d4;">ความรัก & สังคม: </strong>${pInfo.loveSocial}</div>
+        <div class="vip-point-row caution"><strong style="color:#fbbf24;">ข้อควรระวัง: </strong>${pInfo.advice}</div>
+        <div class="vip-point-row remedy"><strong style="color:#38bdf8;">เสริมดวง: </strong>${pInfo.remedy}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  container.innerHTML = '';
+  container.appendChild(banner);
+  container.appendChild(wrap);
 }
 
 function switchView(v, el) {
