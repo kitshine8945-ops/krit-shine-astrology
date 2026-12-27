@@ -14180,5 +14180,30 @@ window.drawTarotCard = function() {
   };
 })();
 </script>
+ <script>
+(async () => {
+  const CURRENT_VERSION_CODE = 2; // ตรงกับ versionCode ใน build.gradle (:app)
+  const VERSION_URL = 'https://kritshineastrology.com/version.json?t=' + Date.now();
+
+  try {
+    const res = await fetch(VERSION_URL, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    if (Number(data.latestVersionCode) > CURRENT_VERSION_CODE) {
+      const msg =
+        `มีแอปเวอร์ชันใหม่ ${data.latestVersionName || ''}\n` +
+        (data.releaseNotes ? `${data.releaseNotes}\n\n` : '\n') +
+        `กดตกลงเพื่อดาวน์โหลดไฟล์ APK`;
+
+      if (data.forceUpdate || confirm(msg)) {
+        window.open(data.downloadUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+  } catch (err) {
+    console.warn('Update check skipped:', err);
+  }
+})();
+</script>     
 </body>
 </html>
