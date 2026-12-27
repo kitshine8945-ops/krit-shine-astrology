@@ -1068,6 +1068,63 @@ function getSecondaryHonorNote(planetId, signIndex) {
   };
 }
 
+
+function getCombinedVipTone(houseIdx, digObj, honorObj) {
+  const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+  const isFall = digObj && digObj.tone === 'fall';
+  const isStrongPrimary = digObj && (digObj.tone === 'exalted' || digObj.tone === 'domicile');
+  const hasHonor = Boolean(honorObj && (honorObj.title || honorObj.label));
+
+  if (isBadHouse && (isStrongPrimary || hasHonor)) {
+    return {
+      isBad: false,
+      color: '#fde047',
+      border: 'rgba(251, 191, 36, 0.55)',
+      tag: '★ พลิกวิกฤตได้ · มีกำลังแก้เกมในภพยาก',
+      summary: 'แม้ตกเรือนทุสถานภพ แต่มีเกณฑ์หนุนช่วย จึงเด่นด้านการแก้ปัญหา งานเบื้องหลัง หรือพลิกสถานการณ์ให้เป็นผลดีได้ (ยังต้องคุมเงื่อนไขของภพ)',
+      advice: 'ใช้จังหวะนี้ปิดเกมงานยากและวางระบบป้องกันล่วงหน้า อย่าประมาทเรื่องสัญญาหรือสุขภาพ'
+    };
+  }
+  if (isBadHouse) {
+    return {
+      isBad: true,
+      color: '#fca5a5',
+      border: 'rgba(248, 113, 113, 0.45)',
+      tag: '⚠️ เรือนทุสถานภพ · เน้นตั้งรับและแก้จุดอ่อน',
+      summary: 'อยู่ในเรือนทุสถานภพและยังไม่มีเกณฑ์เด่นหนุน ควรเน้นตั้งรับ ลดความเสี่ยง และสะสางงานค้าง',
+      advice: 'ชะลอการขยายตัวใหญ่ ตรวจเอกสารและค่าใช้จ่ายแฝงให้รัดกุม'
+    };
+  }
+  if (isFall && !hasHonor) {
+    return {
+      isBad: true,
+      color: '#fca5a5',
+      border: 'rgba(248, 113, 113, 0.4)',
+      tag: '⚡ ตำแหน่งอ่อนกำลัง · เน้นรัดกุมและลดความเสี่ยง',
+      summary: 'ภพเอื้อแต่กำลังตำแหน่งในราศียังอ่อน ควรลดความคาดหวังระยะสั้นและยึดขั้นตอนที่ตรวจสอบได้',
+      advice: 'ไม่ควรฝืนเร่งปิดดีลใหญ่โดยไม่เผื่อทางหนีทีไล่'
+    };
+  }
+  if (isStrongPrimary || hasHonor) {
+    return {
+      isBad: false,
+      color: '#fde047',
+      border: 'rgba(251, 191, 36, 0.5)',
+      tag: '★ เกณฑ์เด่นชัด · เน้นต่อยอดและสร้างผลงาน',
+      summary: 'ทั้งภพและตำแหน่งเกื้อหนุนกันดี มีพลังผลักดันผลงาน รายได้ และความน่าเชื่อถือ',
+      advice: 'เดินหน้าสร้างผลงานหลักได้เต็มที่ แต่ระวังอีโก้หรือการรับปากเกินกำลัง'
+    };
+  }
+  return {
+    isBad: false,
+    color: '#6ee7b7',
+    border: 'rgba(251, 191, 36, 0.4)',
+    tag: '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอดและสร้างผลงาน',
+    summary: 'โคจรเดินกำลังตามภพที่สถิต เน้นความสม่ำเสมอและการประสานงาน',
+    advice: 'ยึดหลักความชัดเจนและรักษาจังหวะการทำงานให้ต่อเนื่อง'
+  };
+}
+
 function getDignityToneAdvice(digObj) {
   const tone = digObj && digObj.tone ? digObj.tone : "normal";
   if (tone === "exalted" || tone === "domicile") {
@@ -1142,14 +1199,11 @@ function renderTransitAtHome() {
     const pInfo = PLANET_ASTRO_MEANING[p];
     const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
 
-    const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
-    const isFallTone = (digObj.tone === 'fall');
-    const isStrongTone = (digObj.tone === 'exalted' || digObj.tone === 'domicile');
-    const toneColor = (isBadHouse || isFallTone) ? '#fca5a5' : (isStrongTone ? '#fde047' : '#6ee7b7');
-    const borderColor = (isBadHouse || isFallTone) ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
-    const statusTag = isBadHouse
-      ? '⚠️ เรือนทุสถานภพ · เน้นตั้งรับและแก้จุดอ่อน'
-      : (isFallTone ? '⚡ ตำแหน่งอ่อนกำลัง · เน้นรัดกุมและลดความเสี่ยง' : (isStrongTone ? '★ เกณฑ์เด่นชัด · เน้นต่อยอดและสร้างผลงาน' : '✨ เกณฑ์เกื้อหนุน · เน้นต่อยอดและสร้างผลงาน'));
+    const honorObj = getSecondaryHonorNote(p, pSign);
+    const vipTone = getCombinedVipTone(houseIdx, digObj, honorObj);
+    const toneColor = vipTone.color;
+    const borderColor = vipTone.border;
+    const statusTag = vipTone.tag;
 
     const card = document.createElement('div');
     card.className = 'vip-detail-card';
@@ -1194,7 +1248,7 @@ function renderTransitAtHome() {
     metaStrip.appendChild(digChip);
     card.appendChild(metaStrip);
 
-    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) โดยมีกำลังหลักด้าน${pInfo.core}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) · ${vipTone.summary} โดยมีกำลังหลักด้าน${pInfo.core}${digObj.desc ? ' · ' + digObj.desc : ''}`;
 
     card.appendChild(createVipPointsBox([
       { label: 'ภาพรวม: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
@@ -1261,9 +1315,11 @@ function renderHomeAtTransit() {
     const lordInfo = PLANET_ASTRO_MEANING[pNum] || { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
     const digObj = getStarDignityDetail(pNum, lordTransitSign);
 
-    const isTargetBad = (targetHouseIdx === 5 || targetHouseIdx === 7 || targetHouseIdx === 11);
+    const honorObj = getSecondaryHonorNote(pNum, lordTransitSign);
+    const vipTone = getCombinedVipTone(targetHouseIdx, digObj, honorObj);
+    const isTargetBad = vipTone.isBad;
     const isSelfHouse = ownedSigns.includes(lordTransitSign);
-    const borderColor = isTargetBad ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
+    const borderColor = vipTone.border;
 
     const homeRoleText = ownedSigns.length > 0
       ? ownedSigns.map(function(z) {
@@ -1301,7 +1357,7 @@ function renderHomeAtTransit() {
     const roleChip = document.createElement('span');
     roleChip.className = 'vip-chip';
     roleChip.style.cssText = 'color:' + (isSelfHouse ? '#fde047' : isTargetBad ? '#fca5a5' : '#6ee7b7') + '; font-weight:700;';
-    roleChip.textContent = isSelfHouse ? '★ เกษตรเจ้าเรือน' : isTargetBad ? '⚠️ เข้าเรือนทุสถานภพ' : '✦ โคจรเชื่อมภพ';
+    roleChip.textContent = isSelfHouse ? '★ เกษตรเจ้าเรือน' : vipTone.tag;
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
@@ -1452,10 +1508,11 @@ function renderNatalDeep() {
     const pInfo = PLANET_ASTRO_MEANING[p];
     const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
 
-    const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
-    const toneColor = isBadHouse ? '#fca5a5' : '#6ee7b7';
-    const borderColor = isBadHouse ? 'rgba(248, 113, 113, 0.4)' : 'rgba(251, 191, 36, 0.4)';
-    const statusTag = isBadHouse ? '⚠️ บททดสอบในพื้นชะตา (เรือนทุสถานภพ)' : '✨ พลังส่งเสริมในพื้นชะตา (ให้คุณเด่นชัด)';
+    const honorObj = getSecondaryHonorNote(p, pSign);
+    const vipTone = getCombinedVipTone(houseIdx, digObj, honorObj);
+    const toneColor = vipTone.color;
+    const borderColor = vipTone.border;
+    const statusTag = vipTone.tag;
 
     const card = document.createElement('div');
     card.className = 'vip-detail-card';
