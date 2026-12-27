@@ -1069,6 +1069,134 @@ function getSecondaryHonorNote(planetId, signIndex) {
 }
 
 
+
+const DIGNITY_CORE_MEANING = {
+  kaset: { title: "เกษตร", short: "มั่นคง เป็นเจ้าของ", desc: "หนักแน่น ยั่งยืน ได้ครอบครองเต็มเม็ดเต็มหน่วย ไม่ต้องพึ่งพาใคร" },
+  ujj: { title: "มหาอุจจ์", short: "สูงส่ง โดดเด่น", desc: "ยิ่งใหญ่ มีบารมี โดดเด่นกว่าคนทั่วไป มีพลังขับเคลื่อนสูงสุด" },
+  rachachok: { title: "ราชาโชค", short: "สบาย มีคนอุปถัมภ์", desc: "ได้มาง่าย ไม่ต้องออกแรงมาก มีผู้ใหญ่หรือโชคช่วยสนับสนุน" },
+  mahachak: { title: "มหาจักร", short: "โลดโผน ฟันฝ่าแล้วรวย", desc: "ต้องเหนื่อย บุกเบิก ต่อสู้และพลิกแพลงอย่างหนักก่อน จึงจะสำเร็จอย่างยิ่งใหญ่" },
+  nit: { title: "นิจ", short: "ต่ำต้อย อ่อนกำลัง", desc: "ล่าช้า ไม่ได้ดั่งใจ ขาดความมั่นใจ ต้องใช้ความพยายามมากกว่าปกติถึงจะเห็นผล" },
+  pra: { title: "ประ/ประเกษตร", short: "ไม่แน่นอน พึ่งพาคนอื่น", desc: "เปลี่ยนแปลงง่าย ไม่ยั่งยืน มักทำเพื่อคนอื่นหรือต้องร่วมมือกับผู้อื่นจึงจะไปรอด" }
+};
+
+const HOUSE_DIGNITY_MATRIX = {
+  0: {
+    strong: "เชื่อมั่นในตัวเองสูง มีวาสนาดี เป็นที่พึ่งของคนอื่นได้",
+    rachachok: "มีเสน่ห์คนรักใคร่ มีผู้ใหญ่หรือโชคช่วยหนุนตัวตน",
+    mahachak: "ชีวิตต้องลุยสร้างตัวเองจนโดดเด่น พลิกเกมสำเร็จด้วยแรงขับเคลื่อนของตนเอง",
+    weak: "ลังเล ขาดความมั่นใจ หรือมักทำอะไรเพื่อคนอื่นมากกว่าตัวเอง"
+  },
+  1: {
+    strong: "หาเงินเก่ง ฐานะมั่นคง มีทรัพย์สินสะสมระยะยาว",
+    rachachok: "มีลาภลอย เงินเข้าไม่ขาด มีผู้เกื้อหนุนด้านกระแสเงินสด",
+    mahachak: "พลิกแพลงหาเงินเก่ง รวยจากงานลุยและจังหวะฉับไว",
+    weak: "เงินเข้าออกไว เก็บเงินไม่อยู่ หรือต้องหมุนเงินช่วยคนอื่น"
+  },
+  2: {
+    strong: "มีเพื่อนพึ่งพาได้ การเจรจาและเดินทางสร้างความสำเร็จ",
+    rachachok: "เพื่อนฝูงอุปถัมภ์ การประสานงานราบรื่นมีคนช่วยเปิดทาง",
+    mahachak: "ได้เพื่อนจากงานลุย เดินทางบ่อยแล้วดี สร้างผลลัพธ์จากเครือข่ายภาคสนาม",
+    weak: "ระวังปัญหาจากคนใกล้ตัว สื่อสารคลาดเคลื่อน หรือเดินทางติดขัด"
+  },
+  3: {
+    strong: "มีหลักทรัพย์ บ้าน ที่ดินมั่นคง ครอบครัวสนับสนุนดี",
+    rachachok: "ได้มรดกหรือผู้ใหญ่ให้ทรัพย์ ฐานครอบครัวเอื้ออำนวย",
+    mahachak: "สร้างเนื้อสร้างตัวจนมีบ้านใหญ่ ปรับโครงสร้างที่อยู่อาศัยแล้วก้าวหน้า",
+    weak: "โยกย้ายที่อยู่บ่อย หลักทรัพย์ไม่นิ่ง หรือมีเรื่องให้ต้องดูแลคนในบ้าน"
+  },
+  4: {
+    strong: "บุตรบริวารพึ่งพาได้ ริเริ่มงานใหม่หรือลงทุนแล้วมั่นคง",
+    rachachok: "ได้โชคจากเด็กหรือบริวาร โอกาสใหม่มาพร้อมแรงสนับสนุน",
+    mahachak: "งานสร้างสรรค์หรือโปรเจกต์เสี่ยงจะปัง กล้าบุกเบิกแล้วเห็นผล",
+    weak: "โปรเจกต์ใหม่เดินหน้าช้า ลูกน้องบริวารไม่ค่อยได้ดั่งใจ"
+  },
+  5: {
+    strong: "ชนะศัตรู แก้ปัญหาเก่ง ยิ่งมีอุปสรรคยิ่งแกร่ง (ระวังเจ้าคิดเจ้าแค้น)",
+    rachachok: "ปัญหามีคนช่วยเคลียร์ คู่แข่งทำอะไรได้ไม่เต็มที่",
+    mahachak: "ฟันฝ่าอุปสรรคหนักแล้วพลิกชนะ เด่นด้านการแก้เกมและงานแข่งขัน",
+    weak: "ขาดปัญหาจุกจิกกวนใจเรื้อรัง แต่คู่แข่งหรือศัตรูก็ทำอันตรายได้ไม่เต็มที่"
+  },
+  6: {
+    strong: "คู่ครองมีฐานะหรืออำนาจ ส่งเสริมชีวิตคู่และหุ้นส่วน",
+    rachachok: "ได้คู่ดีมีวาสนาคอยหนุน หุ้นส่วนและสัญญาเอื้อประโยชน์",
+    mahachak: "เจอคู่สายลุย ร่วมกันสร้างฐานะจากงานหนัก",
+    weak: "ความรักไม่นิ่ง คู่ครองพึ่งพาได้ไม่เต็มที่ หรือต้องปรับตัวเข้าหากันมาก"
+  },
+  7: {
+    strong: "อายุยืน ฟื้นตัวจากวิกฤตได้ไว หรือไปได้ดีในต่างแดนและงานเบื้องหลัง",
+    rachachok: "ได้มรดกหรือโชคจากทางไกล มีจังหวะพลิกฟื้นแบบไม่คาดฝัน",
+    mahachak: "เปลี่ยนแปลงครั้งใหญ่แล้วชีวิตดีขึ้น แปลงวิกฤตเป็นโอกาสระยะยาว",
+    weak: "สุขภาพอ่อนแอ ระวังเรื่องเสียหายกะทันหัน หรือต้องโยกย้ายไกลบ้าน"
+  },
+  8: {
+    strong: "ก้าวหน้าอย่างมั่นคง ผู้ใหญ่เมตตา มีชื่อเสียงเกียรติยศ",
+    rachachok: "ผู้ใหญ่ผลักดันแบบไม่ต้องขอ เส้นทางความเจริญเปิดกว้าง",
+    mahachak: "สร้างชื่อเสียงได้ด้วยฝีมือตัวเอง ผ่านบททดสอบแล้วขึ้นแท่นผู้นำ",
+    weak: "ผู้ใหญ่ช่วยได้ไม่เต็มที่ ความก้าวหน้ามาช้า ต้องพึ่งลำแข้งตัวเอง"
+  },
+  9: {
+    strong: "งานมั่นคง ตำแหน่งสูง มีอำนาจบริหารจัดการเต็มที่",
+    rachachok: "งานราบรื่น มีคนป้อนโอกาสและตำแหน่งสำคัญ",
+    mahachak: "งานหนักท้าทาย แต่ทำแล้วรุ่งสุดๆ สร้างผลงานใหญ่จากภารกิจยาก",
+    weak: "เปลี่ยนงานบ่อย งานไม่นิ่ง หรือทำงานปิดทองหลังพระ"
+  },
+  10: {
+    strong: "ได้ผลตอบแทนก้อนใหญ่และยั่งยืน ความสำเร็จเป็นรูปธรรม",
+    rachachok: "โชคลาภวิ่งเข้าหา ผลตอบแทนมาพร้อมจังหวะเกื้อหนุน",
+    mahachak: "ได้ลาภใหญ่จากความกล้าได้กล้าเสีย ต่อยอดรายได้ก้อนโต",
+    weak: "โชคลาภมาช้า ได้ไม่เต็มเม็ดเต็มหน่วย หรือได้มาแล้วมีเหตุให้แบ่งปัน"
+  },
+  11: {
+    strong: "ซ่อนเร้นแต่มีพลัง เหมาะกับงานเบื้องหลัง ต่างประเทศ ออนไลน์",
+    rachachok: "มีคนแอบช่วยลับๆ ลดความเสียหายเบื้องหลังได้ทันท่วงที",
+    mahachak: "พลิกวิกฤตลับๆ ให้เป็นโอกาสใหญ่ เด่นงานเฉพาะทางและต่างประเทศ",
+    weak: "ระวังความเสียหายที่คาดไม่ถึง ถูกเอาเปรียบลับหลัง ควรทำงานปิดทองหลังพระ"
+  }
+};
+
+function getHouseDignityReading(houseIdx, digObj, honorObj) {
+  const hRow = HOUSE_DIGNITY_MATRIX[houseIdx] || HOUSE_DIGNITY_MATRIX[0];
+  const honorTitle = honorObj && (honorObj.title || honorObj.label) ? String(honorObj.title || honorObj.label) : "";
+  const hasMahaChak = honorTitle.indexOf("มหาจักร") !== -1;
+  const hasRachaChok = honorTitle.indexOf("ราชาโชค") !== -1;
+  const isStrongPrimary = digObj && (digObj.tone === "exalted" || digObj.tone === "domicile");
+  const isFall = digObj && digObj.tone === "fall";
+  const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+
+  let headline = "";
+  let body = "";
+
+  if (isStrongPrimary) {
+    headline = digObj.label.replace(/[()]/g, "");
+    body = hRow.strong;
+  } else if (hasMahaChak && hasRachaChok) {
+    headline = "มหาจักร / ราชาโชค (ตารางรอง)";
+    body = hRow.mahachak + " · " + hRow.rachachok;
+  } else if (hasMahaChak) {
+    headline = "มหาจักร (ตารางรอง)";
+    body = hRow.mahachak;
+  } else if (hasRachaChok) {
+    headline = "ราชาโชค (ตารางรอง)";
+    body = hRow.rachachok;
+  } else if (isFall) {
+    headline = digObj.label ? digObj.label.replace(/[()]/g, "") : "นิจ/ประ";
+    body = isBadHouse
+      ? (hRow.weak + " (เกณฑ์กลับมุมในทุสถานภพ: อุปสรรคหรือศัตรูอ่อนกำลังลง ทำอันตรายได้ไม่เต็มที่)")
+      : hRow.weak;
+  }
+
+  if (!body) return null;
+
+  let noteSuffix = "";
+  if (hasMahaChak || hasRachaChok) {
+    noteSuffix = " [อ้างอิงตารางมาตรฐานรอง: เกณฑ์เสริม]";
+  }
+  return {
+    headline: headline,
+    text: "อ่านตามมาตรฐาน×ภพ (" + headline + "): " + body + noteSuffix
+  };
+}
+
 function getCombinedVipTone(houseIdx, digObj, honorObj) {
   const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
   const isFall = digObj && digObj.tone === 'fall';
@@ -1271,6 +1399,14 @@ function renderTransitAtHome() {
       card.appendChild(noteRow);
     }
 
+    const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
+    if (matrixRead) {
+      const mRow = document.createElement('div');
+      mRow.className = 'vip-point-row';
+      mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
+      mRow.textContent = matrixRead.text;
+      card.appendChild(mRow);
+    }
     container.appendChild(card);
   });
 }
@@ -1398,6 +1534,14 @@ function renderHomeAtTransit() {
       card.appendChild(noteRow);
     }
 
+    const matrixRead = getHouseDignityReading(targetHouseIdx, digObj, honorObj);
+    if (matrixRead) {
+      const mRow = document.createElement('div');
+      mRow.className = 'vip-point-row';
+      mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
+      mRow.textContent = matrixRead.text;
+      card.appendChild(mRow);
+    }
     container.appendChild(card);
   }
 }
@@ -1573,6 +1717,14 @@ function renderNatalDeep() {
       card.appendChild(noteRow);
     }
 
+    const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
+    if (matrixRead) {
+      const mRow = document.createElement('div');
+      mRow.className = 'vip-point-row';
+      mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
+      mRow.textContent = matrixRead.text;
+      card.appendChild(mRow);
+    }
     container.appendChild(card);
   });
 }
