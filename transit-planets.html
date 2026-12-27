@@ -1034,7 +1034,7 @@ function getStarDignityDetail(p, sign) {
 
   if (table[p] && table[p][sign]) return table[p][sign];
   if (table[p] && table[p].default) return table[p].default;
-  return { label: "(ปกติ)", tone: "normal", desc: "เดินกำลังปกติในราศี ไม่ติดตำแหน่งเกษตร-อุจจ์-นิจ-ประ" };
+  return { label: "", tone: "normal", desc: "" };
 }
 
 
@@ -1069,7 +1069,7 @@ function getDignityToneAdvice(digObj) {
   if (tone === "special") {
     return "เป็นอิทธิพลพิเศษนอกกรอบราศีหลัก ควรเน้นสติ สัญชาตญาณ และการปรับตัวตามสถานการณ์";
   }
-  return "ตำแหน่งปกติ ให้น้ำหนักกับภพที่สถิตและจังหวะการร่วมงานเป็นหลัก";
+  return "ให้น้ำหนักกับภพที่สถิตและจังหวะการร่วมงานเป็นหลัก";
 }
 
 // =========================================================================
@@ -1178,7 +1178,7 @@ function renderTransitAtHome() {
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    digChip.textContent = 'เกณฑ์: ' + (digObj.label || '(ปกติ)');
+    if (!digObj.label) { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
     metaStrip.appendChild(digChip);
@@ -1295,7 +1295,7 @@ function renderHomeAtTransit() {
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    digChip.textContent = 'เกณฑ์: ' + (digObj.label || '(ปกติ)');
+    if (!digObj.label) { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
     metaStrip.appendChild(roleChip);
     metaStrip.appendChild(digChip);
     card.appendChild(metaStrip);
