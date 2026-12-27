@@ -1034,7 +1034,7 @@ function getStarDignityDetail(p, sign) {
 
   if (table[p] && table[p][sign]) return table[p][sign];
   if (table[p] && table[p].default) return table[p].default;
-  return { label: "(ปกติ)", tone: "normal", desc: "เดินกำลังปกติในราศี ไม่ติดตำแหน่งเกษตร-อุจจ์-นิจ-ประ" };
+  return { label: "", tone: "normal", desc: "" };
 }
 
 function getDignityToneAdvice(digObj) {
@@ -1048,7 +1048,7 @@ function getDignityToneAdvice(digObj) {
   if (tone === "special") {
     return "เป็นอิทธิพลพิเศษนอกกรอบราศีหลัก ควรเน้นสติ สัญชาตญาณ และการปรับตัวตามสถานการณ์";
   }
-  return "ตำแหน่งปกติ ให้น้ำหนักกับภพที่สถิตและจังหวะการร่วมงานเป็นหลัก";
+  return "ให้น้ำหนักกับภพที่สถิตและจังหวะการร่วมงานเป็นหลัก";
 }
 
 // =========================================================================
@@ -1154,13 +1154,15 @@ function renderTransitAtHome() {
     const areaChip = document.createElement('span');
     areaChip.className = 'vip-chip';
     areaChip.textContent = 'เรือน: ' + hInfo.name;
-    const digChip = document.createElement('span');
-    digChip.className = 'vip-chip';
-    digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    digChip.textContent = 'เกณฑ์: ' + (digObj.label || '(ปกติ)');
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
-    metaStrip.appendChild(digChip);
+    if (digObj.label) {
+      const digChip = document.createElement('span');
+      digChip.className = 'vip-chip';
+      digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
+      digChip.textContent = 'เกณฑ์: ' + digObj.label;
+      metaStrip.appendChild(digChip);
+    }
     card.appendChild(metaStrip);
 
     const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) โดยมีกำลังหลักด้าน${pInfo.core}${digObj.desc ? ' · ' + digObj.desc : ''}`;
@@ -1257,12 +1259,14 @@ function renderHomeAtTransit() {
     roleChip.className = 'vip-chip';
     roleChip.style.cssText = 'color:' + (isSelfHouse ? '#fde047' : isTargetBad ? '#fca5a5' : '#6ee7b7') + '; font-weight:700;';
     roleChip.textContent = isSelfHouse ? '★ เกษตรเจ้าเรือน' : isTargetBad ? '⚠️ เข้าเรือนทุสถานภพ' : '✦ โคจรเชื่อมภพ';
-    const digChip = document.createElement('span');
-    digChip.className = 'vip-chip';
-    digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    digChip.textContent = 'เกณฑ์: ' + (digObj.label || '(ปกติ)');
     metaStrip.appendChild(roleChip);
-    metaStrip.appendChild(digChip);
+    if (digObj.label) {
+      const digChip = document.createElement('span');
+      digChip.className = 'vip-chip';
+      digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
+      digChip.textContent = 'เกณฑ์: ' + digObj.label;
+      metaStrip.appendChild(digChip);
+    }
     card.appendChild(metaStrip);
 
     let deepAnalysis = ownedSigns.length > 0
