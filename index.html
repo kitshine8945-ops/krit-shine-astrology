@@ -2913,23 +2913,63 @@ header.navbar {
         <h1 style="font-size: 1.15rem; color: var(--gold-main); margin-bottom: 8px;">Krit Shine Astrology</h1>
         <p style="color: var(--text-muted); font-size: 0.82rem;">ดูดวง • เสริมดวง • สร้างพลังชีวิตที่ดีขึ้น</p>
       </div>
-      <div class="footer-col">
-        <h4>เมนูหลัก</h4>
+     <div class="footer-col">
+        <h4>หมวด 1 — ผูกดวงและวิเคราะห์พื้นชะตา</h4>
         <ul>
-          <li><a onclick="window.scrollTo({top:0, behavior:'smooth'})">หน้าแรก</a></li>
-          <li><a onclick="scrollToForm()">ดูดวงทั่วไป</a></li>
-          <li><a onclick="if(!userData || !userData.birthDate){alert('กรุณากรอกวันเดือนปีเกิดก่อนครับ');}else{openFeatureModal('daily');}">ดูดวงรายวัน</a></li>
-          <li><a onclick="openFeatureModal('auspicious')">ฤกษ์มงคลเฉพาะตน</a></li>
+          <li><a onclick="ksGoToBirthForm(event)">ผูกดวงลัคนา (โหราศาสตร์ไทย) · FREE / VIP</a></li>
+          <li><a href="western.html">โหราศาสตร์สากล (Natal Chart Big 3) · FREE / VIP</a></li>
+          <li><a href="num7base.html">เลข 7 ตัว 4/9 ฐาน · FREE / VIP</a></li>
+          <li><a href="life-graph.html">กราฟชีวิต · FREE / VIP</a></li>
+          <li><a href="mahataksa.html">มหาทักษาเสวยอายุ · FREE</a></li>
+          <li><a href="chatra.html">ดวงฉัตรสามชั้น · FREE</a></li>
+          <li><a href="uranian.html">ยูเรเนียน · FREE / VIP</a></li>
+          <li><a href="bazi.html">ปาจื่อ (BaZi) · FREE / VIP</a></li>
+          <li><a href="saju.html">ซาจู (Saju) · FREE / VIP</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h4>บริการพรีเมียม</h4>
+        <h4>หมวด 2 — พยากรณ์ดวงชะตาและดาวจร</h4>
         <ul>
-          <li><a onclick="openFeatureModal('num7base')">เลข 7 ตัว 4/9 ฐาน</a></li>
-          <li><a onclick="openFeatureModal('uranian')">ยูเรเนียน </a></li>
-          <li><a onclick="openFeatureModal('western')">โหราศาสตร์สากล</a></li>
-          <li><a onclick="openFeatureModal('mahataksa')">มหาทักษาเสวยอายุ</a></li>
+          <li><a href="daily.html">ดูดวงรายวัน · FREE</a></li>
+          <li><a href="transit-planets.html">ดาวย้าย · FREE / VIP</a></li>
+          <li><a href="war-cycle.html">มหาพิชัยสงครามชีวิต · FREE / VIP</a></li>
         </ul>
+        <h4 style="margin-top:14px;">หมวด 3 — ความรัก คู่ครอง และหุ้นส่วน</h4>
+        <ul>
+          <li><a href="compatibility.html">สมพงษ์คู่รัก · FREE</a></li>
+          <li><a href="compatibility.html">สมพงษ์หุ้นส่วนธุรกิจ · FREE</a></li>
+        </ul>
+        <h4 style="margin-top:14px;">หมวด 5 — เสริมดวง ฮวงจุ้ย และฤกษ์มงคล</h4>
+        <ul>
+          <li><a href="wallpaper.html">วอลเปเปอร์มงคล</a></li>
+          <li><a href="auspicious.html">ฤกษ์มงคลเฉพาะบุคคล · FREE</a></li>
+          <li><a href="fengshui-compass.html">ฮวงจุ้ยดวงชะตา · FREE / VIP</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>หมวด 4 — เลขศาสตร์ โชคลาภ และทรัพย์สิน</h4>
+        <ul>
+          <li><a href="lotto.html">คำนวณเลขมงคล · FREE / VIP</a></li>
+          <li><a href="auspicious-lab.html">สถิติเลขมงคล Lab 1–4 · FREE</a></li>
+          <li><a href="numerology.html">เลขศาสตร์ชื่อและนามสกุล · FREE</a></li>
+          <li><a href="phone.html">วิเคราะห์เบอร์โทรศัพท์ · FREE</a></li>
+          <li><a href="house.html">วิเคราะห์บ้านเลขที่ · FREE</a></li>
+          <li><a href="dream.html">ทำนายฝันและถอดรหัสเลขเด็ด · FREE</a></li>
+          <li><a href="vault-wealth.html">ขุมทรัพย์มหาเศรษฐี · FREE / VIP</a></li>
+        </ul>
+        <h4 style="margin-top:14px;">หมวด 6 — ไพ่ทาโรต์ จิตวิญญาณ และศาสตร์เสี่ยงทาย</h4>
+        <ul>
+          <li><a href="tarot.html">ไพ่ทาโรต์ · FREE / VIP</a></li>
+          <li><a href="karma-code.html">กรรมข้ามภพ · FREE / VIP</a></li>
+          <li><a href="soul-aura.html">ถอดรหัสจิตวิญญาณ · FREE / VIP</a></li>
+        </ul>
+        <div class="social-row" style="margin-top:14px;">
+          <a onclick="openYoutubeNotice()"><i class="fa-brands fa-youtube"></i></a>
+          <a onclick="openFacebookNotice()"><i class="fa-brands fa-facebook"></i></a>
+          <a onclick="openLineNotice()"><i class="fa-brands fa-line"></i></a>
+        </div>
       </div>
       <div class="footer-col">
         <h4>ติดตามเรา</h4>
