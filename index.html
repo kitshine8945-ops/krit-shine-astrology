@@ -4451,9 +4451,9 @@ function getSwissPlanets(yearBE, month, day, hour, minute) {
       const bYearVal = document.getElementById('birthYearBE').value;
 
       // ตรวจสอบว่าผู้ใช้เลือก วัน / เดือน / ปีเกิด ครบถ้วนหรือยัง
-     if (!bDayVal || !bMonthVal || !bYearVal) {
+    if (!bDayVal || !bMonthVal || !bYearVal) {
         document.querySelectorAll('.dynamic-user-badge').forEach(badge => {
-          badge.innerHTML = `<div style="text-align: center; width: 100%; color: var(--text-muted); font-size: 0.82rem;">กรุณาระบุวัน / เดือน / ปีเกิดที่หน้าแรกเพื่อแสดงข้อมูลเจ้าชะตา</div>`;
+          badge.innerHTML = '';
         });
         // 2. เคลียร์กราฟชีวิตและบทกลอนให้ว่าง
        if (typeof lifeChartInstance !== 'undefined' && lifeChartInstance !== null) { 
