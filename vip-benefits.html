@@ -20,13 +20,32 @@
   <div class="wrap">
     <div class="topbar">
       <button type="button" class="btn-nav" onclick="exitVipBenefits()">← ออก / กลับหน้าหลัก</button>
-      <a href="/index.html" class="btn-nav primary">สมัคร VIP / หน้าหลัก</a>
+      <a href="/index.html" class="btn-nav primary" onclick="return goHomeAndClose(event)">สมัคร VIP / หน้าหลัก</a>
     </div>
     <h1>สิทธิพิเศษสมาชิก VIP</h1>
     <p id="lead"></p>
     <div id="app">กำลังโหลด...</div>
   </div>
   <script>
+    function isOpenedInNewTab() {
+      return Boolean(window.opener && !window.opener.closed);
+    }
+
+    function goHomeAndClose(event) {
+      if (isOpenedInNewTab()) {
+        try {
+          window.opener.location.href = '/index.html';
+          window.opener.focus();
+        } catch (_) {}
+        try {
+          window.close();
+          if (event) event.preventDefault();
+          return false;
+        } catch (_) {}
+      }
+      return true;
+    }
+
     function exitVipBenefits() {
       try {
         if (window.AndroidBridge && typeof window.AndroidBridge.closePage === 'function') {
@@ -39,10 +58,14 @@
         }
       } catch (_) {}
 
-      if (window.opener && !window.opener.closed) {
+      if (isOpenedInNewTab()) {
+        try {
+          window.opener.focus();
+        } catch (_) {}
         window.close();
         return;
       }
+
       if (history.length > 1) {
         history.back();
         return;
