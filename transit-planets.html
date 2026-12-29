@@ -1964,10 +1964,7 @@ const PAIR_PREDICTIONS = {
 function getPairPrediction(starA, starB) {
   const a = Number(starA);
   const b = Number(starB);
-  if (a === b) {
-    const twinKey = `${a}${b}`;
-    return PAIR_PREDICTIONS[twinKey] ? { code: twinKey, ...PAIR_PREDICTIONS[twinKey] } : null;
-  }
+  if (a === b) return null;
   const orderA = a === 0 ? 10 : a;
   const orderB = b === 0 ? 10 : b;
   const first = orderA < orderB ? a : b;
@@ -2006,7 +2003,7 @@ function renderPairPredictionsFromState() {
   const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
   for (let i = 0; i < starOrder.length; i++) {
-    for (let j = i; j < starOrder.length; j++) {
+    for (let j = i + 1; j < starOrder.length; j++) {
       const s1 = starOrder[i];
       const s2 = starOrder[j];
       const r1 = natalPositions[s1];
@@ -2039,26 +2036,45 @@ function renderPairPredictionsFromState() {
     const tRasi = transitPositions[tStar];
     for (const nStar of starOrder) {
       const nRasi = natalPositions[nStar];
-      const pred = getPairPrediction(tStar, nStar);
-      if (!pred) continue;
 
-      if (tRasi === nRasi && tStar !== nStar) {
+      if (tRasi === nRasi) {
         const h = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
-        sections.transitConjunct.items.push({
-          ...pred,
-          weight: "100%",
-          context: `ดาว ${toThaiNum(tStar)} จรทับ ${toThaiNum(nStar)} เดิม ในภพ${h.name} (${ZODIAC_NAMES[nRasi]})`,
-          desc: pred.transit
-        });
-      } else if (Math.abs(tRasi - nRasi) === 6) {
-        const hTransit = HOUSE_ASTRO_MEANING[(tRasi - lagnaRasi + 12) % 12];
-        const hNatal = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
-        sections.transitOpposite.items.push({
-          ...pred,
-          weight: "50%",
-          context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
-          desc: pred.transit
-        });
+        if (tStar === nStar) {
+          const twinKey = `${tStar}${nStar}`;
+          const twinPred = PAIR_PREDICTIONS[twinKey];
+          if (twinPred) {
+            sections.transitConjunct.items.push({
+              code: twinKey,
+              title: twinPred.title,
+              level: twinPred.level,
+              weight: "100%",
+              context: `ดาว ${toThaiNum(tStar)} จรทับ ${toThaiNum(nStar)} เดิม ในภพ${h.name} (${ZODIAC_NAMES[nRasi]})`,
+              desc: twinPred.transit
+            });
+          }
+        } else {
+          const pred = getPairPrediction(tStar, nStar);
+          if (pred) {
+            sections.transitConjunct.items.push({
+              ...pred,
+              weight: "100%",
+              context: `ดาว ${toThaiNum(tStar)} จรทับ ${toThaiNum(nStar)} เดิม ในภพ${h.name} (${ZODIAC_NAMES[nRasi]})`,
+              desc: pred.transit
+            });
+          }
+        }
+      } else if (tStar !== nStar && ((tRasi + 6) % 12 === nRasi)) {
+        const pred = getPairPrediction(tStar, nStar);
+        if (pred) {
+          const hTransit = HOUSE_ASTRO_MEANING[(tRasi - lagnaRasi + 12) % 12];
+          const hNatal = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
+          sections.transitOpposite.items.push({
+            ...pred,
+            weight: "50%",
+            context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
+            desc: pred.transit
+          });
+        }
       }
     }
   }
