@@ -12925,6 +12925,7 @@ window.syncBirthDataToAllModules = function() {
     if (typeof _coreSync === 'function') _coreSync();
     updateDualBirthDayDisplay();
 };
+<script>
 function printReportBox() {
   var resultBox = document.getElementById('result-view-box');
   if (!resultBox || resultBox.style.display === 'none') {
@@ -12964,159 +12965,32 @@ function printReportBox() {
   }, 500);
 }
 window.printReportBox = printReportBox;
-/* คอมพิวเตอร์: กล่องเท่ากันเป๊ะ */
+</script>
+<style id="ks-floating-unified-equal">
 @media (min-width: 769px) {
-  #ks-ai-top-left-badge,
-  #planetTransitPopup,
-  #ks-floating-wallpaper-badge {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 176px !important;
-    min-width: 176px !important;
-    max-width: 176px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    max-height: 44px !important;
-    padding: 0 12px !important;
-    gap: 8px !important;
-    border-radius: 14px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    transform: none !important;
-  }
-  #ks-ai-top-left-badge > div,
-  #planetTransitPopup > div,
-  #ks-floating-wallpaper-badge > div {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-  }
-  #ks-ai-top-left-badge > div > div:not(:first-child),
-  #planetTransitPopup > div > div:not(:first-child),
-  #ks-floating-wallpaper-badge > div > div:not(:first-child) {
-    display: none !important;
-  }
+  #ks-ai-top-left-badge, #planetTransitPopup, #ks-floating-wallpaper-badge { display: flex !important; align-items: center !important; justify-content: flex-start !important; width: 176px !important; min-width: 176px !important; max-width: 176px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; padding: 0 12px !important; gap: 8px !important; border-radius: 14px !important; box-sizing: border-box !important; overflow: hidden !important; transform: none !important; }
+  #ks-ai-top-left-badge > div, #planetTransitPopup > div, #ks-floating-wallpaper-badge > div { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; }
+  #ks-ai-top-left-badge > div > div:not(:first-child), #planetTransitPopup > div > div:not(:first-child), #ks-floating-wallpaper-badge > div > div:not(:first-child) { display: none !important; }
 }
-
-/* มือถือ: เล็กกะทัดรัด เท่ากัน ไม่ทับกัน */
 @media (max-width: 768px) {
-  #ks-ai-top-left-badge,
-  #planetTransitPopup,
-  #ks-floating-wallpaper-badge,
-  .ks-floating-ai-badge,
-  .ks-floating-transit-badge {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    position: fixed !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    left: 8px !important;
-    width: 112px !important;
-    min-width: 112px !important;
-    max-width: 112px !important;
-    height: 28px !important;
-    min-height: 28px !important;
-    max-height: 28px !important;
-    padding: 2px 6px !important;
-    gap: 5px !important;
-    border-radius: 8px !important;
-    border-width: 1px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    z-index: 2147483640 !important;
-    transform: none !important;
-    transform-origin: top left !important;
-  }
-  #ks-ai-top-left-badge,
-  .ks-floating-ai-badge {
-    top: 62px !important;
-  }
-  #planetTransitPopup,
-  .ks-floating-transit-badge {
-    top: 96px !important;
-  }
-  #ks-floating-wallpaper-badge {
-    top: 130px !important;
-  }
-  #ks-ai-top-left-badge > div,
-  #planetTransitPopup > div,
-  #ks-floating-wallpaper-badge > div,
-  .ks-floating-ai-badge > div,
-  .ks-floating-transit-badge > div {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-    line-height: 1 !important;
-  }
-  #ks-ai-top-left-badge > div > div:not(:first-child),
-  #planetTransitPopup > div > div:not(:first-child),
-  #ks-floating-wallpaper-badge > div > div:not(:first-child),
-  .ks-floating-ai-badge > div > div:not(:first-child),
-  .ks-floating-transit-badge > div > div:not(:first-child) {
-    display: none !important;
-  }
-  #ks-ai-top-left-badge > div > div:first-child,
-  #planetTransitPopup > div > div:first-child,
-  #ks-floating-wallpaper-badge > div > div:first-child,
-  .ks-floating-ai-badge > div > div:first-child,
-  .ks-floating-transit-badge > div > div:first-child {
-    font-size: 0.62rem !important;
-    line-height: 1.1 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  #ks-ai-top-left-badge > span,
-  #planetTransitPopup > span,
-  #ks-floating-wallpaper-badge > span {
-    width: 6px !important;
-    height: 6px !important;
-    flex-shrink: 0 !important;
-  }
+  #ks-ai-top-left-badge, #planetTransitPopup, #ks-floating-wallpaper-badge, .ks-floating-ai-badge, .ks-floating-transit-badge { display: flex !important; align-items: center !important; justify-content: flex-start !important; position: fixed !important; opacity: 1 !important; visibility: visible !important; left: 8px !important; width: 112px !important; min-width: 112px !important; max-width: 112px !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; padding: 2px 6px !important; gap: 5px !important; border-radius: 8px !important; border-width: 1px !important; box-sizing: border-box !important; overflow: hidden !important; z-index: 2147483640 !important; transform: none !important; transform-origin: top left !important; }
+  #ks-ai-top-left-badge, .ks-floating-ai-badge { top: 62px !important; }
+  #planetTransitPopup, .ks-floating-transit-badge { top: 96px !important; }
+  #ks-floating-wallpaper-badge { top: 130px !important; }
+  #ks-ai-top-left-badge > div, #planetTransitPopup > div, #ks-floating-wallpaper-badge > div, .ks-floating-ai-badge > div, .ks-floating-transit-badge > div { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; line-height: 1 !important; }
+  #ks-ai-top-left-badge > div > div:not(:first-child), #planetTransitPopup > div > div:not(:first-child), #ks-floating-wallpaper-badge > div > div:not(:first-child), .ks-floating-ai-badge > div > div:not(:first-child), .ks-floating-transit-badge > div > div:not(:first-child) { display: none !important; }
+  #ks-ai-top-left-badge > div > div:first-child, #planetTransitPopup > div > div:first-child, #ks-floating-wallpaper-badge > div > div:first-child, .ks-floating-ai-badge > div > div:first-child, .ks-floating-transit-badge > div > div:first-child { font-size: 0.62rem !important; line-height: 1.1 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  #ks-ai-top-left-badge > span, #planetTransitPopup > span, #ks-floating-wallpaper-badge > span { width: 6px !important; height: 6px !important; flex-shrink: 0 !important; }
 }
 </style>
-</body></html>');
-    <style id="ks-desktop-6cat-2line-fix">
-      @media (min-width: 769px) {
-        .ks-drawer-grid {
-          display: grid !important;
-          grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important;
-          gap: 14px !important;
-          align-items: stretch !important;
-        }
-        .ks-tool-card {
-          min-width: 0 !important;
-          height: 100% !important;
-          padding: 16px 12px !important;
-          justify-content: flex-start !important;
-        }
-        .ks-tool-card .cat-name {
-          white-space: normal !important;
-          word-break: break-word !important;
-          overflow-wrap: anywhere !important;
-          font-size: 0.84rem !important;
-          line-height: 1.32 !important;
-          min-height: 2.64em !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          text-align: center !important;
-        }
-        .ks-tool-card .cat-sub {
-          white-space: normal !important;
-          word-break: break-word !important;
-          overflow-wrap: anywhere !important;
-          font-size: 0.72rem !important;
-          line-height: 1.35 !important;
-          margin-top: auto !important;
-        }
-      }
-    </style>
-
-
-</body></html>');
+<style id="ks-desktop-6cat-2line-fix">
+@media (min-width: 769px) {
+  .ks-drawer-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important; gap: 14px !important; align-items: stretch !important; }
+  .ks-tool-card { min-width: 0 !important; height: 100% !important; padding: 16px 12px !important; justify-content: flex-start !important; }
+  .ks-tool-card .cat-name { white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; font-size: 0.84rem !important; line-height: 1.32 !important; min-height: 2.64em !important; display: flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
+  .ks-tool-card .cat-sub { white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; font-size: 0.72rem !important; line-height: 1.35 !important; margin-top: auto !important; }
+}
+</style>
     
     printWindow.document.close();
     printWindow.focus();
