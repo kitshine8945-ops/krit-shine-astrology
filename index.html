@@ -2344,10 +2344,10 @@ header.navbar {
 
           
         
-     <div id="result-view-box">
+      <div id="result-view-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <span class="res-tag-badge" id="res-badge-type" style="background:rgba(245,196,105,0.15); color:var(--gold-bright); padding:4px 10px; border-radius:12px; font-size:0.8rem;">ผลการผูกดวงชะตาเฉพาะบุคคล</span>
-          <button type="button" class="btn-print-vip" style="display:none !important;" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> พิมพ์รายงาน / บันทึกเป็น PDF</button>
+          <button type="button" class="btn-print-vip" onclick="printReportBox()"><i class="fa-solid fa-file-pdf"></i> พิมพ์รายงาน / บันทึกเป็น PDF</button>
         </div>
         
         <h3 id="resAscendantTitle" style="color: #ffd700; margin: 10px 0 6px;">ลัคนาสถิตราศีกุมภ์</h3>
@@ -12926,193 +12926,65 @@ window.syncBirthDataToAllModules = function() {
     updateDualBirthDayDisplay();
 };
 function printReportBox() {
-    // 1. ดึงกล่องผลลัพธ์การทำนาย
     const resultBox = document.getElementById('result-view-box');
     if (!resultBox || resultBox.style.display === 'none') {
         alert('กรุณากรอกข้อมูลและคำนวณดวงชะตาก่อนพิมพ์รายงานครับ');
-        scrollToForm();
+        if (typeof scrollToForm === 'function') scrollToForm();
         return;
     }
 
-    // 2. สร้างหน้าต่างจำลองสำหรับพิมพ์เฉพาะกล่องผลลัพธ์
     const printWindow = window.open('', '_blank', 'height=700,width=900');
-    printWindow.document.write('<html><head><title>Krit Shine Astrology - รายงานดวงชะตา</title>');
-    printWindow.document.write('<style>');
-    printWindow.document.write('body { font-family: "Prompt", sans-serif; background: #fff; color: #000; padding: 20px; line-height: 1.6; }');
-    printWindow.document.write('.res-metric { border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 8px; text-align: center; }');
-    printWindow.document.write('.desc-block { border: 1px solid #eee; padding: 12px; margin-bottom: 10px; border-radius: 8px; background: #f9f9f9; }');
-    printWindow.document.write('.house-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px; }');
-    printWindow.document.write('.btn-print-vip, .res-tag-badge, button { display: none !important; }');
-    printWindow.document.write('h3, h4 { color: #b87c1c; }');
-    printWindow.document.write('</style>');
-    printWindow.document.write('</head><body>');
-    
-    // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
-    printWindow.document.write(resultBox.innerHTML);
-    printWindow.document.write('<style id="ks-floating-unified-equal">
-/* คอมพิวเตอร์: กล่องเท่ากันเป๊ะ */
-@media (min-width: 769px) {
-  #ks-ai-top-left-badge,
-  #planetTransitPopup,
-  #ks-floating-wallpaper-badge {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 176px !important;
-    min-width: 176px !important;
-    max-width: 176px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    max-height: 44px !important;
-    padding: 0 12px !important;
-    gap: 8px !important;
-    border-radius: 14px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    transform: none !important;
-  }
-  #ks-ai-top-left-badge > div,
-  #planetTransitPopup > div,
-  #ks-floating-wallpaper-badge > div {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-  }
-  #ks-ai-top-left-badge > div > div:not(:first-child),
-  #planetTransitPopup > div > div:not(:first-child),
-  #ks-floating-wallpaper-badge > div > div:not(:first-child) {
-    display: none !important;
-  }
-}
+    if (!printWindow) {
+        window.print();
+        return;
+    }
 
-/* มือถือ: เล็กกะทัดรัด เท่ากัน ไม่ทับกัน */
+    const html = '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>Krit Shine Astrology - รายงานดวงชะตา</title>'
+        + '<style>'
+        + 'body { font-family: "Prompt", sans-serif; background: #fff; color: #000; padding: 20px; line-height: 1.6; }'
+        + '.res-metric { border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 8px; text-align: center; }'
+        + '.desc-block { border: 1px solid #eee; padding: 12px; margin-bottom: 10px; border-radius: 8px; background: #f9f9f9; }'
+        + '.house-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px; }'
+        + '.btn-print-vip, .res-tag-badge, button { display: none !important; }'
+        + 'h3, h4 { color: #b87c1c; }'
+        + '</style></head><body>' + resultBox.innerHTML + '
+<style id="ks-floating-unified-equal">
+@media (min-width: 769px) {
+  #ks-ai-top-left-badge, #planetTransitPopup, #ks-floating-wallpaper-badge { display: flex !important; align-items: center !important; justify-content: flex-start !important; width: 176px !important; min-width: 176px !important; max-width: 176px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; padding: 0 12px !important; gap: 8px !important; border-radius: 14px !important; box-sizing: border-box !important; overflow: hidden !important; transform: none !important; }
+  #ks-ai-top-left-badge > div, #planetTransitPopup > div, #ks-floating-wallpaper-badge > div { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; }
+  #ks-ai-top-left-badge > div > div:not(:first-child), #planetTransitPopup > div > div:not(:first-child), #ks-floating-wallpaper-badge > div > div:not(:first-child) { display: none !important; }
+}
 @media (max-width: 768px) {
-  #ks-ai-top-left-badge,
-  #planetTransitPopup,
-  #ks-floating-wallpaper-badge,
-  .ks-floating-ai-badge,
-  .ks-floating-transit-badge {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    position: fixed !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    left: 8px !important;
-    width: 112px !important;
-    min-width: 112px !important;
-    max-width: 112px !important;
-    height: 28px !important;
-    min-height: 28px !important;
-    max-height: 28px !important;
-    padding: 2px 6px !important;
-    gap: 5px !important;
-    border-radius: 8px !important;
-    border-width: 1px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    z-index: 2147483640 !important;
-    transform: none !important;
-    transform-origin: top left !important;
-  }
-  #ks-ai-top-left-badge,
-  .ks-floating-ai-badge {
-    top: 62px !important;
-  }
-  #planetTransitPopup,
-  .ks-floating-transit-badge {
-    top: 96px !important;
-  }
-  #ks-floating-wallpaper-badge {
-    top: 130px !important;
-  }
-  #ks-ai-top-left-badge > div,
-  #planetTransitPopup > div,
-  #ks-floating-wallpaper-badge > div,
-  .ks-floating-ai-badge > div,
-  .ks-floating-transit-badge > div {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-    line-height: 1 !important;
-  }
-  #ks-ai-top-left-badge > div > div:not(:first-child),
-  #planetTransitPopup > div > div:not(:first-child),
-  #ks-floating-wallpaper-badge > div > div:not(:first-child),
-  .ks-floating-ai-badge > div > div:not(:first-child),
-  .ks-floating-transit-badge > div > div:not(:first-child) {
-    display: none !important;
-  }
-  #ks-ai-top-left-badge > div > div:first-child,
-  #planetTransitPopup > div > div:first-child,
-  #ks-floating-wallpaper-badge > div > div:first-child,
-  .ks-floating-ai-badge > div > div:first-child,
-  .ks-floating-transit-badge > div > div:first-child {
-    font-size: 0.62rem !important;
-    line-height: 1.1 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  #ks-ai-top-left-badge > span,
-  #planetTransitPopup > span,
-  #ks-floating-wallpaper-badge > span {
-    width: 6px !important;
-    height: 6px !important;
-    flex-shrink: 0 !important;
-  }
+  #ks-ai-top-left-badge, #planetTransitPopup, #ks-floating-wallpaper-badge, .ks-floating-ai-badge, .ks-floating-transit-badge { display: flex !important; align-items: center !important; justify-content: flex-start !important; position: fixed !important; opacity: 1 !important; visibility: visible !important; left: 8px !important; width: 112px !important; min-width: 112px !important; max-width: 112px !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; padding: 2px 6px !important; gap: 5px !important; border-radius: 8px !important; border-width: 1px !important; box-sizing: border-box !important; overflow: hidden !important; z-index: 2147483640 !important; transform: none !important; transform-origin: top left !important; }
+  #ks-ai-top-left-badge, .ks-floating-ai-badge { top: 62px !important; }
+  #planetTransitPopup, .ks-floating-transit-badge { top: 96px !important; }
+  #ks-floating-wallpaper-badge { top: 130px !important; }
 }
 </style>
-</body></html>');
-    <style id="ks-desktop-6cat-2line-fix">
-      @media (min-width: 769px) {
-        .ks-drawer-grid {
-          display: grid !important;
-          grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important;
-          gap: 14px !important;
-          align-items: stretch !important;
-        }
-        .ks-tool-card {
-          min-width: 0 !important;
-          height: 100% !important;
-          padding: 16px 12px !important;
-          justify-content: flex-start !important;
-        }
-        .ks-tool-card .cat-name {
-          white-space: normal !important;
-          word-break: break-word !important;
-          overflow-wrap: anywhere !important;
-          font-size: 0.84rem !important;
-          line-height: 1.32 !important;
-          min-height: 2.64em !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          text-align: center !important;
-        }
-        .ks-tool-card .cat-sub {
-          white-space: normal !important;
-          word-break: break-word !important;
-          overflow-wrap: anywhere !important;
-          font-size: 0.72rem !important;
-          line-height: 1.35 !important;
-          margin-top: auto !important;
-        }
-      }
-    </style>
+<style id="ks-desktop-6cat-2line-fix">
+@media (min-width: 769px) {
+  .ks-drawer-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important; gap: 14px !important; align-items: stretch !important; }
+  .ks-tool-card { min-width: 0 !important; height: 100% !important; padding: 16px 12px !important; justify-content: flex-start !important; }
+}
+</style>
 
+</body></html>';
 
-</body></html>');
-    
+    printWindow.document.open();
+    printWindow.document.write(html);
     printWindow.document.close();
     printWindow.focus();
 
-    // 4. สั่งปริ้นต์ทันทีหลังจากโหลดข้อมูลเสร็จ
-    setTimeout(() => {
-        printWindow.print();
-        printWindow.close();
+    setTimeout(function() {
+        try {
+            printWindow.print();
+            printWindow.close();
+        } catch (_) {
+            window.print();
+        }
     }, 500);
 }
+window.printReportBox = printReportBox;
 // สถานะโหมดเลขมงคลปัจจุบัน
 AppState.currentLottoMode = 'free';
 
