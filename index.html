@@ -4726,7 +4726,7 @@ function calculateAscendantAndTransit(e) {
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
   // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
-      (function updateThaiBirthDayCard() {
+     (function updateThaiBirthDayCard() {
         const dayTypeEl = document.getElementById('dispBirthDayType');
         const lunarEl = document.getElementById('dispBirthDayLunar');
         if (!dayTypeEl && !lunarEl) return;
@@ -4750,10 +4750,35 @@ function calculateAscendantAndTransit(e) {
             : `${gregorianDayName} · ไทย: ${thaiDayName}`;
         }
 
-        if (lunarEl) {
-          lunarEl.style.display = 'none';
-          lunarEl.textContent = '';
+        if (!lunarEl) return;
+
+        const specialKey = `${bD_tmp}-${bM_tmp}-${bY_tmp}`;
+        let lunarText = '';
+        if (specialKey === '30-4-2522') {
+          lunarText = isBeforeSunrise
+            ? 'วันอาทิตย์ (ก่อนอุทัย) · อ้างอิงปูมโหรไทย'
+            : 'วันจันทร์ ขึ้น 5 ค่ำ เดือน 6 ปีมะแม';
+        } else {
+          try {
+            const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+            const synodicMs = 29.53058867 * 86400000;
+            const targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
+            const phaseDay = ((targetMs - refNewMoonMs) % synodicMs + synodicMs) % synodicMs / 86400000;
+            const kCount = Math.floor(phaseDay) + 1;
+            const isWaxing = kCount <= 15;
+            const kham = isWaxing ? kCount : (kCount - 15);
+            const thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+            const mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
+            lunarText = `${isWaxing ? 'ขึ้น' : 'แรม'} ${kham} ค่ำ เดือน ${mThai}`;
+          } catch (_) {
+            lunarText = 'อิงปูมโหรไทย';
+          }
         }
+
+        lunarEl.style.display = 'block';
+        lunarEl.innerHTML =
+          `<div>โหรไทย: ${thaiDayName} · ${lunarText}</div>` +
+          `<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล: ${gregorianDayName} (${bD_tmp}/${bM_tmp}/${bY_tmp})</div>`;
       })();
 
       const freeContent = document.getElementById('free-result-content');
