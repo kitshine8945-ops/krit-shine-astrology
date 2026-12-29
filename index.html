@@ -4726,11 +4726,14 @@ function calculateAscendantAndTransit(e) {
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
   // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
-  (function updateThaiBirthDayCard() {
+ (function updateThaiBirthDayCard() {
   function getThaiLunarExact(dayOrStr, month, yearBE) {
-    let d, m, yAD;
-    if (typeof dayOrStr === 'string' && dayOrStr.includes('/')) {
-      [d, m, yAD] = dayOrStr.split('/').map(Number);
+    var d, m, yAD;
+    if (typeof dayOrStr === 'string' && dayOrStr.indexOf('/') !== -1) {
+      var parts = dayOrStr.split('/');
+      d = Number(parts[0]);
+      m = Number(parts[1]);
+      yAD = Number(parts[2]);
       if (yAD > 2400) yAD -= 543;
     } else {
       d = Number(dayOrStr);
@@ -4738,45 +4741,41 @@ function calculateAscendantAndTransit(e) {
       yAD = Number(yearBE) > 2400 ? Number(yearBE) - 543 : Number(yearBE);
     }
 
-    // 1. คำนวณดิถี (ข้างขึ้น-ข้างแรม) ตามสูตรสุริยยาตร์มาตรฐาน
-    const dateObj = new Date(Date.UTC(yAD, m - 1, d, 12, 0, 0));
-    const jd = Math.floor(dateObj.getTime() / 86400000) + 2440588;
-    const harakhun = jd - 588466;
-    const norm = val => ((val % 21600) + 21600) % 21600;
+    var dateObj = new Date(Date.UTC(yAD, m - 1, d, 12, 0, 0));
+    var jd = Math.floor(dateObj.getTime() / 86400000) + 2440588;
+    var harakhun = jd - 588466;
+    var norm = function(val) { return ((val % 21600) + 21600) % 21600; };
 
-    const meanSun = norm(((harakhun * 800) / 292207) * 21600);
-    const trueSun = norm(meanSun - 130 * Math.sin((norm(meanSun - 4800) / 21600) * 2 * Math.PI));
+    var meanSun = norm(((harakhun * 800) / 292207) * 21600);
+    var trueSun = norm(meanSun - 130 * Math.sin((norm(meanSun - 4800) / 21600) * 2 * Math.PI));
 
-    const meanMoon = norm(((harakhun * 57753336) / 1577917828) * 21600 - 676);
-    const moonApogee = norm(((harakhun * 488203) / 1577917828) * 21600 + 5400);
-    const trueMoon = norm(meanMoon - 302 * Math.sin((norm(meanMoon - moonApogee) / 21600) * 2 * Math.PI));
+    var meanMoon = norm(((harakhun * 57753336) / 1577917828) * 21600 - 676);
+    var moonApogee = norm(((harakhun * 488203) / 1577917828) * 21600 + 5400);
+    var trueMoon = norm(meanMoon - 302 * Math.sin((norm(meanMoon - moonApogee) / 21600) * 2 * Math.PI));
 
-    const diffMin = norm(trueMoon - trueSun);
-    const tithi = Math.floor(diffMin / 720) + 1;
-    const phaseText = tithi <= 15 ? `ขึ้น ${tithi} ค่ำ` : `แรม ${tithi - 15} ค่ำ`;
+    var diffMin = norm(trueMoon - trueSun);
+    var tithi = Math.floor(diffMin / 720) + 1;
+    var phaseText = tithi <= 15 ? ('ขึ้น ' + tithi + ' ค่ำ') : ('แรม ' + (tithi - 15) + ' ค่ำ');
 
-    // 2. คำนวณเดือนจันทรคติไทย (รองรับปีอธิกมาส 1950 - 2050)
-    const adhikaMasaYears = new Set([
+    var adhikaMasaYears = [
       1950, 1953, 1956, 1958, 1961, 1964, 1966, 1969, 1972, 1975, 1977, 1980,
       1983, 1985, 1988, 1991, 1994, 1996, 1999, 2002, 2004, 2007, 2010, 2012,
       2015, 2018, 2021, 2023, 2026, 2029, 2031, 2034, 2037, 2040, 2042, 2045
-    ]);
+    ];
 
-    // จุดอ้างอิงที่แม่นยำ: 25 เมษายน 2522 (ค.ศ. 1979) = ขึ้น 1 ค่ำ เดือน 6 ปีมะแม (JD = 2443989)
-    const refJD = 2443989;
-    const synodicMonth = 29.530588853;
-    
-    // หาจำนวนรอบเดือนจันทรคติที่ห่างจาก ขึ้น 1 ค่ำ เดือน 6 ปี 2522
-    let approxMonths = Math.round((jd - refJD - (tithi - 1)) / synodicMonth);
+    var refJD = 2443989;
+    var synodicMonth = 29.530588853;
+    var approxMonths = Math.round((jd - refJD - (tithi - 1)) / synodicMonth);
 
-    let curYearAD = 1979;
-    let curMonth = 6;
-    let isSecond8 = false;
-    const step = approxMonths >= 0 ? 1 : -1;
+    var curYearAD = 1979;
+    var curMonth = 6;
+    var isSecond8 = false;
+    var step = approxMonths >= 0 ? 1 : -1;
 
-    for (let i = 0; i < Math.abs(approxMonths); i++) {
+    for (var i = 0; i < Math.abs(approxMonths); i++) {
+      var isAdhika = adhikaMasaYears.indexOf(curYearAD) !== -1;
       if (step > 0) {
-        if (curMonth === 8 && adhikaMasaYears.has(curYearAD) && !isSecond8) {
+        if (curMonth === 8 && isAdhika && !isSecond8) {
           isSecond8 = true;
         } else {
           isSecond8 = false;
@@ -4784,86 +4783,69 @@ function calculateAscendantAndTransit(e) {
           if (curMonth > 12) { curMonth = 1; curYearAD++; }
         }
       } else {
-        if (curMonth === 8 && adhikaMasaYears.has(curYearAD) && isSecond8) {
+        if (curMonth === 8 && isAdhika && isSecond8) {
           isSecond8 = false;
         } else {
           curMonth--;
           if (curMonth < 1) { curMonth = 12; curYearAD--; }
-          isSecond8 = (curMonth === 8 && adhikaMasaYears.has(curYearAD));
+          isSecond8 = (curMonth === 8 && adhikaMasaYears.indexOf(curYearAD) !== -1);
         }
       }
     }
 
-    const monthText = isSecond8 ? 'เดือน 8 หลัง' : `เดือน ${curMonth}`;
-
-    // 3. คำนวณปีนักษัตร (เปลี่ยนปีนักษัตรตรง "ขึ้น 1 ค่ำ เดือน 5" เป๊ะ)
-    const zodiacs = ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'];
-    let zodiacYearBE = curYearAD + 543;
-    if (curMonth < 5) {
-      zodiacYearBE -= 1; // เดือน 1 - 4 ยังเป็นปีนักษัตรเก่า
-    }
+    var monthText = isSecond8 ? 'เดือน 8 หลัง' : ('เดือน ' + curMonth);
+    var zodiacs = ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'];
+    var zodiacYearBE = curYearAD + 543;
+    if (curMonth < 5) zodiacYearBE -= 1;
 
     return {
-      phaseText,
-      monthText,
+      phaseText: phaseText,
+      monthText: monthText,
       zodiac: zodiacs[(zodiacYearBE + 8) % 12]
     };
   }
 
   window.getThaiLunarExact = getThaiLunarExact;
 
-  const dayTypeEl = document.getElementById('dispBirthDayType');
-  const lunarEl = document.getElementById('dispBirthDayLunar');
+  var dayTypeEl = document.getElementById('dispBirthDayType');
+  var lunarEl = document.getElementById('dispBirthDayLunar');
   if (!dayTypeEl && !lunarEl) return;
 
-  const yAD_chk = Number(bY_tmp) - 543;
-  const m_chk = Number(bM_tmp);
-  const d_chk = Number(bD_tmp);
-  const birthGregorian = new Date(yAD_chk, m_chk - 1, d_chk);
+  var yAD_chk = Number(bY_tmp) - 543;
+  var m_chk = Number(bM_tmp);
+  var d_chk = Number(bD_tmp);
+  var birthGregorian = new Date(yAD_chk, m_chk - 1, d_chk);
 
-  // เช็กวันที่ไม่มีอยู่จริง (เช่น 30/02/2532)
   if (
     birthGregorian.getFullYear() !== yAD_chk ||
     birthGregorian.getMonth() !== m_chk - 1 ||
     birthGregorian.getDate() !== d_chk
   ) {
-    if (dayTypeEl) {
-      dayTypeEl.style.lineHeight = '1.35';
-      dayTypeEl.textContent = 'วันที่ไม่ถูกต้อง';
-    }
+    if (dayTypeEl) dayTypeEl.textContent = 'วันที่ไม่ถูกต้อง';
     if (lunarEl) {
       lunarEl.style.display = 'block';
-      lunarEl.innerHTML = `<div style="color:#f87171;">ไม่มีวันที่ ${d_chk}/${m_chk}/${bY_tmp} ในปฏิทิน</div>`;
+      lunarEl.innerHTML = '<div style="color:#f87171;">ไม่มีวันที่ ' + d_chk + '/' + m_chk + '/' + bY_tmp + ' ในปฏิทิน</div>';
     }
     return;
   }
 
-  const thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-  const dayName = thaiDays[birthGregorian.getDay()];
+  var thaiDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+  var dayName = thaiDays[birthGregorian.getDay()];
 
   if (dayTypeEl) {
     dayTypeEl.style.lineHeight = '1.35';
     dayTypeEl.textContent = dayName;
   }
 
-  if (!lunarEl) return;
-
-  let lunarText = '';
-  try {
-    const exactObj = getThaiLunarExact(d_chk, m_chk, bY_tmp);
-    lunarText = exactObj
-      ? `${exactObj.phaseText} ${exactObj.monthText} ปี${exactObj.zodiac}`
-      : 'อิงปูมโหรไทย';
-  } catch (_) {
-    lunarText = 'อิงปูมโหรไทย';
+  if (lunarEl) {
+    var exactObj = getThaiLunarExact(d_chk, m_chk, bY_tmp);
+    var lunarText = exactObj.phaseText + ' ' + exactObj.monthText + ' ปี' + exactObj.zodiac;
+    lunarEl.style.display = 'block';
+    lunarEl.innerHTML =
+      '<div>จันทรคติ: ' + dayName + ' · ' + lunarText + '</div>' +
+      '<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล: ' + dayName + ' (' + d_chk + '/' + m_chk + '/' + bY_tmp + ')</div>';
   }
-
-  lunarEl.style.display = 'block';
-  lunarEl.innerHTML =
-    `<div>จันทรคติ: ${dayName} · ${lunarText}</div>` +
-    `<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล: ${dayName} (${d_chk}/${m_chk}/${bY_tmp})</div>`;
 })();
-
 
       const freeContent = document.getElementById('free-result-content');
       const vipContent = document.getElementById('vip-result-content');
