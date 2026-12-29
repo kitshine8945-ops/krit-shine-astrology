@@ -4750,14 +4750,11 @@ function calculateAscendantAndTransit(e) {
             : `${gregorianDayName} · ไทย: ${thaiDayName}`;
         }
 
-        if (lunarEl) {
-          const specialKey = `${bD_tmp}-${bM_tmp}-${bY_tmp}`;
-          if (specialKey === '30-4-2522') {
-            lunarEl.textContent = isBeforeSunrise
-              ? 'วันอาทิตย์ (ก่อนอุทัย) · อ้างอิงปูมโหรไทย'
-              : 'วันจันทร์ ขึ้น 5 ค่ำ เดือน 6 ปีมะแม';
-            return;
-          }
+       if (lunarEl) {
+          lunarEl.style.display = 'none';
+          lunarEl.textContent = '';
+          return;
+        }
 
           try {
             const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
