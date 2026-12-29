@@ -4725,7 +4725,7 @@ function calculateAscendantAndTransit(e) {
       var sunriseEl = document.getElementById('dispSunriseTime');
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
-      // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
+  // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
       (function updateThaiBirthDayCard() {
         const dayTypeEl = document.getElementById('dispBirthDayType');
         const lunarEl = document.getElementById('dispBirthDayLunar');
@@ -4750,26 +4750,9 @@ function calculateAscendantAndTransit(e) {
             : `${gregorianDayName} · ไทย: ${thaiDayName}`;
         }
 
-       if (lunarEl) {
+        if (lunarEl) {
           lunarEl.style.display = 'none';
           lunarEl.textContent = '';
-          return;
-        }
-
-          try {
-            const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
-            const synodicMs = 29.53058867 * 86400000;
-            const targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
-            const phaseDay = ((targetMs - refNewMoonMs) % synodicMs + synodicMs) % synodicMs / 86400000;
-            const kCount = Math.floor(phaseDay) + 1;
-            const isWaxing = kCount <= 15;
-            const kham = isWaxing ? kCount : (kCount - 15);
-            const thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
-            const mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
-            lunarEl.textContent = `${isWaxing ? 'ขึ้น' : 'แรม'} ${kham} ค่ำ เดือน ${mThai}`;
-          } catch (_) {
-            lunarEl.textContent = 'ตรวจสอบข้างขึ้น-ข้างแรมตามปูม';
-          }
         }
       })();
 
