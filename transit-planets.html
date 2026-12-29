@@ -2063,17 +2063,32 @@ function renderPairPredictionsFromState() {
             });
           }
         }
-      } else if (tStar !== nStar && ((tRasi + 6) % 12 === nRasi)) {
-        const pred = getPairPrediction(tStar, nStar);
-        if (pred) {
-          const hTransit = HOUSE_ASTRO_MEANING[(tRasi - lagnaRasi + 12) % 12];
-          const hNatal = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
-          sections.transitOpposite.items.push({
-            ...pred,
-            weight: "50%",
-            context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
-            desc: pred.transit
-          });
+      } else if (((tRasi + 6) % 12 === nRasi)) {
+        const hTransit = HOUSE_ASTRO_MEANING[(tRasi - lagnaRasi + 12) % 12];
+        const hNatal = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
+        if (tStar === nStar) {
+          const twinKey = `${tStar}${nStar}`;
+          const twinPred = PAIR_PREDICTIONS[twinKey];
+          if (twinPred) {
+            sections.transitOpposite.items.push({
+              code: twinKey,
+              title: twinPred.title,
+              level: twinPred.level,
+              weight: "50%",
+              context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
+              desc: twinPred.transit
+            });
+          }
+        } else {
+          const pred = getPairPrediction(tStar, nStar);
+          if (pred) {
+            sections.transitOpposite.items.push({
+              ...pred,
+              weight: "50%",
+              context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
+              desc: pred.transit
+            });
+          }
         }
       }
     }
