@@ -4726,7 +4726,7 @@ function calculateAscendantAndTransit(e) {
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
       // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
-      (function updateThaiBirthDayCard() {
+    (function updateThaiBirthDayCard() {
         const dayTypeEl = document.getElementById('dispBirthDayType');
         const lunarEl = document.getElementById('dispBirthDayLunar');
         if (!dayTypeEl && !lunarEl) return;
@@ -4750,29 +4750,24 @@ function calculateAscendantAndTransit(e) {
             : `${gregorianDayName} · ไทย: ${thaiDayName}`;
         }
 
-      if (lunarEl) {
-  const isBeforeSunrise = (typeof nTimeMin === 'number' && typeof sunriseMinVal === 'number')
-    ? (nTimeMin < sunriseMinVal)
-    : false;
+        if (!lunarEl) return;
 
-  if (isBeforeSunrise) {
-    const thaiLunar = (typeof window.getThaiLunarDetails === 'function')
-      ? window.getThaiLunarDetails(bD_tmp, bM_tmp, bY_tmp, bH_tmp, bMin_tmp)
-      : null;
-    const thaiPhase = thaiLunar && thaiLunar.phaseText ? thaiLunar.phaseText : 'อิงปูมโหรไทย';
-    const civilDay = gregorianDayName;
+        if (!isBeforeSunrise) {
+          lunarEl.style.display = 'none';
+          lunarEl.textContent = '';
+          return;
+        }
 
-    lunarEl.style.display = 'block';
-    lunarEl.innerHTML =
-      `<div>โหรไทย (ก่อนอุทัย): ${thaiDayName} · ${thaiPhase}</div>` +
-      `<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล (00:00 น.): ${civilDay}</div>`;
-    return;
-  }
+        const thaiLunar = (typeof window.getThaiLunarDetails === 'function')
+          ? window.getThaiLunarDetails(bD_tmp, bM_tmp, bY_tmp, bH_tmp, bMin_tmp)
+          : null;
+        const thaiPhase = (thaiLunar && thaiLunar.phaseText) ? thaiLunar.phaseText : 'อิงปูมโหรไทย';
 
-  lunarEl.style.display = 'none';
-  lunarEl.textContent = '';
-  return;
-}
+        lunarEl.style.display = 'block';
+        lunarEl.innerHTML =
+          `<div>โหรไทย (ก่อนอุทัย): ${thaiDayName} · ${thaiPhase}</div>` +
+          `<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล (00:00 น.): ${gregorianDayName}</div>`;
+      })();
           try {
             const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
             const synodicMs = 29.53058867 * 86400000;
