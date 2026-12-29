@@ -445,13 +445,13 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
         <span class="astro-tab-link" onclick="switchView('homeAtTransit', this)">เจ้าบ้านจร (เชิงลึก)</span>
         <span class="astro-tab-link" onclick="switchView('transitMoving', this)">ดาวย้าย (เชิงลึก)</span>
         <span class="astro-tab-link" onclick="switchView('natalDeep', this)">พื้นดวง (เชิงลึก)</span>
+        <span class="astro-tab-link" onclick="switchView('pairDeep', this)" style="grid-column: 1 / -1;">คู่ดาว (45 คู่)</span>
       </div>
 
       <div class="mobile-rotate-tip" style="width: 100%; max-width: 100%; text-align: center; font-size: 0.82rem; color: var(--gold-light); margin: 12px 0 16px 0; padding: 8px 10px; background: rgba(234, 179, 8, 0.08); border-radius: 10px; border: 1.5px dashed rgba(234, 179, 8, 0.4); box-sizing: border-box; word-break: break-word;">
         ✨ คำแนะนำเพื่อการวิเคราะห์ดวงชะตาที่คมชัด: พลิกหน้าจอโทรศัพท์เป็นแนวนอนเพื่อรับชมตารางเชิงลึกแบบเต็มตา
       </div>
       <div class="result-box" id="resultDisplayBox"></div>
-      <div id="pair-prediction-container" class="pair-analysis-wrapper"></div>
     </div>
 
   </div>
@@ -497,7 +497,6 @@ function switchTransitTier(tier) {
     if (freeBox) freeBox.style.display = 'none';
     if (vipBox) vipBox.style.display = 'block';
     renderTransitAtHome();
-    renderPairPredictionsFromState();
   }
 
   if (typeof calcState !== 'undefined' && calcState) {
@@ -851,7 +850,6 @@ function handleCalculate() {
 
   if (isVipTabActive) {
     renderTransitAtHome();
-    renderPairPredictionsFromState();
     if (vipBox) vipBox.style.display = 'block';
     if (freeBox) freeBox.style.display = 'none';
   } else {
@@ -1834,7 +1832,7 @@ function switchView(viewName, el) {
   else if (viewName === 'homeAtTransit') renderHomeAtTransit();
   else if (viewName === 'transitMoving') renderTransitMoving();
   else if (viewName === 'natalDeep') renderNatalDeep();
-  renderPairPredictionsFromState();
+  else if (viewName === 'pairDeep') renderPairPredictionsFromState();
 }
 
 window.renderTransitAtHome = renderTransitAtHome;
@@ -1924,7 +1922,7 @@ function getPairLevelBadgeClass(level) {
 }
 
 function renderPairPredictionsFromState() {
-  const container = document.getElementById("pair-prediction-container");
+  const container = document.getElementById("resultDisplayBox");
   const activeState = (typeof calcState !== "undefined" && calcState) ? calcState : window.calcState;
   if (!container || !activeState || !activeState.planetsNatal || !activeState.planetsTransit) return;
 
@@ -1943,7 +1941,6 @@ function renderPairPredictionsFromState() {
 
   const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
-  // 1. ดาวพื้นดวงทำมุมกันเอง (วงใน)
   for (let i = 0; i < starOrder.length; i++) {
     for (let j = i + 1; j < starOrder.length; j++) {
       const s1 = starOrder[i];
@@ -1974,7 +1971,6 @@ function renderPairPredictionsFromState() {
     }
   }
 
-  // 2. ดาวจรกระทบพื้นดวง (วงนอก -> วงใน, ไม่นับจรชนจร)
   for (const tStar of starOrder) {
     const tRasi = transitPositions[tStar];
     for (const nStar of starOrder) {
