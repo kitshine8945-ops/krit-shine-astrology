@@ -237,6 +237,96 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
       .vip-point-row { font-size: 0.94rem; line-height: 1.72; padding: 11px 14px; }
       .transit-move-card { padding: 14px 16px; }
     }
+
+    /* Pair Predictions (คู่ดาว 45 คู่) */
+    .pair-analysis-wrapper {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(251, 191, 36, 0.35);
+      color: #f1f5f9;
+    }
+    .pair-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fbbf24;
+      margin: 18px 0 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pair-card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.96), rgba(10, 16, 30, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .pair-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pair-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .pair-badges {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .pair-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-weight-100 { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-weight-50  { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .level-very-good { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .level-good      { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .level-neutral   { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .level-bad       { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.4); }
+    .level-very-bad  { background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .pair-house-tag {
+      font-size: 0.82rem;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .pair-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    .pair-empty-state {
+      font-size: 0.86rem;
+      color: #64748b;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+    }
+
 </style>   
 </head>
 <body>
@@ -361,6 +451,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; justify-c
         ✨ คำแนะนำเพื่อการวิเคราะห์ดวงชะตาที่คมชัด: พลิกหน้าจอโทรศัพท์เป็นแนวนอนเพื่อรับชมตารางเชิงลึกแบบเต็มตา
       </div>
       <div class="result-box" id="resultDisplayBox"></div>
+      <div id="pair-prediction-container" class="pair-analysis-wrapper"></div>
     </div>
 
   </div>
@@ -406,6 +497,7 @@ function switchTransitTier(tier) {
     if (freeBox) freeBox.style.display = 'none';
     if (vipBox) vipBox.style.display = 'block';
     renderTransitAtHome();
+    renderPairPredictionsFromState();
   }
 
   if (typeof calcState !== 'undefined' && calcState) {
@@ -759,6 +851,7 @@ function handleCalculate() {
 
   if (isVipTabActive) {
     renderTransitAtHome();
+    renderPairPredictionsFromState();
     if (vipBox) vipBox.style.display = 'block';
     if (freeBox) freeBox.style.display = 'none';
   } else {
@@ -1741,6 +1834,7 @@ function switchView(viewName, el) {
   else if (viewName === 'homeAtTransit') renderHomeAtTransit();
   else if (viewName === 'transitMoving') renderTransitMoving();
   else if (viewName === 'natalDeep') renderNatalDeep();
+  renderPairPredictionsFromState();
 }
 
 window.renderTransitAtHome = renderTransitAtHome;
@@ -1748,6 +1842,231 @@ window.renderHomeAtTransit = renderHomeAtTransit;
 window.renderTransitMoving = renderTransitMoving;
 window.renderNatalDeep = renderNatalDeep;
 window.switchView = switchView;
+
+
+// =========================================================================
+// 10. ระบบพยากรณ์คู่ดาวมาตรฐาน 45 คู่ (อ่านค่าจาก calcState โดยไม่แตะสูตรคำนวณหลัก)
+// =========================================================================
+const PAIR_PREDICTIONS = {
+  "12": { title: "๑๒ อาทิตย์ - จันทร์", level: "ปานกลาง", natal: "มีเสน่ห์ มีคนเมตตาอุปถัมภ์ แต่ชีวิตมักมีการเปลี่ยนแปลงโยกย้ายบ่อย อารมณ์ขึ้นลงง่าย", transit: "ได้รับความช่วยเหลือจากผู้ใหญ่หรือเพศตรงข้าม มีเกณฑ์เดินทางหรือปรับเปลี่ยนงาน" },
+  "13": { title: "๑๓ อาทิตย์ - อังคาร (คู่ศัตรู)", level: "ร้าย", natal: "ใจร้อน กล้าได้กล้าเสีย หงุดหงิดง่าย มักมีเรื่องปะทะหรืออุบัติเหตุจากการตัดสินใจเร็ว", transit: "ระวังอารมณ์ฉุนเฉียว ทะเลาะวิวาท อุบัติเหตุ ของมีคม หรือความขัดแย้งรุนแรงกับคนรอบข้าง" },
+  "14": { title: "๑๔ อาทิตย์ - พุธ (คู่วิชาการ)", level: "ดีมาก", natal: "สติปัญญาดี ไหวพริบเยี่ยม พูดจาน่าเชื่อถือ เหมาะกับงานวิชาการ การเจรจา และผู้ใหญ่รัก", transit: "การเจรจาติดต่อสำเร็จลุล่วง ผู้ใหญ่สนับสนุน ได้รับข่าวดีหรือความก้าวหน้าทางการงาน" },
+  "15": { title: "๑๕ อาทิตย์ - พฤหัสบดี (คู่มิตรใหญ่)", level: "ดีมาก", natal: "มีบารมี มีคุณธรรม ผู้ใหญ่ให้การสนับสนุนอย่างดีเยี่ยม ประสบความสำเร็จในตำแหน่งหน้าที่", transit: "ดวงเปิด ผู้ใหญ่เมตตาอุปถัมภ์ค้ำชู มีโอกาสเลื่อนขั้น เลื่อนตำแหน่ง หรือได้โชคจากผู้หลักผู้ใหญ่" },
+  "16": { title: "๑๖ อาทิตย์ - ศุกร์ (คู่สมพล)", level: "ปานกลาง", natal: "รักสวยรักงาม มีรสนิยมสูง หาเงินเก่งแต่ใช้เก่ง ชอบความหรูหรา มีเสน่ห์ดึงดูด", transit: "มีโชคด้านการเงินและความรัก แต่อาจมีรายจ่ายฟุ่มเฟือยตามใจตัวเองสูง" },
+  "17": { title: "๑๗ อาทิตย์ - เสาร์ (คู่ธาตุไฟ)", level: "ร้าย", natal: "เครียดง่าย แบกภาระหนัก เหนื่อยยากกว่าจะสำเร็จ มีความกดดันสูงในชีวิตและการงาน", transit: "งานหนัก เครียด กดดัน ระวังปัญหาสุขภาพ (สายตา ความดัน หัวใจ) หรือขัดแย้งกับผู้ใหญ่" },
+  "18": { title: "๑๘ อาทิตย์ - ราหู (คู่ขัดแย้ง)", level: "ร้าย", natal: "กล้าเสี่ยง ชอบความท้าทาย มักเจอเรื่องพลิกผันกะทันหัน ระวังถูกหลอกหรือเสียชื่อเสียง", transit: "ระวังเรื่องอื้อฉาว การถูกใส่ร้าย เอกสารผิดพลาด หรือการตัดสินใจที่ประมาทจนเกิดผลเสีย" },
+  "19": { title: "๑๙ อาทิตย์ - เกตุ", level: "ดี", natal: "มีเซนส์แรง สิ่งศักดิ์สิทธิ์คุ้มครอง มีวิสัยทัศน์ก้าวไกล ทันสมัย โดดเด่นในสายงานเฉพาะทาง", transit: "แคล้วคลาดปลอดภัย มีโชคลาภแบบไม่คาดฝัน หรือได้เกี่ยวข้องกับงานต่างประเทศและเทคโนโลยี" },
+  "10": { title: "๑๐ อาทิตย์ - มฤตยู", level: "ร้าย", natal: "รักอิสระสูง ไม่ยอมใคร ชีวิตมักมีจุดเปลี่ยนแบบไม่ทันตั้งตัว มีความคิดแหวกแนว", transit: "เกิดการเปลี่ยนแปลงกะทันหันในหน้าที่การงานหรือตำแหน่ง ระวังอุบัติเหตุและเรื่องไม่คาดคิด" },
+
+  "23": { title: "๒๓ จันทร์ - อังคาร (คู่ชู้สาว)", level: "ร้าย", natal: "เจ้าชู้ มีเสน่ห์แรง อารมณ์อ่อนไหวง่าย มักมีปัญหาเรื่องความรักหรือมือที่สาม", transit: "ระวังความวุ่นวายเรื่องรักๆ ใคร่ๆ อารมณ์แปรปรวน หรือมีปากเสียงกับคนใกล้ชิด" },
+  "24": { title: "๒๔ จันทร์ - พุธ (คู่มิตร)", level: "ดีมาก", natal: "พูดจาไพเราะ อ่อนหวาน มีมนุษยสัมพันธ์ดีเยี่ยม เพื่อนฝูงรักใคร่ ค้าขายคล่องตัว", transit: "การเงินหมุนเวียนคล่องตัว เจรจาค้าขายได้กำไรดี มีเพื่อนฝูงคอยช่วยเหลือสนับสนุน" },
+  "25": { title: "๒๕ จันทร์ - พฤหัสบดี (คู่ธาตุดิน)", level: "ดี", natal: "จิตใจดี มีเมตตา สุขุมรอบคอบ ครอบครัวอบอุ่น ได้รับความช่วยเหลือจากผู้ใหญ่ฝ่ายหญิง", transit: "จิตใจสงบสุข มีผู้ใหญ่ใจดีคอยชี้แนะช่วยเหลือ การเงินมั่นคงขึ้น" },
+  "26": { title: "๒๖ จันทร์ - ศุกร์ (คู่ธาตุน้ำ)", level: "ดีมาก", natal: "มีเสน่ห์มาก อ่อนโยน รักศิลปะและการเงินคล่องตัว หาเงินง่าย มีคนเอาอกเอาใจ", transit: "ดวงความรักสดใส การเงินคล่องมือ มีเกณฑ์ได้รับของขวัญ ของถูกใจ หรือมีความสุขสมหวัง" },
+  "27": { title: "๒๗ จันทร์ - เสาร์ (คู่พลัดพราก)", level: "ร้าย", natal: "คิดมาก วิตกกังวลง่าย มักมีเรื่องทุกข์ใจลึกๆ หรือต้องพลัดพรากจากบ้านและคนรัก", transit: "จิตใจหดหู่ เศร้าหมอง เครียดเรื่องครอบครัวหรือการเงิน ระวังการพลัดพรากชั่วคราว" },
+  "28": { title: "๒๘ จันทร์ - ราหู (คู่หนี้สิน)", level: "ร้าย", natal: "ใจกว้าง เสียสละจนตัวเองเดือดร้อน มักเสียเงินเพราะคนอื่นหรือถูกหยิบยืมแล้วไม่ได้คืน", transit: "ระวังเสียเงินก้อน ถูกหลอกลวงเรื่องเงินทอง มีหนี้สินเพิ่ม หรือถูกนินทาว่าร้ายลับหลัง" },
+  "29": { title: "๒๙ จันทร์ - เกตุ", level: "ดี", natal: "จินตนาการสูง ลางสังหรณ์แม่นยำ มีรสนิยมดี มีเสน่ห์ลึกลับน่าค้นหา", transit: "ลางสังหรณ์แม่นยำ มีโชคลาภลอย หรือได้เดินทางไปในสถานที่ศักดิ์สิทธิ์และสวยงาม" },
+  "20": { title: "๒๐ จันทร์ - มฤตยู", level: "ร้าย", natal: "อารมณ์แปรปรวน คาดเดายาก มักมีเรื่องให้ตกใจหรือเปลี่ยนแปลงเรื่องที่อยู่อาศัยบ่อย", transit: "ระวังอารมณ์แปรปรวนฉับพลัน ปัญหาสุขภาพของผู้หญิงในบ้าน หรือการย้ายที่อยู่กะทันหัน" },
+
+  "34": { title: "๓๔ อังคาร - พุธ (คู่ปากเสียง)", level: "ร้าย", natal: "พูดตรง ขวานผ่าซาก ใจร้อนเวลาพูด มักมีเรื่องขัดแย้งเพราะคำพูดหรือเอกสาร", transit: "ระวังทะเลาะเบาะแว้งเพราะคำพูด เอกสารสัญญาเกิดข้อผิดพลาด หรือมีเรื่องให้ต้องโต้เถียง" },
+  "35": { title: "๓๕ อังคาร - พฤหัสบดี (คู่สมพล)", level: "ดี", natal: "ขยันอดทน มีระเบียบวินัย กล้าคิดกล้าทำอย่างมีหลักการ ประสบความสำเร็จจากความมุ่งมั่น", transit: "มีพลังในการทำงานสูง แก้ปัญหาเฉพาะหน้าได้ดี ผู้ใหญ่เห็นความตั้งใจและให้โอกาส" },
+  "36": { title: "๓๖ อังคาร - ศุกร์ (คู่มิตร)", level: "ดี", natal: "มีเสน่ห์เร่าร้อน ขยันหาเงิน เข้าสังคมเก่ง มีความกระตือรือร้นในเรื่องความรักและงาน", transit: "มีโชคด้านความรักและเพศตรงข้าม การงานคึกคัก มีโอกาสสร้างรายได้ใหม่ๆ" },
+  "37": { title: "๓๗ อังคาร - เสาร์ (คู่แตกหัก)", level: "ร้ายมาก", natal: "ดุดัน อดทนสูง แต่ชีวิตมักเจออุปสรรคใหญ่หรืออุบัติเหตุรุนแรง ต้องระวังเรื่องใจร้อน", transit: "ระวังอุบัติเหตุรุนแรง การผ่าตัด การแตกหักกับคนรอบข้าง หรือความเสียหายแบบฉับพลัน" },
+  "38": { title: "๓๘ อังคาร - ราหู (คู่ธาตุลม)", level: "ร้าย", natal: "กล้าบ้าบิ่น ชอบเสี่ยง ใจนักเลง ทำงานเร็วแต่ขาดความรอบคอบ มักเจอเรื่องวุ่นวาย", transit: "ระวังเหตุการณ์วุ่นวายฉับพลัน อุบัติเหตุจากการเดินทาง หรือการถูกยุยงให้เกิดเรื่องทะเลาะ" },
+  "39": { title: "๓๙ อังคาร - เกตุ", level: "ปานกลาง", natal: "แคล้วคลาดจากอันตรายได้ปาฏิหาริย์ ทำงานเร็ว มีไหวพริบในการเอาตัวรอดสูง", transit: "รอดพ้นจากอุปสรรคหรืออุบัติเหตุได้หวุดหวิด งานเร่งด่วนจะสำเร็จลุล่วงอย่างไม่น่าเชื่อ" },
+  "30": { title: "๓๐ อังคาร - มฤตยู", level: "ร้ายมาก", natal: "ใจร้อนหุนหันพลันแล่น ชอบความตื่นเต้นท้าทาย ระวังอุบัติเหตุกะทันหันตลอดชีวิต", transit: "ระวังอุบัติเหตุเฉียบพลัน ของร้อน ไฟฟ้า หรือเหตุการณ์ไม่คาดฝันที่ทำให้ต้องตัดสินใจด่วน" },
+
+  "45": { title: "๔๕ พุธ - พฤหัสบดี (คู่ปราชญ์)", level: "ดีมาก", natal: "ฉลาดหลักแหลม มีเหตุผล มีความรู้ลึกซึ้ง วาจาศักดิ์สิทธิ์ ผู้คนเคารพนับถือ", transit: "สติปัญญาเฉียบคม ตัดสินใจถูกต้อง การเรียน การสอบ หรือการเซ็นสัญญาสำเร็จราบรื่น" },
+  "46": { title: "๔๖ พุธ - ศุกร์ (คู่โชคลาภ)", level: "ดีมาก", natal: "พูดจาดีมีเสน่ห์ หาเงินเก่ง ค้าขายร่ำรวย มีรสนิยมดี ชีวิตมักไม่ขาดแคลนเรื่องเงินทอง", transit: "การเงินสะพัด มีโชคลาภจากการเจรจาค้าขาย ได้รับข่าวดีเรื่องเงินและความรัก" },
+  "47": { title: "๔๗ พุธ - เสาร์ (คู่คดีความ)", level: "ร้าย", natal: "คิดมาก ย้ำคิดย้ำทำ พูดจาเคร่งเครียด มักมีปัญหาเรื่องเอกสาร สัญญา หรือคำพูดที่ผูกมัดตัวเอง", transit: "ระวังปัญหาเอกสารสัญญา คดีความ คำพูดสร้างศัตรู หรือความเครียดสะสมจนปวดหัว" },
+  "48": { title: "๔๘ พุธ - ราหู (คู่ศัตรู)", level: "ร้าย", natal: "หัวไว มีเล่ห์เหลี่ยม ทันคน แต่ต้องระวังการถูกหลอกลวง เอกสารปลอม หรือการพูดความจริงไม่หมด", transit: "ระวังถูกโกง ถูกหลอกให้เซ็นเอกสารเสียเปรียบ ข่าวลือเสียหาย หรือเสียเงินเพราะความไว้ใจ" },
+  "49": { title: "๔๙ พุธ - เกตุ", level: "ดี", natal: "สมองไว เรียนรู้เร็ว ทันเทคโนโลยี ติดต่อสื่อสารเก่ง มีไหวพริบในการแก้ปัญหาเฉพาะหน้า", transit: "มีไอเดียสร้างสรรค์ใหม่ๆ การสื่อสารทางไกลหรือออนไลน์ให้ผลตอบแทนดี" },
+  "40": { title: "๔๐ พุธ - มฤตยู", level: "ปานกลาง", natal: "ความคิดแปลกใหม่ไม่เหมือนใคร พูดตรงเกินไปจนคนอื่นตามไม่ทัน เหมาะกับงานนวัตกรรม", transit: "ข่าวสารหรือแผนงานเปลี่ยนแปลงกะทันหัน ระวังอุปกรณ์สื่อสารหรือระบบคอมพิวเตอร์ขัดข้อง" },
+
+  "56": { title: "๕๖ พฤหัสบดี - ศุกร์ (คู่ทรัพย์คู่โชค)", level: "ดีมาก", natal: "วาสนาดี มีความสุขสมบูรณ์ทั้งการเงินและความรัก มีผู้ใหญ่อุปถัมภ์ ชีวิตราบรื่น", transit: "ดวงเฮงสุดขีด มีโชคลาภก้อนใหญ่ การเงินมั่งคั่ง ความรักลงตัว สมหวังในสิ่งที่ปรารถนา" },
+  "57": { title: "๕๗ พฤหัสบดี - เสาร์ (คู่ขัดแย้ง)", level: "ปานกลาง", natal: "จริงจัง ยึดมั่นในหลักการสูง ชีวิตต้องฝ่าฟันอุปสรรคด้วยตัวเองก่อนจึงจะมั่นคงในภายหลัง", transit: "เกิดความลังเลใจ ขัดแย้งกับผู้ใหญ่หรือกฎระเบียบ งานล่าช้าแต่จะสำเร็จหากอดทนรอ" },
+  "58": { title: "๕๘ พฤหัสบดี - ราหู (คู่เปลี่ยนแปลง)", level: "ปานกลาง", natal: "ฉลาดแกมโกง ทันเล่ห์เหลี่ยมคน กล้าพลิกแพลงสถานการณ์ เหมาะกับการทำงานสีเทาหรือต่างประเทศ", transit: "เกิดจุดเปลี่ยนทางความคิดหรือสายงาน ระวังหลงเชื่อคนผิดหรือทำผิดศีลธรรมโดยไม่ตั้งใจ" },
+  "59": { title: "๕๙ พฤหัสบดี - เกตุ (คู่สิ่งศักดิ์สิทธิ์)", level: "ดีมาก", natal: "มีบุญบารมี สิ่งศักดิ์สิทธิ์คุ้มครอง มีปัญญาญาณลึกซึ้ง สนใจศาสนา โหราศาสตร์ และปรัชญา", transit: "ดวงชะตาแคล้วคลาดปลอดภัย มีผู้ใหญ่หรือสิ่งศักดิ์สิทธิ์เกื้อหนุน ได้รับโอกาสดีๆ เข้ามา" },
+  "50": { title: "๕๐ พฤหัสบดี - มฤตยู", level: "ดี", natal: "นักปฏิรูป นักคิดค้น มีวิสัยทัศน์ล้ำสมัย สามารถนำความรู้เก่ามาประยุกต์กับสิ่งใหม่ได้ดี", transit: "มีโอกาสได้เรียนรู้ศาสตร์ใหม่ๆ หรือเกิดการเปลี่ยนแปลงที่ดีขึ้นในชีวิตแบบไม่คาดคิด" },
+
+  "67": { title: "๖๗ ศุกร์ - เสาร์ (พระศุกร์เข้าพระเสาร์แทรก)", level: "ร้ายมาก", natal: "อาภัพเรื่องความรัก เก็บเงินไม่อยู่ มักมีเรื่องทุกข์ใจจากคนรักหรือภาระหนี้สินที่ต้องแบกรับ", transit: "การเงินติดขัด เสียเงินก้อนใหญ่ ความรักมีปัญหา รักร้าว ผิดหวัง หรือทุกข์ใจเรื่องคนใกล้ตัว" },
+  "68": { title: "๖๘ ศุกร์ - ราหู (คู่ลุ่มหลง)", level: "ร้าย", natal: "รักสนุก ใช้เงินเก่ง มักลุ่มหลงในความรักหรืออบายมุขได้ง่าย ต้องระวังเรื่องชู้สาวและการพนัน", transit: "ระวังเสียเงินเพราะความลุ่มหลง ถูกหลอกเรื่องความรัก หรือมีรายจ่ายเกี่ยวกับความบันเทิงสูงเกินตัว" },
+  "69": { title: "๖๙ ศุกร์ - เกตุ", level: "ดี", natal: "มีเสน่ห์ดึงดูดใจ รสนิยมดี มีโชคลาภด้านการเงินแบบฟลุ๊คๆ เหมาะกับงานศิลปะและความงาม", transit: "มีโชคลาภทางการเงินแบบไม่คาดฝัน ความรักสดใส ได้ของมีค่าหรือได้เดินทางท่องเที่ยว" },
+  "60": { title: "๖๐ ศุกร์ - มฤตยู", level: "ร้าย", natal: "ความรักและการเงินผันผวนสูง รักง่ายหน่ายเร็ว มักเจอเหตุการณ์ไม่คาดฝันเรื่องคู่ครองและทรัพย์สิน", transit: "ระวังเงินหาย เสียทรัพย์กะทันหัน หรือความสัมพันธ์กับคนรักเกิดการเปลี่ยนแปลงแบบไม่ทันตั้งตัว" },
+
+  "78": { title: "๗๘ เสาร์ - ราหู (คู่มิตรสายลุย)", level: "ปานกลาง", natal: "ใจนักเลง กล้าได้กล้าเสีย มีอำนาจบารมีในทางนักเลงหรือธุรกิจใหญ่โต แต่ชีวิตมักผาดโผน", transit: "มีเกณฑ์ได้โชคใหญ่หรือทำโปรเจกต์ใหญ่ แต่ต้องแลกมาด้วยความเหน็ดเหนื่อยและความเสี่ยงสูง" },
+  "79": { title: "๗๙ เสาร์ - เกตุ", level: "ปานกลาง", natal: "อดทนสูง มีความเชื่อมั่นในตัวเอง มีลางสังหรณ์เรื่องร้ายๆ ล่วงหน้า มักเกี่ยวข้องกับของเก่าหรือต่างชาติ", transit: "งานที่ค้างคาหรือยืดเยื้อมานานจะคลี่คลายได้ด้วยปาฏิหาริย์ หรือมีเกณฑ์เดินทางไกล" },
+  "70": { title: "๗๐ เสาร์ - มฤตยู", level: "ร้ายมาก", natal: "ชีวิตต้องแบกรับภาระหนักและเจอการเปลี่ยนแปลงรุนแรง ระวังโรคเรื้อรังหรืออุบัติเหตุใหญ่", transit: "ระวังปัญหาสุขภาพเรื้อรังกำเริบ การสูญเสียของรัก หรือการเปลี่ยนแปลงโครงสร้างงานครั้งใหญ่" },
+
+  "89": { title: "๘๙ ราหู - เกตุ", level: "ดี", natal: "มีเซนส์แรงมาก ทันคน ทันโลก เหมาะกับงานออนไลน์ ต่างประเทศ และสายมูเตลู มีโชคลาภแปลกๆ", transit: "มีโชคลาภแบบฟลุ๊คๆ การติดต่อกับต่างชาติหรือโลกออนไลน์ให้ผลดีเยี่ยม แคล้วคลาดจากภัย" },
+  "80": { title: "๘๐ ราหู - มฤตยู", level: "ร้าย", natal: "ชีวิตพลิกผันรวดเร็ว คาดเดาไม่ได้ ชอบความเสี่ยงและสิ่งแปลกใหม่ ระวังเรื่องอื้อฉาวฉับพลัน", transit: "เกิดเหตุการณ์พลิกผันแบบสายฟ้าแลบ ระวังภัยจากลม พายุ การเดินทาง หรือการถูกหักหลัง" },
+  "90": { title: "๙๐ เกตุ - มฤตยู", level: "ปานกลาง", natal: "มีสัมผัสที่หกแรงกล้า สนใจเรื่องลี้ลับและวิทยาศาสตร์ล้ำสมัย ชีวิตมักเจอเรื่องอัศจรรย์บ่อยครั้ง", transit: "มีลางสังหรณ์แม่นยำมาก เหตุการณ์ที่ติดขัดจะพลิกฟื้นขึ้นได้อย่างน่าอัศจรรย์" }
+};
+
+function getPairPrediction(starA, starB) {
+  const a = Number(starA);
+  const b = Number(starB);
+  if (a === b) return null;
+  const orderA = a === 0 ? 10 : a;
+  const orderB = b === 0 ? 10 : b;
+  const first = orderA < orderB ? a : b;
+  const second = orderA < orderB ? b : a;
+  const key = `${first}${second}`;
+  return PAIR_PREDICTIONS[key] ? { code: key, ...PAIR_PREDICTIONS[key] } : null;
+}
+
+function getPairLevelBadgeClass(level) {
+  if (level === "ดีมาก") return "level-very-good";
+  if (level === "ดี") return "level-good";
+  if (level === "ปานกลาง") return "level-neutral";
+  if (level === "ร้าย") return "level-bad";
+  if (level === "ร้ายมาก") return "level-very-bad";
+  return "level-neutral";
+}
+
+function renderPairPredictionsFromState() {
+  const container = document.getElementById("pair-prediction-container");
+  const activeState = (typeof calcState !== "undefined" && calcState) ? calcState : window.calcState;
+  if (!container || !activeState || !activeState.planetsNatal || !activeState.planetsTransit) return;
+
+  const thaiDigits = ["๐", "๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙"];
+  const toThaiNum = (n) => String(n).replace(/\d/g, d => thaiDigits[d]);
+  const lagnaRasi = activeState.ascSign;
+  const natalPositions = activeState.planetsNatal;
+  const transitPositions = activeState.planetsTransit;
+
+  const sections = {
+    natalConjunct:   { title: "🔵 ดาวพื้นดวงร่วมราศี (อิทธิพลหลัก 100%)", items: [] },
+    natalOpposite:   { title: "🔵 ดาวพื้นดวงเล็งกัน (อิทธิพลรอง 50%)", items: [] },
+    transitConjunct: { title: "🟠 ดาวจรทับดาวพื้นดวง (ส่งผลชัดเจน 100%)", items: [] },
+    transitOpposite: { title: "🟠 ดาวจรเล็งดาวพื้นดวง (ส่งผลกระทบ 50%)", items: [] }
+  };
+
+  const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+  // 1. ดาวพื้นดวงทำมุมกันเอง (วงใน)
+  for (let i = 0; i < starOrder.length; i++) {
+    for (let j = i + 1; j < starOrder.length; j++) {
+      const s1 = starOrder[i];
+      const s2 = starOrder[j];
+      const r1 = natalPositions[s1];
+      const r2 = natalPositions[s2];
+      const pred = getPairPrediction(s1, s2);
+      if (!pred) continue;
+
+      if (r1 === r2) {
+        const h = HOUSE_ASTRO_MEANING[(r1 - lagnaRasi + 12) % 12];
+        sections.natalConjunct.items.push({
+          ...pred,
+          weight: "100%",
+          context: `ดาว ${toThaiNum(s1)} ร่วม ${toThaiNum(s2)} ในภพ${h.name} (${ZODIAC_NAMES[r1]})`,
+          desc: pred.natal
+        });
+      } else if (Math.abs(r1 - r2) === 6) {
+        const h1 = HOUSE_ASTRO_MEANING[(r1 - lagnaRasi + 12) % 12];
+        const h2 = HOUSE_ASTRO_MEANING[(r2 - lagnaRasi + 12) % 12];
+        sections.natalOpposite.items.push({
+          ...pred,
+          weight: "50%",
+          context: `ดาว ${toThaiNum(s1)} (ภพ${h1.name}) เล็ง ดาว ${toThaiNum(s2)} (ภพ${h2.name})`,
+          desc: pred.natal
+        });
+      }
+    }
+  }
+
+  // 2. ดาวจรกระทบพื้นดวง (วงนอก -> วงใน, ไม่นับจรชนจร)
+  for (const tStar of starOrder) {
+    const tRasi = transitPositions[tStar];
+    for (const nStar of starOrder) {
+      const nRasi = natalPositions[nStar];
+      const pred = getPairPrediction(tStar, nStar);
+      if (!pred) continue;
+
+      if (tRasi === nRasi) {
+        const h = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
+        sections.transitConjunct.items.push({
+          ...pred,
+          weight: "100%",
+          context: `ดาว ${toThaiNum(tStar)} จรทับ ${toThaiNum(nStar)} เดิม ในภพ${h.name} (${ZODIAC_NAMES[nRasi]})`,
+          desc: pred.transit
+        });
+      } else if (Math.abs(tRasi - nRasi) === 6) {
+        const hTransit = HOUSE_ASTRO_MEANING[(tRasi - lagnaRasi + 12) % 12];
+        const hNatal = HOUSE_ASTRO_MEANING[(nRasi - lagnaRasi + 12) % 12];
+        sections.transitOpposite.items.push({
+          ...pred,
+          weight: "50%",
+          context: `ดาว ${toThaiNum(tStar)} จร (ภพ${hTransit.name}) เล็ง ${toThaiNum(nStar)} เดิม ในภพ${hNatal.name}`,
+          desc: pred.transit
+        });
+      }
+    }
+  }
+
+  container.innerHTML = "";
+  const banner = createVipSectionBanner("🔮", "วิเคราะห์คู่ดาว (กุม 100% / เล็ง 50%)", "พื้นดวง & ดาวจรกระทบเดิม");
+  container.appendChild(banner);
+
+  for (const key of Object.keys(sections)) {
+    const sec = sections[key];
+    const secTitle = document.createElement("div");
+    secTitle.className = "pair-section-title";
+    secTitle.textContent = sec.title;
+    container.appendChild(secTitle);
+
+    if (sec.items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "pair-empty-state";
+      empty.textContent = "ไม่มีคู่ดาวในเกณฑ์นี้";
+      container.appendChild(empty);
+      continue;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "pair-grid";
+    for (const item of sec.items) {
+      const card = document.createElement("div");
+      card.className = "pair-card";
+
+      const header = document.createElement("div");
+      header.className = "pair-card-header";
+
+      const title = document.createElement("div");
+      title.className = "pair-title";
+      title.textContent = item.title;
+
+      const badges = document.createElement("div");
+      badges.className = "pair-badges";
+
+      const wBadge = document.createElement("span");
+      wBadge.className = "pair-badge " + (item.weight === "100%" ? "badge-weight-100" : "badge-weight-50");
+      wBadge.textContent = item.weight;
+
+      const lBadge = document.createElement("span");
+      lBadge.className = "pair-badge " + getPairLevelBadgeClass(item.level);
+      lBadge.textContent = item.level;
+
+      badges.appendChild(wBadge);
+      badges.appendChild(lBadge);
+      header.appendChild(title);
+      header.appendChild(badges);
+
+      const houseTag = document.createElement("div");
+      houseTag.className = "pair-house-tag";
+      houseTag.textContent = "📍 " + item.context;
+
+      const desc = document.createElement("p");
+      desc.className = "pair-desc";
+      desc.textContent = item.desc;
+
+      card.appendChild(header);
+      card.appendChild(houseTag);
+      card.appendChild(desc);
+      grid.appendChild(card);
+    }
+    container.appendChild(grid);
+  }
+}
 
 // =========================================================================
 // ส่วนที่ 1: ปลดล็อกค่าฟิกวันเกิดใน initApp() (เปิดมาเป็นช่องว่าง รอรับค่าจริง)
