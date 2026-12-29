@@ -12926,47 +12926,30 @@ window.syncBirthDataToAllModules = function() {
     updateDualBirthDayDisplay();
 };
 function printReportBox() {
-  var resultBox = document.getElementById('result-view-box');
-  if (!resultBox || resultBox.style.display === 'none') {
-    alert('กรุณากรอกข้อมูลและคำนวณดวงชะตาก่อนพิมพ์รายงานครับ');
-    if (typeof scrollToForm === 'function') scrollToForm();
-    return;
-  }
-
-  var printWindow = window.open('', '_blank', 'height=700,width=900');
-  if (!printWindow) {
-    window.print();
-    return;
-  }
-
-  var html = '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>Krit Shine Astrology - รายงานดวงชะตา</title>'
-    + '<style>'
-    + 'body{font-family:"Prompt",sans-serif;background:#fff;color:#000;padding:20px;line-height:1.6;}'
-    + '.res-metric{border:1px solid #ccc;padding:12px;margin-bottom:10px;border-radius:8px;text-align:center;}'
-    + '.desc-block{border:1px solid #eee;padding:12px;margin-bottom:10px;border-radius:8px;background:#f9f9f9;}'
-    + '.house-card{border:1px solid #ddd;padding:10px;margin-bottom:8px;border-radius:6px;}'
-    + '.btn-print-vip,.res-tag-badge,button{display:none!important;}'
-    + 'h3,h4{color:#b87c1c;}'
-    + '</style></head><body>' + resultBox.innerHTML + '</body></html>';
-
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
-  printWindow.focus();
-
-  setTimeout(function() {
-    try {
-      printWindow.print();
-      printWindow.close();
-    } catch (_) {
-      window.print();
+    // 1. ดึงกล่องผลลัพธ์การทำนาย
+    const resultBox = document.getElementById('result-view-box');
+    if (!resultBox || resultBox.style.display === 'none') {
+        alert('กรุณากรอกข้อมูลและคำนวณดวงชะตาก่อนพิมพ์รายงานครับ');
+        scrollToForm();
+        return;
     }
-  }, 500);
-}
-window.printReportBox = printReportBox;
-</script>
 
-<style id="ks-floating-unified-equal">
+    // 2. สร้างหน้าต่างจำลองสำหรับพิมพ์เฉพาะกล่องผลลัพธ์
+    const printWindow = window.open('', '_blank', 'height=700,width=900');
+    printWindow.document.write('<html><head><title>Krit Shine Astrology - รายงานดวงชะตา</title>');
+    printWindow.document.write('<style>');
+    printWindow.document.write('body { font-family: "Prompt", sans-serif; background: #fff; color: #000; padding: 20px; line-height: 1.6; }');
+    printWindow.document.write('.res-metric { border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 8px; text-align: center; }');
+    printWindow.document.write('.desc-block { border: 1px solid #eee; padding: 12px; margin-bottom: 10px; border-radius: 8px; background: #f9f9f9; }');
+    printWindow.document.write('.house-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px; }');
+    printWindow.document.write('.btn-print-vip, .res-tag-badge, button { display: none !important; }');
+    printWindow.document.write('h3, h4 { color: #b87c1c; }');
+    printWindow.document.write('</style>');
+    printWindow.document.write('</head><body>');
+    
+    // 3. ก๊อปปี้เนื้อหาเฉพาะในกล่องผลลัพธ์มาใส่
+    printWindow.document.write(resultBox.innerHTML);
+    printWindow.document.write('<style id="ks-floating-unified-equal">
 /* คอมพิวเตอร์: กล่องเท่ากันเป๊ะ */
 @media (min-width: 769px) {
   #ks-ai-top-left-badge,
@@ -13080,6 +13063,7 @@ window.printReportBox = printReportBox;
   }
 }
 </style>
+</body></html>');
     <style id="ks-desktop-6cat-2line-fix">
       @media (min-width: 769px) {
         .ks-drawer-grid {
