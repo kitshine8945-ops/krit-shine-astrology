@@ -4726,7 +4726,102 @@ function calculateAscendantAndTransit(e) {
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
   // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
-     (function updateThaiBirthDayCard() {
+    (function updateThaiBirthDayCard() {
+        function getThaiLunarExact(dayOrStr, month, yearBE) {
+          let d, m, yAD;
+          if (typeof dayOrStr === 'string' && dayOrStr.includes('/')) {
+            [d, m, yAD] = dayOrStr.split('/').map(Number);
+            if (yAD > 2400) yAD -= 543;
+          } else {
+            d = Number(dayOrStr);
+            m = Number(month);
+            yAD = Number(yearBE) > 2400 ? Number(yearBE) - 543 : Number(yearBE);
+          }
+
+          // ตารางปี ค.ศ. ที่เป็นปีอธิกมาส (มีเดือน 8 สองหน)
+          const adhikaMasaYears = new Set([
+            1950, 1953, 1956, 1958, 1961, 1964, 1966, 1969, 1972, 1975, 1977, 1980,
+            1983, 1985, 1988, 1991, 1994, 1996, 1999, 2002, 2004, 2007, 2010, 2012,
+            2015, 2018, 2021, 2023, 2026, 2029, 2031, 2034, 2037, 2040, 2042, 2045
+          ]);
+
+          const dateObj = new Date(Date.UTC(yAD, m - 1, d, 5, 0, 0));
+          const jd = (dateObj.getTime() / 86400000) + 2440587.5;
+          const harakhun = jd - 588465.5;
+          const norm = val => ((val % 21600) + 21600) % 21600;
+
+          // คำนวณดิถี (ข้างขึ้น-ข้างแรม)
+          const meanSun = norm(((harakhun * 800) / 292207) * 21600);
+          const trueSun = norm(meanSun - 130 * Math.sin((norm(meanSun - 4800) / 21600) * 2 * Math.PI));
+          const meanMoon = norm(((harakhun * 57753336) / 1577917828) * 21600 - 676);
+          const moonApogee = norm(((harakhun * 488203) / 1577917828) * 21600 + 5400);
+          const trueMoon = norm(meanMoon - 302 * Math.sin((norm(meanMoon - moonApogee) / 21600) * 2 * Math.PI));
+
+          const diffMin = norm(trueMoon - trueSun);
+          const tithi = Math.floor(diffMin / 720) + 1;
+          const phaseText = tithi <= 15 ? `ขึ้น ${tithi} ค่ำ` : `แรม ${tithi - 15} ค่ำ`;
+
+          // อ้างอิงจุดเริ่มต้นเดือนจันทรคติ (23 พ.ย. 2546 = ขึ้น 1 ค่ำ เดือน 1)
+          const refJD = 2452967.0;
+          const synodicMonth = 29.530588853;
+          const daysSinceRef = jd - refJD;
+
+          let totalLunarMonths = Math.floor((daysSinceRef + 1) / synodicMonth);
+          const expectedTithi = Math.floor(((daysSinceRef % synodicMonth) + synodicMonth) % synodicMonth) + 1;
+          if (expectedTithi > 20 && tithi < 10) totalLunarMonths += 1;
+          if (expectedTithi < 10 && tithi > 20) totalLunarMonths -= 1;
+
+          let curYear = 2546;
+          let curMonth = 1;
+          let isSecond8 = false;
+          const step = totalLunarMonths >= 0 ? 1 : -1;
+
+          for (let i = 0; i < Math.abs(totalLunarMonths); i++) {
+            if (step > 0) {
+              if (curMonth === 8 && adhikaMasaYears.has(curYear - 543) && !isSecond8) {
+                isSecond8 = true;
+              } else {
+                isSecond8 = false;
+                curMonth++;
+                if (curMonth > 12) {
+                  curMonth = 1;
+                  curYear++;
+                }
+              }
+            } else {
+              if (curMonth === 8 && adhikaMasaYears.has(curYear - 543) && isSecond8) {
+                isSecond8 = false;
+              } else {
+                curMonth--;
+                if (curMonth < 1) {
+                  curMonth = 12;
+                  curYear--;
+                }
+                isSecond8 = (curMonth === 8 && adhikaMasaYears.has(curYear - 543));
+              }
+            }
+          }
+
+          const monthText = isSecond8 ? 'เดือน 8 หลัง' : `เดือน ${curMonth}`;
+          const daysTH = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+          const dayName = daysTH[dateObj.getUTCDay()];
+
+          const zodiacs = ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'];
+          let zodiacYear = yAD + 543;
+          if (m < 4 || (m === 4 && curMonth < 5)) zodiacYear -= 1;
+          const zodiac = zodiacs[(zodiacYear + 8) % 12];
+
+          return {
+            text: `วัน${dayName} ${phaseText} ${monthText} ปี${zodiac}`,
+            phaseText,
+            monthText,
+            yearThai: curYear,
+            zodiac
+          };
+        }
+
+        window.getThaiLunarExact = getThaiLunarExact;
+
         const dayTypeEl = document.getElementById('dispBirthDayType');
         const lunarEl = document.getElementById('dispBirthDayLunar');
         if (!dayTypeEl && !lunarEl) return;
@@ -4754,23 +4849,27 @@ function calculateAscendantAndTransit(e) {
 
         const specialKey = `${bD_tmp}-${bM_tmp}-${bY_tmp}`;
         let lunarText = '';
+
         if (specialKey === '30-4-2522') {
           lunarText = isBeforeSunrise
             ? 'วันอาทิตย์ (ก่อนอุทัย) · อ้างอิงปูมโหรไทย'
             : 'วันจันทร์ ขึ้น 5 ค่ำ เดือน 6 ปีมะแม';
         } else {
+          let exactObj = null;
           try {
-            const refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
-            const synodicMs = 29.53058867 * 86400000;
-            const targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
-            const phaseDay = ((targetMs - refNewMoonMs) % synodicMs + synodicMs) % synodicMs / 86400000;
-            const kCount = Math.floor(phaseDay) + 1;
-            const isWaxing = kCount <= 15;
-            const kham = isWaxing ? kCount : (kCount - 15);
-            const thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
-            const mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
-            lunarText = `${isWaxing ? 'ขึ้น' : 'แรม'} ${kham} ค่ำ เดือน ${mThai}`;
+            exactObj = getThaiLunarExact(
+              thaiDayDate.getDate(),
+              thaiDayDate.getMonth() + 1,
+              thaiDayDate.getFullYear() + 543
+            );
           } catch (_) {
+            exactObj = null;
+          }
+
+          if (exactObj && typeof exactObj === 'object' && exactObj.phaseText && exactObj.monthText) {
+            const zodiacPart = exactObj.zodiac ? ` ปี${exactObj.zodiac}` : '';
+            lunarText = `${exactObj.phaseText} ${exactObj.monthText}${zodiacPart}`;
+          } else {
             lunarText = 'อิงปูมโหรไทย';
           }
         }
