@@ -4726,7 +4726,7 @@ function calculateAscendantAndTransit(e) {
       if (sunriseEl) sunriseEl.textContent = `${String(sH).padStart(2, '0')}:${String(sM).padStart(2, '0')} น.`;
 
       // กู้คืนและคำนวณ "วันกำเนิด (สากล / ไทย)" แบบปลอดภัย ไม่พัง
-    (function updateThaiBirthDayCard() {
+ (function updateThaiBirthDayCard() {
         const dayTypeEl = document.getElementById('dispBirthDayType');
         const lunarEl = document.getElementById('dispBirthDayLunar');
         if (!dayTypeEl && !lunarEl) return;
