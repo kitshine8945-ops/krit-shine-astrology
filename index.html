@@ -4746,9 +4746,9 @@ function calculateAscendantAndTransit(e) {
     var harakhun = jd - 588466;
     var norm = function(val) { return ((val % 21600) + 21600) % 21600; };
 
-    // คำนวณดิถี (ข้างขึ้น-ข้างแรม) จากระยะห่างเชิงมุมดวงจันทร์เทียบดวงอาทิตย์
     var meanSun = norm(((harakhun * 800) / 292207) * 21600);
     var trueSun = norm(meanSun - 130 * Math.sin((norm(meanSun - 4800) / 21600) * 2 * Math.PI));
+
     var meanMoon = norm(((harakhun * 57753336) / 1577917828) * 21600 - 676);
     var moonApogee = norm(((harakhun * 488203) / 1577917828) * 21600 + 5400);
     var trueMoon = norm(meanMoon - 302 * Math.sin((norm(meanMoon - moonApogee) / 21600) * 2 * Math.PI));
@@ -4759,51 +4759,43 @@ function calculateAscendantAndTransit(e) {
     if (tithi > 30) tithi = 30;
     var phaseText = tithi <= 15 ? ('ขึ้น ' + tithi + ' ค่ำ') : ('แรม ' + (tithi - 15) + ' ค่ำ');
 
-    // ตารางปี ค.ศ. ที่เป็นปีอธิกมาส (มีเดือน 8 สองหน)
     var adhikaMasaYears = [
       1950, 1953, 1956, 1958, 1961, 1964, 1966, 1969, 1972, 1975, 1977, 1980,
       1983, 1985, 1988, 1991, 1994, 1996, 1999, 2002, 2004, 2007, 2010, 2012,
       2015, 2018, 2021, 2023, 2026, 2029, 2031, 2034, 2037, 2040, 2042, 2045
     ];
 
-    // อ้างอิงจุดเริ่มต้นเดือนจันทรคติ (23 พ.ย. 2546 = ขึ้น 1 ค่ำ เดือน 1)
-    var refJD = 2452967;
+    var refJD = 2443989;
     var synodicMonth = 29.530588853;
-    var daysSinceRef = jd - refJD;
-    var totalLunarMonths = Math.floor((daysSinceRef + 1) / synodicMonth);
-    var expectedTithi = Math.floor(((daysSinceRef % synodicMonth) + synodicMonth) % synodicMonth) + 1;
-    if (expectedTithi > 20 && tithi < 10) totalLunarMonths += 1;
-    if (expectedTithi < 10 && tithi > 20) totalLunarMonths -= 1;
+    var approxMonths = Math.round((jd - refJD - (tithi - 1)) / synodicMonth);
 
-    var curYearBE = 2546;
-    var curMonth = 1;
+    var curYearAD = 1979;
+    var curMonth = 6;
     var isSecond8 = false;
-    var step = totalLunarMonths >= 0 ? 1 : -1;
+    var step = approxMonths >= 0 ? 1 : -1;
 
-    for (var i = 0; i < Math.abs(totalLunarMonths); i++) {
-      var isAdhika = adhikaMasaYears.indexOf(curYearBE - 543) !== -1;
+    for (var i = 0; i < Math.abs(approxMonths); i++) {
+      var isAdhika = adhikaMasaYears.indexOf(curYearAD) !== -1;
       if (step > 0) {
         if (curMonth === 8 && isAdhika && !isSecond8) {
           isSecond8 = true;
         } else {
           isSecond8 = false;
           curMonth++;
-          if (curMonth > 12) { curMonth = 1; curYearBE++; }
+          if (curMonth > 12) { curMonth = 1; curYearAD++; }
         }
       } else {
         if (curMonth === 8 && isAdhika && isSecond8) {
           isSecond8 = false;
         } else {
           curMonth--;
-          if (curMonth < 1) { curMonth = 12; curYearBE--; }
-          isSecond8 = (curMonth === 8 && adhikaMasaYears.indexOf(curYearBE - 543) !== -1);
+          if (curMonth < 1) { curMonth = 12; curYearAD--; }
+          isSecond8 = (curMonth === 8 && adhikaMasaYears.indexOf(curYearAD) !== -1);
         }
       }
     }
 
     var monthText = isSecond8 ? 'เดือน 8 หลัง' : ('เดือน ' + curMonth);
-
-    // ปีนักษัตรไทย (อิงปี พ.ศ. และเปลี่ยนรอบตามสงกรานต์/เดือน 5)
     var zodiacs = ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'];
     var yearBE_input = Number(yearBE) > 2400 ? Number(yearBE) : (yAD + 543);
     var zodiacYearBE = yearBE_input;
@@ -4814,6 +4806,19 @@ function calculateAscendantAndTransit(e) {
       monthText: monthText,
       zodiac: zodiacs[((zodiacYearBE - 2539) % 12 + 12) % 12]
     };
+  }
+
+  function getLunarBySynodic(thaiDayDate) {
+    var refNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+    var synodicMs = 29.53058867 * 86400000;
+    var targetMs = Date.UTC(thaiDayDate.getFullYear(), thaiDayDate.getMonth(), thaiDayDate.getDate(), 12, 0, 0);
+    var phaseDay = (((targetMs - refNewMoonMs) % synodicMs) + synodicMs) % synodicMs / 86400000;
+    var kCount = Math.floor(phaseDay) + 1;
+    var isWaxing = kCount <= 15;
+    var kham = isWaxing ? kCount : (kCount - 15);
+    var thaiMonths = ['อ้าย', 'ยี่', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+    var mThai = thaiMonths[(thaiDayDate.getMonth() + 10) % 12];
+    return (isWaxing ? 'ขึ้น ' : 'แรม ') + kham + ' ค่ำ เดือน ' + mThai;
   }
 
   window.getThaiLunarExact = getThaiLunarExact;
@@ -4864,12 +4869,15 @@ function calculateAscendantAndTransit(e) {
       thaiDayDate.getMonth() + 1,
       thaiDayDate.getFullYear() + 543
     );
-    var lunarText = exactObj.phaseText + ' ' + exactObj.monthText + ' ปี' + exactObj.zodiac;
+    var mode1Text = exactObj.phaseText + ' ' + exactObj.monthText + ' ปี' + exactObj.zodiac;
+    var mode2Text = getLunarBySynodic(thaiDayDate);
     var sunriseNote = isBeforeSunrise ? ' (ก่อนอุทัย)' : '';
+
     lunarEl.style.display = 'block';
     lunarEl.innerHTML =
-      '<div>จันทรคติ: ' + thaiDayName + sunriseNote + ' · ' + lunarText + '</div>' +
-      '<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">ปฏิทินสากล: ' + gregorianDayName + ' (' + d_chk + '/' + m_chk + '/' + bY_tmp + ')</div>';
+      '<div>แบบ 1 (โหรไทย): ' + thaiDayName + sunriseNote + ' · ' + mode1Text + '</div>' +
+      '<div style="font-size:0.76rem; color:#fde68a; margin-top:2px;">แบบ 2 (รอบจันทร์): ' + mode2Text + '</div>' +
+      '<div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">สากล: ' + gregorianDayName + ' (' + d_chk + '/' + m_chk + '/' + bY_tmp + ')</div>';
   }
 })();
 
