@@ -35,8 +35,8 @@
     h2 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent); }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
     .row-2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
-    .override-grid { display: grid; grid-template-columns: 1.8fr 0.8fr auto auto; gap: 8px; align-items: end; }
-    @media (max-width: 700px) { .override-grid { grid-template-columns: 1fr; } }
+    .override-grid-dual { display: grid; grid-template-columns: 1.7fr 0.75fr 0.75fr auto auto; gap: 8px; align-items: end; }
+    @media (max-width: 760px) { .override-grid-dual { grid-template-columns: 1fr; } }
     select, input, button {
       width: 100%; padding: 8px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
@@ -81,8 +81,8 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       font-size: 0.88rem;
     }
-    .actual-top { display: flex; justify-content: space-between; align-items: center; }
-    .actual strong { font-size: 1.4rem; color: #4ade80; }
+    .actual-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .actual strong { font-size: 1.35rem; color: #4ade80; }
     .matched-line { margin-top: 6px; font-size: 0.85rem; color: #dcfce7; }
     .pill {
       display: inline-block; padding: 2px 8px; border-radius: 999px;
@@ -111,13 +111,21 @@
     }
     .pick {
       background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 8px; text-align: center;
+      border-radius: 10px; padding: 10px 6px; text-align: center;
+      min-width: 0;
     }
     .pick.top { border-color: var(--gold); }
     .pick.hit { background: #14532d; border-color: #22c55e; }
-    .pick .num { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
-    .pick.hit .num { color: #fff; }
-    .pick .sub { font-size: 0.71rem; color: var(--muted); }
+    .pick .num-pair {
+      display: flex; align-items: baseline; justify-content: center; gap: 5px;
+      font-weight: 800; line-height: 1.2;
+    }
+    .pick .n-tail { font-size: 1.28rem; color: var(--gold); }
+    .pick .n-plus { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+    .pick .n-top { font-size: 1.28rem; color: #38bdf8; }
+    .pick.hit .n-tail, .pick.hit .n-top { color: #fff; }
+    .pick.hit .n-plus { color: #86efac; }
+    .pick .sub { font-size: 0.69rem; color: var(--muted); margin-top: 3px; }
     .pick.hit .sub { color: #dcfce7; }
     .pane { display: none; }
     .pane.active { display: block; }
@@ -181,44 +189,11 @@
       color: #cbd5e1;
       max-width: 600px;
     }
-    .ks-donate-box {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(234, 179, 8, 0.35);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    .ks-donate-qr {
-      width: 128px;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      display: block;
-    }
     .ks-support-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       width: auto;
-    }
-    .ks-line-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: auto;
-      padding: 9px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 700;
-      background: #06c755;
-      color: #fff;
-      border: none;
-      cursor: pointer;
     }
     .ks-support-btn {
       display: inline-flex;
@@ -283,14 +258,14 @@
 
     <!-- แท็บผลรวม -->
     <div class="card pane active" id="pane-combined">
-      <h2>Top 5 รวม 4 โหมด (ดัชนีถ่วงน้ำหนัก)</h2>
+      <h2>Top 5 รวม 4 โหมด (ดัชนีถ่วงน้ำหนัก · ล่าง + รางวัลที่ 1)</h2>
       <div class="grid-top" id="combinedGrid"></div>
       <div class="muted" id="combinedNote" style="margin-top:8px;">-</div>
     </div>
 
     <!-- โหมด 1 -->
     <div class="card pane" id="pane-lab1">
-      <h2>โหมด 1: กลุ่มแบบจำลอง 16 รูปแบบ</h2>
+      <h2>โหมด 1: กลุ่มแบบจำลอง 16 รูปแบบ (ล่าง + รางวัลที่ 1)</h2>
       <div class="grid-top" id="lab1Grid"></div>
       <button class="ghost" id="toggleL1Btn" type="button">ดูแบบจำลองที่สอดคล้องย้อนหลัง</button>
       <div class="details" id="lab1Details"></div>
@@ -298,7 +273,7 @@
 
     <!-- โหมด 2 -->
     <div class="card pane" id="pane-lab2">
-      <h2>โหมด 2: สถิติความต่อเนื่องจากรอบก่อน</h2>
+      <h2>โหมด 2: สถิติความต่อเนื่องจากรอบก่อน (ล่าง + รางวัลที่ 1)</h2>
       <div class="grid-top" id="lab2Grid"></div>
       <button class="ghost" id="toggleL2Btn" type="button">ดูประวัติความต่อเนื่องของเลขฐาน</button>
       <div class="details" id="lab2Details"></div>
@@ -306,9 +281,9 @@
 
     <!-- โหมด 3 -->
     <div class="card pane" id="pane-lab3">
-      <h2>โหมด 3: สมดุลผลรวมหลัก & สัดส่วนคู่-คี่</h2>
+      <h2>โหมด 3: สมดุลผลรวมหลัก & สัดส่วนคู่-คี่ (ล่าง + รางวัลที่ 1)</h2>
       <div class="stat-strip">
-        <div class="stat-box"><div class="v" id="l3AvgSum">-</div><div class="l">ค่าเฉลี่ยผลรวม (5 รอบล่าสุด)</div></div>
+        <div class="stat-box"><div class="v" id="l3AvgSum">-</div><div class="l">ค่าเฉลี่ยผลรวม (ล่าง / บน)</div></div>
         <div class="stat-box"><div class="v" id="l3TargetSum">-</div><div class="l">ช่วงผลรวมอ้างอิง</div></div>
         <div class="stat-box"><div class="v" id="l3TargetParity">-</div><div class="l">สัดส่วนคู่-คี่ที่เว้นรอบ</div></div>
       </div>
@@ -319,7 +294,7 @@
 
     <!-- โหมด 4 -->
     <div class="card pane" id="pane-lab4">
-      <h2>โหมด 4: ตำแหน่งหลักสิบ-หน่วย & รอบระยะห่าง</h2>
+      <h2>โหมด 4: ตำแหน่งหลักสิบ-หน่วย & รอบระยะห่าง (ล่าง + รางวัลที่ 1)</h2>
       <div class="stat-strip">
         <div class="stat-box"><div class="v" id="l4TopTens">-</div><div class="l">หลักสิบเด่น (Top 3)</div></div>
         <div class="stat-box"><div class="v" id="l4TopUnits">-</div><div class="l">หลักหน่วยเด่น (Top 3)</div></div>
@@ -334,7 +309,7 @@
     <div class="card" id="manualCard">
       <h2>เติมเลขรอบล่าสุดด้วยตนเอง (สำรองกรณีระบบซิงก์ไม่ทัน) <span class="badge-local">บันทึกเฉพาะเครื่องนี้</span></h2>
       <div class="muted" style="margin-bottom:8px;">ข้อมูลที่เติมจะเก็บในเบราว์เซอร์ของคุณ (<code>localStorage</code>) เพื่อใช้คำนวณรอบถัดไปทันที โดยไม่กระทบฐานกลางของเว็บ</div>
-      <div class="override-grid">
+      <div class="override-grid-dual">
         <div>
           <label class="muted">วันที่รอบ (เลือกวัน / เดือน / ปี พ.ศ.)</label>
           <div class="row-3">
@@ -344,8 +319,12 @@
           </div>
         </div>
         <div>
-          <label class="muted">เลขมงคล 2 หลัก</label>
-          <input id="manualNum" type="text" maxlength="2" placeholder="00-99" />
+          <label class="muted">2 ตัวท้าย (ล่าง)</label>
+          <input id="manualNum" type="text" maxlength="2" placeholder="เช่น 52" />
+        </div>
+        <div>
+          <label class="muted">2 ตัวท้ายรางวัลที่ 1</label>
+          <input id="manualTopNum" type="text" maxlength="2" placeholder="เช่น 06" />
         </div>
         <button id="saveLocalBtn" class="secondary" type="button">บันทึกในเครื่อง</button>
         <button id="resetLocalBtn" class="secondary" type="button">ล้างค่าเครื่อง</button>
@@ -353,7 +332,7 @@
       <div class="muted" id="localStatus" style="margin-top:8px;">ยังไม่มีรายการเสริมในเครื่องนี้</div>
     </div>
 
-   <section class="ks-support-card" aria-label="สนับสนุนระบบและสมาชิก">
+    <section class="ks-support-card" aria-label="สนับสนุนระบบและสมาชิก">
       <div>
         <span class="ks-support-tag">เปิดให้ใช้ฟรี · สนับสนุนตามสะดวก</span>
         <h2 class="ks-support-title">ถูกใจเครื่องมือสถิติ? ร่วมสนับสนุน Krit Shine Astrology</h2>
@@ -380,43 +359,44 @@
     const DAY_POWER = [6,15,8,17,19,21,10];
     const PARITY_LABEL = { EE: "คู่-คู่", EO: "คู่-คี่", OE: "คี่-คู่", OO: "คี่-คี่" };
 
+    // รูปแบบ: ["วันที่", "เลขท้าย 2 ตัว (ล่าง)", "2 ตัวท้ายรางวัลที่ 1"]
     const RAW_9_YEARS = [
-      ["17 ม.ค. 2561","50"],["01 ก.พ. 2561","39"],["16 ก.พ. 2561","39"],["02 มี.ค. 2561","29"],["16 มี.ค. 2561","82"],["01 เม.ย. 2561","85"],
-      ["16 เม.ย. 2561","60"],["02 พ.ค. 2561","85"],["16 พ.ค. 2561","20"],["01 มิ.ย. 2561","95"],["16 มิ.ย. 2561","46"],["01 ก.ค. 2561","83"],
-      ["16 ก.ค. 2561","27"],["01 ส.ค. 2561","78"],["16 ส.ค. 2561","10"],["01 ก.ย. 2561","26"],["16 ก.ย. 2561","79"],["01 ต.ค. 2561","99"],
-      ["16 ต.ค. 2561","93"],["01 พ.ย. 2561","58"],["16 พ.ย. 2561","16"],["01 ธ.ค. 2561","67"],["16 ธ.ค. 2561","62"],["30 ธ.ค. 2561","02"],
-      ["17 ม.ค. 2562","65"],["01 ก.พ. 2562","04"],["16 ก.พ. 2562","56"],["01 มี.ค. 2562","65"],["16 มี.ค. 2562","64"],["01 เม.ย. 2562","52"],
-      ["16 เม.ย. 2562","23"],["02 พ.ค. 2562","25"],["16 พ.ค. 2562","71"],["01 มิ.ย. 2562","46"],["16 มิ.ย. 2562","29"],["01 ก.ค. 2562","86"],
-      ["15 ก.ค. 2562","88"],["01 ส.ค. 2562","58"],["16 ส.ค. 2562","89"],["01 ก.ย. 2562","20"],["16 ก.ย. 2562","85"],["01 ต.ค. 2562","59"],
-      ["16 ต.ค. 2562","15"],["01 พ.ย. 2562","79"],["16 พ.ย. 2562","32"],["01 ธ.ค. 2562","81"],["16 ธ.ค. 2562","97"],["30 ธ.ค. 2562","81"],
-      ["17 ม.ค. 2563","68"],["01 ก.พ. 2563","06"],["16 ก.พ. 2563","94"],["01 มี.ค. 2563","98"],["16 มี.ค. 2563","77"],["16 พ.ค. 2563","22"],
-      ["01 มิ.ย. 2563","24"],["16 มิ.ย. 2563","64"],["01 ก.ค. 2563","83"],["16 ก.ค. 2563","53"],["01 ส.ค. 2563","92"],["16 ส.ค. 2563","88"],
-      ["01 ก.ย. 2563","98"],["16 ก.ย. 2563","57"],["01 ต.ค. 2563","59"],["16 ต.ค. 2563","38"],["01 พ.ย. 2563","40"],["16 พ.ย. 2563","46"],
-      ["01 ธ.ค. 2563","84"],["16 ธ.ค. 2563","70"],["30 ธ.ค. 2563","19"],
-      ["17 ม.ค. 2564","15"],["01 ก.พ. 2564","97"],["16 ก.พ. 2564","39"],["01 มี.ค. 2564","73"],["16 มี.ค. 2564","19"],["01 เม.ย. 2564","05"],
-      ["16 เม.ย. 2564","56"],["02 พ.ค. 2564","18"],["16 พ.ค. 2564","14"],["01 มิ.ย. 2564","45"],["16 มิ.ย. 2564","17"],["01 ก.ค. 2564","29"],
-      ["16 ก.ค. 2564","70"],["01 ส.ค. 2564","69"],["16 ส.ค. 2564","23"],["01 ก.ย. 2564","79"],["16 ก.ย. 2564","90"],["01 ต.ค. 2564","83"],
-      ["16 ต.ค. 2564","38"],["01 พ.ย. 2564","95"],["16 พ.ย. 2564","57"],["01 ธ.ค. 2564","82"],["16 ธ.ค. 2564","83"],["30 ธ.ค. 2564","36"],
-      ["17 ม.ค. 2565","92"],["01 ก.พ. 2565","30"],["17 ก.พ. 2565","57"],["01 มี.ค. 2565","07"],["16 มี.ค. 2565","03"],["01 เม.ย. 2565","10"],
-      ["16 เม.ย. 2565","58"],["02 พ.ค. 2565","09"],["16 พ.ค. 2565","06"],["01 มิ.ย. 2565","02"],["16 มิ.ย. 2565","92"],["01 ก.ค. 2565","61"],
-      ["16 ก.ค. 2565","53"],["01 ส.ค. 2565","14"],["16 ส.ค. 2565","42"],["01 ก.ย. 2565","83"],["16 ก.ย. 2565","75"],["01 ต.ค. 2565","50"],
-      ["16 ต.ค. 2565","15"],["01 พ.ย. 2565","70"],["16 พ.ย. 2565","64"],["01 ธ.ค. 2565","08"],["16 ธ.ค. 2565","14"],["30 ธ.ค. 2565","58"],
-      ["17 ม.ค. 2566","47"],["01 ก.พ. 2566","92"],["16 ก.พ. 2566","80"],["01 มี.ค. 2566","55"],["16 มี.ค. 2566","73"],["01 เม.ย. 2566","99"],
-      ["16 เม.ย. 2566","71"],["02 พ.ค. 2566","65"],["16 พ.ค. 2566","99"],["01 มิ.ย. 2566","09"],["16 มิ.ย. 2566","30"],["01 ก.ค. 2566","16"],
-      ["16 ก.ค. 2566","62"],["31 ก.ค. 2566","11"],["16 ส.ค. 2566","67"],["01 ก.ย. 2566","91"],["16 ก.ย. 2566","46"],["01 ต.ค. 2566","66"],
-      ["16 ต.ค. 2566","44"],["01 พ.ย. 2566","63"],["16 พ.ย. 2566","14"],["01 ธ.ค. 2566","91"],["16 ธ.ค. 2566","85"],["30 ธ.ค. 2566","89"],
-      ["17 ม.ค. 2567","61"],["01 ก.พ. 2567","09"],["16 ก.พ. 2567","43"],["01 มี.ค. 2567","79"],["16 มี.ค. 2567","78"],["01 เม.ย. 2567","90"],
-      ["16 เม.ย. 2567","79"],["02 พ.ค. 2567","17"],["16 พ.ค. 2567","60"],["01 มิ.ย. 2567","42"],["16 มิ.ย. 2567","31"],["01 ก.ค. 2567","89"],
-      ["16 ก.ค. 2567","21"],["01 ส.ค. 2567","46"],["16 ส.ค. 2567","28"],["01 ก.ย. 2567","94"],["16 ก.ย. 2567","37"],["01 ต.ค. 2567","59"],
-      ["16 ต.ค. 2567","00"],["01 พ.ย. 2567","32"],["16 พ.ย. 2567","38"],["01 ธ.ค. 2567","61"],["16 ธ.ค. 2567","21"],
-      ["02 ม.ค. 2568","51"],["17 ม.ค. 2568","23"],["01 ก.พ. 2568","51"],["16 ก.พ. 2568","50"],["01 มี.ค. 2568","54"],["16 มี.ค. 2568","32"],
-      ["01 เม.ย. 2568","36"],["16 เม.ย. 2568","85"],["02 พ.ค. 2568","06"],["16 พ.ค. 2568","87"],["01 มิ.ย. 2568","20"],["16 มิ.ย. 2568","06"],
-      ["01 ก.ค. 2568","91"],["16 ก.ค. 2568","26"],["01 ส.ค. 2568","50"],["16 ส.ค. 2568","63"],["01 ก.ย. 2568","31"],["16 ก.ย. 2568","58"],
-      ["01 ต.ค. 2568","77"],["16 ต.ค. 2568","61"],["01 พ.ย. 2568","87"],["16 พ.ย. 2568","37"],["01 ธ.ค. 2568","22"],["16 ธ.ค. 2568","52"],
-      ["02 ม.ค. 2569","16"],["17 ม.ค. 2569","02"],["01 ก.พ. 2569","48"],["16 ก.พ. 2569","07"],["01 มี.ค. 2569","06"],["16 มี.ค. 2569","64"],
-      ["01 เม.ย. 2569","47"],["16 เม.ย. 2569","77"],["02 พ.ค. 2569","43"],["16 พ.ค. 2569","08"],["01 มิ.ย. 2569","95"],["16 มิ.ย. 2569","48"],
-      ["01 ก.ค. 2569","62"],["16 ก.ค. 2569","71"],["01 ส.ค. 2569","69"],["16 ส.ค. 2569","53"],["01 ก.ย. 2569","04"],["16 ก.ย. 2569","64"],
-      ["01 ต.ค. 2569","70"],["16 ต.ค. 2569","48"],["01 พ.ย. 2569","85"],["16 พ.ย. 2569","06"],["01 ธ.ค. 2569","83"],["16 ธ.ค. 2569","01"]
+      ["17 ม.ค. 2561","50","23"],["01 ก.พ. 2561","31","53"],["16 ก.พ. 2561","39","15"],["02 มี.ค. 2561","29","15"],["16 มี.ค. 2561","82","59"],["01 เม.ย. 2561","85","73"],
+      ["16 เม.ย. 2561","60","29"],["02 พ.ค. 2561","85","38"],["16 พ.ค. 2561","20","29"],["01 มิ.ย. 2561","95","17"],["16 มิ.ย. 2561","46","31"],["01 ก.ค. 2561","83","23"],
+      ["16 ก.ค. 2561","27","24"],["01 ส.ค. 2561","78","02"],["16 ส.ค. 2561","10","17"],["01 ก.ย. 2561","26","10"],["16 ก.ย. 2561","79","60"],["01 ต.ค. 2561","99","43"],
+      ["16 ต.ค. 2561","93","15"],["01 พ.ย. 2561","58","40"],["16 พ.ย. 2561","16","03"],["01 ธ.ค. 2561","67","40"],["16 ธ.ค. 2561","62","64"],["30 ธ.ค. 2561","02","67"],
+      ["17 ม.ค. 2562","65","79"],["01 ก.พ. 2562","04","34"],["16 ก.พ. 2562","56","24"],["01 มี.ค. 2562","65","50"],["16 มี.ค. 2562","64","28"],["01 เม.ย. 2562","52","67"],
+      ["16 เม.ย. 2562","23","31"],["02 พ.ค. 2562","25","24"],["16 พ.ค. 2562","71","26"],["01 มิ.ย. 2562","46","61"],["16 มิ.ย. 2562","29","55"],["01 ก.ค. 2562","86","47"],
+      ["15 ก.ค. 2562","88","65"],["01 ส.ค. 2562","58","06"],["16 ส.ค. 2562","89","76"],["01 ก.ย. 2562","20","87"],["16 ก.ย. 2562","85","88"],["01 ต.ค. 2562","59","97"],
+      ["16 ต.ค. 2562","15","64"],["01 พ.ย. 2562","79","75"],["16 พ.ย. 2562","32","23"],["01 ธ.ค. 2562","81","22"],["16 ธ.ค. 2562","97","24"],["30 ธ.ค. 2562","81","41"],
+      ["17 ม.ค. 2563","68","74"],["01 ก.พ. 2563","06","27"],["16 ก.พ. 2563","94","03"],["01 มี.ค. 2563","98","38"],["16 มี.ค. 2563","77","46"],["01 เม.ย. 2563","22","95"],
+      ["01 มิ.ย. 2563","24","67"],["16 มิ.ย. 2563","64","67"],["01 ก.ค. 2563","83","58"],["16 ก.ค. 2563","53","86"],["01 ส.ค. 2563","92","91"],["16 ส.ค. 2563","88","11"],
+      ["01 ก.ย. 2563","98","97"],["16 ก.ย. 2563","57","83"],["01 ต.ค. 2563","59","93"],["16 ต.ค. 2563","38","51"],["01 พ.ย. 2563","40","04"],["16 พ.ย. 2563","46","61"],
+      ["01 ธ.ค. 2563","84","94"],["16 ธ.ค. 2563","70","03"],["30 ธ.ค. 2563","19","28"],["17 ม.ค. 2564","15","95"],["01 ก.พ. 2564","97","07"],["16 ก.พ. 2564","39","03"],
+      ["01 มี.ค. 2564","73","38"],["16 มี.ค. 2564","19","22"],["01 เม.ย. 2564","05","70"],["16 เม.ย. 2564","56","87"],["02 พ.ค. 2564","18","72"],["16 พ.ค. 2564","14","79"],
+      ["01 มิ.ย. 2564","45","72"],["16 มิ.ย. 2564","17","61"],["01 ก.ค. 2564","29","17"],["16 ก.ค. 2564","70","25"],["01 ส.ค. 2564","69","61"],["16 ส.ค. 2564","23","50"],
+      ["01 ก.ย. 2564","79","75"],["16 ก.ย. 2564","90","35"],["01 ต.ค. 2564","83","71"],["16 ต.ค. 2564","38","72"],["01 พ.ย. 2564","95","37"],["16 พ.ย. 2564","57","61"],
+      ["01 ธ.ค. 2564","82","58"],["16 ธ.ค. 2564","83","35"],["30 ธ.ค. 2564","36","68"],["17 ม.ค. 2565","92","59"],["01 ก.พ. 2565","30","08"],["17 ก.พ. 2565","57","97"],
+      ["01 มี.ค. 2565","07","05"],["16 มี.ค. 2565","03","67"],["01 เม.ย. 2565","10","18"],["16 เม.ย. 2565","58","19"],["02 พ.ค. 2565","09","42"],["16 พ.ค. 2565","06","12"],
+      ["01 มิ.ย. 2565","02","96"],["16 มิ.ย. 2565","92","07"],["01 ก.ค. 2565","61","17"],["16 ก.ค. 2565","53","05"],["01 ส.ค. 2565","14","94"],["16 ส.ค. 2565","42","83"],
+      ["01 ก.ย. 2565","83","32"],["16 ก.ย. 2565","75","03"],["01 ต.ค. 2565","50","69"],["16 ต.ค. 2565","15","06"],["01 พ.ย. 2565","70","06"],["16 พ.ย. 2565","64","89"],
+      ["01 ธ.ค. 2565","08","05"],["16 ธ.ค. 2565","14","93"],["30 ธ.ค. 2565","58","96"],["17 ม.ค. 2566","47","19"],["01 ก.พ. 2566","92","11"],["16 ก.พ. 2566","80","17"],
+      ["01 มี.ค. 2566","55","52"],["16 มี.ค. 2566","73","73"],["01 เม.ย. 2566","99","07"],["16 เม.ย. 2566","71","06"],["02 พ.ค. 2566","65","19"],["16 พ.ค. 2566","99","03"],
+      ["01 มิ.ย. 2566","09","72"],["16 มิ.ย. 2566","30","72"],["01 ก.ค. 2566","16","05"],["16 ก.ค. 2566","62","30"],["31 ก.ค. 2566","11","53"],["16 ส.ค. 2566","67","82"],
+      ["01 ก.ย. 2566","91","78"],["16 ก.ย. 2566","46","12"],["01 ต.ค. 2566","66","02"],["16 ต.ค. 2566","44","46"],["01 พ.ย. 2566","63","51"],["16 พ.ย. 2566","14","90"],
+      ["01 ธ.ค. 2566","91","97"],["16 ธ.ค. 2566","85","57"],["30 ธ.ค. 2566","89","44"],["17 ม.ค. 2567","61","79"],["01 ก.พ. 2567","09","63"],["16 ก.พ. 2567","43","95"],
+      ["01 มี.ค. 2567","79","03"],["16 มี.ค. 2567","78","26"],["01 เม.ย. 2567","90","81"],["16 เม.ย. 2567","79","98"],["02 พ.ค. 2567","17","16"],["16 พ.ค. 2567","60","90"],
+      ["01 มิ.ย. 2567","42","93"],["16 มิ.ย. 2567","31","04"],["01 ก.ค. 2567","89","03"],["16 ก.ค. 2567","21","36"],["01 ส.ค. 2567","46","41"],["16 ส.ค. 2567","28","67"],
+      ["01 ก.ย. 2567","94","06"],["16 ก.ย. 2567","37","62"],["01 ต.ค. 2567","59","65"],["16 ต.ค. 2567","00","62"],["01 พ.ย. 2567","32","44"],["16 พ.ย. 2567","38","21"],
+      ["01 ธ.ค. 2567","61","43"],["16 ธ.ค. 2567","21","63"],["02 ม.ค. 2568","51","09"],["17 ม.ค. 2568","23","79"],["01 ก.พ. 2568","51","00"],["16 ก.พ. 2568","50","77"],
+      ["01 มี.ค. 2568","54","94"],["16 มี.ค. 2568","32","63"],["01 เม.ย. 2568","36","87"],["16 เม.ย. 2568","85","27"],["02 พ.ค. 2568","06","88"],["16 พ.ค. 2568","87","09"],
+      ["01 มิ.ย. 2568","20","52"],["16 มิ.ย. 2568","06","92"],["01 ก.ค. 2568","91","46"],["16 ก.ค. 2568","26","24"],["01 ส.ค. 2568","50","52"],["16 ส.ค. 2568","63","65"],
+      ["01 ก.ย. 2568","31","56"],["16 ก.ย. 2568","58","46"],["01 ต.ค. 2568","77","78"],["16 ต.ค. 2568","61","96"],["01 พ.ย. 2568","87","98"],["16 พ.ย. 2568","37","45"],
+      ["01 ธ.ค. 2568","22","52"],["16 ธ.ค. 2568","52","95"],["02 ม.ค. 2569","16","06"],["17 ม.ค. 2569","02","72"],["01 ก.พ. 2569","48","29"],["16 ก.พ. 2569","07","63"],
+      ["01 มี.ค. 2569","06","66"],["16 มี.ค. 2569","64","09"],["01 เม.ย. 2569","47","14"],["16 เม.ย. 2569","77","12"],["02 พ.ค. 2569","43","77"],["16 พ.ค. 2569","08","87"],
+      ["01 มิ.ย. 2569","95","70"],["16 มิ.ย. 2569","48","84"],["01 ก.ค. 2569","62","95"],["16 ก.ค. 2569","71","14"],["01 ส.ค. 2569","69","79"],["16 ส.ค. 2569","53","15"],
+      ["01 ก.ย. 2569","04","12"],["16 ก.ย. 2569","64","40"],["01 ต.ค. 2569","70","01"],["16 ต.ค. 2569","48","81"],["01 พ.ย. 2569","85","24"],["16 พ.ย. 2569","06","54"],
+      ["01 ธ.ค. 2569","83","75"],["17 ธ.ค. 2569","01","03"],["02 ม.ค. 2570","52","06"]
     ];
 
     const pad2 = n => String(((Number(n)%100)+100)%100).padStart(2,"0");
@@ -424,12 +404,24 @@
     const getDigitSum = num => (+num[0]) + (+num[1]);
 
     function parseItem(item) {
-      const label = Array.isArray(item) ? item[0] : item.label;
-      const last2 = pad2(Array.isArray(item) ? item[1] : item.last2);
+      const isArr = Array.isArray(item);
+      const label = isArr ? item[0] : item.label;
+      const last2 = pad2(isArr ? item[1] : item.last2);
+      const rawFirst2 = isArr ? item[2] : (item.first2 ?? item.top2);
+      const first2 = (rawFirst2 !== undefined && rawFirst2 !== null && String(rawFirst2).trim() !== "")
+        ? pad2(rawFirst2)
+        : last2;
       const [d, m, y] = String(label).trim().split(/\s+/);
       const day = +d, monthIdx = MONTHS_TH.indexOf(m), yearBE = +y;
       if (!day || monthIdx === -1 || !yearBE) return null;
-      return { label: `${pad2(day)} ${m} ${yearBE}`, last2, day, monthIdx, yearBE, weekdayIdx: new Date(yearBE-543, monthIdx, day).getDay(), sortKey: yearBE*10000+(monthIdx+1)*100+day };
+      return {
+        label: `${pad2(day)} ${m} ${yearBE}`,
+        last2,
+        first2,
+        day, monthIdx, yearBE,
+        weekdayIdx: new Date(yearBE-543, monthIdx, day).getDay(),
+        sortKey: yearBE*10000+(monthIdx+1)*100+day
+      };
     }
 
     let baseDraws = RAW_9_YEARS.map(parseItem).filter(Boolean);
@@ -444,7 +436,7 @@
       localDraws.forEach(d => map.set(d.sortKey, { ...d, source: "local" }));
       draws = [...map.values()].sort((a, b) => a.sortKey - b.sortKey);
       document.getElementById("localStatus").textContent = localDraws.length
-        ? `มีรายการเสริมในเครื่อง ${localDraws.length} รอบ: ${localDraws.map(x => `${x.label} (${x.last2})`).join(", ")}`
+        ? `มีรายการเสริมในเครื่อง ${localDraws.length} รอบ: ${localDraws.map(x => `${x.label} (บน ${x.first2} / ล่าง ${x.last2})`).join(", ")}`
         : "ยังไม่มีรายการเสริมในเครื่องนี้";
     }
 
@@ -481,8 +473,8 @@
     let activeTab = "combined";
     let copyMap = { combined: [], lab1: [], lab2: [], lab3: [], lab4: [] };
 
-    function calcL1Stats(maxKey) {
-      const usable = draws.filter(d => d.sortKey < maxKey);
+    function calcL1StatsSeries(seriesDraws, maxKey) {
+      const usable = seriesDraws.filter(d => d.sortKey < maxKey);
       const hits = Array(FORMULAS.length).fill(0);
       let cov = 0, evalCount = 0;
       for (let i = 5; i < usable.length; i++) {
@@ -594,31 +586,14 @@
       return { ranked: filtered, topTens, topUnits, maxGapItem, matchedTags, tenFreq, unitFreq };
     }
 
-    function renderGrid(elId, list, exactNum, subFn) {
-      document.getElementById(elId).innerHTML = list.slice(0, 5).map((item, idx) => {
-        const hit = exactNum && item.num === exactNum;
-        return `<div class="pick ${hit?"hit":idx===0?"top":""}">
-          <div class="num">${item.num}</div>
-          <div class="sub">${subFn(item)}</div>
-        </div>`;
-      }).join("");
-    }
-
-    function render() {
-      const day = +document.getElementById("tDay").value;
-      const monthIdx = +document.getElementById("tMonth").value - 1;
-      const yearBE = +document.getElementById("tYearBE").value || (new Date().getFullYear() + 543);
-      const sortKey = yearBE*10000 + (monthIdx+1)*100 + day;
-      const weekdayIdx = new Date(yearBE-543, monthIdx, day).getDay();
-      const target = { day, monthIdx, yearBE, weekdayIdx };
-
-      const exact = draws.find(d => d.sortKey === sortKey);
+    function runSeriesEngine(seriesDraws, sortKey, target) {
+      const exact = seriesDraws.find(d => d.sortKey === sortKey);
       const exactNum = exact ? exact.last2 : null;
-      const hist = draws.filter(d => d.sortKey < sortKey);
-      const anchor = hist.at(-1) || draws.at(-1);
-      const isFuture = !exact && sortKey > draws.at(-1).sortKey;
+      const hist = seriesDraws.filter(d => d.sortKey < sortKey);
+      const anchor = hist.at(-1) || seriesDraws.at(-1);
+      const isFuture = !exact && sortKey > seriesDraws.at(-1).sortKey;
 
-      const { hits, cov, evalCount } = calcL1Stats(sortKey);
+      const { hits, cov, evalCount } = calcL1StatsSeries(seriesDraws, sortKey);
       const outputs = hist.length >= 5 ? FORMULAS.map((f, idx) => ({ ...f, hits: hits[idx], picks: f.fn(hist, target) })) : [];
       const matchedL1 = exact ? outputs.filter(f => f.picks.includes(exact.last2)) : [];
 
@@ -644,7 +619,7 @@
         combMap[num].score += pts;
         if (!combMap[num].from.includes(tag)) combMap[num].from.push(tag);
       };
-      const futurePhase = isFuture ? ((day * 7 + (monthIdx + 1) * 13 + yearBE) % 4) : -1;
+      const futurePhase = isFuture ? ((target.day * 7 + (target.monthIdx + 1) * 13 + target.yearBE) % 4) : -1;
       const wL1 = futurePhase === 0 ? 1.55 : 1.15;
       const wL2 = futurePhase === 1 ? 1.50 : 1.00;
       const wL3 = futurePhase === 2 ? 1.55 : 0.95;
@@ -656,22 +631,64 @@
       l4Data.ranked.slice(0, 18).forEach((item, i) => addComb(item.num, (18 - i) * wL4, "M4"));
 
       if (isFuture) {
-        const dp = pad2(DAY_POWER[weekdayIdx]);
-        const dateCode = pad2(day + (monthIdx + 1) + (yearBE % 100));
-        const stepCode = pad2((day * 11 + (monthIdx + 1) * 3 + (yearBE % 10)) % 100);
+        const dp = pad2(DAY_POWER[target.weekdayIdx]);
+        const dateCode = pad2(target.day + (target.monthIdx + 1) + (target.yearBE % 100));
+        const stepCode = pad2((target.day * 11 + (target.monthIdx + 1) * 3 + (target.yearBE % 10)) % 100);
         [dp, dp[1]+dp[0], dateCode, dateCode[1]+dateCode[0], stepCode, stepCode[1]+stepCode[0]].forEach((num, idx) => {
           addComb(num, (6 - idx) * 2.4, "Date");
         });
       }
 
       const combRanked = Object.values(combMap).sort((a,b) => (exact && a.num===exact.last2 ? -1 : exact && b.num===exact.last2 ? 1 : b.score - a.score || a.num.localeCompare(b.num)));
+      return {
+        exact, exactNum, hist, anchor, isFuture, futurePhase,
+        cov, evalCount, matchedL1, matchedL2, exactHistory,
+        l1Ranked, l2Ranked, l3Data, l4Data, combRanked
+      };
+    }
 
+    function renderDualGrid(elId, tailList, topList, hitSet, subFn) {
+      document.getElementById(elId).innerHTML = Array.from({ length: 5 }, (_, idx) => {
+        const t = tailList[idx] || { num: "--", score: 0 };
+        const g = topList[idx] || { num: "--", score: 0 };
+        const hit = hitSet && (hitSet.has(t.num) || hitSet.has(g.num));
+        return `<div class="pick ${hit?"hit":idx===0?"top":""}">
+          <div class="num-pair" title="ล่าง ${t.num} + รางวัลที่ 1 (${g.num})">
+            <span class="n-tail">${t.num}</span>
+            <span class="n-plus">+</span>
+            <span class="n-top">${g.num}</span>
+          </div>
+          <div class="sub">${subFn(t, g)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function render() {
+      const day = +document.getElementById("tDay").value;
+      const monthIdx = +document.getElementById("tMonth").value - 1;
+      const yearBE = +document.getElementById("tYearBE").value || (new Date().getFullYear() + 543);
+      const sortKey = yearBE*10000 + (monthIdx+1)*100 + day;
+      const weekdayIdx = new Date(yearBE-543, monthIdx, day).getDay();
+      const target = { day, monthIdx, yearBE, weekdayIdx };
+
+      const tailSeries = draws;
+      const topSeries = draws.map(d => ({ ...d, last2: d.first2 || d.last2 }));
+
+      const resTail = runSeriesEngine(tailSeries, sortKey, target);
+      const resTop = runSeriesEngine(topSeries, sortKey, target);
+
+      const exactDraw = draws.find(d => d.sortKey === sortKey);
+      const hitSet = exactDraw ? new Set([exactDraw.last2, exactDraw.first2]) : null;
+      const anchorDraw = draws.filter(d => d.sortKey < sortKey).at(-1) || draws.at(-1);
+      const isFuture = resTail.isFuture;
+
+      const pairCopy = (a, b) => Array.from({ length: 5 }, (_, i) => `${a[i]?.num || "--"}+${b[i]?.num || "--"}`);
       copyMap = {
-        combined: combRanked.slice(0,5).map(x=>x.num),
-        lab1: l1Ranked.slice(0,5).map(x=>x.num),
-        lab2: l2Ranked.slice(0,5).map(x=>x.num),
-        lab3: l3Data.ranked.slice(0,5).map(x=>x.num),
-        lab4: l4Data.ranked.slice(0,5).map(x=>x.num)
+        combined: pairCopy(resTail.combRanked, resTop.combRanked),
+        lab1: pairCopy(resTail.l1Ranked, resTop.l1Ranked),
+        lab2: pairCopy(resTail.l2Ranked, resTop.l2Ranked),
+        lab3: pairCopy(resTail.l3Data.ranked, resTop.l3Data.ranked),
+        lab4: pairCopy(resTail.l4Data.ranked, resTop.l4Data.ranked)
       };
 
       const syncText = syncStatus === "live"
@@ -679,7 +696,7 @@
         : `<span class="sync-fallback">ใช้ฐานสำรองในเครื่อง</span>`;
 
       document.getElementById("metaLine").innerHTML =
-        `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchor.last2}</strong> (${anchor.label}) · ${syncText} (${draws.length} รอบ)`;
+        `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchorDraw.first2},${anchorDraw.last2}</strong> (${anchorDraw.label}) · ${syncText} (${draws.length} รอบ)`;
 
       const latestDraw = draws.at(-1);
       const isCurrentDate = sortKey === todayDrawKey;
@@ -709,47 +726,76 @@
       }
 
       const allPills = [
-        ...matchedL1.map(f => `<span class="pill">M1 แบบ ${f.no}</span>`),
-        ...matchedL2.map(name => `<span class="pill">M2 ${name}</span>`),
-        ...l3Data.matchedRules.map(rule => `<span class="pill">M3 ${rule}</span>`),
-        ...l4Data.matchedTags.map(tag => `<span class="pill">M4 ${tag}</span>`)
+        ...resTail.matchedL1.map(f => `<span class="pill">ล่าง M1 แบบ ${f.no}</span>`),
+        ...resTop.matchedL1.map(f => `<span class="pill">บน M1 แบบ ${f.no}</span>`),
+        ...resTail.matchedL2.map(name => `<span class="pill">ล่าง M2 ${name}</span>`),
+        ...resTop.matchedL2.map(name => `<span class="pill">บน M2 ${name}</span>`),
+        ...resTail.l3Data.matchedRules.map(rule => `<span class="pill">ล่าง M3 ${rule}</span>`),
+        ...resTop.l3Data.matchedRules.map(rule => `<span class="pill">บน M3 ${rule}</span>`),
+        ...resTail.l4Data.matchedTags.map(tag => `<span class="pill">ล่าง M4 ${tag}</span>`),
+        ...resTop.l4Data.matchedTags.map(tag => `<span class="pill">บน M4 ${tag}</span>`)
       ];
 
-      document.getElementById("statusBox").innerHTML = exact
-        ? `<div class="actual"><div class="actual-top"><span>เลขที่บันทึกไว้ ${exact.label}</span><strong>${exact.last2}</strong></div><div class="matched-line">${allPills.length ? `สอดคล้องกับ: ${allPills.join("")}` : "อยู่นอกกรอบทั้ง 4 โหมด"}</div></div>`
-        : `<div class="upcoming"><span><strong>${isFuture ? "รอบที่รอการบันทึก (ล็อกฐานล่าสุด)" : "ไม่พบรอบในฐาน"}</strong> · ฐานล่าสุด <strong>${anchor.last2}</strong> (${anchor.label})</span><span class="muted" style="color:#fef9c3;">ความครอบคลุม M1: ${cov}/${evalCount}</span></div>`;
+      const dualCov = (() => {
+        const usable = draws.filter(d => d.sortKey < sortKey);
+        let bothOrEither = 0, total = 0;
+        for (let i = 5; i < usable.length; i++) {
+          total++;
+          const hTail = usable.slice(0, i);
+          const hTop = hTail.map(x => ({ ...x, last2: x.first2 || x.last2 }));
+          const tgt = usable[i];
+          const hitT = FORMULAS.some(f => f.fn(hTail, tgt).includes(tgt.last2));
+          const hitG = FORMULAS.some(f => f.fn(hTop, tgt).includes(tgt.first2));
+          if (hitT || hitG) bothOrEither++;
+        }
+        return { bothOrEither, total };
+      })();
 
-      renderGrid("combinedGrid", combRanked, exactNum, x => `${x.from.join("+")} · ${x.score.toFixed(1)}`);
-      renderGrid("lab1Grid", l1Ranked, exactNum, x => `ชน ${x.votes} · ${x.score.toFixed(1)}`);
-      renderGrid("lab2Grid", l2Ranked, exactNum, x => `${[...x.tags].join("/")} · ${x.score.toFixed(1)}`);
-      renderGrid("lab3Grid", l3Data.ranked, exactNum, x => `รวม ${x.sum} · ${PARITY_LABEL[x.parity]}`);
-      renderGrid("lab4Grid", l4Data.ranked, exactNum, x => `${x.tags.slice(0,2).join("·") || `รอบ ${x.gap}`}`);
+      document.getElementById("statusBox").innerHTML = exactDraw
+        ? `<div class="actual"><div class="actual-top"><span>เลขที่บันทึกไว้ ${exactDraw.label} (บน / ล่าง)</span><strong>${exactDraw.first2} · ${exactDraw.last2}</strong></div><div class="matched-line">${allPills.length ? `สอดคล้องกับ: ${allPills.join("")}` : "อยู่นอกกรอบทั้ง 4 โหมด"}</div></div>`
+        : `<div class="upcoming"><span><strong>${isFuture ? "รอบที่รอการบันทึก (ล็อกฐานล่าสุด)" : "ไม่พบรอบในฐาน"}</strong> · ฐานล่าสุด <strong>${anchorDraw.first2},${anchorDraw.last2}</strong> (${anchorDraw.label})</span><span class="muted" style="color:#fef9c3;">ความครอบคลุม 2 รางวัล M1: ${dualCov.bothOrEither}/${dualCov.total} (${((dualCov.bothOrEither/Math.max(1,dualCov.total))*100).toFixed(1)}%)</span></div>`;
 
-      document.getElementById("l3AvgSum").textContent = l3Data.avg5;
-      document.getElementById("l3TargetSum").textContent = `${l3Data.targetSum} (±2)`;
-      document.getElementById("l3TargetParity").textContent = PARITY_LABEL[l3Data.dueParity];
-      document.getElementById("l4TopTens").textContent = l4Data.topTens.join(", ");
-      document.getElementById("l4TopUnits").textContent = l4Data.topUnits.join(", ");
-      document.getElementById("l4DueGap").textContent = l4Data.maxGapItem ? `${l4Data.maxGapItem.num} (${l4Data.maxGapItem.gap})` : "-";
+      renderDualGrid("combinedGrid", resTail.combRanked, resTop.combRanked, hitSet, (t, g) => `ล่าง ${t.score.toFixed(0)} · บน ${g.score.toFixed(0)}`);
+      renderDualGrid("lab1Grid", resTail.l1Ranked, resTop.l1Ranked, hitSet, (t, g) => `ชน ${t.votes}/${g.votes} · ${t.score.toFixed(0)}/${g.score.toFixed(0)}`);
+      renderDualGrid("lab2Grid", resTail.l2Ranked, resTop.l2Ranked, hitSet, (t, g) => `${[...t.tags][0]||"-"} / ${[...g.tags][0]||"-"}`);
+      renderDualGrid("lab3Grid", resTail.l3Data.ranked, resTop.l3Data.ranked, hitSet, (t, g) => `รวม ${t.sum}/${g.sum}`);
+      renderDualGrid("lab4Grid", resTail.l4Data.ranked, resTop.l4Data.ranked, hitSet, (t, g) => `รอบ ${t.gap}/${g.gap}`);
+
+      document.getElementById("l3AvgSum").textContent = `${resTail.l3Data.avg5} / ${resTop.l3Data.avg5}`;
+      document.getElementById("l3TargetSum").textContent = `${resTail.l3Data.targetSum} / ${resTop.l3Data.targetSum}`;
+      document.getElementById("l3TargetParity").textContent = `${PARITY_LABEL[resTail.l3Data.dueParity]} · ${PARITY_LABEL[resTop.l3Data.dueParity]}`;
+      document.getElementById("l4TopTens").textContent = `ล่าง ${resTail.l4Data.topTens.join(",")} | บน ${resTop.l4Data.topTens.join(",")}`;
+      document.getElementById("l4TopUnits").textContent = `ล่าง ${resTail.l4Data.topUnits.join(",")} | บน ${resTop.l4Data.topUnits.join(",")}`;
+      document.getElementById("l4DueGap").textContent = `${resTail.l4Data.maxGapItem ? resTail.l4Data.maxGapItem.num : "-"} / ${resTop.l4Data.maxGapItem ? resTop.l4Data.maxGapItem.num : "-"}`;
 
       document.getElementById("combinedNote").textContent = isFuture
-        ? `อิงฐานล่าสุด ${anchor.label} (${anchor.last2}) · ปรับน้ำหนักตามรอบ (เฟส ${futurePhase + 1}/4)`
-        : "คำนวณจากฐานข้อมูลก่อนรอบที่เลือกเท่านั้น";
+        ? `รูปแบบแสดงผล: (เลขท้าย 2 ตัว + 2 ตัวท้ายรางวัลที่ 1) · อิงฐานล่าสุด ${anchorDraw.label} (${anchorDraw.first2},${anchorDraw.last2}) · เฟส ${resTail.futurePhase + 1}/4`
+        : "รูปแบบแสดงผล: (เลขท้าย 2 ตัว + 2 ตัวท้ายรางวัลที่ 1) · คำนวณจากฐานข้อมูลก่อนรอบที่เลือกเท่านั้น";
 
-      document.getElementById("lab1Details").innerHTML = exact
-        ? (matchedL1.length ? matchedL1.map(f => `<div class="d-row"><strong>แบบที่ ${f.no} (${f.name})</strong><br>${f.picks.map(n=>`<span class="chip-sm ${n===exact.last2?"hit":""}">${n}</span>`).join("")}</div>`).join("") : `<div class="d-row muted">ไม่มีแบบจำลองที่สอดคล้อง</div>`)
-        : l1Ranked.slice(0,5).map(x => `<div class="d-row"><strong>เลข ${x.num}</strong> — แบบที่: ${x.formulas.join(", ")}</div>`).join("");
+      document.getElementById("lab1Details").innerHTML = exactDraw
+        ? [
+            ...resTail.matchedL1.map(f => `<div class="d-row"><strong>[ล่าง] แบบที่ ${f.no} (${f.name})</strong><br>${f.picks.map(n=>`<span class="chip-sm ${n===exactDraw.last2?"hit":""}">${n}</span>`).join("")}</div>`),
+            ...resTop.matchedL1.map(f => `<div class="d-row"><strong>[รางวัลที่ 1] แบบที่ ${f.no} (${f.name})</strong><br>${f.picks.map(n=>`<span class="chip-sm ${n===exactDraw.first2?"hit":""}">${n}</span>`).join("")}</div>`)
+          ].join("") || `<div class="d-row muted">ไม่มีแบบจำลองที่สอดคล้อง</div>`
+        : resTail.l1Ranked.slice(0,5).map((x, idx) => {
+            const g = resTop.l1Ranked[idx];
+            return `<div class="d-row"><strong>คู่ที่ ${idx+1}: ล่าง ${x.num} + บน ${g ? g.num : "--"}</strong> — แบบที่ (ล่าง): ${x.formulas.join(", ")} | (บน): ${g ? g.formulas.join(", ") : "-"}</div>`;
+          }).join("");
 
       document.getElementById("lab2Details").innerHTML =
-        (matchedL2.length ? `<div class="d-row"><strong>ชั้นที่เชื่อมโยง:</strong> ${matchedL2.join(", ")}</div>` : "") +
-        (exactHistory.length ? exactHistory.slice(-8).reverse().map(l => `<div class="d-row">${l}</div>`).join("") : `<div class="d-row muted">ไม่มีประวัติความต่อเนื่องตรงตัว</div>`);
+        (resTail.matchedL2.length ? `<div class="d-row"><strong>[ล่าง] ชั้นที่เชื่อมโยง:</strong> ${resTail.matchedL2.join(", ")}</div>` : "") +
+        (resTop.matchedL2.length ? `<div class="d-row"><strong>[รางวัลที่ 1] ชั้นที่เชื่อมโยง:</strong> ${resTop.matchedL2.join(", ")}</div>` : "") +
+        (resTail.exactHistory.length ? resTail.exactHistory.slice(-5).reverse().map(l => `<div class="d-row">[ล่าง] ${l}</div>`).join("") : "") +
+        (resTop.exactHistory.length ? resTop.exactHistory.slice(-5).reverse().map(l => `<div class="d-row">[บน] ${l}</div>`).join("") : "") ||
+        `<div class="d-row muted">ไม่มีประวัติความต่อเนื่องตรงตัว</div>`;
 
       document.getElementById("lab3Details").innerHTML =
-        `<div class="d-row">สัดส่วนคู่-คี่ (20 รอบล่าสุด): ` + Object.entries(l3Data.parityCount).map(([k,v])=>`<strong>${PARITY_LABEL[k]}</strong> ${v}`).join(" · ") + `</div>`;
+        `<div class="d-row">[ล่าง] สัดส่วนคู่-คี่ (20 รอบ): ` + Object.entries(resTail.l3Data.parityCount).map(([k,v])=>`<strong>${PARITY_LABEL[k]}</strong> ${v}`).join(" · ") + `</div>` +
+        `<div class="d-row">[รางวัลที่ 1] สัดส่วนคู่-คี่ (20 รอบ): ` + Object.entries(resTop.l3Data.parityCount).map(([k,v])=>`<strong>${PARITY_LABEL[k]}</strong> ${v}`).join(" · ") + `</div>`;
 
       document.getElementById("lab4Details").innerHTML =
-        `<div class="d-row">หลักสิบเด่น: ` + Object.entries(l4Data.tenFreq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([d,c])=>`<strong>${d}</strong> (${c})`).join(" · ") +
-        `</div><div class="d-row">หลักหน่วยเด่น: ` + Object.entries(l4Data.unitFreq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([d,c])=>`<strong>${d}</strong> (${c})`).join(" · ") + `</div>`;
+        `<div class="d-row">[ล่าง] หลักสิบเด่น: ` + Object.entries(resTail.l4Data.tenFreq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([d,c])=>`<strong>${d}</strong> (${c})`).join(" · ") +
+        `</div><div class="d-row">[รางวัลที่ 1] หลักสิบเด่น: ` + Object.entries(resTop.l4Data.tenFreq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([d,c])=>`<strong>${d}</strong> (${c})`).join(" · ") + `</div>`;
     }
 
     async function initApp() {
@@ -801,17 +847,23 @@
       const mMonthIdx = +document.getElementById("mMonth").value - 1;
       const mYearBE = +document.getElementById("mYearBE").value;
       const numRaw = (document.getElementById("manualNum").value || "").replace(/\D/g, "");
+      const topRaw = (document.getElementById("manualTopNum").value || "").replace(/\D/g, "");
       if (numRaw.length !== 2) {
-        alert("กรุณากรอกเลขมงคล 2 หลัก (00–99)");
+        alert("กรุณากรอกเลขท้าย 2 ตัว (ล่าง) 2 หลัก (00–99)");
+        return;
+      }
+      if (topRaw && topRaw.length !== 2) {
+        alert("กรุณากรอก 2 ตัวท้ายรางวัลที่ 1 ให้ครบ 2 หลัก (00–99)");
         return;
       }
       const label = `${pad2(mDay)} ${MONTHS_TH[mMonthIdx]} ${mYearBE}`;
-      const parsed = parseItem([label, numRaw]);
+      const parsed = parseItem([label, numRaw, topRaw || numRaw]);
       if (!parsed) return;
       localDraws = localDraws.filter(x => x.sortKey !== parsed.sortKey);
       localDraws.push(parsed);
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(localDraws.map(x => ({ label: x.label, last2: x.last2 }))));
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(localDraws.map(x => ({ label: x.label, last2: x.last2, first2: x.first2 }))));
       document.getElementById("manualNum").value = "";
+      document.getElementById("manualTopNum").value = "";
       rebuildDraws();
       render();
     });
