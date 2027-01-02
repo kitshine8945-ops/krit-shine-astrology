@@ -1,42 +1,1290 @@
 {
-  "updated_at": "2026-12-16T16:30:00+07:00",
-  "source": "krit-shine-base-9y",
+  "meta": {
+    "updatedAt": "2027-01-02",
+    "totalDraws": 213,
+    "latestRound": "02 ม.ค. 2570",
+    "latestDisplay": "06,52 (02 ม.ค. 2570)",
+    "nextRound": "17 ม.ค. 2570",
+    "nextWeekday": "อาทิตย์"
+  },
   "draws": [
-    {"label":"17 ม.ค. 2561","last2":"50","verified":true},{"label":"01 ก.พ. 2561","last2":"39","verified":true},{"label":"16 ก.พ. 2561","last2":"39","verified":true},{"label":"02 มี.ค. 2561","last2":"29","verified":true},{"label":"16 มี.ค. 2561","last2":"82","verified":true},{"label":"01 เม.ย. 2561","last2":"85","verified":true},
-    {"label":"16 เม.ย. 2561","last2":"60","verified":true},{"label":"02 พ.ค. 2561","last2":"85","verified":true},{"label":"16 พ.ค. 2561","last2":"20","verified":true},{"label":"01 มิ.ย. 2561","last2":"95","verified":true},{"label":"16 มิ.ย. 2561","last2":"46","verified":true},{"label":"01 ก.ค. 2561","last2":"83","verified":true},
-    {"label":"16 ก.ค. 2561","last2":"27","verified":true},{"label":"01 ส.ค. 2561","last2":"78","verified":true},{"label":"16 ส.ค. 2561","last2":"10","verified":true},{"label":"01 ก.ย. 2561","last2":"26","verified":true},{"label":"16 ก.ย. 2561","last2":"79","verified":true},{"label":"01 ต.ค. 2561","last2":"99","verified":true},
-    {"label":"16 ต.ค. 2561","last2":"93","verified":true},{"label":"01 พ.ย. 2561","last2":"58","verified":true},{"label":"16 พ.ย. 2561","last2":"16","verified":true},{"label":"01 ธ.ค. 2561","last2":"67","verified":true},{"label":"16 ธ.ค. 2561","last2":"62","verified":true},{"label":"30 ธ.ค. 2561","last2":"02","verified":true},
-    {"label":"17 ม.ค. 2562","last2":"65","verified":true},{"label":"01 ก.พ. 2562","last2":"04","verified":true},{"label":"16 ก.พ. 2562","last2":"56","verified":true},{"label":"01 มี.ค. 2562","last2":"65","verified":true},{"label":"16 มี.ค. 2562","last2":"64","verified":true},{"label":"01 เม.ย. 2562","last2":"52","verified":true},
-    {"label":"16 เม.ย. 2562","last2":"23","verified":true},{"label":"02 พ.ค. 2562","last2":"25","verified":true},{"label":"16 พ.ค. 2562","last2":"71","verified":true},{"label":"01 มิ.ย. 2562","last2":"46","verified":true},{"label":"16 มิ.ย. 2562","last2":"29","verified":true},{"label":"01 ก.ค. 2562","last2":"86","verified":true},
-    {"label":"15 ก.ค. 2562","last2":"88","verified":true},{"label":"01 ส.ค. 2562","last2":"58","verified":true},{"label":"16 ส.ค. 2562","last2":"89","verified":true},{"label":"01 ก.ย. 2562","last2":"20","verified":true},{"label":"16 ก.ย. 2562","last2":"85","verified":true},{"label":"01 ต.ค. 2562","last2":"59","verified":true},
-    {"label":"16 ต.ค. 2562","last2":"15","verified":true},{"label":"01 พ.ย. 2562","last2":"79","verified":true},{"label":"16 พ.ย. 2562","last2":"32","verified":true},{"label":"01 ธ.ค. 2562","last2":"81","verified":true},{"label":"16 ธ.ค. 2562","last2":"97","verified":true},{"label":"30 ธ.ค. 2562","last2":"81","verified":true},
-    {"label":"17 ม.ค. 2563","last2":"68","verified":true},{"label":"01 ก.พ. 2563","last2":"06","verified":true},{"label":"16 ก.พ. 2563","last2":"94","verified":true},{"label":"01 มี.ค. 2563","last2":"98","verified":true},{"label":"16 มี.ค. 2563","last2":"77","verified":true},{"label":"16 พ.ค. 2563","last2":"22","verified":true},
-    {"label":"01 มิ.ย. 2563","last2":"24","verified":true},{"label":"16 มิ.ย. 2563","last2":"64","verified":true},{"label":"01 ก.ค. 2563","last2":"83","verified":true},{"label":"16 ก.ค. 2563","last2":"53","verified":true},{"label":"01 ส.ค. 2563","last2":"92","verified":true},{"label":"16 ส.ค. 2563","last2":"88","verified":true},
-    {"label":"01 ก.ย. 2563","last2":"98","verified":true},{"label":"16 ก.ย. 2563","last2":"57","verified":true},{"label":"01 ต.ค. 2563","last2":"59","verified":true},{"label":"16 ต.ค. 2563","last2":"38","verified":true},{"label":"01 พ.ย. 2563","last2":"40","verified":true},{"label":"16 พ.ย. 2563","last2":"46","verified":true},
-    {"label":"01 ธ.ค. 2563","last2":"84","verified":true},{"label":"16 ธ.ค. 2563","last2":"70","verified":true},{"label":"30 ธ.ค. 2563","last2":"19","verified":true},
-    {"label":"17 ม.ค. 2564","last2":"15","verified":true},{"label":"01 ก.พ. 2564","last2":"97","verified":true},{"label":"16 ก.พ. 2564","last2":"39","verified":true},{"label":"01 มี.ค. 2564","last2":"73","verified":true},{"label":"16 มี.ค. 2564","last2":"19","verified":true},{"label":"01 เม.ย. 2564","last2":"05","verified":true},
-    {"label":"16 เม.ย. 2564","last2":"56","verified":true},{"label":"02 พ.ค. 2564","last2":"18","verified":true},{"label":"16 พ.ค. 2564","last2":"14","verified":true},{"label":"01 มิ.ย. 2564","last2":"45","verified":true},{"label":"16 มิ.ย. 2564","last2":"17","verified":true},{"label":"01 ก.ค. 2564","last2":"29","verified":true},
-    {"label":"16 ก.ค. 2564","last2":"70","verified":true},{"label":"01 ส.ค. 2564","last2":"69","verified":true},{"label":"16 ส.ค. 2564","last2":"23","verified":true},{"label":"01 ก.ย. 2564","last2":"79","verified":true},{"label":"16 ก.ย. 2564","last2":"90","verified":true},{"label":"01 ต.ค. 2564","last2":"83","verified":true},
-    {"label":"16 ต.ค. 2564","last2":"38","verified":true},{"label":"01 พ.ย. 2564","last2":"95","verified":true},{"label":"16 พ.ย. 2564","last2":"57","verified":true},{"label":"01 ธ.ค. 2564","last2":"82","verified":true},{"label":"16 ธ.ค. 2564","last2":"83","verified":true},{"label":"30 ธ.ค. 2564","last2":"36","verified":true},
-    {"label":"17 ม.ค. 2565","last2":"92","verified":true},{"label":"01 ก.พ. 2565","last2":"30","verified":true},{"label":"17 ก.พ. 2565","last2":"57","verified":true},{"label":"01 มี.ค. 2565","last2":"07","verified":true},{"label":"16 มี.ค. 2565","last2":"03","verified":true},{"label":"01 เม.ย. 2565","last2":"10","verified":true},
-    {"label":"16 เม.ย. 2565","last2":"58","verified":true},{"label":"02 พ.ค. 2565","last2":"09","verified":true},{"label":"16 พ.ค. 2565","last2":"06","verified":true},{"label":"01 มิ.ย. 2565","last2":"02","verified":true},{"label":"16 มิ.ย. 2565","last2":"92","verified":true},{"label":"01 ก.ค. 2565","last2":"61","verified":true},
-    {"label":"16 ก.ค. 2565","last2":"53","verified":true},{"label":"01 ส.ค. 2565","last2":"14","verified":true},{"label":"16 ส.ค. 2565","last2":"42","verified":true},{"label":"01 ก.ย. 2565","last2":"83","verified":true},{"label":"16 ก.ย. 2565","last2":"75","verified":true},{"label":"01 ต.ค. 2565","last2":"50","verified":true},
-    {"label":"16 ต.ค. 2565","last2":"15","verified":true},{"label":"01 พ.ย. 2565","last2":"70","verified":true},{"label":"16 พ.ย. 2565","last2":"64","verified":true},{"label":"01 ธ.ค. 2565","last2":"08","verified":true},{"label":"16 ธ.ค. 2565","last2":"14","verified":true},{"label":"30 ธ.ค. 2565","last2":"58","verified":true},
-    {"label":"17 ม.ค. 2566","last2":"47","verified":true},{"label":"01 ก.พ. 2566","last2":"92","verified":true},{"label":"16 ก.พ. 2566","last2":"80","verified":true},{"label":"01 มี.ค. 2566","last2":"55","verified":true},{"label":"16 มี.ค. 2566","last2":"73","verified":true},{"label":"01 เม.ย. 2566","last2":"99","verified":true},
-    {"label":"16 เม.ย. 2566","last2":"71","verified":true},{"label":"02 พ.ค. 2566","last2":"65","verified":true},{"label":"16 พ.ค. 2566","last2":"99","verified":true},{"label":"01 มิ.ย. 2566","last2":"09","verified":true},{"label":"16 มิ.ย. 2566","last2":"30","verified":true},{"label":"01 ก.ค. 2566","last2":"16","verified":true},
-    {"label":"16 ก.ค. 2566","last2":"62","verified":true},{"label":"31 ก.ค. 2566","last2":"11","verified":true},{"label":"16 ส.ค. 2566","last2":"67","verified":true},{"label":"01 ก.ย. 2566","last2":"91","verified":true},{"label":"16 ก.ย. 2566","last2":"46","verified":true},{"label":"01 ต.ค. 2566","last2":"66","verified":true},
-    {"label":"16 ต.ค. 2566","last2":"44","verified":true},{"label":"01 พ.ย. 2566","last2":"63","verified":true},{"label":"16 พ.ย. 2566","last2":"14","verified":true},{"label":"01 ธ.ค. 2566","last2":"91","verified":true},{"label":"16 ธ.ค. 2566","last2":"85","verified":true},{"label":"30 ธ.ค. 2566","last2":"89","verified":true},
-    {"label":"17 ม.ค. 2567","last2":"61","verified":true},{"label":"01 ก.พ. 2567","last2":"09","verified":true},{"label":"16 ก.พ. 2567","last2":"43","verified":true},{"label":"01 มี.ค. 2567","last2":"79","verified":true},{"label":"16 มี.ค. 2567","last2":"78","verified":true},{"label":"01 เม.ย. 2567","last2":"90","verified":true},
-    {"label":"16 เม.ย. 2567","last2":"79","verified":true},{"label":"02 พ.ค. 2567","last2":"17","verified":true},{"label":"16 พ.ค. 2567","last2":"60","verified":true},{"label":"01 มิ.ย. 2567","last2":"42","verified":true},{"label":"16 มิ.ย. 2567","last2":"31","verified":true},{"label":"01 ก.ค. 2567","last2":"89","verified":true},
-    {"label":"16 ก.ค. 2567","last2":"21","verified":true},{"label":"01 ส.ค. 2567","last2":"46","verified":true},{"label":"16 ส.ค. 2567","last2":"28","verified":true},{"label":"01 ก.ย. 2567","last2":"94","verified":true},{"label":"16 ก.ย. 2567","last2":"37","verified":true},{"label":"01 ต.ค. 2567","last2":"59","verified":true},
-    {"label":"16 ต.ค. 2567","last2":"00","verified":true},{"label":"01 พ.ย. 2567","last2":"32","verified":true},{"label":"16 พ.ย. 2567","last2":"38","verified":true},{"label":"01 ธ.ค. 2567","last2":"61","verified":true},{"label":"16 ธ.ค. 2567","last2":"21","verified":true},
-    {"label":"02 ม.ค. 2568","last2":"51","verified":true},{"label":"17 ม.ค. 2568","last2":"23","verified":true},{"label":"01 ก.พ. 2568","last2":"51","verified":true},{"label":"16 ก.พ. 2568","last2":"50","verified":true},{"label":"01 มี.ค. 2568","last2":"54","verified":true},{"label":"16 มี.ค. 2568","last2":"32","verified":true},
-    {"label":"01 เม.ย. 2568","last2":"36","verified":true},{"label":"16 เม.ย. 2568","last2":"85","verified":true},{"label":"02 พ.ค. 2568","last2":"06","verified":true},{"label":"16 พ.ค. 2568","last2":"87","verified":true},{"label":"01 มิ.ย. 2568","last2":"20","verified":true},{"label":"16 มิ.ย. 2568","last2":"06","verified":true},
-    {"label":"01 ก.ค. 2568","last2":"91","verified":true},{"label":"16 ก.ค. 2568","last2":"26","verified":true},{"label":"01 ส.ค. 2568","last2":"50","verified":true},{"label":"16 ส.ค. 2568","last2":"63","verified":true},{"label":"01 ก.ย. 2568","last2":"31","verified":true},{"label":"16 ก.ย. 2568","last2":"58","verified":true},
-    {"label":"01 ต.ค. 2568","last2":"77","verified":true},{"label":"16 ต.ค. 2568","last2":"61","verified":true},{"label":"01 พ.ย. 2568","last2":"87","verified":true},{"label":"16 พ.ย. 2568","last2":"37","verified":true},{"label":"01 ธ.ค. 2568","last2":"22","verified":true},{"label":"16 ธ.ค. 2568","last2":"52","verified":true},
-    {"label":"02 ม.ค. 2569","last2":"16","verified":true},{"label":"17 ม.ค. 2569","last2":"02","verified":true},{"label":"01 ก.พ. 2569","last2":"48","verified":true},{"label":"16 ก.พ. 2569","last2":"07","verified":true},{"label":"01 มี.ค. 2569","last2":"06","verified":true},{"label":"16 มี.ค. 2569","last2":"64","verified":true},
-    {"label":"01 เม.ย. 2569","last2":"47","verified":true},{"label":"16 เม.ย. 2569","last2":"77","verified":true},{"label":"02 พ.ค. 2569","last2":"43","verified":true},{"label":"16 พ.ค. 2569","last2":"08","verified":true},{"label":"01 มิ.ย. 2569","last2":"95","verified":true},{"label":"16 มิ.ย. 2569","last2":"48","verified":true},
-    {"label":"01 ก.ค. 2569","last2":"62","verified":true},{"label":"16 ก.ค. 2569","last2":"71","verified":true},{"label":"01 ส.ค. 2569","last2":"69","verified":true},{"label":"16 ส.ค. 2569","last2":"53","verified":true},{"label":"01 ก.ย. 2569","last2":"04","verified":true},{"label":"16 ก.ย. 2569","last2":"64","verified":true},
-    {"label":"01 ต.ค. 2569","last2":"70","verified":true},{"label":"16 ต.ค. 2569","last2":"48","verified":true},{"label":"01 พ.ย. 2569","last2":"85","verified":true},{"label":"16 พ.ย. 2569","last2":"06","verified":true},{"label":"01 ธ.ค. 2569","last2":"83","verified":true},{"label":"16 ธ.ค. 2569","last2":"01","verified":true}
+    {
+      "label": "17 ม.ค. 2561",
+      "last2": "50",
+      "first2": "23",
+      "firstPrize": "203823"
+    },
+    {
+      "label": "01 ก.พ. 2561",
+      "last2": "31",
+      "first2": "53",
+      "firstPrize": "026853"
+    },
+    {
+      "label": "16 ก.พ. 2561",
+      "last2": "39",
+      "first2": "15",
+      "firstPrize": "309915"
+    },
+    {
+      "label": "02 มี.ค. 2561",
+      "last2": "29",
+      "first2": "15",
+      "firstPrize": "759415"
+    },
+    {
+      "label": "16 มี.ค. 2561",
+      "last2": "82",
+      "first2": "59",
+      "firstPrize": "218559"
+    },
+    {
+      "label": "01 เม.ย. 2561",
+      "last2": "85",
+      "first2": "73",
+      "firstPrize": "412073"
+    },
+    {
+      "label": "16 เม.ย. 2561",
+      "last2": "60",
+      "first2": "29",
+      "firstPrize": "739229"
+    },
+    {
+      "label": "02 พ.ค. 2561",
+      "last2": "85",
+      "first2": "38",
+      "firstPrize": "248038"
+    },
+    {
+      "label": "16 พ.ค. 2561",
+      "last2": "20",
+      "first2": "29",
+      "firstPrize": "075629"
+    },
+    {
+      "label": "01 มิ.ย. 2561",
+      "last2": "95",
+      "first2": "17",
+      "firstPrize": "988117"
+    },
+    {
+      "label": "16 มิ.ย. 2561",
+      "last2": "46",
+      "first2": "31",
+      "firstPrize": "223131"
+    },
+    {
+      "label": "01 ก.ค. 2561",
+      "last2": "83",
+      "first2": "23",
+      "firstPrize": "963623"
+    },
+    {
+      "label": "16 ก.ค. 2561",
+      "last2": "27",
+      "first2": "24",
+      "firstPrize": "596324"
+    },
+    {
+      "label": "01 ส.ค. 2561",
+      "last2": "78",
+      "first2": "02",
+      "firstPrize": "386602"
+    },
+    {
+      "label": "16 ส.ค. 2561",
+      "last2": "10",
+      "first2": "17",
+      "firstPrize": "586117"
+    },
+    {
+      "label": "01 ก.ย. 2561",
+      "last2": "26",
+      "first2": "10",
+      "firstPrize": "734510"
+    },
+    {
+      "label": "16 ก.ย. 2561",
+      "last2": "79",
+      "first2": "60",
+      "firstPrize": "149760"
+    },
+    {
+      "label": "01 ต.ค. 2561",
+      "last2": "99",
+      "first2": "43",
+      "firstPrize": "452643"
+    },
+    {
+      "label": "16 ต.ค. 2561",
+      "last2": "93",
+      "first2": "15",
+      "firstPrize": "200515"
+    },
+    {
+      "label": "01 พ.ย. 2561",
+      "last2": "58",
+      "first2": "40",
+      "firstPrize": "149840"
+    },
+    {
+      "label": "16 พ.ย. 2561",
+      "last2": "16",
+      "first2": "03",
+      "firstPrize": "989903"
+    },
+    {
+      "label": "01 ธ.ค. 2561",
+      "last2": "67",
+      "first2": "40",
+      "firstPrize": "021840"
+    },
+    {
+      "label": "16 ธ.ค. 2561",
+      "last2": "62",
+      "first2": "64",
+      "firstPrize": "356564"
+    },
+    {
+      "label": "30 ธ.ค. 2561",
+      "last2": "02",
+      "first2": "67",
+      "firstPrize": "735867"
+    },
+    {
+      "label": "17 ม.ค. 2562",
+      "last2": "65",
+      "first2": "79",
+      "firstPrize": "197079"
+    },
+    {
+      "label": "01 ก.พ. 2562",
+      "last2": "04",
+      "first2": "34",
+      "firstPrize": "967134"
+    },
+    {
+      "label": "16 ก.พ. 2562",
+      "last2": "56",
+      "first2": "24",
+      "firstPrize": "074824"
+    },
+    {
+      "label": "01 มี.ค. 2562",
+      "last2": "65",
+      "first2": "50",
+      "firstPrize": "345650"
+    },
+    {
+      "label": "16 มี.ค. 2562",
+      "last2": "64",
+      "first2": "28",
+      "firstPrize": "724628"
+    },
+    {
+      "label": "01 เม.ย. 2562",
+      "last2": "52",
+      "first2": "67",
+      "firstPrize": "109767"
+    },
+    {
+      "label": "16 เม.ย. 2562",
+      "last2": "23",
+      "first2": "31",
+      "firstPrize": "570331"
+    },
+    {
+      "label": "02 พ.ค. 2562",
+      "last2": "25",
+      "first2": "24",
+      "firstPrize": "061324"
+    },
+    {
+      "label": "16 พ.ค. 2562",
+      "last2": "71",
+      "first2": "26",
+      "firstPrize": "962526"
+    },
+    {
+      "label": "01 มิ.ย. 2562",
+      "last2": "46",
+      "first2": "61",
+      "firstPrize": "516461"
+    },
+    {
+      "label": "16 มิ.ย. 2562",
+      "last2": "29",
+      "first2": "55",
+      "firstPrize": "174055"
+    },
+    {
+      "label": "01 ก.ค. 2562",
+      "last2": "86",
+      "first2": "47",
+      "firstPrize": "943647"
+    },
+    {
+      "label": "15 ก.ค. 2562",
+      "last2": "88",
+      "first2": "65",
+      "firstPrize": "369765"
+    },
+    {
+      "label": "01 ส.ค. 2562",
+      "last2": "58",
+      "first2": "06",
+      "firstPrize": "387006"
+    },
+    {
+      "label": "16 ส.ค. 2562",
+      "last2": "89",
+      "first2": "76",
+      "firstPrize": "775476"
+    },
+    {
+      "label": "01 ก.ย. 2562",
+      "last2": "20",
+      "first2": "87",
+      "firstPrize": "798787"
+    },
+    {
+      "label": "16 ก.ย. 2562",
+      "last2": "85",
+      "first2": "88",
+      "firstPrize": "340388"
+    },
+    {
+      "label": "01 ต.ค. 2562",
+      "last2": "59",
+      "first2": "97",
+      "firstPrize": "691197"
+    },
+    {
+      "label": "16 ต.ค. 2562",
+      "last2": "15",
+      "first2": "64",
+      "firstPrize": "812564"
+    },
+    {
+      "label": "01 พ.ย. 2562",
+      "last2": "79",
+      "first2": "75",
+      "firstPrize": "967375"
+    },
+    {
+      "label": "16 พ.ย. 2562",
+      "last2": "32",
+      "first2": "23",
+      "firstPrize": "017223"
+    },
+    {
+      "label": "01 ธ.ค. 2562",
+      "last2": "81",
+      "first2": "22",
+      "firstPrize": "453522"
+    },
+    {
+      "label": "16 ธ.ค. 2562",
+      "last2": "97",
+      "first2": "24",
+      "firstPrize": "529924"
+    },
+    {
+      "label": "30 ธ.ค. 2562",
+      "last2": "81",
+      "first2": "41",
+      "firstPrize": "510541"
+    },
+    {
+      "label": "17 ม.ค. 2563",
+      "last2": "68",
+      "first2": "74",
+      "firstPrize": "491774"
+    },
+    {
+      "label": "01 ก.พ. 2563",
+      "last2": "06",
+      "first2": "27",
+      "firstPrize": "589227"
+    },
+    {
+      "label": "16 ก.พ. 2563",
+      "last2": "94",
+      "first2": "03",
+      "firstPrize": "781403"
+    },
+    {
+      "label": "01 มี.ค. 2563",
+      "last2": "98",
+      "first2": "38",
+      "firstPrize": "875938"
+    },
+    {
+      "label": "16 มี.ค. 2563",
+      "last2": "77",
+      "first2": "46",
+      "firstPrize": "503446"
+    },
+    {
+      "label": "01 เม.ย. 2563",
+      "last2": "22",
+      "first2": "95",
+      "firstPrize": "051095"
+    },
+    {
+      "label": "01 มิ.ย. 2563",
+      "last2": "24",
+      "first2": "67",
+      "firstPrize": "831567"
+    },
+    {
+      "label": "16 มิ.ย. 2563",
+      "last2": "64",
+      "first2": "67",
+      "firstPrize": "516967"
+    },
+    {
+      "label": "01 ก.ค. 2563",
+      "last2": "83",
+      "first2": "58",
+      "firstPrize": "347258"
+    },
+    {
+      "label": "16 ก.ค. 2563",
+      "last2": "53",
+      "first2": "86",
+      "firstPrize": "873286"
+    },
+    {
+      "label": "01 ส.ค. 2563",
+      "last2": "92",
+      "first2": "91",
+      "firstPrize": "569391"
+    },
+    {
+      "label": "16 ส.ค. 2563",
+      "last2": "88",
+      "first2": "11",
+      "firstPrize": "945811"
+    },
+    {
+      "label": "01 ก.ย. 2563",
+      "last2": "98",
+      "first2": "97",
+      "firstPrize": "999997"
+    },
+    {
+      "label": "16 ก.ย. 2563",
+      "last2": "57",
+      "first2": "83",
+      "firstPrize": "244083"
+    },
+    {
+      "label": "01 ต.ค. 2563",
+      "last2": "59",
+      "first2": "93",
+      "firstPrize": "837893"
+    },
+    {
+      "label": "16 ต.ค. 2563",
+      "last2": "38",
+      "first2": "51",
+      "firstPrize": "286051"
+    },
+    {
+      "label": "01 พ.ย. 2563",
+      "last2": "40",
+      "first2": "04",
+      "firstPrize": "506404"
+    },
+    {
+      "label": "16 พ.ย. 2563",
+      "last2": "46",
+      "first2": "61",
+      "firstPrize": "972661"
+    },
+    {
+      "label": "01 ธ.ค. 2563",
+      "last2": "84",
+      "first2": "94",
+      "firstPrize": "100994"
+    },
+    {
+      "label": "16 ธ.ค. 2563",
+      "last2": "70",
+      "first2": "03",
+      "firstPrize": "201303"
+    },
+    {
+      "label": "30 ธ.ค. 2563",
+      "last2": "19",
+      "first2": "28",
+      "firstPrize": "803628"
+    },
+    {
+      "label": "17 ม.ค. 2564",
+      "last2": "15",
+      "first2": "95",
+      "firstPrize": "384395"
+    },
+    {
+      "label": "01 ก.พ. 2564",
+      "last2": "97",
+      "first2": "07",
+      "firstPrize": "912307"
+    },
+    {
+      "label": "16 ก.พ. 2564",
+      "last2": "39",
+      "first2": "03",
+      "firstPrize": "424603"
+    },
+    {
+      "label": "01 มี.ค. 2564",
+      "last2": "73",
+      "first2": "38",
+      "firstPrize": "835538"
+    },
+    {
+      "label": "16 มี.ค. 2564",
+      "last2": "19",
+      "first2": "22",
+      "firstPrize": "890422"
+    },
+    {
+      "label": "01 เม.ย. 2564",
+      "last2": "05",
+      "first2": "70",
+      "firstPrize": "472270"
+    },
+    {
+      "label": "16 เม.ย. 2564",
+      "last2": "56",
+      "first2": "87",
+      "firstPrize": "100787"
+    },
+    {
+      "label": "02 พ.ค. 2564",
+      "last2": "18",
+      "first2": "72",
+      "firstPrize": "501272"
+    },
+    {
+      "label": "16 พ.ค. 2564",
+      "last2": "14",
+      "first2": "79",
+      "firstPrize": "684579"
+    },
+    {
+      "label": "01 มิ.ย. 2564",
+      "last2": "45",
+      "first2": "72",
+      "firstPrize": "292972"
+    },
+    {
+      "label": "16 มิ.ย. 2564",
+      "last2": "17",
+      "first2": "61",
+      "firstPrize": "691861"
+    },
+    {
+      "label": "01 ก.ค. 2564",
+      "last2": "29",
+      "first2": "17",
+      "firstPrize": "713517"
+    },
+    {
+      "label": "16 ก.ค. 2564",
+      "last2": "70",
+      "first2": "25",
+      "firstPrize": "556725"
+    },
+    {
+      "label": "01 ส.ค. 2564",
+      "last2": "69",
+      "first2": "61",
+      "firstPrize": "910261"
+    },
+    {
+      "label": "16 ส.ค. 2564",
+      "last2": "23",
+      "first2": "50",
+      "firstPrize": "046750"
+    },
+    {
+      "label": "01 ก.ย. 2564",
+      "last2": "79",
+      "first2": "75",
+      "firstPrize": "114475"
+    },
+    {
+      "label": "16 ก.ย. 2564",
+      "last2": "90",
+      "first2": "35",
+      "firstPrize": "070935"
+    },
+    {
+      "label": "01 ต.ค. 2564",
+      "last2": "83",
+      "first2": "71",
+      "firstPrize": "578171"
+    },
+    {
+      "label": "16 ต.ค. 2564",
+      "last2": "38",
+      "first2": "72",
+      "firstPrize": "386372"
+    },
+    {
+      "label": "01 พ.ย. 2564",
+      "last2": "95",
+      "first2": "37",
+      "firstPrize": "045037"
+    },
+    {
+      "label": "16 พ.ย. 2564",
+      "last2": "57",
+      "first2": "61",
+      "firstPrize": "032761"
+    },
+    {
+      "label": "01 ธ.ค. 2564",
+      "last2": "82",
+      "first2": "58",
+      "firstPrize": "077258"
+    },
+    {
+      "label": "16 ธ.ค. 2564",
+      "last2": "83",
+      "first2": "35",
+      "firstPrize": "639235"
+    },
+    {
+      "label": "30 ธ.ค. 2564",
+      "last2": "36",
+      "first2": "68",
+      "firstPrize": "819068"
+    },
+    {
+      "label": "17 ม.ค. 2565",
+      "last2": "92",
+      "first2": "59",
+      "firstPrize": "880159"
+    },
+    {
+      "label": "01 ก.พ. 2565",
+      "last2": "30",
+      "first2": "08",
+      "firstPrize": "944308"
+    },
+    {
+      "label": "17 ก.พ. 2565",
+      "last2": "57",
+      "first2": "97",
+      "firstPrize": "098597"
+    },
+    {
+      "label": "01 มี.ค. 2565",
+      "last2": "07",
+      "first2": "05",
+      "firstPrize": "061905"
+    },
+    {
+      "label": "16 มี.ค. 2565",
+      "last2": "03",
+      "first2": "67",
+      "firstPrize": "737867"
+    },
+    {
+      "label": "01 เม.ย. 2565",
+      "last2": "10",
+      "first2": "18",
+      "firstPrize": "970618"
+    },
+    {
+      "label": "16 เม.ย. 2565",
+      "last2": "58",
+      "first2": "19",
+      "firstPrize": "395919"
+    },
+    {
+      "label": "02 พ.ค. 2565",
+      "last2": "09",
+      "first2": "42",
+      "firstPrize": "658642"
+    },
+    {
+      "label": "16 พ.ค. 2565",
+      "last2": "06",
+      "first2": "12",
+      "firstPrize": "155012"
+    },
+    {
+      "label": "01 มิ.ย. 2565",
+      "last2": "02",
+      "first2": "96",
+      "firstPrize": "319196"
+    },
+    {
+      "label": "16 มิ.ย. 2565",
+      "last2": "92",
+      "first2": "07",
+      "firstPrize": "361807"
+    },
+    {
+      "label": "01 ก.ค. 2565",
+      "last2": "61",
+      "first2": "17",
+      "firstPrize": "981417"
+    },
+    {
+      "label": "16 ก.ค. 2565",
+      "last2": "53",
+      "first2": "05",
+      "firstPrize": "620405"
+    },
+    {
+      "label": "01 ส.ค. 2565",
+      "last2": "14",
+      "first2": "94",
+      "firstPrize": "436594"
+    },
+    {
+      "label": "16 ส.ค. 2565",
+      "last2": "42",
+      "first2": "83",
+      "firstPrize": "331583"
+    },
+    {
+      "label": "01 ก.ย. 2565",
+      "last2": "83",
+      "first2": "32",
+      "firstPrize": "929332"
+    },
+    {
+      "label": "16 ก.ย. 2565",
+      "last2": "75",
+      "first2": "03",
+      "firstPrize": "943703"
+    },
+    {
+      "label": "01 ต.ค. 2565",
+      "last2": "50",
+      "first2": "69",
+      "firstPrize": "484669"
+    },
+    {
+      "label": "16 ต.ค. 2565",
+      "last2": "15",
+      "first2": "06",
+      "firstPrize": "613106"
+    },
+    {
+      "label": "01 พ.ย. 2565",
+      "last2": "70",
+      "first2": "06",
+      "firstPrize": "913106"
+    },
+    {
+      "label": "16 พ.ย. 2565",
+      "last2": "64",
+      "first2": "89",
+      "firstPrize": "121789"
+    },
+    {
+      "label": "01 ธ.ค. 2565",
+      "last2": "08",
+      "first2": "05",
+      "firstPrize": "375805"
+    },
+    {
+      "label": "16 ธ.ค. 2565",
+      "last2": "14",
+      "first2": "93",
+      "firstPrize": "845093"
+    },
+    {
+      "label": "30 ธ.ค. 2565",
+      "last2": "58",
+      "first2": "96",
+      "firstPrize": "157196"
+    },
+    {
+      "label": "17 ม.ค. 2566",
+      "last2": "47",
+      "first2": "19",
+      "firstPrize": "812519"
+    },
+    {
+      "label": "01 ก.พ. 2566",
+      "last2": "92",
+      "first2": "11",
+      "firstPrize": "297411"
+    },
+    {
+      "label": "16 ก.พ. 2566",
+      "last2": "80",
+      "first2": "17",
+      "firstPrize": "590417"
+    },
+    {
+      "label": "01 มี.ค. 2566",
+      "last2": "55",
+      "first2": "52",
+      "firstPrize": "417652"
+    },
+    {
+      "label": "16 มี.ค. 2566",
+      "last2": "73",
+      "first2": "73",
+      "firstPrize": "025873"
+    },
+    {
+      "label": "01 เม.ย. 2566",
+      "last2": "99",
+      "first2": "07",
+      "firstPrize": "087907"
+    },
+    {
+      "label": "16 เม.ย. 2566",
+      "last2": "71",
+      "first2": "06",
+      "firstPrize": "984906"
+    },
+    {
+      "label": "02 พ.ค. 2566",
+      "last2": "65",
+      "first2": "19",
+      "firstPrize": "843019"
+    },
+    {
+      "label": "16 พ.ค. 2566",
+      "last2": "99",
+      "first2": "03",
+      "firstPrize": "132903"
+    },
+    {
+      "label": "01 มิ.ย. 2566",
+      "last2": "09",
+      "first2": "72",
+      "firstPrize": "125272"
+    },
+    {
+      "label": "16 มิ.ย. 2566",
+      "last2": "30",
+      "first2": "72",
+      "firstPrize": "264872"
+    },
+    {
+      "label": "01 ก.ค. 2566",
+      "last2": "16",
+      "first2": "05",
+      "firstPrize": "922605"
+    },
+    {
+      "label": "16 ก.ค. 2566",
+      "last2": "62",
+      "first2": "30",
+      "firstPrize": "169530"
+    },
+    {
+      "label": "31 ก.ค. 2566",
+      "last2": "11",
+      "first2": "53",
+      "firstPrize": "260453"
+    },
+    {
+      "label": "16 ส.ค. 2566",
+      "last2": "67",
+      "first2": "82",
+      "firstPrize": "471782"
+    },
+    {
+      "label": "01 ก.ย. 2566",
+      "last2": "91",
+      "first2": "78",
+      "firstPrize": "915478"
+    },
+    {
+      "label": "16 ก.ย. 2566",
+      "last2": "46",
+      "first2": "12",
+      "firstPrize": "320812"
+    },
+    {
+      "label": "01 ต.ค. 2566",
+      "last2": "66",
+      "first2": "02",
+      "firstPrize": "727202"
+    },
+    {
+      "label": "16 ต.ค. 2566",
+      "last2": "44",
+      "first2": "46",
+      "firstPrize": "931446"
+    },
+    {
+      "label": "01 พ.ย. 2566",
+      "last2": "63",
+      "first2": "51",
+      "firstPrize": "743951"
+    },
+    {
+      "label": "16 พ.ย. 2566",
+      "last2": "14",
+      "first2": "90",
+      "firstPrize": "557990"
+    },
+    {
+      "label": "01 ธ.ค. 2566",
+      "last2": "91",
+      "first2": "97",
+      "firstPrize": "251097"
+    },
+    {
+      "label": "16 ธ.ค. 2566",
+      "last2": "85",
+      "first2": "57",
+      "firstPrize": "356757"
+    },
+    {
+      "label": "30 ธ.ค. 2566",
+      "last2": "89",
+      "first2": "44",
+      "firstPrize": "625544"
+    },
+    {
+      "label": "17 ม.ค. 2567",
+      "last2": "61",
+      "first2": "79",
+      "firstPrize": "105979"
+    },
+    {
+      "label": "01 ก.พ. 2567",
+      "last2": "09",
+      "first2": "63",
+      "firstPrize": "607063"
+    },
+    {
+      "label": "16 ก.พ. 2567",
+      "last2": "43",
+      "first2": "95",
+      "firstPrize": "941395"
+    },
+    {
+      "label": "01 มี.ค. 2567",
+      "last2": "79",
+      "first2": "03",
+      "firstPrize": "253603"
+    },
+    {
+      "label": "16 มี.ค. 2567",
+      "last2": "78",
+      "first2": "26",
+      "firstPrize": "997626"
+    },
+    {
+      "label": "01 เม.ย. 2567",
+      "last2": "90",
+      "first2": "81",
+      "firstPrize": "803481"
+    },
+    {
+      "label": "16 เม.ย. 2567",
+      "last2": "79",
+      "first2": "98",
+      "firstPrize": "943598"
+    },
+    {
+      "label": "02 พ.ค. 2567",
+      "last2": "17",
+      "first2": "16",
+      "firstPrize": "980116"
+    },
+    {
+      "label": "16 พ.ค. 2567",
+      "last2": "60",
+      "first2": "90",
+      "firstPrize": "205690"
+    },
+    {
+      "label": "01 มิ.ย. 2567",
+      "last2": "42",
+      "first2": "93",
+      "firstPrize": "530593"
+    },
+    {
+      "label": "16 มิ.ย. 2567",
+      "last2": "31",
+      "first2": "04",
+      "firstPrize": "518504"
+    },
+    {
+      "label": "01 ก.ค. 2567",
+      "last2": "89",
+      "first2": "03",
+      "firstPrize": "434503"
+    },
+    {
+      "label": "16 ก.ค. 2567",
+      "last2": "21",
+      "first2": "36",
+      "firstPrize": "367336"
+    },
+    {
+      "label": "01 ส.ค. 2567",
+      "last2": "46",
+      "first2": "41",
+      "firstPrize": "407041"
+    },
+    {
+      "label": "16 ส.ค. 2567",
+      "last2": "28",
+      "first2": "67",
+      "firstPrize": "095867"
+    },
+    {
+      "label": "01 ก.ย. 2567",
+      "last2": "94",
+      "first2": "06",
+      "firstPrize": "199606"
+    },
+    {
+      "label": "16 ก.ย. 2567",
+      "last2": "37",
+      "first2": "62",
+      "firstPrize": "608662"
+    },
+    {
+      "label": "01 ต.ค. 2567",
+      "last2": "59",
+      "first2": "65",
+      "firstPrize": "718665"
+    },
+    {
+      "label": "16 ต.ค. 2567",
+      "last2": "00",
+      "first2": "62",
+      "firstPrize": "482962"
+    },
+    {
+      "label": "01 พ.ย. 2567",
+      "last2": "32",
+      "first2": "44",
+      "firstPrize": "536044"
+    },
+    {
+      "label": "16 พ.ย. 2567",
+      "last2": "38",
+      "first2": "21",
+      "firstPrize": "187221"
+    },
+    {
+      "label": "01 ธ.ค. 2567",
+      "last2": "61",
+      "first2": "43",
+      "firstPrize": "669843"
+    },
+    {
+      "label": "16 ธ.ค. 2567",
+      "last2": "21",
+      "first2": "63",
+      "firstPrize": "097863"
+    },
+    {
+      "label": "02 ม.ค. 2568",
+      "last2": "51",
+      "first2": "09",
+      "firstPrize": "730209"
+    },
+    {
+      "label": "17 ม.ค. 2568",
+      "last2": "23",
+      "first2": "79",
+      "firstPrize": "807779"
+    },
+    {
+      "label": "01 ก.พ. 2568",
+      "last2": "51",
+      "first2": "00",
+      "firstPrize": "558700"
+    },
+    {
+      "label": "16 ก.พ. 2568",
+      "last2": "50",
+      "first2": "77",
+      "firstPrize": "847377"
+    },
+    {
+      "label": "01 มี.ค. 2568",
+      "last2": "54",
+      "first2": "94",
+      "firstPrize": "818894"
+    },
+    {
+      "label": "16 มี.ค. 2568",
+      "last2": "32",
+      "first2": "63",
+      "firstPrize": "757563"
+    },
+    {
+      "label": "01 เม.ย. 2568",
+      "last2": "36",
+      "first2": "87",
+      "firstPrize": "669687"
+    },
+    {
+      "label": "16 เม.ย. 2568",
+      "last2": "85",
+      "first2": "27",
+      "firstPrize": "266227"
+    },
+    {
+      "label": "02 พ.ค. 2568",
+      "last2": "06",
+      "first2": "88",
+      "firstPrize": "213388"
+    },
+    {
+      "label": "16 พ.ค. 2568",
+      "last2": "87",
+      "first2": "09",
+      "firstPrize": "251309"
+    },
+    {
+      "label": "01 มิ.ย. 2568",
+      "last2": "20",
+      "first2": "52",
+      "firstPrize": "559352"
+    },
+    {
+      "label": "16 มิ.ย. 2568",
+      "last2": "06",
+      "first2": "92",
+      "firstPrize": "507392"
+    },
+    {
+      "label": "01 ก.ค. 2568",
+      "last2": "91",
+      "first2": "46",
+      "firstPrize": "949246"
+    },
+    {
+      "label": "16 ก.ค. 2568",
+      "last2": "26",
+      "first2": "24",
+      "firstPrize": "245324"
+    },
+    {
+      "label": "01 ส.ค. 2568",
+      "last2": "50",
+      "first2": "52",
+      "firstPrize": "811852"
+    },
+    {
+      "label": "16 ส.ค. 2568",
+      "last2": "63",
+      "first2": "65",
+      "firstPrize": "994865"
+    },
+    {
+      "label": "01 ก.ย. 2568",
+      "last2": "31",
+      "first2": "56",
+      "firstPrize": "506356"
+    },
+    {
+      "label": "16 ก.ย. 2568",
+      "last2": "58",
+      "first2": "46",
+      "firstPrize": "074646"
+    },
+    {
+      "label": "01 ต.ค. 2568",
+      "last2": "77",
+      "first2": "78",
+      "firstPrize": "876978"
+    },
+    {
+      "label": "16 ต.ค. 2568",
+      "last2": "61",
+      "first2": "96",
+      "firstPrize": "059696"
+    },
+    {
+      "label": "01 พ.ย. 2568",
+      "last2": "87",
+      "first2": "98",
+      "firstPrize": "345898"
+    },
+    {
+      "label": "16 พ.ย. 2568",
+      "last2": "37",
+      "first2": "45",
+      "firstPrize": "458145"
+    },
+    {
+      "label": "01 ธ.ค. 2568",
+      "last2": "22",
+      "first2": "52",
+      "firstPrize": "461252"
+    },
+    {
+      "label": "16 ธ.ค. 2568",
+      "last2": "52",
+      "first2": "95",
+      "firstPrize": "763895"
+    },
+    {
+      "label": "02 ม.ค. 2569",
+      "last2": "16",
+      "first2": "06",
+      "firstPrize": "837706"
+    },
+    {
+      "label": "17 ม.ค. 2569",
+      "last2": "02",
+      "first2": "72",
+      "firstPrize": "878972"
+    },
+    {
+      "label": "01 ก.พ. 2569",
+      "last2": "48",
+      "first2": "29",
+      "firstPrize": "174629"
+    },
+    {
+      "label": "16 ก.พ. 2569",
+      "last2": "07",
+      "first2": "63",
+      "firstPrize": "340563"
+    },
+    {
+      "label": "01 มี.ค. 2569",
+      "last2": "06",
+      "first2": "66",
+      "firstPrize": "820866"
+    },
+    {
+      "label": "16 มี.ค. 2569",
+      "last2": "64",
+      "first2": "09",
+      "firstPrize": "833009"
+    },
+    {
+      "label": "01 เม.ย. 2569",
+      "last2": "47",
+      "first2": "14",
+      "firstPrize": "292514"
+    },
+    {
+      "label": "16 เม.ย. 2569",
+      "last2": "77",
+      "first2": "12",
+      "firstPrize": "309612"
+    },
+    {
+      "label": "02 พ.ค. 2569",
+      "last2": "43",
+      "first2": "77",
+      "firstPrize": "536077"
+    },
+    {
+      "label": "16 พ.ค. 2569",
+      "last2": "08",
+      "first2": "87",
+      "firstPrize": "107387"
+    },
+    {
+      "label": "01 มิ.ย. 2569",
+      "last2": "95",
+      "first2": "70",
+      "firstPrize": "173770"
+    },
+    {
+      "label": "16 มิ.ย. 2569",
+      "last2": "48",
+      "first2": "84",
+      "firstPrize": "287184"
+    },
+    {
+      "label": "01 ก.ค. 2569",
+      "last2": "62",
+      "first2": "95",
+      "firstPrize": "751495"
+    },
+    {
+      "label": "16 ก.ค. 2569",
+      "last2": "71",
+      "first2": "14",
+      "firstPrize": "639214"
+    },
+    {
+      "label": "01 ส.ค. 2569",
+      "last2": "69",
+      "first2": "79",
+      "firstPrize": "932479"
+    },
+    {
+      "label": "16 ส.ค. 2569",
+      "last2": "53",
+      "first2": "15",
+      "firstPrize": "004615"
+    },
+    {
+      "label": "01 ก.ย. 2569",
+      "last2": "04",
+      "first2": "12",
+      "firstPrize": "417212"
+    },
+    {
+      "label": "16 ก.ย. 2569",
+      "last2": "64",
+      "first2": "40",
+      "firstPrize": "730640"
+    },
+    {
+      "label": "01 ต.ค. 2569",
+      "last2": "70",
+      "first2": "01",
+      "firstPrize": "402701"
+    },
+    {
+      "label": "16 ต.ค. 2569",
+      "last2": "48",
+      "first2": "81",
+      "firstPrize": "011781"
+    },
+    {
+      "label": "01 พ.ย. 2569",
+      "last2": "85",
+      "first2": "24",
+      "firstPrize": "423224"
+    },
+    {
+      "label": "16 พ.ย. 2569",
+      "last2": "06",
+      "first2": "54",
+      "firstPrize": "645654"
+    },
+    {
+      "label": "01 ธ.ค. 2569",
+      "last2": "83",
+      "first2": "75",
+      "firstPrize": "272375"
+    },
+    {
+      "label": "17 ธ.ค. 2569",
+      "last2": "01",
+      "first2": "03",
+      "firstPrize": "605203"
+    },
+    {
+      "label": "02 ม.ค. 2570",
+      "last2": "52",
+      "first2": "06",
+      "firstPrize": "669906"
+    }
   ]
 }
