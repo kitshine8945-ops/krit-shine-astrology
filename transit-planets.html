@@ -1575,7 +1575,7 @@ function buildVipExecutiveSummaryCard(activeState) {
     },
     {
       label: 'จุดโฟกัสการเงิน & การงาน: ',
-      text: `ดาวการเงิน (${PLANET_ASTRO_MEANING[moneyLord].name}) เดินเข้าภพ${THAI_HOUSES[moneyHouse]} ส่วนดาวการงาน (${PLANET_ASTRO_MEANING[workLord].name}) เดินเข้าภพ${THAI_HOUSES[workHouse]} รายได้และภารกิจหลักจะขับเคลื่อนผ่านเรื่อง${THAI_HOUSES[moneyHouse]}และ${THAI_HOUSES[workHouse]}โดยตรง`,
+      text: `ดาวการเงิน (${PLANET_ASTRO_MEANING[moneyLord].name}) เดินเข้าภพ${THAI_HOUSES[moneyHouse]} ส่วนดาวการงาน (${PLANET_ASTRO_MEANING[workLord].name}) เดินเข้าภพ${THAI_HOUSES[workHouse]} รายได้และภารกิจหลักจะขับเคลื่อนผ่าน${moneyHouse === workHouse ? 'เรื่อง' + THAI_HOUSES[moneyHouse] : 'เรื่อง' + THAI_HOUSES[moneyHouse] + 'และ' + THAI_HOUSES[workHouse]}โดยตรง`,
       color: '#e2e8f0',
       labelColor: '#86efac'
     },
