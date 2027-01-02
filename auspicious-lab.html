@@ -691,19 +691,30 @@
         lab4: pairCopy(resTail.l4Data.ranked, resTop.l4Data.ranked)
       };
 
-      const syncText = syncStatus === "live"
+     const syncText = syncStatus === "live"
         ? `<span class="sync-ok">ซิงก์ฐานกลางแล้ว</span>`
         : `<span class="sync-fallback">ใช้ฐานสำรองในเครื่อง</span>`;
 
-      document.getElementById("metaLine").innerHTML =
-        `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ฐานล่าสุด: <strong>${anchorDraw.first2},${anchorDraw.last2}</strong> (${anchorDraw.label}) · ${syncText} (${draws.length} รอบ)`;
-
       const latestDraw = draws.at(-1);
+      const isSameAsLatest = Boolean(latestDraw && latestDraw.label === anchorDraw.label);
+      const anchorLabel = isSameAsLatest
+        ? `ฐานล่าสุด: <strong>${anchorDraw.first2},${anchorDraw.last2}</strong> (${anchorDraw.label})`
+        : `อิงฐานก่อนหน้า: <strong>${anchorDraw.first2},${anchorDraw.last2}</strong> (${anchorDraw.label})`;
+
+      document.getElementById("metaLine").innerHTML =
+        `รอบ ${pad2(day)} ${MONTHS_TH[monthIdx]} ${yearBE} (วัน${WEEKDAYS_TH[weekdayIdx]}) · ${anchorLabel} · ${syncText} (${draws.length} รอบ)`;
+
       const isCurrentDate = sortKey === todayDrawKey;
+      const expectedFirstDay = (mIdx) => (mIdx === 0 ? 2 : 1);
+      const expectedSecondDay = (mIdx) => (mIdx === 0 ? 17 : 16);
+
       const isNextUpcoming = Boolean(isFuture && latestDraw && (
-        (latestDraw.monthIdx === 11 && yearBE === latestDraw.yearBE + 1 && monthIdx === 0 && day <= 5) ||
-        (yearBE === latestDraw.yearBE && monthIdx === latestDraw.monthIdx && latestDraw.day <= 5 && day >= 14 && day <= 18) ||
-        (yearBE === latestDraw.yearBE && monthIdx === latestDraw.monthIdx + 1 && day <= 5)
+        // ข้ามปีจาก ธ.ค. -> ม.ค. (งวดแรกของ ม.ค. คือ 2)
+        (latestDraw.monthIdx === 11 && yearBE === latestDraw.yearBE + 1 && monthIdx === 0 && day === expectedFirstDay(0)) ||
+        // งวดที่ 2 ของเดือนเดียวกัน (ม.ค. = 17, เดือนอื่น = 16)
+        (yearBE === latestDraw.yearBE && monthIdx === latestDraw.monthIdx && latestDraw.day <= 5 && day === expectedSecondDay(monthIdx)) ||
+        // งวดแรกของเดือนถัดไป (ม.ค. = 2, เดือนอื่น = 1)
+        (yearBE === latestDraw.yearBE && monthIdx === (latestDraw.monthIdx + 1) % 12 && day === expectedFirstDay(monthIdx))
       ));
       const shouldShowSyncAlert = (syncStatus !== "live") || (isFuture && !isCurrentDate && !isNextUpcoming);
 
