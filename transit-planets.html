@@ -1492,40 +1492,73 @@ function getDignityToneAdvice(digObj) {
 }
 
 // =========================================================================
-// 1. ฟังก์ชันพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก
+// ฟังก์ชันเสริม VIP: สังเคราะห์ภาพรวมดวงชะตา (ตนุลัคน์ / การเงิน / การงาน / ดาวใหญ่จร)
 // =========================================================================
-function createVipSectionBanner(iconText, titleText, subtitleText) {
-  const banner = document.createElement('div');
-  banner.className = 'vip-section-banner';
-  const left = document.createElement('div');
-  left.textContent = iconText + ' ' + titleText;
-  banner.appendChild(left);
-  if (subtitleText) {
-    const right = document.createElement('span');
-    right.className = 'vip-chip';
-    right.textContent = subtitleText;
-    banner.appendChild(right);
-  }
-  return banner;
+function buildVipExecutiveSummaryCard(activeState) {
+  const ascSign = activeState.ascSign;
+  const transit = activeState.planetsTransit;
+
+  // 1. ตนุลัคน์ (เจ้าเรือนลัคนา)
+  const lagnaLord = SIGN_RULERS[ascSign];
+  const lagnaLordName = PLANET_ASTRO_MEANING[lagnaLord].name;
+  const lagnaTransitSign = transit[lagnaLord];
+  const lagnaTransitHouse = (lagnaTransitSign - ascSign + 12) % 12;
+  const lagnaDig = getStarDignityDetail(lagnaLord, lagnaTransitSign);
+
+  // 2. เจ้าเรือนกดุมภะ (การเงิน) & เจ้าเรือนกัมมะ (การงาน)
+  const moneyLord = SIGN_RULERS[(ascSign + 1) % 12];
+  const moneyHouse = (transit[moneyLord] - ascSign + 12) % 12;
+  const workLord = SIGN_RULERS[(ascSign + 9) % 12];
+  const workHouse = (transit[workLord] - ascSign + 12) % 12;
+
+  // 3. ดาวใหญ่จร 4 ดวงหลัก (๕ พฤหัส, ๗ เสาร์, ๘ ราหู, ๐ มฤตยู)
+  const majorStars = [5, 7, 8, 0].map(function(p) {
+    const s = transit[p];
+    const h = (s - ascSign + 12) % 12;
+    const dig = getStarDignityDetail(p, s);
+    return `${PLANET_ASTRO_MEANING[p].name} จรเข้าภพ${THAI_HOUSES[h]} (${ZODIAC_NAMES[s]}${dig.label ? ' ' + dig.label : ''})`;
+  }).join(' · ');
+
+  const card = document.createElement('div');
+  card.className = 'vip-detail-card';
+  card.style.cssText = 'border: 1.5px solid rgba(251, 191, 36, 0.75); background: linear-gradient(165deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98)) !important;';
+
+  const header = document.createElement('div');
+  header.className = 'vip-card-header';
+  header.innerHTML = `
+    <span style="color:#fbbf24; font-size:1.05rem; font-weight:700;">👑 บทสรุปเจาะลึก VIP · เข็มทิศชะตาภาพรวม</span>
+    <span class="vip-chip" style="color:#fde047; border-color:rgba(251,191,36,0.5); font-weight:700;">ลัคนา${ZODIAC_NAMES[ascSign]}</span>
+  `;
+  card.appendChild(header);
+
+  card.appendChild(createVipPointsBox([
+    {
+      label: 'วาสนา & ตัวตน (ตนุลัคน์): ',
+      text: `${lagnaLordName} เป็นดาวประจำตัว ปัจจุบันโคจรอยู่ภพ${THAI_HOUSES[lagnaTransitHouse]} (${ZODIAC_NAMES[lagnaTransitSign]}${lagnaDig.label ? ' ' + lagnaDig.label : ''}) ชีวิตช่วงนี้โฟกัสเรื่อง${HOUSE_ASTRO_MEANING[lagnaTransitHouse].area}`,
+      color: '#f8fafc',
+      labelColor: '#fde68a'
+    },
+    {
+      label: 'จุดโฟกัสการเงิน & การงาน: ',
+      text: `ดาวการเงิน (${PLANET_ASTRO_MEANING[moneyLord].name}) เดินเข้าภพ${THAI_HOUSES[moneyHouse]} ส่วนดาวการงาน (${PLANET_ASTRO_MEANING[workLord].name}) เดินเข้าภพ${THAI_HOUSES[workHouse]} รายได้และภารกิจหลักจะขับเคลื่อนผ่านเรื่อง${THAI_HOUSES[moneyHouse]}และ${THAI_HOUSES[workHouse]}โดยตรง`,
+      color: '#e2e8f0',
+      labelColor: '#86efac'
+    },
+    {
+      label: 'อิทธิพลดาวใหญ่ 4 ดวงหลัก: ',
+      text: majorStars,
+      color: '#fef3c7',
+      labelColor: '#38bdf8',
+      variant: 'remedy'
+    }
+  ]));
+
+  return card;
 }
 
-function createVipPointsBox(sections) {
-  const box = document.createElement('div');
-  box.className = 'vip-point-grid';
-  sections.forEach(function(sec) {
-    const row = document.createElement('div');
-    row.className = 'vip-point-row' + (sec.variant ? ' ' + sec.variant : '');
-    row.style.color = sec.color || '#f1f5f9';
-    const bEl = document.createElement('strong');
-    bEl.style.color = sec.labelColor || '#fde68a';
-    bEl.textContent = sec.label;
-    row.appendChild(bEl);
-    row.appendChild(document.createTextNode(sec.text));
-    box.appendChild(row);
-  });
-  return box;
-}
-
+// =========================================================================
+// 1. ฟังก์ชันพยากรณ์ดาวจรเข้าเรือนชะตาแบบเจาะลึก (เพิ่มกล่องสรุป VIP ด้านบน)
+// =========================================================================
 function renderTransitAtHome() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
@@ -1541,6 +1574,8 @@ function renderTransitAtHome() {
     'จรอยู่บ้าน (เชิงลึก)',
     'ณ วันที่ ' + activeState.tD + '/' + activeState.tM + '/' + activeState.tY
   ));
+
+  container.appendChild(buildVipExecutiveSummaryCard(activeState));
 
   const planetOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
   planetOrder.forEach(function(p) {
@@ -1612,7 +1647,7 @@ function renderTransitAtHome() {
     }
     card.appendChild(metaStrip);
 
-    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} · ${vipTone.summary}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+    const overviewText = `${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} · ${vipTone.summary}${digObj.desc ? ' · ' + digObj.desc : ''}`;
 
     card.appendChild(createVipPointsBox([
       { label: 'ภาพรวม: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
@@ -1621,14 +1656,6 @@ function renderTransitAtHome() {
       { label: 'ข้อควรระวัง: ', text: resolvedTexts.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
       { label: 'เสริมดวง: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
-
-    if (honorObj && honorObj.note && honorObj.note.trim()) {
-      const noteRow = document.createElement('div');
-      noteRow.className = 'vip-point-row';
-      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
-      card.appendChild(noteRow);
-    }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
     if (matrixRead) {
@@ -1644,13 +1671,12 @@ function renderTransitAtHome() {
 }
 
 // =========================================================================
-// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (ครบ 1 - 0)
+// 2. ฟังก์ชันพยากรณ์เจ้าเรือนภพจรแบบเจาะลึก (แก้จุดขัดแย้ง & ครบ 5 หัวข้อ)
 // =========================================================================
 function renderHomeAtTransit() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
-
   const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
   if (!activeState || !activeState.planetsTransit) {
     container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
@@ -1666,27 +1692,24 @@ function renderHomeAtTransit() {
   }
 
   const starOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
-
   for (const pNum of starOrder) {
     const rawTransitSign = activeState.planetsTransit[pNum];
     const lordTransitSign = (typeof rawTransitSign === 'number' && !isNaN(rawTransitSign))
       ? ((rawTransitSign % 12) + 12) % 12
       : 0;
-
     const targetHouseIdx = (lordTransitSign - activeState.ascSign + 12) % 12;
     const ownedSigns = ownedSignsByStar[pNum] || [];
     const primaryHouseIdx = ownedSigns.length > 0 ? ((ownedSigns[0] - activeState.ascSign + 12) % 12) : targetHouseIdx;
 
     const srcHouse = HOUSE_ASTRO_MEANING[primaryHouseIdx] || { name: 'ภพ' + THAI_HOUSES[primaryHouseIdx], area: 'เรื่อง' + THAI_HOUSES[primaryHouseIdx] };
     const dstHouse = HOUSE_ASTRO_MEANING[targetHouseIdx] || { name: 'ภพ' + THAI_HOUSES[targetHouseIdx], area: 'เรื่อง' + THAI_HOUSES[targetHouseIdx] };
-    const lordInfo = PLANET_ASTRO_MEANING[pNum] || { name: 'ดาว (' + pNum + ')', workFinance: '', advice: '', remedy: '' };
+    const lordInfo = PLANET_ASTRO_MEANING[pNum] || { name: 'ดาว (' + pNum + ')', remedy: '' };
     const digObj = getStarDignityDetail(pNum, lordTransitSign);
-
     const honorObj = getSecondaryHonorNote(pNum, lordTransitSign);
     const vipTone = getCombinedVipTone(targetHouseIdx, digObj, honorObj);
+    const resolvedTexts = resolvePlanetSectionTexts(pNum, targetHouseIdx, digObj, honorObj);
     const isTargetBad = vipTone.isBad;
     const isSelfHouse = ownedSigns.includes(lordTransitSign);
-    const borderColor = vipTone.border;
 
     const homeRoleText = ownedSigns.length > 0
       ? ownedSigns.map(function(z) {
@@ -1697,7 +1720,7 @@ function renderHomeAtTransit() {
 
     const card = document.createElement('div');
     card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + borderColor;
+    card.style.border = '1px solid ' + vipTone.border;
 
     const header = document.createElement('div');
     header.className = 'vip-card-header';
@@ -1721,21 +1744,36 @@ function renderHomeAtTransit() {
 
     const metaStrip = document.createElement('div');
     metaStrip.className = 'vip-meta-strip';
+
     const roleChip = document.createElement('span');
     roleChip.className = 'vip-chip';
     roleChip.style.cssText = 'color:' + (isSelfHouse ? '#fde047' : isTargetBad ? '#fca5a5' : '#6ee7b7') + '; font-weight:700;';
     roleChip.textContent = isSelfHouse ? '★ เกษตรเจ้าเรือน' : vipTone.tag;
+
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    if (!digObj.label || digObj.tone === 'special') { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
+    if (!digObj.label || digObj.tone === 'special') {
+      digChip.style.display = 'none';
+    } else {
+      digChip.textContent = 'เกณฑ์: ' + digObj.label.replace(/[()]/g, '');
+    }
+
     metaStrip.appendChild(roleChip);
     metaStrip.appendChild(digChip);
+
+    if (honorObj) {
+      const hChip = document.createElement('span');
+      hChip.className = 'vip-chip';
+      hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
+      hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
+      metaStrip.appendChild(hChip);
+    }
     card.appendChild(metaStrip);
 
     let deepAnalysis = ownedSigns.length > 0
-      ? ` ในฐานะ${homeRoleText} (${srcHouse.area}) โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `
-      : ` โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
+      ? `ในฐานะ${homeRoleText} (${srcHouse.area}) โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `
+      : `โคจรมาสถิต ณ ${dstHouse.name} (${ZODIAC_NAMES[lordTransitSign]}${digObj.label ? ' ' + digObj.label : ''}) `;
 
     if (isSelfHouse) {
       deepAnalysis += `ได้ตำแหน่ง "เกษตรเจ้าเรือน" ทำให้${srcHouse.area}มั่นคงและควบคุมทิศทางได้เต็มที่ `;
@@ -1750,120 +1788,132 @@ function renderHomeAtTransit() {
 
     card.appendChild(createVipPointsBox([
       { label: 'การเชื่อมโยงภพ: ', text: deepAnalysis, color: '#f8fafc', labelColor: '#fde68a' },
-      { label: 'การงาน & การเงิน: ', text: lordInfo.workFinance || '-', color: '#e2e8f0', labelColor: '#86efac' },
-      { label: 'แนวทางปฏิบัติ: ', text: (lordInfo.advice || '-') + ' (' + getDignityToneAdvice(digObj) + ')', color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'การงาน & การเงิน: ', text: resolvedTexts.workFinance, color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'ความรัก & สังคม: ', text: resolvedTexts.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
+      { label: 'แนวทางปฏิบัติ: ', text: resolvedTexts.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
       { label: 'เสริมสิริมงคล: ', text: lordInfo.remedy || '-', color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
-
-    if (honorObj) {
-      const hChip = document.createElement('span');
-      hChip.className = 'vip-chip';
-      hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
-      hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
-      metaStrip.appendChild(hChip);
-      if (honorObj.note && honorObj.note.trim()) {
-        const noteRow = document.createElement('div');
-        noteRow.className = 'vip-point-row';
-        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
-        card.appendChild(noteRow);
-      }
-    }
 
     const matrixRead = getHouseDignityReading(targetHouseIdx, digObj, honorObj);
     if (matrixRead) {
       const mRow = document.createElement('div');
       mRow.className = 'vip-point-row';
       mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
-      mRow.textContent = matrixRead.text;
+      mRow.textContent = 'สรุปเกณฑ์ชะตา: ' + matrixRead.text;
       card.appendChild(mRow);
     }
+
     container.appendChild(card);
   }
 }
 
 // =========================================================================
-// 3. ฟังก์ชันปฏิทินดาวย้าย (ครบทั้ง 10 ดวงดาว)
+// 3. ฟังก์ชันปฏิทินดาวย้ายเชิงลึก (แสดงราศี/ภพที่ย้ายเข้า + คำพยากรณ์ VIP)
 // =========================================================================
 function renderTransitMoving() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
-
   const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
-  const tDate = activeState ? activeState.targetTransitDate : new Date();
+  if (!activeState || !activeState.planetsTransit) {
+    container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
+    return;
+  }
+
+  const tDate = activeState.targetTransitDate || new Date();
   const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
-  container.appendChild(createVipSectionBanner('⏱️', 'ดาวย้าย (เชิงลึก)', 'มาตรฐานสุริยยาตร์ไทย'));
+  container.appendChild(createVipSectionBanner('⏱️', 'ดาวย้าย & พยากรณ์ล่วงหน้า (VIP)', 'เจาะลึกการเปลี่ยนภพชะตา'));
 
-  const getNextMoveText = function(planetKey) {
+  const getNextMoveInfo = function(pNum, planetKey) {
+    const curSign = activeState.planetsTransit[pNum];
     if (planetKey === 'moon') {
-      const nextMs = findMathNextTransitMs(2, tDate, 4).nextMs;
-      const dObj = new Date(nextMs);
+      const res = findMathNextTransitMs(2, tDate, 4);
+      const dObj = new Date(res.nextMs);
       const hr = String(dObj.getHours()).padStart(2, '0');
       const mn = String(dObj.getMinutes()).padStart(2, '0');
-      return dObj.getDate() + ' ' + thMonths.at(dObj.getMonth()) + ' ' + (dObj.getFullYear() + 543) + ' (' + hr + ':' + mn + ' น.)';
+      return {
+        dateStr: `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`,
+        nextSign: (res.sign + 1) % 12
+      };
     }
-    if (typeof PLANET_TRANSIT_LOOKUP === 'undefined' || !PLANET_TRANSIT_LOOKUP[planetKey]) {
-      return 'ไม่พบข้อมูลตาราง';
-    }
-    const list = PLANET_TRANSIT_LOOKUP[planetKey];
-    const targetMs = tDate.getTime();
-    for (let i = 0; i < list.length; i++) {
-      const item = list.at(i);
-      const startMs = new Date(item.start).getTime();
-      if (startMs > targetMs) {
-        const dObj = new Date(startMs);
-        const hr = String(dObj.getHours()).padStart(2, '0');
-        const mn = String(dObj.getMinutes()).padStart(2, '0');
-        return dObj.getDate() + ' ' + thMonths.at(dObj.getMonth()) + ' ' + (dObj.getFullYear() + 543) + ' (' + hr + ':' + mn + ' น.)';
+    if (typeof PLANET_TRANSIT_LOOKUP !== 'undefined' && PLANET_TRANSIT_LOOKUP[planetKey]) {
+      const list = PLANET_TRANSIT_LOOKUP[planetKey];
+      const targetMs = tDate.getTime();
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const startMs = new Date(item.start).getTime();
+        if (startMs > targetMs) {
+          const dObj = new Date(startMs);
+          const hr = String(dObj.getHours()).padStart(2, '0');
+          const mn = String(dObj.getMinutes()).padStart(2, '0');
+          return {
+            dateStr: `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543} (${hr}:${mn} น.)`,
+            nextSign: item.sign
+          };
+        }
       }
     }
-    return 'สถิตในราศีเดิม';
+    if (planetKey === 'ketu') {
+      const res = findMathNextTransitMs(9, tDate, 24);
+      const dObj = new Date(res.nextMs);
+      return {
+        dateStr: `${dObj.getDate()} ${thMonths[dObj.getMonth()]} ${dObj.getFullYear() + 543}`,
+        nextSign: (res.sign + 11) % 12
+      };
+    }
+    return { dateStr: 'สถิตในราศีเดิม', nextSign: curSign };
   };
 
   const allPlanets = [
-    { code: '๑', key: 'sun', name: 'ดาวอาทิตย์ (๑) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๒', key: 'moon', name: 'ดาวจันทร์ (๒) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๓', key: 'mars', name: 'ดาวอังคาร (๓) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๔', key: 'mercury', name: 'ดาวพุธ (๔) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๕', key: 'jupiter', name: 'ดาวพฤหัสบดี (๕) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๖', key: 'venus', name: 'ดาวศุกร์ (๖) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๗', key: 'saturn', name: 'ดาวเสาร์ (๗) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๘', key: 'rahu', name: 'พระราหู (๘) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๙', key: 'ketu', name: 'พระเกตุ (๙) · เคลื่อนย้ายรอบถัดไป' },
-    { code: '๐', key: 'uranus', name: 'ดาวมฤตยู (๐) · เคลื่อนย้ายรอบถัดไป' }
+    { p: 1, key: 'sun' }, { p: 2, key: 'moon' }, { p: 3, key: 'mars' },
+    { p: 4, key: 'mercury' }, { p: 5, key: 'jupiter' }, { p: 6, key: 'venus' },
+    { p: 7, key: 'saturn' }, { p: 8, key: 'rahu' }, { p: 9, key: 'ketu' },
+    { p: 0, key: 'uranus' }
   ];
 
   allPlanets.forEach(function(item) {
-    const row = document.createElement('div');
-    row.className = 'transit-move-card';
+    const p = item.p;
+    const pInfo = PLANET_ASTRO_MEANING[p];
+    const curSign = activeState.planetsTransit[p];
+    const curHouseIdx = (curSign - activeState.ascSign + 12) % 12;
+    const moveInfo = getNextMoveInfo(p, item.key);
+    const nextSign = moveInfo.nextSign;
+    const nextHouseIdx = (nextSign - activeState.ascSign + 12) % 12;
+    const nextHouseInfo = HOUSE_ASTRO_MEANING[nextHouseIdx];
+    const nextDig = getStarDignityDetail(p, nextSign);
+    const nextHonor = getSecondaryHonorNote(p, nextSign);
+    const nextTone = getCombinedVipTone(nextHouseIdx, nextDig, nextHonor);
+    const nextResolved = resolvePlanetSectionTexts(p, nextHouseIdx, nextDig, nextHonor);
 
-    const leftWrap = document.createElement('div');
-    leftWrap.style.cssText = 'display:flex; align-items:center; gap:10px; min-width:0;';
-    const spanCode = document.createElement('span');
-    spanCode.className = 'star-code';
-    spanCode.style.width = '28px';
-    spanCode.textContent = item.code;
-    const spanName = document.createElement('span');
-    spanName.style.cssText = 'color:#f1f5f9; font-size:0.92rem; font-weight:600;';
-    spanName.textContent = item.name;
-    leftWrap.appendChild(spanCode);
-    leftWrap.appendChild(spanName);
+    const card = document.createElement('div');
+    card.className = 'vip-detail-card';
+    card.style.border = '1px solid ' + nextTone.border;
 
-    const spanDate = document.createElement('span');
-    spanDate.className = 'vip-chip';
-    spanDate.style.cssText = 'color:#38bdf8; border-color:rgba(56,189,248,0.4); font-weight:700; white-space:nowrap;';
-    spanDate.textContent = getNextMoveText(item.key);
+    const header = document.createElement('div');
+    header.className = 'vip-card-header';
+    header.innerHTML = `<span style="color:#fbbf24; font-size:1.05rem; font-weight:700;">${p} · ${pInfo.name}</span> <span class="vip-chip" style="color:#38bdf8; border-color:rgba(56,189,248,0.45); font-weight:700;">ย้าย: ${moveInfo.dateStr}</span>`;
+    card.appendChild(header);
 
-    row.appendChild(leftWrap);
-    row.appendChild(spanDate);
-    container.appendChild(row);
+    const metaStrip = document.createElement('div');
+    metaStrip.className = 'vip-meta-strip';
+    metaStrip.innerHTML = `<span class="vip-chip">ปัจจุบัน: ${ZODIAC_NAMES[curSign]} (ภพ${THAI_HOUSES[curHouseIdx]})</span> <span class="vip-chip" style="color:${nextTone.color}; border-color:${nextTone.border}; font-weight:700;">→ ย้ายเข้า: ${ZODIAC_NAMES[nextSign]} (ภพ${THAI_HOUSES[nextHouseIdx]}${nextDig.label ? ' ' + nextDig.label : ''})</span>`;
+    card.appendChild(metaStrip);
+
+    const forecastText = `เมื่อ${pInfo.name}ย้ายเข้าสู่${ZODIAC_NAMES[nextSign]} ภพ${THAI_HOUSES[nextHouseIdx]} (${nextHouseInfo.name}) จุดเปลี่ยนสำคัญจะเกิดขึ้นในเรื่อง${nextHouseInfo.area} · ${nextTone.summary}${nextDig.desc ? ' · ' + nextDig.desc : ''}`;
+
+    card.appendChild(createVipPointsBox([
+      { label: 'พยากรณ์หลังดาวย้าย: ', text: forecastText, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงินรอบใหม่: ', text: nextResolved.workFinance, color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'กลยุทธ์เตรียมรับมือ: ', text: nextResolved.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' }
+    ]));
+
+    container.appendChild(card);
   });
 }
 
 // =========================================================================
-// 4. ฟังก์ชันพยากรณ์ดาวพื้นดวงกำเนิดแบบเจาะลึก (ครบ 1 - 0)
+// 4. ฟังก์ชันพยากรณ์ดาวพื้นดวงกำเนิดแบบเจาะลึก (เพิ่มป้ายเกณฑ์มาตรฐานให้ครบ)
 // =========================================================================
 function renderNatalDeep() {
   const container = document.getElementById('resultDisplayBox');
@@ -1925,8 +1975,18 @@ function renderNatalDeep() {
     areaChip.className = 'vip-chip';
     areaChip.textContent = 'เรือน: ' + hInfo.name;
 
+    const digChip = document.createElement('span');
+    digChip.className = 'vip-chip';
+    digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
+    if (!digObj.label || digObj.tone === 'special') {
+      digChip.style.display = 'none';
+    } else {
+      digChip.textContent = 'เกณฑ์: ' + digObj.label.replace(/[()]/g, '');
+    }
+
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
+    metaStrip.appendChild(digChip);
 
     if (honorObj) {
       const hChip = document.createElement('span');
@@ -1937,7 +1997,7 @@ function renderNatalDeep() {
     }
     card.appendChild(metaStrip);
 
-    const overviewText = ` ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงกับ${hInfo.area}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+    const overviewText = `ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงกับ${hInfo.area}${digObj.desc ? ' · ' + digObj.desc : ''}`;
 
     card.appendChild(createVipPointsBox([
       { label: 'ภาพรวมพื้นดวง: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
@@ -1946,14 +2006,6 @@ function renderNatalDeep() {
       { label: 'ข้อควรระวัง: ', text: resolvedTexts.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
       { label: 'เสริมวาสนา: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
     ]));
-
-    if (honorObj && honorObj.note && honorObj.note.trim()) {
-      const noteRow = document.createElement('div');
-      noteRow.className = 'vip-point-row';
-      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-      noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
-      card.appendChild(noteRow);
-    }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
     if (matrixRead) {
