@@ -1093,6 +1093,92 @@ const PLANET_ASTRO_MEANING = {
   }
 };
 
+
+// =========================================================================
+// คลังข้อความเฉพาะทางเมื่อดาวอ่อนกำลัง (นิจ / ประเกษตร) แยกรายดาว 1 - 0
+// =========================================================================
+const PLANET_WEAK_ASTRO_MEANING = {
+  1: {
+    workFinance: "ตำแหน่งหน้าที่และอำนาจการตัดสินใจยังไม่เต็มมือ มักต้องลงแรงทำงานหนักอยู่เบื้องหลังหรือปิดทองหลังพระ รายได้เติบโตแบบค่อยเป็นค่อยไป ไม่ควรหวังพึ่งการสนับสนุนจากผู้ใหญ่เพียงอย่างเดียว",
+    loveSocial: "ระวังความน้อยเนื้อต่ำใจหรือการวางตัวแข็งเกินไปจนเกิดระยะห่างกับคนรอบข้างและผู้ใหญ่ ควรลดทิฐิและสื่อสารด้วยความนุ่มนวล"
+  },
+  2: {
+    workFinance: "กระแสเงินสดหมุนเวียนเข้าไวออกไว เก็บเงินสดไม่ค่อยอยู่เพราะมีรายจ่ายจุกจิกหรือเสียเงินเพราะความเกรงใจคนอื่น งานบริการและการเจรจาต้องอาศัยความสม่ำเสมอจึงจะเห็นกำไร",
+    loveSocial: "อารมณ์อ่อนไหวและคิดมากง่าย เก็บคำพูดคนอื่นมาใส่ใจจนเกิดความกังวล ควรแยกแยะเรื่องงานออกจากความรู้สึกส่วนตัว"
+  },
+  3: {
+    workFinance: "พลังการลุยและการตัดสินใจอาจติดขัดหรือล่าช้ากว่าแผน งานช่าง วิศวกรรม หรือการแข่งขันต้องอาศัยความรอบคอบและทีมงานช่วยหนุน หลีกเลี่ยงการลงทุนเสี่ยงแบบทุ่มสุดตัว",
+    loveSocial: "ความสัมพันธ์อาจมีความตึงเครียดหรือหงุดหงิดสะสมอยู่ในใจ ไม่ค่อยแสดงออกตรงๆ ควรหาเวลาพูดคุยเปิดใจและระวังอารมณ์ชั่ววูบ"
+  },
+  4: {
+    workFinance: "การเจรจาต่อรอง การค้าขาย และงานเอกสารมีเกณฑ์คลาดเคลื่อนหรือล่าช้า เงินหมุนเวียนสะดุดจากข้อตกลงที่ไม่ชัดเจน ควรเน้นทำสัญญาเป็นลายลักษณ์อักษรและตรวจตัวเลขให้ละเอียด",
+    loveSocial: "สื่อสารกับคนรอบข้างแล้วเกิดความเข้าใจผิดได้ง่าย คำพูดอาจถูกตีความคลาดเคลื่อน ควรฟังให้มากกว่าพูดและหลีกเลี่ยงการรับปากแทนผู้อื่น"
+  },
+  5: {
+    workFinance: "ความก้าวหน้าและโอกาสเลื่อนขั้นมาช้ากว่าที่คาด ผู้ใหญ่ช่วยเหลือได้จำกัด ต้องพึ่งพาความรู้ความสามารถและผลงานของตัวเองเป็นหลัก ควรวางแผนการเงินระยะยาวอย่างรัดกุม",
+    loveSocial: "มุมมองและหลักการอาจไม่ตรงกับคนรอบข้างหรือผู้ใหญ่ ทำให้รู้สึกโดดเดี่ยวทางความคิด ควรเปิดใจรับฟังมุมมองที่ต่างออกไป"
+  },
+  6: {
+    workFinance: "การเงินมีจุดรั่วไหลหรือรายจ่ายแฝงเกี่ยวกับสุขภาพ การเดินทาง และคนใกล้ชิด ทำให้เก็บเงินเป็นก้อนได้ยาก ควรเปลี่ยนเงินสดเป็นทรัพย์สินที่ถอนยากหรือวางแผนออมล่วงหน้า",
+    loveSocial: "ความรักความสัมพันธ์คาดหวังความหวานชื่นได้ยาก อาจมีเรื่องให้ต้องปรับตัวเข้าหากันมาก หรืออยู่ห่างไกลกันด้วยภาระหน้าที่"
+  },
+  7: {
+    workFinance: "ภาระงานหนักและยืดเยื้อแต่ผลตอบแทนยังไม่คุ้มเหนื่อยในระยะสั้น โครงการระยะยาวหรือเรื่องอสังหาริมทรัพย์เดินหน้าช้า ต้องใช้ความอดทนสูงและวางแผนสำรอง",
+    loveSocial: "ความสัมพันธ์ค่อนข้างห่างเหินหรือเงียบขรึมต่างคนต่างแบกภาระ ควรหมั่นดูแลใส่ใจกันแม้มีเวลาจำกัด"
+  },
+  8: {
+    workFinance: "ช่องทางออนไลน์ งานต่างประเทศ หรือโปรเจกต์ใหม่มีความผันผวนสูง ระวังเสียเปรียบเรื่องผลประโยชน์หรือถูกชักจูงให้ลงทุนเกินตัว ควรยึดความโปร่งใสเป็นหลัก",
+    loveSocial: "ดึงดูดความสัมพันธ์ที่ซับซ้อนหรือไม่เปิดเผย ระวังความใจร้อนหรือความหลงเชื่อคนง่ายจนเกิดความวุ่นวายตามมา"
+  },
+  9: {
+    workFinance: "งานที่ติดขัดต้องอาศัยไหวพริบและการปรับตัวเฉพาะหน้า โชคลาภมักมาแบบไม่คาดฝันมากกว่าการวางแผนตายตัว",
+    loveSocial: "ความคิดเห็นไม่ค่อยตรงกับคนหมู่มาก ชอบความเป็นส่วนตัวและพื้นที่อิสระทางจิตใจ"
+  },
+  0: {
+    workFinance: "การปรับเปลี่ยนระบบงานหรือเทคโนโลยีเกิดขึ้นแบบกะทันหัน ต้องเตรียมแผนสำรองรองรับความไม่แน่นอนอยู่เสมอ",
+    loveSocial: "ความสัมพันธ์มีความไม่แน่นอนสูง ต้องการอิสระและพื้นที่ส่วนตัวมากเป็นพิเศษ"
+  }
+};
+
+function resolvePlanetSectionTexts(p, houseIdx, digObj, honorObj) {
+  const baseInfo = PLANET_ASTRO_MEANING[p];
+  const weakInfo = PLANET_WEAK_ASTRO_MEANING[p];
+  const isFall = digObj && digObj.tone === 'fall';
+  const honorTitle = honorObj && (honorObj.title || honorObj.label) ? String(honorObj.title || honorObj.label) : '';
+  const hasHonor = honorTitle.length > 0;
+  const isBadHouse = (houseIdx === 5 || houseIdx === 7 || houseIdx === 11);
+
+  if (isFall && weakInfo) {
+    let wfText = weakInfo.workFinance;
+    let lsText = weakInfo.loveSocial;
+
+    if (hasHonor) {
+      wfText += ` (แต่ยังมีเกณฑ์${honorTitle}ช่วยหนุน ทำให้พลิกฟื้นสถานการณ์และสร้างรายได้กลับมาได้หากลงมือทำจริงจัง)`;
+    } else if (isBadHouse) {
+      wfText += ` (เกณฑ์กลับมุมในเรือน${THAI_HOUSES[houseIdx]}: อุปสรรคและคู่แข่งอ่อนกำลังลง ทำให้ประคองตัวผ่านพ้นปัญหาไปได้)`;
+    }
+
+    return {
+      workFinance: wfText,
+      loveSocial: lsText,
+      advice: `${baseInfo.advice} · เน้นความรัดกุม ตรวจทานเอกสารและงบประมาณให้รอบคอบก่อนตัดสินใจ`
+    };
+  }
+
+  let adviceText = baseInfo.advice;
+  if (digObj && (digObj.tone === 'exalted' || digObj.tone === 'domicile')) {
+    adviceText += ' · กำลังดาวเด่นชัด ใช้จังหวะนี้ผลักดันงานสำคัญได้เต็มที่โดยไม่ประมาท';
+  } else if (hasHonor) {
+    adviceText += ` · อาศัยจังหวะ${honorTitle}ต่อยอดความสำเร็จและสร้างผลงานให้เป็นรูปธรรม`;
+  }
+
+  return {
+    workFinance: baseInfo.workFinance,
+    loveSocial: baseInfo.loveSocial,
+    advice: adviceText
+  };
+}
+
 const HOUSE_ASTRO_MEANING = [
   { name: "ตนุ (ตัวตน/วาสนา)", area: "ตัวตน ความคิด สุขภาพกายใจ บุคลิกภาพ และทิศทางชีวิตโดยรวมของเจ้าชะตา", focus: "ส่งผลโดยตรงต่อการตัดสินใจ ความมั่นใจ และภาพลักษณ์ของคุณในสายตาผู้อื่น" },
   { name: "กดุมภะ (การเงิน/ทรัพย์สิน)", area: "รายได้หลัก กระแสเงินสด ทรัพย์สินเงินทอง และการทำมาหากิน", focus: "ส่งผลโดยตรงต่อสภาพคล่องทางการเงิน โอกาสสร้างรายได้ และการบริหารทรัพย์สิน" },
@@ -1444,7 +1530,6 @@ function renderTransitAtHome() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
-
   const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
   if (!activeState || !activeState.planetsTransit) {
     container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
@@ -1464,16 +1549,13 @@ function renderTransitAtHome() {
     const digObj = getStarDignityDetail(p, pSign);
     const pInfo = PLANET_ASTRO_MEANING[p];
     const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
-
     const honorObj = getSecondaryHonorNote(p, pSign);
     const vipTone = getCombinedVipTone(houseIdx, digObj, honorObj);
-    const toneColor = vipTone.color;
-    const borderColor = vipTone.border;
-    const statusTag = vipTone.tag;
+    const resolvedTexts = resolvePlanetSectionTexts(p, houseIdx, digObj, honorObj);
 
     const card = document.createElement('div');
     card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + borderColor;
+    card.style.border = '1px solid ' + vipTone.border;
 
     const header = document.createElement('div');
     header.className = 'vip-card-header';
@@ -1498,31 +1580,28 @@ function renderTransitAtHome() {
 
     const metaStrip = document.createElement('div');
     metaStrip.className = 'vip-meta-strip';
+
     const badge = document.createElement('span');
     badge.className = 'vip-chip';
-    badge.style.cssText = 'color:' + toneColor + '; border-color:' + borderColor + '; font-weight:700;';
-    badge.textContent = statusTag;
+    badge.style.cssText = 'color:' + vipTone.color + '; border-color:' + vipTone.border + '; font-weight:700;';
+    badge.textContent = vipTone.tag;
+
     const areaChip = document.createElement('span');
     areaChip.className = 'vip-chip';
     areaChip.textContent = 'เรือน: ' + hInfo.name;
+
     const digChip = document.createElement('span');
     digChip.className = 'vip-chip';
     digChip.style.cssText = 'color:' + (digObj.tone === 'fall' ? '#fca5a5' : digObj.tone === 'exalted' || digObj.tone === 'domicile' ? '#fde047' : '#bae6fd') + '; border-color:rgba(56,189,248,0.35); font-weight:600;';
-    if (!digObj.label || digObj.tone === 'special') { digChip.style.display = 'none'; } else { digChip.textContent = 'เกณฑ์: ' + digObj.label; }
+    if (!digObj.label || digObj.tone === 'special') {
+      digChip.style.display = 'none';
+    } else {
+      digChip.textContent = 'เกณฑ์: ' + digObj.label.replace(/[()]/g, '');
+    }
+
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
     metaStrip.appendChild(digChip);
-    card.appendChild(metaStrip);
-
-    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} (${hInfo.focus}) · ${vipTone.summary} โดยมีกำลังหลักด้าน${pInfo.core}${digObj.desc ? ' · ' + digObj.desc : ''}`;
-
-    card.appendChild(createVipPointsBox([
-      { label: 'ภาพรวม: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
-      { label: 'การงาน & การเงิน: ', text: pInfo.workFinance + ' (เชื่อมโยงกับ' + hInfo.area + ')', color: '#e2e8f0', labelColor: '#86efac' },
-      { label: 'ความรัก & สังคม: ', text: pInfo.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
-      { label: 'ข้อควรระวัง: ', text: pInfo.advice + ' (' + getDignityToneAdvice(digObj) + ')', color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
-      { label: 'เสริมดวง: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
-    ]));
 
     if (honorObj) {
       const hChip = document.createElement('span');
@@ -1530,13 +1609,25 @@ function renderTransitAtHome() {
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
       hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
-      if (honorObj.note && honorObj.note.trim()) {
-        const noteRow = document.createElement('div');
-        noteRow.className = 'vip-point-row';
-        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
-        card.appendChild(noteRow);
-      }
+    }
+    card.appendChild(metaStrip);
+
+    const overviewText = ` ${pInfo.name} โคจรเข้าสถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) กระทบโดยตรงต่อ${hInfo.area} · ${vipTone.summary}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+
+    card.appendChild(createVipPointsBox([
+      { label: 'ภาพรวม: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงิน: ', text: resolvedTexts.workFinance + ' (เชื่อมโยงกับภพ' + THAI_HOUSES[houseIdx] + ')', color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'ความรัก & สังคม: ', text: resolvedTexts.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
+      { label: 'ข้อควรระวัง: ', text: resolvedTexts.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'เสริมดวง: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
+    ]));
+
+    if (honorObj && honorObj.note && honorObj.note.trim()) {
+      const noteRow = document.createElement('div');
+      noteRow.className = 'vip-point-row';
+      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
+      noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
+      card.appendChild(noteRow);
     }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
@@ -1544,9 +1635,10 @@ function renderTransitAtHome() {
       const mRow = document.createElement('div');
       mRow.className = 'vip-point-row';
       mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
-      mRow.textContent = matrixRead.text;
+      mRow.textContent = 'สรุปเกณฑ์ชะตา: ' + matrixRead.text;
       card.appendChild(mRow);
     }
+
     container.appendChild(card);
   });
 }
@@ -1777,7 +1869,6 @@ function renderNatalDeep() {
   const container = document.getElementById('resultDisplayBox');
   if (!container) return;
   container.innerHTML = '';
-
   const activeState = (typeof calcState !== 'undefined' && calcState) ? calcState : window.calcState;
   if (!activeState || !activeState.planetsNatal) {
     container.innerHTML = '<div style="color:#94a3b8; padding:12px;">กรุณากดคำนวณดวงชะตาก่อนครับ</div>';
@@ -1793,16 +1884,13 @@ function renderNatalDeep() {
     const digObj = getStarDignityDetail(p, pSign);
     const pInfo = PLANET_ASTRO_MEANING[p];
     const hInfo = HOUSE_ASTRO_MEANING[houseIdx];
-
     const honorObj = getSecondaryHonorNote(p, pSign);
     const vipTone = getCombinedVipTone(houseIdx, digObj, honorObj);
-    const toneColor = vipTone.color;
-    const borderColor = vipTone.border;
-    const statusTag = vipTone.tag;
+    const resolvedTexts = resolvePlanetSectionTexts(p, houseIdx, digObj, honorObj);
 
     const card = document.createElement('div');
     card.className = 'vip-detail-card';
-    card.style.border = '1px solid ' + borderColor;
+    card.style.border = '1px solid ' + vipTone.border;
 
     const header = document.createElement('div');
     header.className = 'vip-card-header';
@@ -1827,26 +1915,18 @@ function renderNatalDeep() {
 
     const metaStrip = document.createElement('div');
     metaStrip.className = 'vip-meta-strip';
+
     const badge = document.createElement('span');
     badge.className = 'vip-chip';
-    badge.style.cssText = 'color:' + toneColor + '; border-color:' + borderColor + '; font-weight:700;';
-    badge.textContent = statusTag;
+    badge.style.cssText = 'color:' + vipTone.color + '; border-color:' + vipTone.border + '; font-weight:700;';
+    badge.textContent = vipTone.tag;
+
     const areaChip = document.createElement('span');
     areaChip.className = 'vip-chip';
     areaChip.textContent = 'เรือน: ' + hInfo.name;
+
     metaStrip.appendChild(badge);
     metaStrip.appendChild(areaChip);
-    card.appendChild(metaStrip);
-
-    const overviewText = ` ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงกับ${hInfo.area} (${hInfo.focus})${digObj.desc ? ' · ' + digObj.desc : ''}`;
-
-    card.appendChild(createVipPointsBox([
-      { label: 'ภาพรวมพื้นดวง: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
-      { label: 'การงาน & การเงิน: ', text: pInfo.workFinance + ' (ผูกพันกับภพ' + THAI_HOUSES[houseIdx] + ')', color: '#e2e8f0', labelColor: '#86efac' },
-      { label: 'ความรัก & สังคม: ', text: pInfo.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
-      { label: 'ข้อควรระวัง: ', text: pInfo.advice + ' (' + getDignityToneAdvice(digObj) + ')', color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
-      { label: 'เสริมวาสนา: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
-    ]));
 
     if (honorObj) {
       const hChip = document.createElement('span');
@@ -1854,13 +1934,25 @@ function renderNatalDeep() {
       hChip.style.cssText = 'color:#fde68a; border-color:rgba(251,191,36,0.45); font-weight:600;';
       hChip.textContent = 'เสริม: ' + (honorObj.title || honorObj.label);
       metaStrip.appendChild(hChip);
-      if (honorObj.note && honorObj.note.trim()) {
-        const noteRow = document.createElement('div');
-        noteRow.className = 'vip-point-row';
-        noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
-        noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
-        card.appendChild(noteRow);
-      }
+    }
+    card.appendChild(metaStrip);
+
+    const overviewText = ` ในพื้นชะตากำเนิด ${pInfo.name} สถิตในเรือน${hInfo.name} (${ZODIAC_NAMES[pSign]}${digObj.label ? ' ' + digObj.label : ''}) หล่อหลอมกำลังหลักด้าน${pInfo.core} เชื่อมโยงกับ${hInfo.area}${digObj.desc ? ' · ' + digObj.desc : ''}`;
+
+    card.appendChild(createVipPointsBox([
+      { label: 'ภาพรวมพื้นดวง: ', text: overviewText, color: '#f8fafc', labelColor: '#fde68a' },
+      { label: 'การงาน & การเงิน: ', text: resolvedTexts.workFinance + ' (ผูกพันกับภพ' + THAI_HOUSES[houseIdx] + ')', color: '#e2e8f0', labelColor: '#86efac' },
+      { label: 'ความรัก & สังคม: ', text: resolvedTexts.loveSocial, color: '#e2e8f0', labelColor: '#f9a8d4' },
+      { label: 'ข้อควรระวัง: ', text: resolvedTexts.advice, color: '#fef3c7', labelColor: '#fbbf24', variant: 'caution' },
+      { label: 'เสริมวาสนา: ', text: pInfo.remedy, color: '#bae6fd', labelColor: '#38bdf8', variant: 'remedy' }
+    ]));
+
+    if (honorObj && honorObj.note && honorObj.note.trim()) {
+      const noteRow = document.createElement('div');
+      noteRow.className = 'vip-point-row';
+      noteRow.style.cssText = 'color:#cbd5e1; border-left-color:#94a3b8; font-size:0.82rem; margin-top:8px;';
+      noteRow.textContent = 'เกณฑ์เสริม (' + (honorObj.title || honorObj.label) + '): ' + honorObj.note.trim();
+      card.appendChild(noteRow);
     }
 
     const matrixRead = getHouseDignityReading(houseIdx, digObj, honorObj);
@@ -1868,9 +1960,10 @@ function renderNatalDeep() {
       const mRow = document.createElement('div');
       mRow.className = 'vip-point-row';
       mRow.style.cssText = 'color:#fde68a; border-left-color:#f59e0b; font-size:0.86rem; margin-top:8px;';
-      mRow.textContent = matrixRead.text;
+      mRow.textContent = 'สรุปเกณฑ์ชะตา: ' + matrixRead.text;
       card.appendChild(mRow);
     }
+
     container.appendChild(card);
   });
 }
