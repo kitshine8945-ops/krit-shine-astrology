@@ -1,7 +1,7 @@
 /**
- * scripts/update-draws.js (ES Module + Fallback/Retry)
+ * scripts/update-draws.js (ES Module + Multi-Source HTML/API Fallback)
  * ดึงผลสลากกินแบ่งรัฐบาลล่าสุด (รางวัลที่ 1 และ เลขท้าย 2 ตัว)
- * แล้วอัปเดตลงไฟล์ datadraws.json อัตโนมัติโดยไม่ทับงวดเก่าที่ถูกต้องแล้ว
+ * ไล่ลองหลายแหล่งแบบ try/catch แล้วอัปเดตลง datadraws.json โดยไม่ทับงวดเก่า
  */
 
 import fs from "fs";
@@ -13,22 +13,28 @@ const __dirname = path.dirname(__filename);
 
 const DATA_FILE = path.join(__dirname, "..", "datadraws.json");
 const MONTHS_TH_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const MONTHS_TH_FULL = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const MONTHS_EN = {
+  january: 0, jan: 0,
+  february: 1, feb: 1,
+  march: 2, mar: 2,
+  april: 3, apr: 3,
+  may: 4,
+  june: 5, jun: 5,
+  july: 6, jul: 6,
+  august: 7, aug: 7,
+  september: 8, sep: 8, sept: 8,
+  october: 9, oct: 9,
+  november: 10, nov: 10,
+  december: 11, dec: 11,
+};
 const WEEKDAYS_TH = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
-
-const ENDPOINTS = [
-  "https://lotto.api.rayriffy.com/latest",
-  "https://lotto.api.rayriffy.com/list/1",
-];
 
 const pad2 = (n) => String(Number(n) % 100).padStart(2, "0");
 const pad6 = (n) => String(Number(n) % 1000000).padStart(6, "0");
 
-function parseThaiLabel(label) {
-  const [d, m, y] = String(label || "").trim().split(/\s+/);
-  const day = Number(d);
-  const monthIdx = MONTHS_TH_SHORT.indexOf(m);
-  const yearBE = Number(y);
-  if (!day || monthIdx === -1 || !yearBE) return null;
+function makeDateInfo(day, monthIdx, yearBE) {
+  if (!day || monthIdx < 0 || monthIdx > 11 || !yearBE) return null;
   return {
     day,
     monthIdx,
@@ -38,6 +44,14 @@ function parseThaiLabel(label) {
   };
 }
 
+function parseThaiLabel(label) {
+  const [d, m, y] = String(label || "").trim().split(/\s+/);
+  const day = Number(d);
+  const monthIdx = MONTHS_TH_SHORT.indexOf(m);
+  const yearBE = Number(y);
+  return makeDateInfo(day, monthIdx, yearBE);
+}
+
 function parseIsoDateToThai(isoStr) {
   const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
@@ -45,14 +59,7 @@ function parseIsoDateToThai(isoStr) {
   const monthIdx = Number(m[2]) - 1;
   const day = Number(m[3]);
   const yearBE = yearAD < 2400 ? yearAD + 543 : yearAD;
-  if (!day || monthIdx < 0 || monthIdx > 11) return null;
-  return {
-    day,
-    monthIdx,
-    yearBE,
-    label: `${pad2(day)} ${MONTHS_TH_SHORT[monthIdx]} ${yearBE}`,
-    sortKey: yearBE * 10000 + (monthIdx + 1) * 100 + day,
-  };
+  return makeDateInfo(day, monthIdx, yearBE);
 }
 
 function estimateNextRound(latest) {
@@ -74,7 +81,18 @@ function estimateNextRound(latest) {
   };
 }
 
-async function fetchJsonWithRetry(url, retries = 2, timeoutMs = 12000) {
+function stripHtml(html) {
+  return String(html || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function fetchTextWithRetry(url, retries = 2, timeoutMs = 12000) {
   let lastErr;
   for (let attempt = 1; attempt <= retries; attempt++) {
     const controller = new AbortController();
@@ -83,92 +101,132 @@ async function fetchJsonWithRetry(url, retries = 2, timeoutMs = 12000) {
       const res = await fetch(url, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; KritShineAstrology-DrawSync/1.0)",
-          "Accept": "application/json,text/plain,*/*",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+          "Accept-Language": "th-TH,th;q=0.9,en-US;q=0.8,en;q=0.7",
         },
       });
       clearTimeout(timer);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+      return await res.text();
     } catch (err) {
       clearTimeout(timer);
       lastErr = err;
-      console.warn(`พยายามดึง ${url} รอบที่ ${attempt} ไม่สำเร็จ: ${err.message}`);
+      console.warn(`[${url}] รอบ ${attempt} ไม่สำเร็จ: ${err.message}`);
       await new Promise((r) => setTimeout(r, 1000 * attempt));
     }
   }
   throw lastErr;
 }
 
-function extractPayload(json) {
-  if (json?.response?.prizes) return json.response;
-  if (Array.isArray(json?.response) && json.response[0]?.id) {
-    return json.response[0];
+async function sourceRayriffy() {
+  const raw = await fetchTextWithRetry("https://lotto.api.rayriffy.com/latest");
+  const json = JSON.parse(raw);
+  const resp = json?.response;
+  if (!resp) throw new Error("Invalid Rayriffy payload");
+
+  let dateInfo = parseIsoDateToThai(resp.date);
+  if (!dateInfo && resp.date) {
+    const parts = String(resp.date).trim().split(/\s+/);
+    dateInfo = makeDateInfo(Number(parts[0]), MONTHS_TH_FULL.indexOf(parts[1]), Number(parts[2]));
   }
-  return null;
+  if (!dateInfo) throw new Error(`Unrecognized date: ${resp.date}`);
+
+  const prizes = Array.isArray(resp.prizes) ? resp.prizes : [];
+  const running = Array.isArray(resp.runningNumbers) ? resp.runningNumbers : [];
+  const firstObj = prizes.find((p) => p.id === "prizeFirst" || String(p.name).includes("รางวัลที่ 1"));
+  const last2Obj = running.find((r) => r.id === "runningNumberBackTwo" || String(r.name).includes("เลขท้าย 2 ตัว"));
+
+  const firstClean = String(Array.isArray(firstObj?.number) ? firstObj.number[0] : firstObj?.number || "").replace(/\D/g, "");
+  const last2Clean = String(Array.isArray(last2Obj?.number) ? last2Obj.number[0] : last2Obj?.number || "").replace(/\D/g, "");
+  if (firstClean.length !== 6 || last2Clean.length !== 2) {
+    throw new Error(`Incomplete numbers: ${firstClean} / ${last2Clean}`);
+  }
+
+  const firstPrize = pad6(firstClean);
+  return { ...dateInfo, last2: pad2(last2Clean), first2: firstPrize.slice(-2), firstPrize, source: "rayriffy" };
+}
+
+async function sourceThaigerHtml() {
+  const html = await fetchTextWithRetry("https://thethaiger.com/thai-lottery");
+  const text = stripHtml(html);
+
+  const dateMatch = text.match(/Government Lottery Results\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i);
+  if (!dateMatch) throw new Error("Thaiger date not found");
+  const day = Number(dateMatch[1]);
+  const monthIdx = MONTHS_EN[dateMatch[2].toLowerCase()];
+  const yearBE = Number(dateMatch[3]) < 2400 ? Number(dateMatch[3]) + 543 : Number(dateMatch[3]);
+  const dateInfo = makeDateInfo(day, monthIdx, yearBE);
+  if (!dateInfo) throw new Error("Thaiger date invalid");
+
+  const firstMatch = text.match(/1st prize\s+(\d{6}|X{6})/i);
+  const last2Match = text.match(/last 2 digits\s+(\d{2}|X{2})/i);
+  if (!firstMatch || !last2Match || /X/i.test(firstMatch[1]) || /X/i.test(last2Match[1])) {
+    throw new Error("Thaiger numbers not published yet");
+  }
+
+  const firstPrize = pad6(firstMatch[1]);
+  return { ...dateInfo, last2: pad2(last2Match[1]), first2: firstPrize.slice(-2), firstPrize, source: "thaiger" };
+}
+
+async function sourceCh7Html() {
+  const html = await fetchTextWithRetry("https://www.ch7.com/th/lotto/");
+  const text = stripHtml(html);
+
+  const firstMatch = text.match(/รางวัลที่\s*1[^\d]{0,80}(\d{6})/);
+  const last2Match = text.match(/เลขท้าย\s*2\s*ตัว[^\d]{0,80}(\d{2})/);
+  if (!firstMatch || !last2Match) throw new Error("CH7 numbers not found");
+
+  const dateMatch = text.match(/(\d{1,2})\s+(มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s+(\d{4})/);
+  const dateInfo = dateMatch
+    ? makeDateInfo(Number(dateMatch[1]), MONTHS_TH_FULL.indexOf(dateMatch[2]), Number(dateMatch[3]))
+    : null;
+  if (!dateInfo) throw new Error("CH7 date not found");
+
+  const firstPrize = pad6(firstMatch[1]);
+  return { ...dateInfo, last2: pad2(last2Match[1]), first2: firstPrize.slice(-2), firstPrize, source: "ch7" };
+}
+
+async function sourceLotteryCoThHtml() {
+  const html = await fetchTextWithRetry("https://www.lottery.co.th/tag/lotto");
+  const text = stripHtml(html);
+
+  const dateMatch = text.match(/งวด\s*(\d{1,2})\s+(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*(\d{2,4})/);
+  if (!dateMatch) throw new Error("Lottery.co.th date not found");
+  const mShortIdx = MONTHS_TH_SHORT.indexOf(dateMatch[2]);
+  const mFullIdx = MONTHS_TH_FULL.indexOf(dateMatch[2]);
+  const monthIdx = mShortIdx !== -1 ? mShortIdx : mFullIdx;
+  let yearBE = Number(dateMatch[3]);
+  if (yearBE < 100) yearBE += 2500;
+  const dateInfo = makeDateInfo(Number(dateMatch[1]), monthIdx, yearBE);
+  if (!dateInfo) throw new Error("Lottery.co.th date invalid");
+
+  const firstMatch = text.match(/รางวัลที่\s*1[^\d]{0,80}(\d{6})/);
+  const last2Match = text.match(/เลขท้าย\s*2\s*ตัว[^\d]{0,80}(\d{2})/);
+  if (!firstMatch || !last2Match) throw new Error("Lottery.co.th numbers not found");
+
+  const firstPrize = pad6(firstMatch[1]);
+  return { ...dateInfo, last2: pad2(last2Match[1]), first2: firstPrize.slice(-2), firstPrize, source: "lottery.co.th" };
 }
 
 async function fetchLatestDraw() {
-  let lastErr;
-  for (const url of ENDPOINTS) {
+  const sources = [
+    sourceRayriffy,
+    sourceThaigerHtml,
+    sourceCh7Html,
+    sourceLotteryCoThHtml,
+  ];
+
+  const errors = [];
+  for (const fn of sources) {
     try {
-      const json = await fetchJsonWithRetry(url);
-      let resp = extractPayload(json);
-
-      // กรณีเป็น /list/1 จะได้ id งวดล่าสุด แล้วต้องดึง /lotto/{id} ต่อ
-      if (resp && !resp.prizes && resp.id) {
-        const detailJson = await fetchJsonWithRetry(`https://lotto.api.rayriffy.com/lotto/${resp.id}`);
-        resp = detailJson?.response;
-      }
-      if (!resp) throw new Error("Invalid API payload");
-
-      let dateInfo = parseIsoDateToThai(resp.date);
-      if (!dateInfo && resp.date) {
-        const fullMonths = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-        const parts = String(resp.date).trim().split(/\s+/);
-        const d = Number(parts[0]);
-        const mi = fullMonths.indexOf(parts[1]);
-        const y = Number(parts[2]);
-        if (d && mi !== -1 && y) {
-          dateInfo = {
-            day: d,
-            monthIdx: mi,
-            yearBE: y,
-            label: `${pad2(d)} ${MONTHS_TH_SHORT[mi]} ${y}`,
-            sortKey: y * 10000 + (mi + 1) * 100 + d,
-          };
-        }
-      }
-      if (!dateInfo) throw new Error(`Unrecognized draw date: ${resp.date}`);
-
-      const prizes = Array.isArray(resp.prizes) ? resp.prizes : [];
-      const runningNumbers = Array.isArray(resp.runningNumbers) ? resp.runningNumbers : [];
-
-      const firstPrizeObj = prizes.find((p) => p.id === "prizeFirst" || String(p.name).includes("รางวัลที่ 1"));
-      const last2Obj = runningNumbers.find((r) => r.id === "runningNumberBackTwo" || String(r.name).includes("เลขท้าย 2 ตัว"));
-
-      const firstRaw = Array.isArray(firstPrizeObj?.number) ? firstPrizeObj.number[0] : firstPrizeObj?.number;
-      const last2Raw = Array.isArray(last2Obj?.number) ? last2Obj.number[0] : last2Obj?.number;
-
-      const firstClean = String(firstRaw || "").replace(/\D/g, "");
-      const last2Clean = String(last2Raw || "").replace(/\D/g, "");
-
-      if (firstClean.length !== 6 || last2Clean.length !== 2) {
-        throw new Error(`Incomplete numbers: first=${firstClean}, last2=${last2Clean}`);
-      }
-
-      const firstPrize = pad6(firstClean);
-      return {
-        ...dateInfo,
-        last2: pad2(last2Clean),
-        first2: firstPrize.slice(-2),
-        firstPrize,
-      };
+      const res = await fn();
+      return res;
     } catch (err) {
-      lastErr = err;
+      errors.push(`${fn.name}: ${err.message}`);
     }
   }
-  throw lastErr || new Error("All endpoints failed");
+  throw new Error(`ทุกแหล่งไม่สำเร็จ -> ${errors.join(" | ")}`);
 }
 
 async function main() {
@@ -236,7 +294,7 @@ async function main() {
   };
 
   fs.writeFileSync(DATA_FILE, JSON.stringify(nextJson, null, 2) + "\n", "utf8");
-  console.log(`อัปเดต datadraws.json สำเร็จ! รวมทั้งหมด ${sorted.length} รอบ (ล่าสุด: ${newest.label})`);
+  console.log(`อัปเดต datadraws.json สำเร็จ (${latestFetched.source}) รวม ${sorted.length} รอบ (ล่าสุด: ${newest.label})`);
 }
 
 main().catch((err) => {
