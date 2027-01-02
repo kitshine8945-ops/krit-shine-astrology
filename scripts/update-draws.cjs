@@ -1,11 +1,15 @@
 /**
- * scripts/update-draws.js
+ * scripts/update-draws.js (ES Module)
  * ดึงผลสลากกินแบ่งรัฐบาลล่าสุด (รางวัลที่ 1 และ เลขท้าย 2 ตัว)
  * แล้วอัปเดตลงไฟล์ datadraws.json อัตโนมัติโดยไม่ทับงวดเก่าที่ถูกต้องแล้ว
  */
 
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const DATA_FILE = path.join(__dirname, "..", "datadraws.json");
 const MONTHS_TH_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
@@ -30,7 +34,6 @@ function parseThaiLabel(label) {
 }
 
 function parseIsoDateToThai(isoStr) {
-  // รองรับรูปแบบ YYYY-MM-DD (ค.ศ.)
   const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
   const yearAD = Number(m[1]);
@@ -48,17 +51,16 @@ function parseIsoDateToThai(isoStr) {
 }
 
 function estimateNextRound(latest) {
-  // คำนวณรอบสถิติถัดไปโดยประมาณ (1, 16, 17 ของเดือน)
   let { day, monthIdx, yearBE } = latest;
   if (day <= 5) {
-    day = (monthIdx === 0) ? 17 : 16;
+    day = monthIdx === 0 ? 17 : 16;
   } else {
     monthIdx += 1;
     if (monthIdx > 11) {
       monthIdx = 0;
       yearBE += 1;
     }
-    day = (monthIdx === 0) ? 2 : (monthIdx === 11 ? 16 : 1);
+    day = monthIdx === 0 ? 2 : (monthIdx === 11 ? 16 : 1);
   }
   const dt = new Date(yearBE - 543, monthIdx, day);
   return {
@@ -76,10 +78,8 @@ async function fetchLatestFromRayriffy() {
   const resp = json?.response;
   if (!resp) throw new Error("Invalid API payload");
 
-  // หาวันที่งวด
   let dateInfo = parseIsoDateToThai(resp.date);
   if (!dateInfo && resp.date) {
-    // กรณี API ส่งเป็นข้อความภาษาไทย เช่น "2 มกราคม 2570"
     const fullMonths = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     const parts = String(resp.date).trim().split(/\s+/);
     const d = Number(parts[0]);
