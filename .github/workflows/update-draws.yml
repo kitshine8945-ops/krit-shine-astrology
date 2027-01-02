@@ -1,0 +1,39 @@
+name: Auto Update Thai Lottery Draws
+
+on:
+  schedule:
+    # รันอัตโนมัติเวลา 16:30 น. และ 18:00 น. (เวลาไทย UTC+7 = 09:30 และ 11:00 UTC)
+    # เฉพาะวันที่ 1, 2, 16, 17, 30, 31 ของทุกเดือน
+    - cron: '30 9 1,2,16,17,30,31 * *'
+    - cron: '0 11 1,2,16,17,30,31 * *'
+  workflow_dispatch: # กดสั่งรันด้วยมือได้ตลอดเวลาในแท็บ Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-draws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest draw and update datadraws.json
+        run: node scripts/update-draws.js
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "KritShine Bot"
+          git config user.email "bot@kritshineastrology.com"
+          git add datadraws.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: auto-update datadraws.json"
+            git push
+          fi
