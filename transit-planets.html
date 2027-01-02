@@ -1492,6 +1492,41 @@ function getDignityToneAdvice(digObj) {
 }
 
 // =========================================================================
+// ฟังก์ชันสร้างแบนเนอร์และกล่องหัวข้อ VIP
+// =========================================================================
+function createVipSectionBanner(iconText, titleText, subtitleText) {
+  const banner = document.createElement('div');
+  banner.className = 'vip-section-banner';
+  const left = document.createElement('div');
+  left.textContent = iconText + ' ' + titleText;
+  banner.appendChild(left);
+  if (subtitleText) {
+    const right = document.createElement('span');
+    right.className = 'vip-chip';
+    right.textContent = subtitleText;
+    banner.appendChild(right);
+  }
+  return banner;
+}
+
+function createVipPointsBox(sections) {
+  const box = document.createElement('div');
+  box.className = 'vip-point-grid';
+  sections.forEach(function(sec) {
+    const row = document.createElement('div');
+    row.className = 'vip-point-row' + (sec.variant ? ' ' + sec.variant : '');
+    row.style.color = sec.color || '#f1f5f9';
+    const bEl = document.createElement('strong');
+    bEl.style.color = sec.labelColor || '#fde68a';
+    bEl.textContent = sec.label;
+    row.appendChild(bEl);
+    row.appendChild(document.createTextNode(sec.text));
+    box.appendChild(row);
+  });
+  return box;
+}
+
+// =========================================================================
 // ฟังก์ชันเสริม VIP: สังเคราะห์ภาพรวมดวงชะตา (ตนุลัคน์ / การเงิน / การงาน / ดาวใหญ่จร)
 // =========================================================================
 function buildVipExecutiveSummaryCard(activeState) {
